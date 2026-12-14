@@ -90,10 +90,10 @@ export const GeneralLedgerTable = FF.pipe(
 );
 
 const GeneralLedgerDataTable = styled(ReportDataTable)`
-  --color-table-text-color: #252a31;
-  --color-table-total-text-color: #000;
-  --color-table-border-color: #ececec;
-  --color-table-total-border-color: #ddd;
+  --color-table-text-color: var(--color-label);
+  --color-table-total-text-color: var(--color-label);
+  --color-table-border-color: var(--color-separator);
+  --color-table-total-border-color: var(--color-separator);
 
   .${NS}-dark & {
     --color-table-text-color: var(--color-light-gray1);

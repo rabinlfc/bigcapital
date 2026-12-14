@@ -55,14 +55,14 @@
       }
 
       &--subtotal {
-        border-bottom: 1px solid #000;
+        border-bottom: 1px solid var(--color-separator-strong);
 
         .#{$ns}-dark & {
           border-bottom-color: var(--color-dark-gray5);
         }
       }
       &--total {
-        border-bottom: 3px double #000;
+        border-bottom: 3px double var(--color-separator-strong);
 
         .#{$ns}-dark & {
           border-bottom-color: var(--color-dark-gray5);

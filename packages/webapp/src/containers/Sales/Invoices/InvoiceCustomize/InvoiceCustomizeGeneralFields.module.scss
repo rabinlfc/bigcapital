@@ -3,11 +3,8 @@
 }
 
 .customizePayment {
-  --color-background: #fbfbfb;
-  --color-divider: #e1e1e1;
-
-  --color-background: transparent;
-  --color-divider: rgba(255, 255, 255, 0.2);
+  --color-background: var(--color-surface-grouped);
+  --color-divider: var(--color-separator);
 
   background-color: var(--background);
   border: 1px solid var(--color-divider);

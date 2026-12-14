@@ -5,7 +5,7 @@ import { NS } from '@/constants/classes';
 export const Table = styled.table`
   width: 100%;
   vertical-align: top;
-  border-color: #dee2e6;
+  border-color: var(--color-separator);
   border-spacing: 0;
 `;
 export const TBody = styled.tbody``;
@@ -24,7 +24,7 @@ export const TD = styled.td`
 
 export const TRDarkSingleLine = styled(TR)`
   ${TD} {
-    border-bottom: 1px solid #000;
+    border-bottom: 1px solid var(--color-separator-strong);
 
     .${NS}-dark & {
       border-bottom-color: var(--color-dark-gray5);
@@ -34,7 +34,7 @@ export const TRDarkSingleLine = styled(TR)`
 
 export const TRDarkDoubleLines = styled(TR)`
   ${TD} {
-    border-bottom: 3px double #000;
+    border-bottom: 3px double var(--color-separator-strong);
 
     .${NS}-dark & {
       border-bottom-color: var(--color-dark-gray5);

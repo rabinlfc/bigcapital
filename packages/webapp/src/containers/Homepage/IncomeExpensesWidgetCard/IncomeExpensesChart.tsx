@@ -72,7 +72,7 @@ export function IncomeExpensesChart({
           tickMargin={8}
           tickLine={false}
           axisLine={false}
-          width={58}
+          width={68}
         />
         <Tooltip
           content={

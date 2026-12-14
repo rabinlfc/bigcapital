@@ -6,8 +6,9 @@ interface FinancialSheetRootProps {
 }
 
 export const FinancialSheetRoot = styled.div<FinancialSheetRootProps>`
-  border: 2px solid var(--color-financial-sheet-card-border);
-  border-radius: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-financial-sheet-card-border);
+  border-radius: var(--radius-card);
   min-width: 640px;
   width: auto;
   padding: 30px 18px;
@@ -27,6 +28,7 @@ export const FinancialSheetRoot = styled.div<FinancialSheetRootProps>`
   ${(props) =>
     props.$minimal &&
     `
+    background: transparent;
     border: 0;
     padding: 0;
     margin-top: 20px;

@@ -1,6 +1,6 @@
 @import '@/style/_common';
 .root {
-  --x-color-content-primary-border: #e2e2e2;
+  --x-color-content-primary-border: var(--color-separator);
 
   :global(.#{$ns}-dark) & {
     --x-color-content-primary-border: rgba(255, 255, 255, 0.25);

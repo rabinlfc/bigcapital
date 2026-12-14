@@ -16,7 +16,7 @@
 
   &--name-section{
     padding: 35px 28px;
-    background: #fbfafa;
+    background: var(--color-surface-grouped);
     margin-bottom: 22px;
 
     .#{$ns}-form-group.#{$ns}-inline{
@@ -27,7 +27,7 @@
   &--logic-expression-section{
     padding: 30px 25px;
     margin: 1rem -25px 1.5rem;
-    background: #fbfafa;
+    background: var(--color-surface-grouped);
 
     .#{$ns}-form-group{
       margin-bottom: 0;
@@ -35,7 +35,7 @@
   }
 
   .condition-number{
-    color: #888;
+    color: var(--color-label-secondary);
   }
 
   .#{$ns}-form-group.#{$ns}-inline{
@@ -56,14 +56,14 @@
   .dragable-columns{
 
     &__items{
-      border: 1px solid #e1e1e1;
+      border: 1px solid var(--color-separator);
       padding: 10px 8px;
       height: 300px;
       overflow: auto;
     }
 
     &__title{
-      color: #888;
+      color: var(--color-label-secondary);
       font-weight: 400;
       font-size: 15px;
     }

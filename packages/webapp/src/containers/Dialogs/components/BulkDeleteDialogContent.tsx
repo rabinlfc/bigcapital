@@ -63,7 +63,7 @@ export function BulkDeleteDialogContent({
       <x.div
         pt={'12px'}
         mt={'16px'}
-        borderTop="1px solid rgba(255, 255, 255, 0.2)"
+        borderTop="1px solid var(--color-separator)"
       >
         <x.span fontWeight="bold">
           <T id={'note'} />

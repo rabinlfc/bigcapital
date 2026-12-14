@@ -33,8 +33,7 @@ export function MakeJournalFormFooterRight() {
 }
 
 const MakeJouranlTotalLines = styled(TotalLines)`
-  --x-color-text: #555;
-  --x-color-text: var(--color-light-gray4);
+  --x-color-text: var(--color-label-secondary);
 
   width: 100%;
   color: var(--x-color-text);

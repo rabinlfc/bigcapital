@@ -1,7 +1,7 @@
 import * as FF from 'fp-ts/function';
 import _, { isEmpty, includes } from 'lodash';
 import React from 'react';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 import {
   ISidebarMenuItem,
   ISidebarMenuItemDialog,
@@ -386,14 +386,57 @@ export function useObserveSidebarExpendedBodyclass(sidebarExpended: boolean) {
 }
 
 /**
- * Detamrines whether the given sidebar menu item is active.
+ * Collects the hrefs of the given menu items, including the nested ones.
+ */
+function collectMenuHrefs(items: SidebarMenuItem[] = []): string[] {
+  return items.flatMap((item) => [
+    ...(item.href ? [item.href] : []),
+    ...collectMenuHrefs(item.children),
+  ]);
+}
+
+/**
+ * Finds the overlay item with the given id in the static menu, the main
+ * sidebar items have no children, see `removeSidebarOverlayChildren`.
+ */
+function findOverlayItem(
+  overlayId: string,
+  items: SidebarMenuItem[] = SidebarMenu,
+): SidebarMenuItem | undefined {
+  for (const item of items) {
+    if (item.overlayId === overlayId) return item;
+
+    const nested = findOverlayItem(overlayId, item.children ?? []);
+    if (nested) return nested;
+  }
+}
+
+const isPathWithin = (pathname: string, href: string) =>
+  pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+
+/**
+ * Determines whether the given sidebar menu item is active. The opened submenu
+ * wins, otherwise the item that contains the current page is the active one.
  * @returns {boolean}
  */
 export function useIsSidebarMenuItemActive(item: ISidebarMenuItem): boolean {
   const { submenuId } = useSidebarSubmenu();
-  return (
-    item.type === ISidebarMenuItemType.Overlay && submenuId === item.overlayId
-  );
+  const { pathname } = useLocation();
+
+  if (submenuId) {
+    return (
+      item.type === ISidebarMenuItemType.Overlay && submenuId === item.overlayId
+    );
+  }
+  if (item.type === ISidebarMenuItemType.Link) {
+    return isPathWithin(pathname, item.href);
+  }
+  if (item.type === ISidebarMenuItemType.Overlay) {
+    return collectMenuHrefs(findOverlayItem(item.overlayId)?.children).some(
+      (href) => isPathWithin(pathname, href),
+    );
+  }
+  return false;
 }
 
 /**

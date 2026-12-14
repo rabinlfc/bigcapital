@@ -54,8 +54,8 @@ const SalesByItemsSheet = styled(FinancialSheet)`
 `;
 
 const SalesByItemsDataTable = styled(ReportDataTable)`
-  --x-table-total-border-bottom-color: #000;
-  --x-table-total-border-top-color: #bbb;
+  --x-table-total-border-bottom-color: var(--color-separator-strong);
+  --x-table-total-border-top-color: var(--color-separator-strong);
   --x-table-total-border-bottom-color: var(
     --color-datatable-constrant-cell-border
   );

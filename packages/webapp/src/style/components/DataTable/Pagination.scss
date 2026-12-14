@@ -15,21 +15,21 @@
     min-height: 24px;
 
     &:not([class*="#{$ns}-intent-"]){
-      color: #666666; 
-      border-radius: 5px;
+      color: var(--color-label-secondary); 
+      border-radius: var(--radius-small);
 
       &:hover{
-        background-color: #E6EFFB;
+        background-color: var(--color-fill);
       }
     }
 
     .#{$ns}-icon{
       margin-right: 4px;
-      color: #666666;
+      color: var(--color-label-secondary);
     }
 
     .pagination .pagination__buttons-group .#{$ns}-button-group &{
-      border-radius: 5px;
+      border-radius: var(--radius-small);
     }
     &--next,
     &--previous{
@@ -51,13 +51,13 @@
     &.is-active{
       &.#{$ns}-intent-primary:disabled,
       &.#{$ns}-intent-primary.#{$ns}-disabled{
-        background-color: #E6EFFB;
+        background-color: var(--color-fill);
       }
 
       &:not([class*="#{$ns}-intent-"]) {
       }
       .#{$ns}-button-text{
-        color: #000;
+        color: var(--color-label);
       }
     }
 
@@ -72,7 +72,7 @@
   }
 
   &__info{
-    color: #888;
+    color: var(--color-label-secondary);
     margin-left: 12px;
     display: flex;
     align-items: center;
@@ -91,10 +91,10 @@
         width: auto;
         padding: 0;
         padding-right: 0px;
-        border: 1px solid #e8e8e8;
+        border: 1px solid var(--color-separator-strong);
         font-size: 13px;
-        border-radius: 3px;
-        color: #666;
+        border-radius: var(--radius-small);
+        color: var(--color-label-secondary);
         padding-right: 14px;
         padding-left: 8px;
       }
@@ -114,6 +114,6 @@
 
   &__pagesize-control{
     margin-left: 12px;
-    color: #888;
+    color: var(--color-label-secondary);
   }
 }

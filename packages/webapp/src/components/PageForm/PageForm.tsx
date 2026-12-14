@@ -51,8 +51,8 @@ const PageFormHeader: FC<GroupProps> = ({ className, ...props }) => {
 };
 
 const pageFormHeaderStyle = `
-  --color-invoice-form-header-background: #fff;
-  --color-invoice-form-header-border: #d2dce2;
+  --color-invoice-form-header-background: var(--color-surface);
+  --color-invoice-form-header-border: var(--color-separator);
 
   .${NS}-dark & {
     --color-invoice-form-header-background: var(--color-dark-gray1);
@@ -75,7 +75,7 @@ const PageFormFooter: FC<{ children: React.ReactNode } & SystemProps> = ({
 PageFormFooter.displayName = 'PageFormFooter';
 
 const footerActionsStyle = `
-  --x-color-background: #fff;
+  --x-color-background: var(--color-surface);
   --x-color-border: rgb(210, 221, 226);
 
   .${NS}-dark & {

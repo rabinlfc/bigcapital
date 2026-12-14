@@ -5,7 +5,7 @@
 }
 
 .attachmentButton:not([class*=#{$ns}-intent-]) {
-  --x-background-color: #fff;
+  --x-background-color: var(--color-surface);
   --x-border-color: rgb(206, 212, 218);
 
   :global(.#{$ns}-dark) & {
@@ -14,7 +14,7 @@
 
   &,
   &:hover{
-    background-color: #fff;
+    background-color: var(--color-surface);
   }
   border: 1px solid var(--x-border-color);
 }

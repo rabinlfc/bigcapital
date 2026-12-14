@@ -30,8 +30,8 @@ export function BPSelect<T extends object = SelectOptionProps>(props) {
 }
 
 export const SelectButton = styled(Button)`
-  --x-color-select-background: #fff;
-  --x-color-select-border: #ced4da;
+  --x-color-select-background: var(--color-surface);
+  --x-color-select-border: var(--color-separator-strong);
   --x-color-select-caret: #8d8d8d;
 
   .${NS}-dark & {
@@ -49,7 +49,7 @@ export const SelectButton = styled(Button)`
     padding-right: 24px;
   }
   &:not(.is-selected):not([class*='${NS}-intent-']):not(.${NS}-minimal) {
-    color: #8f99a8;
+    color: var(--color-label-secondary);
   }
   &:after {
     content: '';
@@ -74,6 +74,6 @@ export const SelectButton = styled(Button)`
     }
   }
   .${NS}-intent-danger & {
-    border-color: #db3737;
+    border-color: var(--color-danger-border);
   }
 `;

@@ -14,10 +14,10 @@
   }
 }
 .preferences-page {
-  --x-color-tab-list-border: #e5e5e5;
+  --x-color-tab-list-border: var(--color-separator);
  
   .#{$ns}-dark & {
-    --x-color-tab-list-border: rgba(255, 255, 255, 0.1);
+    --x-color-tab-list-border: var(--color-separator);
   }
   &__inside-content {
     display: flex;

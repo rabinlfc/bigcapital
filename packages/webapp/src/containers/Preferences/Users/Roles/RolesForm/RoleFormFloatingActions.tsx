@@ -40,8 +40,8 @@ export function RoleFormFloatingActions() {
 }
 
 const RoleFormFloatingActionsRoot = styled.div`
-  --color-role-form-floating-bg: #fff;
-  --color-role-form-floating-border: #d2dde2;
+  --color-role-form-floating-bg: var(--color-surface);
+  --color-role-form-floating-border: var(--color-separator);
 
   .${NS}-dark & {
     --color-role-form-floating-bg: var(--color-dark-gray1);

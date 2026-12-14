@@ -22,9 +22,9 @@
 
 .title {
   margin: 0 0 40px;
-  color: var(--color-light-gray1, #d3d8de);
+  color: var(--color-label);
   font-size: 28px;
-  font-weight: 300;
+  font-weight: 600;
   line-height: 1.25;
 }
 
@@ -43,7 +43,7 @@
 
 .suggestionsTitle {
   margin: 0 0 12px;
-  color: var(--color-gray3, #8f99a8);
+  color: var(--color-gray3, var(--color-label-secondary));
   font-size: 12px;
   font-weight: 400;
   text-align: center;
@@ -62,8 +62,8 @@
   padding: 8px 10px;
   border: 0;
   border-radius: 99rem;
-  background: var(--color-report-item-background, #fff);
-  color: var(--color-report-item-text, #1f3255);
+  background: var(--color-report-item-background, var(--color-surface));
+  color: var(--color-report-item-text, var(--color-label));
   font: inherit;
   font-size: 12.5px;
   line-height: 1.5;

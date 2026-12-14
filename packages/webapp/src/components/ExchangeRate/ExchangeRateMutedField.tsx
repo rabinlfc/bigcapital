@@ -87,7 +87,7 @@ const ExchangeRateButton = styled.div`
   align-items: center;
   font-size: 13px;
   font-weight: 400;
-  color: #0d244a;
+  color: var(--color-label);
   position: relative;
   padding-right: 28px;
 

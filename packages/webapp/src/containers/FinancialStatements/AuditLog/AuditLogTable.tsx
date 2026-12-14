@@ -71,8 +71,8 @@ const useAuditLogTableColumns = () => {
 };
 
 const AuditLogDataTable = styled(ReportDataTable)`
-  --color-table-text-color: #252a31;
-  --color-table-border-color: #ececec;
+  --color-table-text-color: var(--color-label);
+  --color-table-border-color: var(--color-separator);
 
   .${NS}-dark & {
     --color-table-text-color: var(--color-light-gray1);

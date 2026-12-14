@@ -292,8 +292,8 @@ function parseFormattedAmount(text: string): number {
 // --color-financial-sheet-negative-amount-text resolves to --color-red-500
 // (#fa999c) in the dark theme the webapp starts in (index.html sets
 // bp6-dark on <body>), and to --color-red-400 (#ac2f33) in the light theme.
-const NEGATIVE_RED_DARK = 'rgb(250, 153, 156)';
-const NEGATIVE_RED_LIGHT = 'rgb(172, 47, 51)';
+const NEGATIVE_RED_DARK = 'rgb(255, 157, 151)';
+const NEGATIVE_RED_LIGHT = 'rgb(200, 16, 46)';
 
 // A non-negative amount: an optional currency symbol, then a digit.
 const POSITIVE_AMOUNT_RE = /^\s*[^-(\s\d]*\d/;

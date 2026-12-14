@@ -9,28 +9,28 @@
 // Financial sheet - Drawer header.
 // --------------------
 .financial-header-drawer {
-    --x-color-background: #fff;
-    --x-color-backdrop-background: rgba(2, 9, 19, 0.65);
+    --x-color-background: var(--color-surface);
+    --x-color-backdrop-background: rgba(0, 0, 0, 0.3);
 
-    --x-color-tabs-border: #c3cdd5;
+    --x-color-tabs-border: var(--color-separator);
     --x-color-tabs-tab-item-background: var(--color-dark-gray3);
-    --x-color-tabs-indicator-background: #edf5ff;
-    --x-color-tabs-indicator-border: #0350f8;
+    --x-color-tabs-indicator-background: var(--color-accent-soft);
+    --x-color-tabs-indicator-border: transparent;
     
-    --x-color-footer-background: #ecf0f3;
-    --x-color-footer-border: #c3cdd5;
+    --x-color-footer-background: var(--color-surface-grouped);
+    --x-color-footer-border: var(--color-separator);
 
   @include dark-mode {
     --x-color-background: var(--color-dark-gray1);
-    --x-color-backdrop-background: rgba(2, 9, 19, 0.65);
+    --x-color-backdrop-background: rgba(0, 0, 0, 0.3);
 
     --x-color-tabs-border: var(--color-dark-gray2);
     --x-color-tabs-tab-item-background: var(--color-dark-gray3);
-    --x-color-tabs-indicator-background: var(--color-dark-gray2);
-    --x-color-tabs-indicator-border: var(--color-primary);
+    --x-color-tabs-indicator-background: var(--color-accent-soft);
+    --x-color-tabs-indicator-border: transparent;
     
-    --x-color-footer-background: var(--color-dark-gray3);
-    --x-color-footer-border: var(--color-dark-gray1);
+    --x-color-footer-background: var(--color-surface);
+    --x-color-footer-border: var(--color-separator);
   }
 
   padding: 25px 26px 25px;
@@ -94,8 +94,8 @@
 
     .#{$ns}-tab-list {
       width: 220px;
-      border-right: 1px solid var(--color-dark-gray2);
-      padding-top: 10px;
+      border-right: 1px solid var(--color-separator);
+      padding: 10px;
 
       > *:not(:last-child) {
         margin-right: 0;
@@ -104,16 +104,15 @@
         width: 100%;
 
         .#{$ns}-tab-indicator {
-          border-left: 3px solid var(--x-color-tabs-indicator-border);
           background-color: var(--x-color-tabs-indicator-background);
-          border-radius: 0;
+          border-radius: var(--radius-control);
         }
       }
 
       .#{$ns}-tab {
         color: var(--color-financial-report-drawer-tab-text);
-        line-height: 45px;
-        border-radius: 0;
+        line-height: 36px;
+        border-radius: var(--radius-control);
         padding-left: 14px;
         padding-right: 14px;
         font-weight: 500;

@@ -107,7 +107,7 @@ const CreditRemainingRoot = styled.div`
 
 const CreditRemainingBalance = styled.span`
   font-weight: 600;
-  color: #343463;
+  color: var(--color-label);
   margin-left: 5px;
 `;
 

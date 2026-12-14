@@ -3,486 +3,530 @@
 $ns: bp6;
 
 :root {
-  --color-primary: #8abbff;
-  --color-danger: red;
+  // Apple-style semantic tokens. Components should prefer these names over the
+  // raw gray ramps below.
+  --color-accent: #0071e3;
+  --color-accent-hover: #0068d1;
+  --color-accent-active: #005bb8;
+  --color-accent-soft: rgba(0, 113, 227, 0.1);
+  --color-focus-ring: rgba(0, 113, 227, 0.32);
+  --color-label: #1d1d1f;
+  --color-label-secondary: #6e6e73;
+  --color-label-placeholder: #76767b;
+  --color-surface: #fff;
+  --color-surface-grouped: #f5f5f7;
+  --color-surface-popover: rgba(255, 255, 255, 0.86);
+  --color-fill: rgba(120, 120, 128, 0.12);
+  --color-fill-hover: rgba(120, 120, 128, 0.18);
+  --color-fill-active: rgba(120, 120, 128, 0.26);
+  --color-separator: rgba(60, 60, 67, 0.14);
+  --color-separator-strong: rgba(60, 60, 67, 0.24);
+  --color-danger-border: #e0383e;
+
+  --radius-small: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-sheet: 16px;
+
+  --shadow-popover: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 10px 34px rgba(0, 0, 0, 0.16);
+  --shadow-sheet: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 24px 70px rgba(0, 0, 0, 0.26);
+  --material-blur: saturate(180%) blur(24px);
+
+  --color-primary: #0066cc;
+  --color-danger: #d70015;
 
   // Green colors
-  --color-green-500: #165a36;
-  --color-green-400: #1c6e42;
-  --color-green-300: #238551;
-  --color-green-200: #32a467;
-  --color-green-100: #72ca9b;
+  --color-green-500: #0a5c22;
+  --color-green-400: #12702c;
+  --color-green-300: #1a8a39;
+  --color-green-200: #34c759;
+  --color-green-100: #8fe0a4;
 
   // Red colors
-  --color-red-500: #8e292c;
-  --color-red-400: #ac2f33;
-  --color-red-300: #cd4246;
-  --color-red-200: #e76a6e;
-  --color-red-100: #fa999c;
+  --color-red-500: #a3000f;
+  --color-red-400: #c8102e;
+  --color-red-300: #e0383e;
+  --color-red-200: #ff6961;
+  --color-red-100: #ffb3ae;
 
   // Orange colors
-  --color-orange-500: #77450d;
-  --color-orange-400: #935610;
-  --color-orange-300: #c87619;
-  --color-orange-200: #ec9a3c;
-  --color-orange-100: #fbb360;
+  --color-orange-500: #7a3e00;
+  --color-orange-400: #a04f00;
+  --color-orange-300: #c96a00;
+  --color-orange-200: #ff9f0a;
+  --color-orange-100: #ffcf87;
 
-  --color-dark-gray6: #485261;
-  --color-dark-gray5: #404854;
-  --color-dark-gray4: #383e47;
-  --color-dark-gray3: #2f343c;
-  --color-dark-gray2: #252a31;
-  --color-dark-gray1: #1c2127;
+  --color-dark-gray6: #636366;
+  --color-dark-gray5: #48484a;
+  --color-dark-gray4: #3a3a3c;
+  --color-dark-gray3: #2c2c2e;
+  --color-dark-gray2: #252527;
+  --color-dark-gray1: #1d1d1f;
 
-  --color-light-gray1: #d3d8de;
-  --color-light-gray2: #dce0e5;
-  --color-light-gray3: #e5e8eb;
-  --color-light-gray4: #edeff2;
-  --color-light-gray5: #f6f7f9;
+  --color-light-gray1: #d2d2d7;
+  --color-light-gray2: #dcdce0;
+  --color-light-gray3: #e8e8ed;
+  --color-light-gray4: #f0f0f3;
+  --color-light-gray5: #f5f5f7;
 
-  --color-gray1: #5F6B7C;
-  --color-gray2: #738091;
-  --color-gray3: #8F99A8;
-  --color-gray4: #ABB3BF;
-  --color-gray5: #C5CBD3;
+  --color-gray1: #6e6e73;
+  --color-gray2: #86868b;
+  --color-gray3: #98989d;
+  --color-gray4: #aeaeb2;
+  --color-gray5: #c7c7cc;
 
   --color-white: #fff;
   --color-black: #000;
 
-  --color-muted-text: #abb3bf;
+  --color-muted-text: #6e6e73;
 
   // Background
-  --color-ui-background-primary: var(--color-base-sand-0);
-  --color-ui-background-secondary: var(--color-base-sand-10);
-  --color-ui-background-tertiary: var(--color-base-sand-20);
+  --color-ui-background-primary: var(--color-surface);
+  --color-ui-background-secondary: var(--color-surface-grouped);
+  --color-ui-background-tertiary: var(--color-fill);
 
   // Alerts
   --color-alert-default-background: transparent;
-  --color-alert-default-description-text: rgb(104, 112, 118);
-  --color-alert-default-title-text: rgb(17, 24, 28);
+  --color-alert-default-description-text: var(--color-label-secondary);
+  --color-alert-default-title-text: var(--color-label);
 
   // Danger alert.
-  --color-alert-danger-background: rgb(255, 248, 248);
-  --color-alert-danger-border: rgb(249, 198, 198);
-  --color-alert-danger-description-text: #d95759;
-  --color-alert-danger-title-text: rgb(205, 43, 49);
+  --color-alert-danger-background: #fff1f0;
+  --color-alert-danger-border: rgba(215, 0, 21, 0.22);
+  --color-alert-danger-description-text: #a3000f;
+  --color-alert-danger-title-text: #a3000f;
 
   // Primary alert.
-  --color-alert-primary-background: #fff;
-  --color-alert-primary-border: #98a8ee;
-  --color-alert-primary-title-text: #1a3bd4;
-  --color-alert-primary-description-text: #455883;
+  --color-alert-primary-background: #eef6ff;
+  --color-alert-primary-border: rgba(0, 113, 227, 0.24);
+  --color-alert-primary-title-text: #00509f;
+  --color-alert-primary-description-text: #1d1d1f;
 
   // Input
-  --color-ui-input-border: #ced4da;
+  --color-ui-input-border: var(--color-separator-strong);
   --color-ui-input-background: #fff;
   
-  --color-ui-input-group-prepend-background: #e9ecef;
-  --color-ui-input-group-prepend-color: #495057; 
-  --color-ui-input-group-prepend-border: #ced4da;
+  --color-ui-input-group-prepend-background: var(--color-fill);
+  --color-ui-input-group-prepend-color: var(--color-label-secondary);
+  --color-ui-input-group-prepend-border: var(--color-separator-strong);
 
   --color-ui-html-select-background: #fff;
-  --color-ui-html-select-border: #ced4da;
+  --color-ui-html-select-border: var(--color-separator-strong);
 
-  --color-ui-menu-select-item-hover-background: #edeff2;
+  --color-ui-menu-select-item-hover-background: var(--color-fill);
   --color-ui-menu-select-item-active-background: var(--color-primary);
 
-  --color-app-body: #fff;
+  --color-app-body: var(--color-surface-grouped);
 
   // Splash screen.
-  --color-splash-screen-background: #fff;
+  --color-splash-screen-background: var(--color-surface-grouped);
 
   // Main Dashboard.
-  --color-dashboard-insider-background: #fbfbfb;
-  --color-dashboard-topbar-background: #fff;
-  --color-dashboard-fallback-loading-background: #fbfbfb;
-  --color-dashboard-topbar-border-color: #c7d5db;
-  --color-dashboard-datatable-background: #fff;
-  --color-dashboard-datatable-border: #d2dce2;
+  --color-dashboard-insider-background: var(--color-surface-grouped);
+  --color-dashboard-topbar-background: var(--color-surface);
+  --color-dashboard-fallback-loading-background: var(--color-surface-grouped);
+  --color-dashboard-topbar-border-color: var(--color-separator);
+  --color-dashboard-datatable-background: var(--color-surface);
+  --color-dashboard-datatable-border: var(--color-separator);
 
   // Dashboard error boundary.
-  --color-dashboard-error-boundary-title-text: #2c3a5d;
-  --color-dashboard-error-boundary-description-text: #1f3255;
-  --color-dashboard-error-boundary-logo: #a1afca;
+  --color-dashboard-error-boundary-title-text: var(--color-label);
+  --color-dashboard-error-boundary-description-text: var(--color-label-secondary);
+  --color-dashboard-error-boundary-logo: var(--color-gray3);
 
   // Dashboard - Navbar.
-  --color-dashboard-navbar-background: transparent;
-  --color-dashboard-navbar-item-text: #32304a;
-  --color-dashboard-navbar-item-hover-text: #32304a;
-  --color-dashboard-navbar-item-hover-background: rgba(167, 182, 194, 0.12);
-  --color-dashboard-navbar-item-active-text: #32304a;
-  --color-dashboard-navbar-item-active-background: #a7b6c21f;
-  --color-dashboard-navbar-item-icon: #32304a;
-  --color-dashboard-topbar-title-text: #48485c;
+  --color-dashboard-navbar-background: var(--color-surface);
+  --color-dashboard-navbar-item-text: var(--color-label);
+  --color-dashboard-navbar-item-hover-text: var(--color-label);
+  --color-dashboard-navbar-item-hover-background: var(--color-fill);
+  --color-dashboard-navbar-item-active-text: var(--color-label);
+  --color-dashboard-navbar-item-active-background: var(--color-fill-hover);
+  --color-dashboard-navbar-item-icon: var(--color-label-secondary);
+  --color-dashboard-topbar-title-text: var(--color-label);
 
   // Dashboard - Actionsbar.
-  --color-dashboard-actionsbar-border: #e1e2e8;
-  --color-dashboard-actionsbar-divider: rgb(199, 214, 219);
+  --color-dashboard-actionsbar-border: var(--color-separator);
+  --color-dashboard-actionsbar-divider: var(--color-separator);
 
   // Datatable
-  --color-datatable-head-background: #f2f3fb;
-  --color-datatable-head-text: #415060;
-  --color-datatable-head-border: #d2dce2;
-  --color-datatable-cell-hover-background: #f5f6f7;
-  --color-datatable-cell-border: #d8d8d8;
-  --color-datatable-cell-focus-border: rgba(0, 82, 204, 0.7);
-  --color-datatable-cell-focus-border: rgba(0, 82, 204, 0.7);
-  --color-datatable-no-results-text: #777;
-  --color-datatable-no-results-text: #777;
-  --color-datatable-caret: #b5b5b5;
-  --color-datatable-caret-hover: #7d8593;
-  --color-datatable-checkbox-border: #C5CBD3;
+  --color-datatable-head-background: #fafafc;
+  --color-datatable-head-text: var(--color-label-secondary);
+  --color-datatable-head-border: var(--color-separator);
+  --color-datatable-cell-hover-background: #f5f5f7;
+  --color-datatable-cell-border: var(--color-separator);
+  --color-datatable-cell-focus-border: var(--color-accent);
+  --color-datatable-no-results-text: var(--color-label-secondary);
+  --color-datatable-caret: #aeaeb2;
+  --color-datatable-caret-hover: #6e6e73;
+  --color-datatable-checkbox-border: #c7c7cc;
 
   // Datatable - Empty status
-  --color-datatable-empty-status-title: #2c3a5d;
-  --color-datatable-empty-status-description: #1f3255;
+  --color-datatable-empty-status-title: var(--color-label);
+  --color-datatable-empty-status-description: var(--color-label-secondary);
 
-  --color-dashboard-card-background: #fff;
-  --color-dashboard-card-border: #d2dce2;
+  --color-dashboard-card-background: var(--color-surface);
+  --color-dashboard-card-border: var(--color-separator);
 
   // Sidebar
-  --color-sidebar-toggle: #6b8193;
-  --color-sidebar-background: #01115e;
-  --color-sidebar-text: #fff;
-  --color-sidebar-scrollbars-background: rgba(255, 255, 255, 0.25);
+  --color-sidebar-toggle: var(--color-label-secondary);
+  --color-sidebar-background: #ececf0;
+  --color-sidebar-text: var(--color-label);
+  --color-sidebar-scrollbars-background: rgba(0, 0, 0, 0.2);
   
   // Sidebar - Items  
-  --color-sidebar-menu-item-text: rgb(255, 255, 255);
-  --color-sidebar-menu-item-hover-background: rgba(255, 255, 255, 0.2);
-  --color-sidebar-menu-item-text-hover: rgb(255, 255, 255);
-  --color-sidebar-menu-item-active-background: rgba(255, 255, 255, 0.2);
-  --color-sidebar-menu-item-active-text: rgb(255, 255, 255);
-  --color-sidebar-menu-item-focus-background: #01143e;
-  --color-sidebar-menu-label-color: rgba(255, 255, 255, 0.5);
+  --color-sidebar-menu-item-text: var(--color-label);
+  --color-sidebar-menu-item-hover-background: rgba(0, 0, 0, 0.045);
+  --color-sidebar-menu-item-text-hover: var(--color-label);
+  --color-sidebar-menu-item-active-background: rgba(0, 0, 0, 0.085);
+  --color-sidebar-menu-item-active-text: var(--color-label);
+  --color-sidebar-menu-item-focus-background: rgba(0, 0, 0, 0.085);
+  --color-sidebar-menu-label-color: var(--color-label-secondary);
 
   // Sidebar overlay
-  --color-sidebar-overlay-background: #fff;
-  --color-sidebar-overlay-hover-background: #f3f3f3;
-  --color-sidebar-overlay-item-text: #00102b;
-  --color-sidebar-overlay-item-hover-text: #00102b;
-  --color-sidebar-overlay-divider-background: #e2e5ec;
-  --color-sidebar-overlay-label-text: #707a85;
+  --color-sidebar-overlay-background: var(--color-surface);
+  --color-sidebar-overlay-hover-background: var(--color-fill);
+  --color-sidebar-overlay-item-text: var(--color-label);
+  --color-sidebar-overlay-item-hover-text: var(--color-label);
+  --color-sidebar-overlay-divider-background: var(--color-separator);
+  --color-sidebar-overlay-label-text: var(--color-label-secondary);
   --color-sidebar-overlay-label-border: var(
     --color-sidebar-overlay-divider-background
   );
-  --color-sidebar-overlay-backdrop: rgba(0, 10, 30, 0.15);
+  --color-sidebar-overlay-backdrop: rgba(0, 0, 0, 0.16);
 
-  --color-financial-report-background: #fff;
+  --color-financial-report-background: var(--color-surface);
 
-  --color-datatable-text: #000;
+  --color-datatable-text: var(--color-label);
 
-  --color-datatable-constrant-text: #000;
-  --color-datatable-constrant-cell-border: #000000;
+  --color-datatable-constrant-text: #1d1d1f;
+  --color-datatable-constrant-cell-border: #86868b;
 
-  --color-datatable-constrant-head-text: #000;
-  --color-datatable-constrant-head-border: #000000;
+  --color-datatable-constrant-head-text: #1d1d1f;
+  --color-datatable-constrant-head-border: #86868b;
 
   // Card
   --color-card-background: #fff;
-  --color-card-border: #d2dce2;
+  --color-card-border: var(--color-separator);
 
   // Bank transactions - details bar.
-  --color-bank-transactions-details-bar-background: #fff;
-  --color-bank-transactions-details-bar-text: #333;
-  --color-bank-transactions-details-bar-divider: #e1e2e8;
+  --color-bank-transactions-details-bar-background: var(--color-surface);
+  --color-bank-transactions-details-bar-text: var(--color-label);
+  --color-bank-transactions-details-bar-divider: var(--color-separator);
 
   // Bank transactions - content background
-  --color-bank-transactions-content-background: #fff;
-  --color-bank-transactions-content-border: #f0f0f0;
+  --color-bank-transactions-content-background: var(--color-surface);
+  --color-bank-transactions-content-border: var(--color-separator);
 
   // Bank account transactions.
-  --color-bank-transactions-datatable-card-background: #fff;
-  --color-bank-transactions-datatable-card-border: #f0f0f0;
+  --color-bank-transactions-datatable-card-background: var(--color-surface);
+  --color-bank-transactions-datatable-card-border: var(--color-separator);
 
   --color-bank-transaction-matching-aside: red;
-  --color-bank-transaction-matching-divider: #e1e2e8;
-  --color-bank-transaction-matching-aside-header: #fff;
-  --color-bank-transaction-matching-aside-footer: #ecf0f3;
+  --color-bank-transaction-matching-divider: var(--color-separator);
+  --color-bank-transaction-matching-aside-header: var(--color-surface);
+  --color-bank-transaction-matching-aside-footer: var(--color-surface);
 
-  --color-sidebar-preferences-background: #eaeef6;
-  --color-sidebar-preferences-border: #c6d0d9;
+  --color-sidebar-preferences-background: #f5f5f7;
+  --color-sidebar-preferences-border: var(--color-separator);
 
   // Preferences - Sidebar. 
   --color-sidebar-preferences-item-background: transparent;
-  --color-sidebar-preferences-item-text: #333;
+  --color-sidebar-preferences-item-text: var(--color-label);
 
-  --color-sidebar-preferences-item-hover-background: rgba(255, 255, 255, 0.6);
-  --color-sidebar-preferences-item-hover-text: #333;
+  --color-sidebar-preferences-item-hover-background: var(--color-fill);
+  --color-sidebar-preferences-item-hover-text: var(--color-label);
 
-  --color-preferences-sidebar-head-border: #bbcbd0;
-  --color-preferences-sidebar-head-text: #3b3b4c;
+  --color-preferences-sidebar-head-border: transparent;
+  --color-preferences-sidebar-head-text: var(--color-label);
 
   // Preferences - Topbar.
-  --color-preferences-topbar-background: #fff;
-  --color-preferences-topbar-border: #d2dde2;
-  --color-preferences-topbar-title: #48485b;
+  --color-preferences-topbar-background: var(--color-surface);
+  --color-preferences-topbar-border: var(--color-separator);
+  --color-preferences-topbar-title: var(--color-label);
 
-  --color-preferences-content-background: #fbfbfb;
+  --color-preferences-content-background: var(--color-surface-grouped);
 
   // Financial sheet.
-  --color-financial-sheet-card-border: #d1dee2;
-  --color-financial-sheet-title-text: rgb(31, 50, 85);
-  --color-financial-sheet-type-text: rgb(31, 50, 85);
-  --color-financial-sheet-date-text: rgb(31, 50, 85);
-  --color-financial-sheet-footer-text: var(--color-muted-text);
-  --color-financial-sheet-minimal-title-text: #333;
+  --color-financial-sheet-card-border: var(--color-separator);
+  --color-financial-sheet-title-text: var(--color-label);
+  --color-financial-sheet-type-text: var(--color-label);
+  --color-financial-sheet-date-text: var(--color-label-secondary);
+  --color-financial-sheet-footer-text: var(--color-label-secondary);
+  --color-financial-sheet-minimal-title-text: var(--color-label);
   --color-financial-sheet-negative-amount-text: var(--color-red-400);
 
   // Transaction locking.
-  --color-transaction-locking-item-background: #fff;
-  --color-transaction-locking-item-border: #d1dee2;
-  --color-transaction-locking-item-icon-border: #d1dee2;
-  --color-transaction-locking-item-enabled-border: #d1dee2;
+  --color-transaction-locking-item-background: var(--color-surface);
+  --color-transaction-locking-item-border: var(--color-separator);
+  --color-transaction-locking-item-icon-border: var(--color-separator);
+  --color-transaction-locking-item-enabled-border: var(--color-separator);
 
   // Reports items.
-  --color-report-section-title-text: rgb(31, 50, 85);
-  --color-report-item-background: #fff;
-  --color-report-item-border: #d1dee2;
-  --color-report-item-top-border: #d1dee2;
-  --color-report-item-text: rgb(31, 50, 85);
+  --color-report-section-title-text: var(--color-label);
+  --color-report-item-background: var(--color-surface);
+  --color-report-item-border: var(--color-separator);
+  --color-report-item-top-border: var(--color-separator);
+  --color-report-item-text: var(--color-label-secondary);
 
   // Financial report drawer.
-  --color-financial-report-drawer-tab-text: #333;
+  --color-financial-report-drawer-tab-text: var(--color-label);
 
-  --color-element-customize-header-background: #fff;
-  --color-element-customize-header-title-text: #333;
+  --color-element-customize-header-background: var(--color-surface);
+  --color-element-customize-header-title-text: var(--color-label);
 
-  --color-element-customize-background: #fff;
-  --color-element-customize-preview-background: #f5f5f5;
+  --color-element-customize-background: var(--color-surface);
+  --color-element-customize-preview-background: #f5f5f7;
 
-  --color-element-customize-header-tabs-background: #fff;
-  --color-ekement-customize-header-tabs-text: #5f6b7c;
+  --color-element-customize-header-tabs-background: var(--color-surface);
+  --color-ekement-customize-header-tabs-text: var(--color-label-secondary);
 
-  --color-element-customize-divider: #e1e2e8;
+  --color-element-customize-divider: var(--color-separator);
 
   // Universal search
-  --color-universal-search-background: #fff;
-  --color-universal-search-footer-divider: #d3dce2;
-  --color-universal-search-icon: #5c707f;
-  --color-universal-search-tag-background: #708392;
-  --color-universal-search-tag-text: #fff;
-  --color-universal-search-menu-border: #d3dce2;
+  --color-universal-search-background: var(--color-surface-popover);
+  --color-universal-search-footer-divider: var(--color-separator);
+  --color-universal-search-icon: var(--color-label-secondary);
+  --color-universal-search-tag-background: var(--color-fill);
+  --color-universal-search-tag-text: var(--color-label);
+  --color-universal-search-menu-border: var(--color-separator);
 
   // Content tabs
-  --color-content-tab-background: #fff;
-  --color-content-tab-border: #e1e2e8;
-  --color-content-tab-hover-border: #1552c8;
-  --color-content-tab-active-border: #1552c8;
-  --color-content-tab-text: #2f343c;
-  --color-content-tab-active-text: #1552c8;
+  --color-content-tab-background: var(--color-surface);
+  --color-content-tab-border: var(--color-separator-strong);
+  --color-content-tab-hover-border: var(--color-accent);
+  --color-content-tab-active-border: var(--color-accent);
+  --color-content-tab-text: var(--color-label);
+  --color-content-tab-active-text: var(--color-label);
 
   // Aside
-  --color-aside-background: #fff;
-  --color-aside-title-background: #fff;
-  --color-aside-divider: #E1E2E9;
+  --color-aside-background: var(--color-surface);
+  --color-aside-title-background: var(--color-surface);
+  --color-aside-divider: var(--color-separator);
 
   // App shell
-  --color-app-shell-divider: rgba(17, 20, 24, 0.15);
+  --color-app-shell-divider: var(--color-separator);
 
   // Select
   --color-select-button-background: #fff;
   --color-select-button-border: #fff; 
 
   // Stepper
-  --color-stepper-step-title-text: #738091;
+  --color-stepper-step-title-text: var(--color-label-secondary);
   --color-stepper-step-title-active-text: var(--color-primary);
-  --color-stepper-step-description-text: #738091;
+  --color-stepper-step-description-text: var(--color-label-secondary);
   --color-stepper-step-description-active-text: var(--color-primary);
-  --color-stepper-step-background: #9e9e9e;
-  --color-stepper-step-active-background: rgb(0, 82, 204);
-  --color-stepper-separator: #c5cbd3;
+  --color-stepper-step-background: #aeaeb2;
+  --color-stepper-step-active-background: var(--color-accent);
+  --color-stepper-separator: var(--color-separator-strong);
   --color-stepper-step-text: #fff;  
 
   // Drawer
-  --color-drawer-border-left: var(--color-primary);
-  --color-drawer-header-background: #fff;
-  --color-drawer-header-border: transparent;
-  --color-drawer-header-text: #354152;
-  --color-drawer-insider-background: #fbfbfb;
-  --color-drawer-tabs-background: #fff;
+  --color-drawer-border-left: var(--color-separator);
+  --color-drawer-header-background: var(--color-surface);
+  --color-drawer-header-border: var(--color-separator);
+  --color-drawer-header-text: var(--color-label);
+  --color-drawer-insider-background: var(--color-surface-grouped);
+  --color-drawer-tabs-background: var(--color-surface);
 
   // Skeleton
   --color-skeleton-background-start: rgba(206, 217, 224, 0.3);
   --color-skeleton-background-end: rgba(92, 112, 128, 0.3);
   --color-skeleton-border-start: rgba(206, 217, 224, 0.3);
   --color-skeleton-border-end: rgba(92, 112, 128, 0.3);
-  --color-skeleton-border-radius: 2px;
+  --color-skeleton-border-radius: var(--radius-small);
 }
 
-$pt-popover-box-shadow:
-  0 0 0 1px rgba(16, 22, 26, 0.02),
-  0 2px 4px rgba(16, 22, 26, 0.1),
-  0 8px 24px rgba(16, 22, 26, 0.1);
+$pt-popover-box-shadow: var(--shadow-popover);
   
-body.#{$ns}-dark  {
-  --color-primary: #8abbff;
-  --color-danger: rgb(213, 103, 103);
+.#{$ns}-dark {
+  // Apple-style semantic tokens.
+  --color-accent: #0071e3;
+  --color-accent-hover: #147ce5;
+  --color-accent-active: #0068d1;
+  --color-accent-soft: rgba(41, 151, 255, 0.18);
+  --color-focus-ring: rgba(41, 151, 255, 0.42);
+  --color-label: #f5f5f7;
+  --color-label-secondary: #a1a1a6;
+  --color-label-placeholder: #8e8e93;
+  --color-surface: #1d1d1f;
+  --color-surface-grouped: #141415;
+  --color-surface-popover: rgba(44, 44, 46, 0.86);
+  --color-fill: rgba(120, 120, 128, 0.28);
+  --color-fill-hover: rgba(120, 120, 128, 0.38);
+  --color-fill-active: rgba(120, 120, 128, 0.48);
+  --color-separator: rgba(255, 255, 255, 0.11);
+  --color-separator-strong: rgba(255, 255, 255, 0.2);
+  --color-danger-border: #ff6961;
+
+  --shadow-popover: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 10px 34px rgba(0, 0, 0, 0.5);
+  --shadow-sheet: 0 0 0 0.5px rgba(255, 255, 255, 0.16), 0 24px 70px rgba(0, 0, 0, 0.6);
+
+  --color-gray1: #6e6e73;
+  --color-gray2: #86868b;
+  --color-gray3: #98989d;
+  --color-gray4: #aeaeb2;
+  --color-gray5: #c7c7cc;
+  --color-primary: #2997ff;
+  --color-danger: #ff6961;
 
   // Green colors (dark mode - lighter variants)
-  --color-green-500: #72ca9b;
-  --color-green-400: #32a467;
-  --color-green-300: #238551;
-  --color-green-200: #1c6e42;
-  --color-green-100: #165a36;
+  --color-green-500: #7ee29a;
+  --color-green-400: #30d158;
+  --color-green-300: #28a745;
+  --color-green-200: #1c7a33;
+  --color-green-100: #12501f;
 
   // Red colors (dark mode - lighter variants)
-  --color-red-500: #fa999c;
-  --color-red-400: #e76a6e;
-  --color-red-300: #cd4246;
-  --color-red-200: #ac2f33;
-  --color-red-100: #8e292c;
+  --color-red-500: #ff9d97;
+  --color-red-400: #ff6961;
+  --color-red-300: #ff453a;
+  --color-red-200: #b3261e;
+  --color-red-100: #7a1712;
 
   // Orange colors (dark mode - lighter variants)
-  --color-orange-500: #fbb360;
-  --color-orange-400: #ec9a3c;
-  --color-orange-300: #c87619;
-  --color-orange-200: #935610;
-  --color-orange-100: #77450d;
+  --color-orange-500: #ffc46b;
+  --color-orange-400: #ff9f0a;
+  --color-orange-300: #d98400;
+  --color-orange-200: #8f5600;
+  --color-orange-100: #613a00;
 
-  --color-dark-gray6: #485261;
-  --color-dark-gray5: #404854;
-  --color-dark-gray4: #383e47;
-  --color-dark-gray3: #2f343c;
-  --color-dark-gray2: #252a31;
-  --color-dark-gray1: #1c2127;
+  --color-dark-gray6: #636366;
+  --color-dark-gray5: #48484a;
+  --color-dark-gray4: #3a3a3c;
+  --color-dark-gray3: #2c2c2e;
+  --color-dark-gray2: #252527;
+  --color-dark-gray1: #1d1d1f;
 
-  --color-light-gray1: #d3d8de;
-  --color-light-gray2: #dce0e5;
-  --color-light-gray3: #e5e8eb;
-  --color-light-gray4: #edeff2;
-  --color-light-gray5: #f6f7f9;
+  --color-light-gray1: #d2d2d7;
+  --color-light-gray2: #dcdce0;
+  --color-light-gray3: #e8e8ed;
+  --color-light-gray4: #f0f0f3;
+  --color-light-gray5: #f5f5f7;
 
   --color-white: #fff;
   --color-black: #000;
 
-  --color-muted-text: #abb3bf;
+  --color-muted-text: #a1a1a6;
 
   // Background
-  --color-ui-background-primary: var(--color-base-sand-0);
-  --color-ui-background-secondary: var(--color-base-sand-10);
-  --color-ui-background-tertiary: var(--color-base-sand-20);
+  --color-ui-background-primary: var(--color-surface);
+  --color-ui-background-secondary: var(--color-surface-grouped);
+  --color-ui-background-tertiary: var(--color-fill);
 
   // Alerts
   --color-alert-default-background: transparent;
-  --color-alert-default-description-text: var(--color-light-gray4);
-  --color-alert-default-title-text: var(--color-light-gray2);
+  --color-alert-default-description-text: var(--color-label-secondary);
+  --color-alert-default-title-text: var(--color-label);
 
   // Danger alert.
-  --color-alert-danger-background: transparent;
-  --color-alert-danger-border: #2d72d2;
-  --color-alert-danger-description-text: var(--color-light-gray1);
-  --color-alert-danger-title-text: #8abbff;
+  --color-alert-danger-background: rgba(255, 69, 58, 0.14);
+  --color-alert-danger-border: rgba(255, 69, 58, 0.3);
+  --color-alert-danger-description-text: #ffb3ae;
+  --color-alert-danger-title-text: #ffb3ae;
 
   // Primary alert.
-  --color-alert-primary-background: transparent;
-  --color-alert-primary-border: #2d72d2;
-  --color-alert-primary-title-text: #8abbff;
-  --color-alert-primary-description-text: var(--color-light-gray1);
+  --color-alert-primary-background: rgba(41, 151, 255, 0.14);
+  --color-alert-primary-border: rgba(41, 151, 255, 0.3);
+  --color-alert-primary-title-text: #8cc8ff;
+  --color-alert-primary-description-text: #f5f5f7;
 
   // Input
-  --color-ui-input-border: rgba(255, 255, 255, 0.15);
-  --color-ui-input-background: rgba(17, 20, 24, 0.3);
+  --color-ui-input-border: var(--color-separator-strong);
+  --color-ui-input-background: rgba(120, 120, 128, 0.16);
   
-  --color-ui-input-group-prepend-background: var(--color-dark-gray3);
-  --color-ui-input-group-prepend-color: rgba(255, 255, 255, 0.6); 
-  --color-ui-input-group-prepend-border: rgba(255, 255, 255, 0.15);
+  --color-ui-input-group-prepend-background: var(--color-fill);
+  --color-ui-input-group-prepend-color: var(--color-label-secondary);
+  --color-ui-input-group-prepend-border: var(--color-separator-strong);
 
-  --color-ui-html-select-background: #fff;
-  --color-ui-html-select-border: #ced4da;
+  --color-ui-html-select-background: transparent;
+  --color-ui-html-select-border: var(--color-separator-strong);
 
-  --color-ui-menu-select-item-hover-background: #edeff2;
-  --color-ui-menu-select-item-hover-background: rgba(143, 153, 168, .15);
+  --color-ui-menu-select-item-hover-background: var(--color-fill);
   --color-ui-menu-select-item-active-background: var(--color-primary);
 
   // App
-  --color-app-body: var(--color-dark-gray1);
+  --color-app-body: var(--color-surface-grouped);
 
   // Splash screen.
-  --color-splash-screen-background: #fff;
-  --color-splash-screen-background: var(--color-dark-gray1);
+  --color-splash-screen-background: var(--color-surface-grouped);
 
   // Main Dashboard.
-  --color-dashboard-insider-background: var(--color-dark-gray1);
-  --color-dashboard-topbar-background: var(--color-dark-gray1);
-  --color-dashboard-fallback-loading-background: var(--color-dark-gray1);
-  --color-dashboard-topbar-border-color: transparent;
-  --color-dashboard-datatable-background: var(--color-dark-gray1);
-  --color-dashboard-datatable-border: var(--color-dark-gray3);
+  --color-dashboard-insider-background: var(--color-surface-grouped);
+  --color-dashboard-topbar-background: var(--color-surface);
+  --color-dashboard-fallback-loading-background: var(--color-surface-grouped);
+  --color-dashboard-topbar-border-color: var(--color-separator);
+  --color-dashboard-datatable-background: var(--color-surface);
+  --color-dashboard-datatable-border: var(--color-separator);
 
   // Dashboard error boundary.
-  --color-dashboard-error-boundary-title-text: #2c3a5d;
-  --color-dashboard-error-boundary-description-text: #1f3255;
-  --color-dashboard-error-boundary-title-text: rgba(255, 255, 255, 0.75);
-  --color-dashboard-error-boundary-description-text: rgba(255, 255, 255, 0.6);
-  --color-dashboard-error-boundary-logo: #a1afca;
-  --color-dashboard-error-boundary-logo: rgba(255, 255, 255, 0.45);
+  --color-dashboard-error-boundary-title-text: var(--color-label);
+  --color-dashboard-error-boundary-description-text: var(--color-label-secondary);
+  --color-dashboard-error-boundary-logo: var(--color-gray3);
 
   // Dashboard - Navbar.
-  --color-dashboard-navbar-background: var(--color-dark-gray1);
-  --color-dashboard-navbar-item-text: var(--color-light-gray3);
-  --color-dashboard-navbar-item-hover-text: var(--color-light-gray5);
-  --color-dashboard-navbar-item-hover-background: var(--color-dark-gray3);
-  --color-dashboard-navbar-item-active-text: var(--color-light-gray5);
-  --color-dashboard-navbar-item-active-background: var(--color-dark-gray3);
-  --color-dashboard-navbar-item-icon: #32304a;
-  --color-dashboard-topbar-title-text: var(--color-white);
+  --color-dashboard-navbar-background: var(--color-surface);
+  --color-dashboard-navbar-item-text: var(--color-label);
+  --color-dashboard-navbar-item-hover-text: var(--color-label);
+  --color-dashboard-navbar-item-hover-background: var(--color-fill);
+  --color-dashboard-navbar-item-active-text: var(--color-label);
+  --color-dashboard-navbar-item-active-background: var(--color-fill-hover);
+  --color-dashboard-navbar-item-icon: var(--color-label-secondary);
+  --color-dashboard-topbar-title-text: var(--color-label);
 
   // Dashboard - Actionsbar.
-  --color-dashboard-actionsbar-border: var(--color-dark-gray4);
-  --color-dashboard-actionsbar-divider: rgba(255, 255, 255, 0.2);
+  --color-dashboard-actionsbar-border: var(--color-separator);
+  --color-dashboard-actionsbar-divider: var(--color-separator);
 
   // Datatable
-  --color-datatable-head-background: var(--color-dark-gray3);
-  --color-datatable-head-text: var(--color-white);
-  --color-datatable-head-border: var(--color-dark-gray4);
-  --color-datatable-cell-hover-background: var(--color-dark-gray3);
-  --color-datatable-cell-border: var(--color-dark-gray4);
-  --color-datatable-cell-focus-border: rgba(0, 82, 204, 0.7);
-  --color-datatable-cell-focus-border: var(--color-primary);
-  --color-datatable-no-results-text: #777;
-  --color-datatable-no-results-text: rgba(255, 255, 255, 0.5);
+  --color-datatable-head-background: #252527;
+  --color-datatable-head-text: var(--color-label-secondary);
+  --color-datatable-head-border: var(--color-separator);
+  --color-datatable-cell-hover-background: #28282a;
+  --color-datatable-cell-border: var(--color-separator);
+  --color-datatable-cell-focus-border: var(--color-accent);
+  --color-datatable-no-results-text: var(--color-label-secondary);
   --color-datatable-caret: rgba(255, 255, 255, 0.25);
   --color-datatable-caret-hover: rgba(255, 255, 255, 0.25);
   --color-datatable-checkbox-border: rgba(255, 255, 255, 0.3);
 
   // Datatable - Empty status
-  --color-datatable-empty-status-title: var(--color-light-gray4);
-  --color-datatable-empty-status-description: var(--color-light-gray5);
+  --color-datatable-empty-status-title: var(--color-label);
+  --color-datatable-empty-status-description: var(--color-label-secondary);
 
-  --color-dashboard-card-background: var(--color-dark-gray1);
-  --color-dashboard-card-border: var(--color-dark-gray3);
+  --color-dashboard-card-background: var(--color-surface);
+  --color-dashboard-card-border: var(--color-separator);
 
   // Sidebar
-  --color-sidebar-toggle: rgba(255, 255, 255, 0.5);
-  --color-sidebar-background: var(--color-dark-gray3);
-  --color-sidebar-text: var(--color-white);
+  --color-sidebar-toggle: var(--color-label-secondary);
+  --color-sidebar-background: #29292b;
+  --color-sidebar-text: var(--color-label);
   --color-sidebar-scrollbars-background: rgba(255, 255, 255, 0.25);
 
   // Sidebar - Items  
-  --color-sidebar-menu-item-text: #ffff;
-  --color-sidebar-menu-item-hover-background: var(--color-dark-gray4);
-  --color-sidebar-menu-item-text-hover: #fff;
-  --color-sidebar-menu-item-active-background: var(--color-dark-gray4);
-  --color-sidebar-menu-item-active-text: #fff;
-  --color-sidebar-menu-item-focus-background: var(--color-dark-gray5);
-  --color-sidebar-menu-label-color: rgba(255, 255, 255, 0.4);
+  --color-sidebar-menu-item-text: var(--color-label);
+  --color-sidebar-menu-item-hover-background: rgba(255, 255, 255, 0.06);
+  --color-sidebar-menu-item-text-hover: var(--color-label);
+  --color-sidebar-menu-item-active-background: rgba(255, 255, 255, 0.12);
+  --color-sidebar-menu-item-active-text: var(--color-label);
+  --color-sidebar-menu-item-focus-background: rgba(255, 255, 255, 0.12);
+  --color-sidebar-menu-label-color: var(--color-label-secondary);
 
   // Sidebar overlay
-  --color-sidebar-overlay-background: var(--color-dark-gray5);
-  --color-sidebar-overlay-hover-background: var(--color-dark-gray3);
-  --color-sidebar-overlay-item-text: var(--color-white);
-  --color-sidebar-overlay-item-hover-text: var(--color-white);
-  --color-sidebar-overlay-divider-background: rgba(255, 255, 255, 0.15);
-  --color-sidebar-overlay-label-text: rgba(255, 255, 255, 0.5);
+  --color-sidebar-overlay-background: var(--color-surface);
+  --color-sidebar-overlay-hover-background: var(--color-fill);
+  --color-sidebar-overlay-item-text: var(--color-label);
+  --color-sidebar-overlay-item-hover-text: var(--color-label);
+  --color-sidebar-overlay-divider-background: var(--color-separator);
+  --color-sidebar-overlay-label-text: var(--color-label-secondary);
   --color-sidebar-overlay-label-border: var(
     --color-sidebar-overlay-divider-background
   );
-  --color-sidebar-overlay-backdrop: rgba(17, 20, 24, 0.25);
+  --color-sidebar-overlay-backdrop: rgba(0, 0, 0, 0.4);
 
-  --color-financial-report-background: var(--color-dark-gray2);
+  --color-financial-report-background: var(--color-surface);
 
   // Datatable
-  --color-datatable-text: var(--color-white);
+  --color-datatable-text: var(--color-label);
 
   --color-datatable-constrant-text: var(--color-light-gray2);
   --color-datatable-constrant-cell-border: var(--color-dark-gray5);
@@ -491,167 +535,157 @@ body.#{$ns}-dark  {
   --color-datatable-constrant-head-border: var(--color-dark-gray5);
 
   // Card
-  --color-card-background: var(--color-dark-gray2);
-  --color-card-border: #d2dce2;
-  --color-card-border: rgba(255, 255, 255, 0.1);
+  --color-card-background: var(--color-surface);
+  --color-card-border: var(--color-separator);
 
   // Bank transactions - details bar.
-  --color-bank-transactions-details-bar-background: var(--color-dark-gray1);
-  --color-bank-transactions-details-bar-text: var(--color-light-gray2);
-  --color-bank-transactions-details-bar-divider: var(--color-dark-gray5);
+  --color-bank-transactions-details-bar-background: var(--color-surface);
+  --color-bank-transactions-details-bar-text: var(--color-label);
+  --color-bank-transactions-details-bar-divider: var(--color-separator);
 
   // Bank transactions - content background
-  --color-bank-transactions-content-background: var(--color-dark-gray1);
-  --color-bank-transactions-content-border: var(--color-dark-gray2);
+  --color-bank-transactions-content-background: var(--color-surface);
+  --color-bank-transactions-content-border: var(--color-separator);
 
   // Bank account transactions.
-  --color-bank-transactions-datatable-card-background: var(--color-dark-gray1);
-  --color-bank-transactions-datatable-card-border: #f0f0f0;
+  --color-bank-transactions-datatable-card-background: var(--color-surface);
+  --color-bank-transactions-datatable-card-border: var(--color-separator);
 
   --color-bank-transaction-matching-aside: red;
-  --color-bank-transaction-matching-divider: var(--color-dark-gray4);
-  --color-bank-transaction-matching-aside-header: var(--white);
-  --color-bank-transaction-matching-aside-header: var(--color-dark-gray1);
-  --color-bank-transaction-matching-aside-footer: var(--color-dark-gray1);
+  --color-bank-transaction-matching-divider: var(--color-separator);
+  --color-bank-transaction-matching-aside-header: var(--color-surface);
+  --color-bank-transaction-matching-aside-footer: var(--color-surface);
 
-  --color-sidebar-preferences-background: var(--color-dark-gray1);
-  --color-sidebar-preferences-border: rgba(255, 255, 255, 0.15);
+  --color-sidebar-preferences-background: #222224;
+  --color-sidebar-preferences-border: var(--color-separator);
 
   // Preferences - Sidebar. 
   --color-sidebar-preferences-item-background: transparent;
-  --color-sidebar-preferences-item-text: #fff;
+  --color-sidebar-preferences-item-text: var(--color-label);
 
-  --color-sidebar-preferences-item-hover-background: var(--color-dark-gray4);
-  --color-sidebar-preferences-item-hover-text: #fff;
+  --color-sidebar-preferences-item-hover-background: var(--color-fill);
+  --color-sidebar-preferences-item-hover-text: var(--color-label);
 
-  --color-preferences-sidebar-head-border: rgba(255, 255, 255, 0.1);
-  --color-preferences-sidebar-head-text: rgba(255, 255, 255, 0.85);
+  --color-preferences-sidebar-head-border: transparent;
+  --color-preferences-sidebar-head-text: var(--color-label);
 
   // Preferences - Topbar.
-  --color-preferences-topbar-background: var(--color-dark-gray1);
-  --color-preferences-topbar-border: var(--color-dark-gray3);
-  --color-preferences-topbar-title: rgba(255, 255, 255, 0.85);
+  --color-preferences-topbar-background: var(--color-surface);
+  --color-preferences-topbar-border: var(--color-separator);
+  --color-preferences-topbar-title: var(--color-label);
 
-  --color-preferences-content-background: var(--color-dark-gray2);
+  --color-preferences-content-background: var(--color-surface-grouped);
 
   // Financial sheet.
-  --color-financial-sheet-card-border: var(--color-dark-gray5);
-  --color-financial-sheet-title-text: var(--color-light-gray1);
-  --color-financial-sheet-type-text: var(--color-light-gray1);
-  --color-financial-sheet-date-text: var(--color-light-gray1);
-  --color-financial-sheet-footer-text: var(--color-muted-text);
-  --color-financial-sheet-minimal-title-text: var(--color-white);
+  --color-financial-sheet-card-border: var(--color-separator);
+  --color-financial-sheet-title-text: var(--color-label);
+  --color-financial-sheet-type-text: var(--color-label);
+  --color-financial-sheet-date-text: var(--color-label-secondary);
+  --color-financial-sheet-footer-text: var(--color-label-secondary);
+  --color-financial-sheet-minimal-title-text: var(--color-label);
   --color-financial-sheet-negative-amount-text: var(--color-red-500);
 
   // Transaction locking.
-  --color-transaction-locking-item-background: var(--color-dark-gray2);
-  --color-transaction-locking-item-border: var(--color-dark-gray3);
-  --color-transaction-locking-item-icon-border: var(--color-dark-gray5);
-  --color-transaction-locking-item-enabled-border: var(--color-dark-gray5);
+  --color-transaction-locking-item-background: var(--color-surface);
+  --color-transaction-locking-item-border: var(--color-separator);
+  --color-transaction-locking-item-icon-border: var(--color-separator);
+  --color-transaction-locking-item-enabled-border: var(--color-separator);
 
   // Reports items.
-  --color-report-section-title-text: var(--color-light-gray1);
-  --color-report-item-background: var(--color-dark-gray3);
-  --color-report-item-border: var(--color-dark-gray5);
-  --color-report-item-top-border: var(--color-dark-gray5);
-  --color-report-item-text: var(--color-light-gray2);
+  --color-report-section-title-text: var(--color-label);
+  --color-report-item-background: var(--color-surface);
+  --color-report-item-border: var(--color-separator);
+  --color-report-item-top-border: var(--color-separator);
+  --color-report-item-text: var(--color-label-secondary);
 
   // Financial report drawer.
-  --color-financial-report-drawer-tab-text: var(--color-light-gray3);
+  --color-financial-report-drawer-tab-text: var(--color-label);
 
-  --color-element-customize-header-background: var(--color-dark-gray2);
-  --color-element-customize-header-title-text: var(--color-light-gray4);
+  --color-element-customize-header-background: var(--color-surface);
+  --color-element-customize-header-title-text: var(--color-label);
 
-  --color-element-customize-background: var(--color-dark-gray2);
+  --color-element-customize-background: var(--color-surface);
   --color-element-customize-preview-background: var(--color-dark-gray5);
 
-  --color-element-customize-header-tabs-background: var(--color-dark-gray2);
-  --color-ekement-customize-header-tabs-text: #5f6b7c;
-  --color-ekement-customize-header-tabs-text: var(--color-muted-text);
+  --color-element-customize-header-tabs-background: var(--color-surface);
+  --color-ekement-customize-header-tabs-text: var(--color-label-secondary);
 
-  --color-element-customize-divider: var(--color-dark-gray5);
+  --color-element-customize-divider: var(--color-separator);
 
   // Universal search
-  --color-universal-search-background: var(--color-dark-gray3);
-  --color-universal-search-footer-divider: var(--color-dark-gray4);
-  --color-universal-search-icon: rgba(255, 255, 255, 0.25);
-  --color-universal-search-tag-background: rgba(255, 255, 255, 0.15);
-  --color-universal-search-tag-text: var(--color-white);
-  --color-universal-search-menu-border: rgba(255, 255, 255, 0.15);
+  --color-universal-search-background: var(--color-surface-popover);
+  --color-universal-search-footer-divider: var(--color-separator);
+  --color-universal-search-icon: var(--color-label-secondary);
+  --color-universal-search-tag-background: var(--color-fill);
+  --color-universal-search-tag-text: var(--color-label);
+  --color-universal-search-menu-border: var(--color-separator);
 
   // Content tabs
-  --color-content-tab-background: var(--color-dark-gray4);
-  --color-content-tab-border: #e1e2e8;
-  --color-content-tab-border: rgba(255, 255, 255, 0.15);
-  --color-content-tab-hover-border: rgba(255, 255, 255, 0.3);
-  --color-content-tab-active-border: var(--color-primary);
-  --color-content-tab-text: #2f343c;
-  --color-content-tab-text: var(--color-light-gray1);
-  --color-content-tab-active-text: #1552c8;
-  --color-content-tab-active-text: var(--color-light-gray1);
+  --color-content-tab-background: var(--color-surface);
+  --color-content-tab-border: var(--color-separator-strong);
+  --color-content-tab-hover-border: var(--color-accent);
+  --color-content-tab-active-border: var(--color-accent);
+  --color-content-tab-text: var(--color-label);
+  --color-content-tab-active-text: var(--color-label);
 
   // Aside
-  --color-aside-background: #fff;
-  --color-aside-background: var(--color-dark-gray1);
+  --color-aside-background: var(--color-surface);
 
-  --color-aside-title-background: #fff;
-  --color-aside-title-background: var(--color-dark-gray1);
+  --color-aside-title-background: var(--color-surface);
 
-  --color-aside-divider: #E1E2E9;
-  --color-aside-divider: var(--color-dark-gray5);
+  --color-aside-divider: var(--color-separator);
 
   // App shell
-  --color-app-shell-divider: var(--color-dark-gray5);
+  --color-app-shell-divider: var(--color-separator);
 
   // Select
   --color-select-button-background: #fff;
   --color-select-button-border: #fff; 
 
   // Stepper
-  --color-stepper-step-title-text: var(--color-light-gray1);
+  --color-stepper-step-title-text: var(--color-label-secondary);
   --color-stepper-step-title-active-text: var(--color-primary);
-  --color-stepper-step-description-text: var(--color-light-gray1);
+  --color-stepper-step-description-text: var(--color-label-secondary);
   --color-stepper-step-description-active-text: var(--color-primary);
   --color-stepper-step-background: var(--color-dark-gray4);
-  --color-stepper-step-active-background: var(--color-dark-gray5);
-  --color-stepper-separator: var(--color-dark-gray4);
+  --color-stepper-step-active-background: var(--color-accent);
+  --color-stepper-separator: var(--color-separator-strong);
   --color-stepper-step-text: #fff;  
 
   // Drawer
-  --color-drawer-border-left: transparent;
-  --color-drawer-header-background: transparent;
-  --color-drawer-header-border: rgba(255, 255, 255, 0.2);
-  --color-drawer-header-text: #fff;
-  --color-drawer-insider-background: transparent;
-  --color-drawer-tabs-background: transparent;
+  --color-drawer-border-left: var(--color-separator);
+  --color-drawer-header-background: var(--color-surface);
+  --color-drawer-header-border: var(--color-separator);
+  --color-drawer-header-text: var(--color-label);
+  --color-drawer-insider-background: var(--color-surface-grouped);
+  --color-drawer-tabs-background: var(--color-surface);
 
   // Skeleton
   --color-skeleton-background-start: rgba(255, 255, 255, 0.1);
   --color-skeleton-background-end: rgba(255, 255, 255, 0.2);
   --color-skeleton-border-start: rgba(255, 255, 255, 0.1);
   --color-skeleton-border-end: rgba(255, 255, 255, 0.2);
-  --color-skeleton-border-radius: 2px;
+  --color-skeleton-border-radius: var(--radius-small);
 }
 
-$pt-popover-box-shadow:
-  0 0 0 1px rgba(16, 22, 26, 0.02),
-  0 2px 4px rgba(16, 22, 26, 0.1),
-  0 8px 24px rgba(16, 22, 26, 0.1);
+$pt-popover-box-shadow: var(--shadow-popover);
 
-$blue1: #0069ff;
-$blue2: #0052ff;
-$blue3: rgb(0, 82, 204);
+$blue1: #0071e3;
+$blue2: #0068d1;
+$blue3: #0066cc;
 
-$pt-link-color: $blue3;
+$pt-link-color: var(--color-primary);
 $pt-intent-primary: $blue1;
 
 $breadcrumbs-collapsed-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#6B8193' enable-background='new 0 0 16 16' xml:space='preserve'><g><circle cx='2' cy='8.03' r='2'/><circle cx='14' cy='8.03' r='2'/><circle cx='8' cy='8.03' r='2'/></g></svg>");
 
 $sidebar-zindex: 16;
+$pt-border-radius: 8px;
 $pt-font-family:
-  'Noto Sans',
   -apple-system,
   BlinkMacSystemFont,
+  'SF Pro Text',
+  'Noto Sans',
   Segoe UI,
   Roboto,
   Oxygen,
@@ -667,23 +701,21 @@ $button-box-shadow-active: 0 0 0 !default;
 $button-intent-box-shadow: 0 0 0 !default;
 $button-intent-box-shadow-active: 0 0 0 !default;
 
-$button-background-color-disabled: #e9ecef !default;
-$button-background-color: #e6effb !default;
-$button-background-color-hover: #cfdcee !default;
+$button-background-color-disabled: var(--color-fill) !default;
+$button-background-color: var(--color-fill) !default;
+$button-background-color-hover: var(--color-fill-hover) !default;
 
 $app-bg: var(--color-dark-gray1);
 
 $sidebar-background: var(--color-sidebar-background);
 $sidebar-text-color: var(--sidebar-text-color);
 $sidebar-width: 100%;
-$sidebar-menu-item-color: var(--color-sidebar-menu-item-color);
-$sidebar-menu-item-color-active: var(--color-sidebar-menu-item-active-color);
-$sidebar-popover-submenu-bg: rgb(1, 20, 62);
+$sidebar-popover-submenu-bg: var(--color-surface);
 $sidebar-menu-label-color: var(--color-sidebar-menu-label-color);
-$sidebar-submenu-item-color: rgba(255, 255, 255, 0.85);
-$sidebar-submenu-item-hover-color: rgb(255, 255, 255);
+$sidebar-submenu-item-color: var(--color-label);
+$sidebar-submenu-item-hover-color: var(--color-label);
 $sidebar-logo-opacity: 0.5;
-$sidebar-submenu-item-bg-color: rgba(255, 255, 255, 0.2);
+$sidebar-submenu-item-bg-color: var(--color-fill);
 
 $form-check-input-checked-color: #fff;
 $form-check-input-checked-bg-color: $blue1;
@@ -695,9 +727,9 @@ $zindex-dashboard-splash-screen: 39;
 $zindex-toast: 40;
 
 // Controls
-$control-checked-background-color: #0069ff !default;
-$control-checked-background-color-hover: #0069ff !default;
-$control-checked-background-color-active: #0069ff !default;
+$control-checked-background-color: var(--color-accent) !default;
+$control-checked-background-color-hover: var(--color-accent) !default;
+$control-checked-background-color-active: var(--color-accent) !default;
 $control-box-shadow: inset 0 0 0 1px #666 !default;
 
 // Drawer

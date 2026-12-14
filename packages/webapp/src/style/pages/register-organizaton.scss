@@ -26,7 +26,7 @@
   h3 {
     font-size: 18px;
     font-weight: 400;
-    color: #888888;
+    color: var(--color-label-secondary);
     margin-bottom: 20px;
   }
 
@@ -60,9 +60,9 @@
       color: #000000;
     }
     .#{$ns}-button:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
-      background: #fff;
+      background: var(--color-surface);
       box-shadow: 0 0 0 transparent;
-      border: 1px solid #ced4da;
+      border: 1px solid var(--color-separator-strong);
       padding: 8px;
     }
   }
@@ -76,7 +76,7 @@
   }
   .register-org-button {
     .#{$ns}-button {
-      background-color: #0052cc;
+      background-color: var(--color-accent);
       width: 174px;
       min-height: 40px;
     }

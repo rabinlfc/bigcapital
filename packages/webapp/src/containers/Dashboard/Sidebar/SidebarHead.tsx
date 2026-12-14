@@ -29,6 +29,7 @@ import { firstLettersArgs } from '@/utils';
 const POPOVER_MODIFIERS: import('@blueprintjs/core').PopoverProps['modifiers'] =
   {
     offset: { options: { offset: [28, 8] } },
+    preventOverflow: { options: { padding: 8 } },
   };
 
 // Minimum number of workspaces required to show the search input.
@@ -46,11 +47,11 @@ const DashboardOrganizationMenu = styled(Menu)`
     padding: 8px 10px;
 
     &.is-active {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--color-fill);
     }
 
     &:hover:not(.is-active):not(.${NS}-disabled) {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--color-fill);
     }
 
     &.${NS}-disabled {
@@ -61,48 +62,48 @@ const DashboardOrganizationMenu = styled(Menu)`
 
   .${NS}-menu-divider {
     margin: 8px 0;
-    border-top-color: rgba(255, 255, 255, 0.1);
+    border-top-color: var(--color-separator);
   }
 
   .${NS}-menu-item {
-    color: rgba(255, 255, 255, 0.9);
-    border-radius: 4px;
+    color: var(--color-label);
+    border-radius: var(--radius-small);
     line-height: 20px;
 
     &:hover:not(.${NS}-disabled) {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
+      background: var(--color-fill-hover);
+      color: var(--color-label);
     }
 
     .${NS}-icon {
-      color: rgba(255, 255, 255, 0.6);
+      color: var(--color-label-secondary);
     }
   }
 `;
 
 const DashboardSearchInput = styled(InputGroup)`
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--color-fill);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-separator);
   box-shadow: none;
 
   .${NS}-input {
     background: transparent;
-    color: #fff;
+    color: var(--color-label);
 
     &::placeholder {
-      color: rgba(255, 255, 255, 0.35);
+      color: var(--color-label-placeholder);
     }
   }
 
   .${NS}-icon {
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--color-label-placeholder);
   }
 
   &:focus-within,
   &.${NS}-active {
-    border-color: rgba(17, 131, 218, 0.55);
-    box-shadow: 0 0 0 1px rgba(17, 131, 218, 0.35);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
   }
 `;
 
@@ -164,34 +165,32 @@ function SidebarHeadJSX({
                 gap={3}
                 py={'8px'}
                 px={'10px'}
-                backgroundColor="rgba(255, 255, 255, 0.05)"
-                borderRadius={4}
               >
                 {metadata?.logoUri ? (
                   <x.img
                     src={metadata?.logoUri}
                     alt={metadata?.name}
-                    h={'60px'}
-                    w={'60px'}
+                    h={'44px'}
+                    w={'44px'}
                     borderRadius={10}
                     objectFit="cover"
                   />
                 ) : (
                   <x.div
-                    h={'60px'}
-                    w={'60px'}
-                    lineHeight="60px"
+                    h={'44px'}
+                    w={'44px'}
+                    lineHeight="44px"
                     borderRadius={10}
-                    backgroundColor="#CB22E5"
+                    backgroundColor="var(--color-accent)"
                     textAlign="center"
-                    fontWeight={400}
+                    fontWeight={600}
                     fontSize={16}
                     color="#fff"
                   >
                     {firstLettersArgs(...(metadata?.name || '').split(' '))}
                   </x.div>
                 )}
-                <x.div fontWeight={600} color="#fff">
+                <x.div fontWeight={600} color="var(--color-label)">
                   {metadata?.name}
                 </x.div>
               </x.div>
@@ -249,7 +248,7 @@ function SidebarHeadJSX({
                               alt={name}
                               w={'28px'}
                               h={'28px'}
-                              borderRadius={'10px'}
+                              borderRadius={'7px'}
                               objectFit="cover"
                               flexShrink={0}
                             />
@@ -257,8 +256,8 @@ function SidebarHeadJSX({
                             <x.div
                               w={'28px'}
                               h={'28px'}
-                              borderRadius={'10px'}
-                              backgroundColor="#5c7c99"
+                              borderRadius={'7px'}
+                              backgroundColor="#6e6e73"
                               display="flex"
                               alignItems="center"
                               justifyContent="center"
@@ -282,7 +281,7 @@ function SidebarHeadJSX({
                             <Icon
                               icon={'tick'}
                               iconSize={14}
-                              color="#48aff0"
+                              color="var(--color-accent)"
                               style={{ flexShrink: 0 }}
                             />
                           )}
@@ -297,7 +296,7 @@ function SidebarHeadJSX({
                     py={'12px'}
                     px={'10px'}
                     fontSize={13}
-                    color="rgba(255, 255, 255, 0.5)"
+                    color="var(--color-label-secondary)"
                   >
                     {intl.get('workspaces.no_workspaces_found', {
                       fallback: 'No workspaces found.',

@@ -488,7 +488,8 @@ const ModulePermissionsRoot = styled(Card)`
 `;
 
 const ModulePermissionHead = styled.div`
-  border-bottom: 1px solid var(--color-role-module-header-border, #d9d9d9);
+  border-bottom: 1px solid
+    var(--color-role-module-header-border, var(--color-separator));
   height: 38px;
   padding: 0 15px;
   display: flex;
@@ -524,7 +525,10 @@ const ModulePermissionsTableRoot = styled.table`
         min-width: 70px;
       }
       &.full {
-        background-color: var(--color-role-table-header-bg, #fcfcfc);
+        background-color: var(
+          --color-role-table-header-bg,
+          var(--color-surface-grouped)
+        );
       }
     }
   }
@@ -532,8 +536,10 @@ const ModulePermissionsTableRoot = styled.table`
   tbody {
     tr td,
     tr th {
-      border-bottom: 1px solid var(--color-role-table-border, #eee);
-      border-left: 1px solid var(--color-role-table-border, #eee);
+      border-bottom: 1px solid
+        var(--color-role-table-border, var(--color-separator));
+      border-left: 1px solid
+        var(--color-role-table-border, var(--color-separator));
       padding: 10px;
 
       &:first-of-type {
@@ -562,7 +568,10 @@ const ModulePermissionsTableRoot = styled.table`
       }
 
       &.full-access-permission {
-        background-color: var(--color-role-table-header-bg, #fcfcfc);
+        background-color: var(
+          --color-role-table-header-bg,
+          var(--color-surface-grouped)
+        );
       }
 
       &.full-access-permission,
@@ -597,12 +606,14 @@ const ModulePermissionsVerticalTable = styled.table`
     tr td {
       padding: 10px;
       vertical-align: top;
-      border-left: 1px solid var(--color-role-table-border, #eee);
-      border-bottom: 1px solid var(--color-role-table-border, #eee);
+      border-left: 1px solid
+        var(--color-role-table-border, var(--color-separator));
+      border-bottom: 1px solid
+        var(--color-role-table-border, var(--color-separator));
 
       &.service-label {
         min-width: 250px;
-        color: var(--color-role-service-label, #333);
+        color: var(--color-role-service-label, var(--color-label));
       }
 
       &:first-of-type {

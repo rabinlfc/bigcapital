@@ -5,7 +5,7 @@
 
 .groupTitle {
   margin-bottom: 1.2rem;
-  color: #738091;
+  color: var(--color-label-secondary);
   font-weight: 700;
   padding: 0 11px;
 
@@ -27,7 +27,7 @@
       border-top: 1px solid #d9d9da;
       padding-top: 8px;
       padding-bottom: 8px;
-      color: #738091;
+      color: var(--color-label-secondary);
       font-weight: 500;
 
       :global(.#{$ns}-dark) &{

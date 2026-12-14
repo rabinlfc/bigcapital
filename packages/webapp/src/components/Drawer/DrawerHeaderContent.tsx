@@ -87,7 +87,7 @@ function SubTitle({ children }: SubTitleProps) {
 }
 
 const SubTitleHead = styled.div`
-  --x-color-text: #666;
+  --x-color-text: var(--color-label-secondary);
 
   .${NS}-dark & {
     --x-color-text: rgba(255, 255, 255, 0.6);

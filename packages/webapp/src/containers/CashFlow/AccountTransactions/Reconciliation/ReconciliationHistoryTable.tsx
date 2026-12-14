@@ -141,8 +141,6 @@ const Table = styled.table`
 
   th {
     font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
     color: var(--x-recon-text-muted);
     font-weight: 600;
     background: var(--x-recon-table-header-background);

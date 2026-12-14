@@ -21,10 +21,11 @@ const CardRoot = styled.div`
   margin: 15px;
   background: var(--color-card-background);
   border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
 `;
 
 export const CardFooterActions = styled.div`
-  --x-color-border: #e0e7ea;
+  --x-color-border: var(--color-separator);
 
   .${NS}-dark & {
     --x-color-border: rgba(255, 255, 255, 0.15);

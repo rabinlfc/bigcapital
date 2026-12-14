@@ -32,7 +32,7 @@
   line-height: 1.5;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--color-label-placeholder);
   }
 
   &:disabled {
@@ -52,21 +52,21 @@
     min-height: 34px;
     padding: 0;
     border-radius: 50%;
-    background: var(--color-dark-gray5, #404854);
+    background: var(--color-accent);
     color: #fff;
   }
 
   &:global(.#{$ns}-button:not(.#{$ns}-minimal):not(.#{$ns}-outlined)):hover:not(:disabled) {
-    background: var(--color-dark-gray6, #485261);
+    background: var(--color-accent-hover);
   }
 
   &:global(.#{$ns}-button:not(.#{$ns}-minimal):not(.#{$ns}-outlined)):active:not(:disabled),
   &:global(.#{$ns}-button:not(.#{$ns}-minimal):not(.#{$ns}-outlined)):focus:not(:disabled) {
-    background: var(--color-dark-gray5, #404854);
+    background: var(--color-accent);
   }
 
   &:global(.#{$ns}-button:not(.#{$ns}-minimal):not(.#{$ns}-outlined)):disabled {
-    background: var(--color-dark-gray5, #404854);
+    background: var(--color-accent);
     color: #fff;
     opacity: 0.6;
   }
@@ -74,11 +74,11 @@
 
 .sendStop {
   &:global(.#{$ns}-button:not(.#{$ns}-minimal):not(.#{$ns}-outlined)) {
-    background: var(--color-dark-gray5, #404854);
+    background: var(--color-accent);
     color: #fff;
   }
 
   &:global(.#{$ns}-button:not(.#{$ns}-minimal):not(.#{$ns}-outlined)):hover {
-    background: var(--color-dark-gray5, #404854);
+    background: var(--color-accent);
   }
 }

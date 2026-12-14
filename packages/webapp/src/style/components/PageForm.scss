@@ -4,20 +4,20 @@
 //   > .page-form__content
 //   > .page-form__floating-actions
 .page-form {
-  --color-page-form-header-background: #fff;
-  --color-page-form-header-border: #d2dce2;
+  --color-page-form-header-background: var(--color-surface);
+  --color-page-form-header-border: var(--color-separator);
   
-  --color-page-form-floating-actions-background: #fff;
-  --color-page-form-floating-actions-border: rgb(210, 221, 226);
-  --color-page-form-floating-actions-shadow: rgba(0, 0, 0, 0.05);
+  --color-page-form-floating-actions-background: var(--color-surface);
+  --color-page-form-floating-actions-border: var(--color-separator);
+  --color-page-form-floating-actions-shadow: transparent;
 
   .#{$ns}-dark & {
     --color-page-form-header-background: var(--color-dark-gray1);
-    --color-page-form-header-border: rgba(255, 255, 255, 0.1);
+    --color-page-form-header-border: var(--color-separator);
     
     --color-page-form-floating-actions-background: var(--color-dark-gray1);
-    --color-page-form-floating-actions-border: var(--color-dark-gray4);
-    --color-page-form-floating-actions-shadow: vargba(0, 0, 0, 0.05);
+    --color-page-form-floating-actions-border: var(--color-separator);
+    --color-page-form-floating-actions-shadow: transparent;
   }  
   $self: '.page-form';
   padding-bottom: 20px;

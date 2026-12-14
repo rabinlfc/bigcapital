@@ -52,8 +52,8 @@
     .thead .th {
       background: transparent;
       color: #222222;
-      border-bottom: 1px solid #000000;
-      border-top: 1px solid #000000;
+      border-bottom: 1px solid var(--color-separator-strong);
+      border-top: 1px solid var(--color-separator-strong);
       padding: 0.5rem;
     }
 
@@ -64,7 +64,7 @@
     }
 
     .tbody .tr:last-child .td {
-      border-bottom: 1px solid #d2dce2;
+      border-bottom: 1px solid var(--color-separator);
     }
   }
 
@@ -94,11 +94,11 @@
       }
 
       &--subtotal {
-        border-bottom: 1px solid #000;
+        border-bottom: 1px solid var(--color-separator-strong);
       }
 
       &--total {
-        border-bottom: 3px double #000;
+        border-bottom: 3px double var(--color-separator-strong);
       }
     }
 

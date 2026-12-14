@@ -1,9 +1,9 @@
 @import '@/style/_common';
 .root {
-  --color-sample-download-background: #fff;
+  --color-sample-download-background: var(--color-surface);
   --color-sample-download-border: #d3d8de;
-  --color-sample-download-title-text: #5f6b7c;
-  --color-sample-download-desc-text: #8f99a8;
+  --color-sample-download-title-text: var(--color-label-secondary);
+  --color-sample-download-desc-text: var(--color-label-secondary);
 
   :global(.#{$ns}-dark) & {
     --color-sample-download-background: var(--color-dark-gray3);

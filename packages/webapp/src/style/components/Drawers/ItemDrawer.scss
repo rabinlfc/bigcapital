@@ -18,7 +18,7 @@
         font-weight: 600;
 
         .mines {
-          color: #c23030;
+          color: var(--color-red-400);
         }
 
         .low-stock {
@@ -28,8 +28,7 @@
     }
 
     .details-menu--vertical {
-      --x-border-color: #e2e2e2;
-      --x-border-color: rgba(255, 255, 255, 0.2);
+      --x-border-color: var(--color-separator);
 
       padding-bottom: 15px;
       border-bottom: 1px solid var(--x-border-color);

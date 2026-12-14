@@ -6,7 +6,7 @@
   display: flex;
   font-size: 11px;
   margin-top: 6px;
-  color: #738091;
+  color: var(--color-label-secondary);
   justify-content: space-between;
 }
 
@@ -37,7 +37,7 @@
 .attachmentSizeText,
 .attachmentLoadingText{
   font-size: 13px;
-  color: #738091;
+  color: var(--color-label-secondary);
 }
 
 .attachmentContent{

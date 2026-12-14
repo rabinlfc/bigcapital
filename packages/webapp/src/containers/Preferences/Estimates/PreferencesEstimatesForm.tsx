@@ -56,7 +56,7 @@ export function PreferencesEstimatesForm({
 }
 
 const CardFooterActions = styled.div`
-  --x-color-border: #e0e7ea;
+  --x-color-border: var(--color-separator);
 
   .${NS}-dark & {
     --x-color-border: rgba(255, 255, 255, 0.15);

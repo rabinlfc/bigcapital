@@ -4,7 +4,7 @@
   .#{$ns}-tabs {
     .#{$ns}-tab-list {
       position: relative;
-      background-color: #fff;
+      background-color: var(--color-surface);
 
       &:before {
         content: '';
@@ -21,7 +21,7 @@
 
       &.#{$ns}-large > .#{$ns}-tab {
         font-size: 15px;
-        color: #555;
+        color: var(--color-label-secondary);
         margin: 0 0.8rem;
 
         &[aria-selected='true'],

@@ -72,7 +72,7 @@ export const AccountDrawerTable = FF.pipe(
 );
 
 const TableFooter = styled.div`
-  --x-border-color: #d2dde2;
+  --x-border-color: var(--color-separator);
 
   .${NS}-dark & {
     --x-border-color: var(--color-dark-gray5);

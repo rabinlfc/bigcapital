@@ -59,7 +59,7 @@ export const ItemManuTransaction = ({ onChange }: ItemManuTransactionProps) => {
 ItemManuTransaction.displayName = 'ItemManuTransaction';
 
 const ItemSwitchButton = styled(Button)`
-  --button-text-color: #727983;
+  --button-text-color: var(--color-label-secondary);
 
   .${NS}-dark & {
     --button-text-color: rgba(255, 255, 255, 0.65);
@@ -71,7 +71,7 @@ const ItemSwitchButton = styled(Button)`
 `;
 
 const ItemSwitchText = styled.span`
-  --button-text-color: #33304a;
+  --button-text-color: var(--color-label);
 
   .${NS}-dark & {
     --button-text-color: rgba(255, 255, 255, 0.85);

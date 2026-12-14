@@ -1,5 +1,5 @@
 .viewport {
-  --x-table-head-background: #f2f3fb;
+  --x-table-head-background: var(--color-surface-grouped);
   --bp6-table-header-background-color: var(--x-table-head-background);
   --bp6-table-dark-header-background-color: var(--x-table-head-background);
   --bp6-table-dark-background-color: var(--color-dark-gray1);

@@ -1,6 +1,6 @@
 /* Basic editor styles */
 .tiptap {
-  color: #222;
+  color: var(--color-label);
 
   &:focus-visible {
     outline: none;
@@ -25,7 +25,7 @@
   }
 
   code {
-    background: rgba(#ffffff, 0.1);
+    background: var(--color-fill);
     color: rgba(#ffffff, 0.6);
     border: 1px solid rgba(#ffffff, 0.1);
     border-radius: 0.5rem;
@@ -33,7 +33,7 @@
   }
 
   pre {
-    background: rgba(#ffffff, 0.1);
+    background: var(--color-fill);
     font-family: "JetBrainsMono", monospace;
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;

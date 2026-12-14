@@ -8,9 +8,9 @@ export const ReconciliationTheme = styled.div`
   --x-recon-surface: var(--color-card-background);
   --x-recon-border: #e1e8ed;
   --x-recon-border-light: #eef1f4;
-  --x-recon-text: #1c2127;
-  --x-recon-text-muted: #738091;
-  --x-recon-table-header-background: #f6f7f9;
+  --x-recon-text: var(--color-label);
+  --x-recon-text-muted: var(--color-label-secondary);
+  --x-recon-table-header-background: var(--color-surface-grouped);
   --x-recon-table-row-hover: #f6f8fa;
   --x-recon-table-row-selected: #f1f8ff;
   --x-recon-success: #3dcc91;

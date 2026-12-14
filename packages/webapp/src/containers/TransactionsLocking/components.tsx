@@ -440,7 +440,7 @@ export const TransLockingContent = styled.div`
 
 export const TransLockingReason = styled.div`
   font-size: 13px;
-  --x-text-color: #777;
+  --x-text-color: var(--color-label-secondary);
 
   .${NS}-dark & {
     --x-text-color: rgba(255, 255, 255, 0.6);
@@ -451,7 +451,7 @@ export const TransLockingReason = styled.div`
 `;
 
 const TransUnlockWrap = styled.div`
-  -x-border-color: #ddd;
+  -x-border-color: var(--color-separator);
 
   .${NS}-dark & {
     --x-border-color: rgba(255, 255, 255, 0.1);

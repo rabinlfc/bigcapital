@@ -20,9 +20,9 @@ export function FormTopbar({
 }
 
 const FormTopBarRoot = styled(Navbar)`
-  --color-form-topbar-background: #fff;
-  --color-form-topbar-border: #c7d5db;
-  --color-divider-color: #d2dce2;
+  --color-form-topbar-background: var(--color-surface);
+  --color-form-topbar-border: var(--color-separator);
+  --color-divider-color: var(--color-separator);
 
   .${NS}-dark & {
     --color-form-topbar-background: var(--color-dark-gray1);
@@ -51,7 +51,7 @@ const FormTopBarRoot = styled(Navbar)`
   .${NS}-button {
     &:hover {
       background: rgba(167, 182, 194, 0.12);
-      color: #32304a;
+      color: var(--color-label);
     }
   }
 `;

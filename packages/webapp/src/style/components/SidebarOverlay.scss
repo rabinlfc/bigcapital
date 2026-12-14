@@ -4,7 +4,7 @@
   height: 100%;
   width: 225px;
   outline: 0;
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-popover);
   z-index: 15;
 
   &__scroll-wrapper {
@@ -35,28 +35,30 @@
     .ScrollbarsCustom-Thumb {
       &.ScrollbarsCustom-ThumbX,
       &.ScrollbarsCustom-ThumbY {
-        background: rgba(0, 0, 0, 0.5);
+        background: var(--color-fill-active);
       }
     }
   }
 
   &__menu {
-    margin: 16px 0;
+    margin: 12px 8px;
   }
 
   &__item {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--color-sidebar-overlay-item-text);
 
     a {
       color: inherit;
       display: block;
-      padding: 10px 22px;
+      padding: 8px 12px;
+      border-radius: var(--radius-control);
+      transition: background-color 120ms ease;
       text-decoration: none;
 
       &:hover,
       &:focus {
-        color: var(--color-sidebar-overlay-item-text-hover);
+        color: var(--color-label);
         background-color: var(--color-sidebar-overlay-hover-background);
       }
     }
@@ -64,28 +66,25 @@
 
   &__divider {
     height: 1px;
-    margin: 6px 0;
+    margin: 8px 12px;
     background: var(--color-sidebar-overlay-divider-background);
   }
 
   &__label {
-    text-transform: uppercase;
     font-size: 12px;
-    padding: 14px 20px 10px;
-    letter-spacing: 1px;
+    font-weight: 600;
+    padding: 14px 12px 6px;
     color: var(--color-sidebar-overlay-label-text);
-    border-bottom: 1px solid var(--color-sidebar-overlay-label-border);
-    margin-bottom: 6px;
+    margin-bottom: 0;
 
     html[lang^="ar"] & {
       font-size: 13px;
-      letter-spacing: 0;
       font-weight: 500;
     }
   }
 
   &__label+.sidebar-overlay__divider {
-    margin-top: 0;
+    display: none;
   }
 }
 
@@ -102,7 +101,7 @@
     &-appear-active,
     &-enter-active {
       transform: translateX(0) !important;
-      transition: all 100ms ease-in-out;
+      transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     &-appear-done,
@@ -116,7 +115,7 @@
 
     &-exit-active {
       transform: translateX(-100%) !important;
-      transition: all 100ms ease-in-out;
+      transition: transform 160ms cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     &-exit-done {

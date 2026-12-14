@@ -14,7 +14,7 @@ const MoneyOutOptions = getAddMoneyOutOptions();
 const Title = styled('h3')`
   font-size: 20px;
   font-weight: 400;
-  color: #cd4246;
+  color: var(--color-red-400);
 `;
 
 export function CategorizeTransactionFormContent() {

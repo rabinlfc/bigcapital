@@ -4,9 +4,9 @@
     position: fixed;
     bottom: 0;
     width: 100%;
-    background: #fff;
+    background: var(--color-surface);
     padding: 14px 18px;
-    border-top: 1px solid #ececec;
+    border-top: 1px solid var(--color-separator);
 
     .has-mini-sidebar & {
       left: 50px;
@@ -16,11 +16,11 @@
 
 // Form form.
 label.#{$ns}-label {
-  color: #353535;
+  color: var(--color-label);
   font-weight: 400;
 
   .required {
-    color: red;
+    color: var(--color-danger);
   }
   .#{$ns}-form-group.#{$ns}-inline & {
     margin: 0 10px 0 0;
@@ -31,10 +31,11 @@ label.#{$ns}-label {
 // Form input.
 .#{$ns}-input {
   border: 1px solid var(--color-ui-input-border);
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   height: 32px;
   line-height: 32px;
-  color: #333;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+  color: var(--color-label);
 
   &,
   .#{$ns}-dark & {
@@ -42,23 +43,23 @@ label.#{$ns}-label {
   }
   &:focus,
   &.#{$ns}-active {
-    box-shadow: 0 0 0 1px #116cd0;
-    border-color: #116cd0;
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+    border-color: var(--color-accent);
   }
 
   &.#{$ns}-disabled,
   &:disabled {
-    background: #e9ecef;
+    background: var(--color-fill);
   }
 
   &.#{$ns}-intent-danger {
     box-shadow: 0 0 0 transparent;
-    border-color: #db3737;
+    border-color: var(--color-danger-border);
 
     &:focus,
     &.#{$ns}-active {
-      box-shadow: 0 0 0 1px #db3737;
-      border-color: #db3737;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger-border) 28%, transparent);
+      border-color: var(--color-danger-border);
     }
   }
 }
@@ -69,12 +70,12 @@ label.#{$ns}-label {
     
     .#{$ns}-input{
       box-shadow: 0 0 0 transparent;
-      border-color: #db3737;
+      border-color: var(--color-danger-border);
 
       &:focus,
       &.#{$ns}-active {
-        box-shadow: 0 0 0 1px #db3737;
-        border-color: #db3737;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger-border) 28%, transparent);
+        border-color: var(--color-danger-border);
       }
     }
   }
@@ -86,7 +87,7 @@ label.#{$ns}-label {
   &.#{$ns}-intent-danger {
     select {
       box-shadow: 0 0 0 0 rgba(228, 226, 226, 0), 0 0 0 0 rgba(2, 2, 2, 0),
-        inset 0 0 0 1px #db3737, inset 0 0 0 1px rgba(16, 22, 26, 0.15),
+        inset 0 0 0 1px var(--color-danger-border), inset 0 0 0 1px rgba(16, 22, 26, 0.15),
         inset 0 1px 1px rgba(16, 22, 26, 0.2);
     }
   }
@@ -112,7 +113,7 @@ label.#{$ns}-label {
 .#{$ns}-html-select select,
 .#{$ns}-select select {
   background-image: none;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
 
   &,
   &:hover,
@@ -124,8 +125,8 @@ label.#{$ns}-label {
   }
   
   &:focus {
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
-    border-color: #80bdff;
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+    border-color: var(--color-accent);
   }
 }
 
@@ -143,14 +144,14 @@ label.#{$ns}-label {
     white-space: nowrap;
     background-color: var(--color-ui-input-group-prepend-background);
     border: 1px solid var(--color-ui-input-group-prepend-border);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-control);
     height: 100%;
 
     .#{$ns}-form-group & {
       padding: 0.25rem 0.5rem;
       font-size: 0.875rem;
       line-height: 1.5;
-      border-radius: 0.2rem;
+      border-radius: var(--radius-control);
     }
   }
 }
@@ -160,20 +161,21 @@ label.#{$ns}-label {
     flex: 1 1 auto;
   }
   .#{$ns}-control-group {
-    >.input-group-prepend:first-child .input-group-text {
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
+    >.input-group-prepend:first-child {
+      margin-right: 6px;
     }
   }
 }
 
 .#{$ns}-html-select {
-  .#{$ns}-icon-double-caret-vertical {
+  .#{$ns}-icon-double-caret-vertical,
+  .#{$ns}-icon-carets-vertical {
     display: none;
   }
 }
 
-.#{$ns}-datepicker-caption select {
+.#{$ns}-datepicker-caption select,
+.rdp-caption_dropdowns .#{$ns}-html-select select {
 
   &,
   &:hover {
@@ -190,7 +192,7 @@ label.#{$ns}-label {
   height: 0;
   border-left: 4px solid transparent;
   border-right: 4px solid transparent;
-  border-top: 5px solid #8d8d8d;
+  border-top: 5px solid var(--color-label-secondary);
   position: absolute;
   right: 0;
   top: 50%;
@@ -203,12 +205,12 @@ label.#{$ns}-label {
 
   .form-group--select-list.#{$ns}-intent-danger & {
     & {
-      border-color: #db3737;
+      border-color: var(--color-danger-border);
     }
   }
 
   .#{$ns}-button {
-    color: #8d8d8d;
+    color: var(--color-label-secondary);
     position: relative;
     padding-right: 25px;
     justify-content: start;
@@ -219,16 +221,16 @@ label.#{$ns}-label {
       &:hover {
         outline: none;
         box-shadow: 0 0 0 transparent;
-        border: 1px solid #ced4da;
+        border: 1px solid var(--color-ui-input-border);
 
         &:not(:disabled) {
-          background: #fff;
+          background: var(--color-ui-input-background);
         }
       }
 
       &:focus {
-        box-shadow: 0 0 0 1px #116cd0;
-        border-color: #116cd0;
+        box-shadow: 0 0 0 3px var(--color-focus-ring);
+        border-color: var(--color-accent);
       }
     }
   }
@@ -243,7 +245,7 @@ label.#{$ns}-label {
 
       &:not([class*="#{$ns}-intent-"]):not(.#{$ns}-minimal):not(:disabled),
       &:not([class*="#{$ns}-intent-"]):not(.#{$ns}-minimal):hover:not(:disabled) {
-        background-color: #fafafa;
+        background-color: var(--color-fill);
       }
     }
   }
@@ -262,13 +264,13 @@ label.#{$ns}-label {
 
     .#{$ns}-button {
       padding-left: 10px;
-      color: #333;
+      color: var(--color-label);
     }
   }
 
   &.#{$ns}-intent-danger {
     .#{$ns}-button:not(.#{$ns}-minimal) {
-      border-color: #db3737;
+      border-color: var(--color-danger-border);
     }
   }
 }
@@ -287,7 +289,7 @@ label.#{$ns}-label {
 }
 .#{$ns}-menu-item::before,
 .#{$ns}-menu-item>.#{$ns}-icon {
-  color: #4b5d6b;
+  color: var(--color-label-secondary);
 }
 
 .#{$ns}-control-group {
@@ -306,20 +308,20 @@ label.#{$ns}-label {
       font-size: 1rem;
       font-weight: 400;
       line-height: 1.5;
-      color: #495057;
+      color: var(--color-label-secondary);
       text-align: center;
       white-space: nowrap;
       background-color: var(--color-ui-input-group-prepend-background);
       border: 1px solid var(--color-ui-input-group-prepend-border);
-      border-radius: 0 3px 3px 0;
+      border-radius: var(--radius-control);
 
       .#{$ns}-icon {
-        color: #848da0;
+        color: var(--color-label-secondary);
       }
     }
   }
 }
 
 .#{$ns}-control.#{$ns}-checkbox .#{$ns}-control-indicator{
-  border-color: #666;
+  border-color: var(--color-separator-strong);
 }

@@ -1,3 +1,4 @@
+import type { IconName } from '@blueprintjs/icons';
 import type { MouseEvent, ReactNode } from 'react';
 
 export enum ISidebarMenuItemType {
@@ -15,6 +16,7 @@ export interface ISidebarMenuItemCommon {
   feature?: string;
   aiAssistant?: boolean;
   disabled?: boolean;
+  icon?: IconName;
   children?: ISidebarMenuItem[];
   onlySubscriptionExpired?: boolean;
   subscription?: ISidebarSubscriptionAbility[];

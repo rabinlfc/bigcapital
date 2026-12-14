@@ -333,7 +333,7 @@ const ReconciliationPrintStyles = createGlobalStyle`
   @media print {
     body.is-printing-reconciliation {
       overflow: visible !important;
-      background: #fff !important;
+      background: var(--color-surface) !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -453,8 +453,6 @@ const SummaryCard = styled.div`
 const SummaryLabel = styled.div`
   font-size: 11px;
   color: var(--x-recon-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.085em;
 `;
 
 const SummaryValue = styled.div`

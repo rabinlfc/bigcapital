@@ -34,7 +34,7 @@ table.skippedTable {
     }
 
     tr:hover td{
-      background: #F6F7F9;
+      background: var(--color-surface-grouped);
 
       :global(.#{$ns}-dark) &{
         background: var(--color-dark-gray2);

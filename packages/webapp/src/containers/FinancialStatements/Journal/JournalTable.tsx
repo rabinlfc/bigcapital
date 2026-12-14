@@ -82,11 +82,10 @@ function JournalTableInner({
 export const JournalTable = FF.pipe(JournalTableInner, withDrawerActions);
 
 const JournalDataTable = styled(ReportDataTable)`
-  --color-table-text-color: var(--color-light-gray1);
-  --color-table-total-text-color: var(--color-light-gray4);
-  --color-table-border-color: var(--color-dark-gray4);
-  --color-table-total-border-color: #dbdbdb;
-  --color-table-total-border-color: var(--color-table-border-color);
+  --color-table-text-color: var(--color-label);
+  --color-table-total-text-color: var(--color-label);
+  --color-table-border-color: var(--color-separator);
+  --color-table-total-border-color: var(--color-separator);
 
   .table {
     .tbody {

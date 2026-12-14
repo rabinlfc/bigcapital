@@ -21,9 +21,9 @@
       .th {
         padding: 0.68rem 0.5rem;
         background: var(--color-datatable-head-background);
-        font-size: 14px;
+        font-size: 13px;
         color: var(--color-datatable-head-text);
-        font-weight: 400;
+        font-weight: 500;
         border-bottom: 1px solid var(--color-datatable-head-border);
 
         > div {
@@ -44,13 +44,13 @@
         &--desc {
           border-left: 4px solid transparent;
           border-right: 4px solid transparent;
-          border-bottom: 6px solid #666;
+          border-bottom: 6px solid var(--color-label-secondary);
         }
 
         &--asc {
           border-left: 4px solid transparent;
           border-right: 4px solid transparent;
-          border-top: 6px solid #666;
+          border-top: 6px solid var(--color-label-secondary);
         }
       }
     }
@@ -177,7 +177,7 @@
         align-items: center;
 
         .placeholder {
-          color: #a0a0a0;
+          color: var(--color-label-placeholder);
         }
 
         .text-overview {
@@ -207,7 +207,7 @@
       }
 
       .tr.is-context-menu-active .td {
-        background: #f3fafc;
+        background: var(--color-accent-soft);
       }
       .tr.no-results {
         .td {
@@ -284,7 +284,7 @@
   }
 
   .no-results {
-    color: #666;
+    color: var(--color-label-secondary);
 
     .td {
       padding-top: 20px;

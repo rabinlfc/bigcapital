@@ -96,7 +96,7 @@ export function ReconciliationStatusTable({ table }: { table: ReportTable }) {
 }
 
 const ReconciliationDataTable = styled(ReportDataTable)`
-  --color-reconciliation-cell-border: #ececec;
+  --color-reconciliation-cell-border: var(--color-separator);
 
   .${NS}-dark & {
     --color-reconciliation-cell-border: var(--color-dark-gray4);

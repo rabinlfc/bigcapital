@@ -161,7 +161,7 @@ function RefundVendorCreditFormFieldsInner(): React.ReactElement {
 export const RefundVendorCreditFormFields = RefundVendorCreditFormFieldsInner;
 
 export const BranchRowDivider = styled.div`
-  --x-divider-color: #ebf1f6;
+  --x-divider-color: var(--color-separator);
 
   .${NS}-dark & {
     --x-divider-color: rgba(255, 255, 255, 0.1);

@@ -17,11 +17,11 @@ const StyledButtonGroup = styled(ButtonGroup)`
 `;
 
 const StyledPaginationButton = styled(Button)`
-  --x-button-text-color: #666666;
-  --x-button-hover-background: #e6effb;
-  --x-button-active-text-color: #000;
-  --x-button-active-background: #e6effb;
-  --x-button-active-disabled-background: #e6effb;
+  --x-button-text-color: var(--color-label-secondary);
+  --x-button-hover-background: var(--color-fill);
+  --x-button-active-text-color: var(--color-label);
+  --x-button-active-background: var(--color-fill);
+  --x-button-active-disabled-background: var(--color-fill);
 
   .${NS}-dark & {
     --x-button-text-color: rgba(255, 255, 255, 0.8);
@@ -80,8 +80,8 @@ const StyledNextButton = styled(StyledPaginationButton)`
 `;
 
 const StyledHTMLSelect = styled(HTMLSelect)`
-  --x-html-select-text-color: #666;
-  --x-html-select-border-color: #e8e8e8;
+  --x-html-select-text-color: var(--color-label-secondary);
+  --x-html-select-border-color: var(--color-separator);
 
   .${NS}-dark & {
     --x-html-select-text-color: rgba(255, 255, 255, 0.8);

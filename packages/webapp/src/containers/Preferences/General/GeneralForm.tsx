@@ -249,8 +249,7 @@ export function PreferencesGeneralForm({
 }
 
 const CardFooterActions = styled.div`
-  --x-color-border: #e0e7ea;
-  --x-color-border: rgba(255, 255, 255, 0.15);
+  --x-color-border: var(--color-separator);
 
   padding-top: 16px;
   border-top: 1px solid var(--x-color-border);

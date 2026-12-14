@@ -78,7 +78,7 @@ const PaymentMethodSelectRoot = styled(Group)`
 `;
 
 const PaymentMethodCheckbox = styled(Checkbox)`
-  --x-color-border: #c5cbd3;
+  --x-color-border: var(--color-separator-strong);
 
   .${NS}-dark & {
     --x-color-border: rgba(255, 255, 255, 0.2);

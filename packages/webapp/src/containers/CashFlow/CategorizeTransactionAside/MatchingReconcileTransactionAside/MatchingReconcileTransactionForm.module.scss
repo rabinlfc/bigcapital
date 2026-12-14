@@ -30,7 +30,7 @@
 }
 
 .asideContent{
-  background: #F6F7F9;
+  background: var(--color-surface-grouped);
   height: 335px;
 
   :global(.#{$ns}-dark) & {
@@ -48,7 +48,7 @@
 }
 
 .asideFooter {
-  background: #F6F7F9; 
+  background: var(--color-surface-grouped); 
 
   :global(.#{$ns}-dark) & {
     background: var(--color-dark-gray2);

@@ -74,7 +74,7 @@ export function ItemFormFloatingActions() {
 const FloatingActionsGroup = styled(Group)`
   padding: 10px 0;
   padding-left: 165px;
-  border-top: 1px solid #50555a;
+  border-top: 1px solid var(--color-separator);
   position: sticky;
   bottom: 0;
   background: var(--color-card-background);

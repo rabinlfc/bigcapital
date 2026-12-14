@@ -877,7 +877,7 @@ const KeyRow = styled.div`
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border: 1px solid var(--x-color-border, #d5d5d5);
+  border: 1px solid var(--x-color-border, var(--color-separator));
   border-radius: 4px;
 `;
 

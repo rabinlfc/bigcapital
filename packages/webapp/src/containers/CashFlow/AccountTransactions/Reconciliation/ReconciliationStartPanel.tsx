@@ -253,8 +253,6 @@ const BalanceItem = styled.div`
 
 const BalanceLabel = styled.div`
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--x-recon-text-muted);
 `;
 

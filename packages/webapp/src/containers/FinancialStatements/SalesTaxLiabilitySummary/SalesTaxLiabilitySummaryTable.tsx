@@ -50,9 +50,9 @@ function SalesTaxLiabilitySummaryTableRoot() {
 }
 
 const SalesTaxLiabilitySummaryDataTable = styled(ReportDataTable)`
-  --color-table-total-border-top: #bbb;
-  --color-table-total-border-bottom: #333;
-  --color-table-tax-rate-text-color: #444;
+  --color-table-total-border-top: var(--color-separator-strong);
+  --color-table-total-border-bottom: var(--color-separator-strong);
+  --color-table-tax-rate-text-color: var(--color-label);
 
   .${NS}-dark & {
     --color-table-total-border-top: var(--color-dark-gray5);

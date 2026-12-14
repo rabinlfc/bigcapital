@@ -25,7 +25,7 @@ const createWorkspaceStepperItemsCss = css`
 
   .${NS}-dark & {
     --color-stepper-step-title-active-text: var(--color-primary);
-    --color-stepper-step-active-background: #2d72d2;
+    --color-stepper-step-active-background: var(--color-accent);
   }
 
   width: 100%;

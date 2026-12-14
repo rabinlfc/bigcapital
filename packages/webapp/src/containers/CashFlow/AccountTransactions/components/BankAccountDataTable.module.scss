@@ -2,10 +2,7 @@
   :global .table{    
     .thead {
       .th {
-        // background: #fff;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 500;
       }
     }
@@ -14,7 +11,7 @@
       .td {
         padding: 2rem 0;
         font-size: 14px;
-        color: #888;
+        color: var(--color-label-secondary);
         font-weight: 400;
         border-bottom: 0;
       }

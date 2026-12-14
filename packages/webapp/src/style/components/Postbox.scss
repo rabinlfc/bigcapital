@@ -1,9 +1,9 @@
 .postbox {
-    border: 1px solid #d2dce2;
-    background: #FFF;
+    border: 1px solid var(--color-separator);
+    background: var(--color-surface);
 
     &__header {
-        border-bottom: 1px solid #d2dde2;
+        border-bottom: 1px solid var(--color-separator);
         height: 38px;
         padding-left: 18px;
         align-items: center;

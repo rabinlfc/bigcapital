@@ -42,9 +42,9 @@ export function ARAgingSummaryTable({
 }
 
 const ARAgingSummaryDataTable = styled(ReportDataTable)`
-  --color-table-text-color: #252a31;
-  --color-table-total-text-color: #000;
-  --color-table-total-border-top: #bbb;
+  --color-table-text-color: var(--color-label);
+  --color-table-total-text-color: var(--color-label);
+  --color-table-total-border-top: var(--color-separator-strong);
 
   .${NS}-dark & {
     --color-table-text-color: var(--color-light-gray1);

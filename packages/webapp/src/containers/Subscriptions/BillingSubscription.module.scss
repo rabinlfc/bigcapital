@@ -1,9 +1,9 @@
 @import '@/style/_common';
 .root {
-  --billing-card-background: #fff;
+  --billing-card-background: var(--color-surface);
   --billing-title-text: #3d4c58;
-  --billing-muted-text: #5c7080;
-  --billing-separator-text: #999;
+  --billing-muted-text: var(--color-label-secondary);
+  --billing-separator-text: var(--color-label-secondary);
 
   :global(.#{$ns}-dark) & {
     --billing-card-background: var(--color-dark-gray3);

@@ -31,25 +31,20 @@ export const AuthInsiderContent = styled.div`
   position: relative;
 `;
 export const AuthInsiderCard = styled.div<{ textAlign?: string }>`
-  --x-color-background: #fff;
-  --x-color-border: #d5d5d5;
+  --x-color-background: var(--color-surface);
+  --x-color-border: var(--color-separator);
 
-  .${NS}-dark & {
-    --x-color-background: var(--color-dark-gray2);
-    --x-color-border: rgba(255, 255, 255, 0.1);
-  }
   border: 1px solid var(--x-color-border);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  padding: 26px 22px;
+  padding: 28px 26px;
   background: var(--x-color-background);
-  border-radius: 3px;
+  border-radius: var(--radius-sheet);
   text-align: ${({ textAlign }) => textAlign || 'inherit'};
 `;
 
 export const AuthInsiderCopyright = styled.div`
   text-align: center;
   font-size: 12px;
-  color: #666;
+  color: var(--color-label-secondary);
   margin-top: 1.2rem;
 
   .${NS}-icon-bigcapital {
@@ -71,7 +66,7 @@ export const AuthFooterLinks = styled.div`
 `;
 
 export const AuthFooterLink = styled.p`
-  --x-color-text: #666;
+  --x-color-text: var(--color-label-secondary);
 
   .${NS}-dark & {
     --x-color-text: rgba(255, 255, 255, 0.75);
@@ -97,7 +92,7 @@ export const AuthDivider = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #8a8a8a;
+  color: var(--color-label-secondary);
   font-size: 12px;
 
   &::before,

@@ -2,8 +2,8 @@
 
 
 .root{
-  --x-color-background: #fff;
-  --x-color-border: #d2dce2;
+  --x-color-background: var(--color-surface);
+  --x-color-border: var(--color-separator);
 
   :global(.#{$ns}-dark) & {
     --x-color-background: var(--color-dark-gray1);
@@ -11,5 +11,6 @@
   }
   background-color: var(--x-color-background);
   border: 1px solid var(--x-color-border);
+  border-radius: var(--radius-card);
   padding: 10px;
 }

@@ -1,3 +1,4 @@
+import { IconNames, type IconName } from '@blueprintjs/icons';
 import React from 'react';
 import { DialogsName } from './dialogs';
 import { FormattedMessage as T } from '@/components';
@@ -38,6 +39,8 @@ export interface SidebarMenuItemPermission {
 
 export interface SidebarMenuItem {
   text: React.ReactNode;
+  /** Icon shown before the text, top-level sidebar items only. */
+  icon?: IconName;
   type: ISidebarMenuItemType;
   disabled?: boolean;
   href?: string;
@@ -57,6 +60,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.homepage'} />,
+    icon: IconNames.HOME,
     type: ISidebarMenuItemType.Link,
     disabled: false,
     href: '/',
@@ -64,6 +68,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   },
   {
     text: <T id={'sidebar.ai_assistant'} />,
+    icon: IconNames.CHAT,
     type: ISidebarMenuItemType.Link,
     disabled: false,
     href: '/ai',
@@ -79,6 +84,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
     children: [
       {
         text: <T id={'sidebar.items'} />,
+        icon: IconNames.BOX,
         type: ISidebarMenuItemType.Overlay,
         overlayId: ISidebarMenuOverlayIds.Items,
         children: [
@@ -170,6 +176,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.sales'} />,
+    icon: IconNames.TIMELINE_LINE_CHART,
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Sales,
     children: [
@@ -283,6 +290,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.purchases'} />,
+    icon: IconNames.SHOPPING_CART,
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Purchases,
     children: [
@@ -355,6 +363,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.contacts'} />,
+    icon: IconNames.PEOPLE,
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Contacts,
     children: [
@@ -417,6 +426,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
     children: [
       {
         text: <T id={'sidebar.financial'} />,
+        icon: IconNames.BOOK,
         type: ISidebarMenuItemType.Overlay,
         overlayId: ISidebarMenuOverlayIds.Financial,
         children: [
@@ -500,6 +510,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.banking'} />,
+    icon: IconNames.BANK_ACCOUNT,
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Cashflow,
     children: [
@@ -586,6 +597,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.expenses'} />,
+    icon: IconNames.CREDIT_CARD,
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Expenses,
     children: [
@@ -626,6 +638,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
   // ---------------
   {
     text: <T id={'sidebar.reports'} />,
+    icon: IconNames.CHART,
     type: ISidebarMenuItemType.Overlay,
     overlayId: ISidebarMenuOverlayIds.Reports,
     children: [
@@ -871,6 +884,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
     children: [
       {
         text: <T id={'sidebar.preferences'} />,
+        icon: IconNames.COG,
         href: '/preferences',
         type: ISidebarMenuItemType.Link,
         permission: {

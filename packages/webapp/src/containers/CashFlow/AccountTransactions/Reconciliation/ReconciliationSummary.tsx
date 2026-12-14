@@ -124,8 +124,6 @@ const SummaryColumn = styled.div`
 const SummaryLabel = styled.div`
   font-size: 11px;
   color: var(--x-recon-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
 `;
 
 const SummaryValue = styled.div`

@@ -74,11 +74,10 @@ const containerStyles = css`
   filter: blur(0);
   opacity: 1;
   background-color: var(--color-universal-search-background);
-  border-radius: 3px;
-  box-shadow:
-    0 0 0 1px rgba(16, 22, 26, 0.1),
-    0 4px 8px rgba(16, 22, 26, 0.2),
-    0 18px 46px 6px rgba(16, 22, 26, 0.2);
+  border-radius: var(--radius-sheet);
+  overflow: hidden;
+  box-shadow: var(--shadow-sheet);
+  backdrop-filter: var(--material-blur);
   left: calc(50% - 250px);
   top: 20vh;
   width: 500px;

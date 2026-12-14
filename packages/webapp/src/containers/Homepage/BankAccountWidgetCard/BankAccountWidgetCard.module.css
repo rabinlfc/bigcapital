@@ -54,6 +54,11 @@
 
 .reconcileButton {
   margin-block-start: 12px;
+  margin-inline-start: -12px;
+}
+
+.reconcileButton.reconcileButton.reconcileButton:is(button, a) {
+  color: var(--homepage-accent);
 }
 
 .accountPicker {

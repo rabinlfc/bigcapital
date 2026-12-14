@@ -35,7 +35,7 @@
 
       &.ScrollbarsCustom-ThumbX,
       &.ScrollbarsCustom-ThumbY {
-        background: rgba(0, 0, 0, 0.15);
+        background: var(--color-fill-active);
       }
     }
   }
@@ -51,13 +51,14 @@
     h2 {
       font-size: 22px;
       color: var(--color-preferences-sidebar-head-text);
-      font-weight: 400;
+      font-weight: 600;
+      letter-spacing: -0.018em;
       margin: 0;
     }
   }
 
   &__menu {
-    padding: 0;
+    padding: 4px 10px 16px;
     background: transparent;
 
     &.#{$ns}-menu {
@@ -68,15 +69,24 @@
     }
 
     .#{$ns}-menu-item {
-      padding: 8px 18px;
-      font-size: 15px;
+      padding: 7px 12px;
+      margin-bottom: 1px;
+      border-radius: var(--radius-control);
+      font-size: 14px;
       font-weight: 400;
       color: var(--color-sidebar-preferences-item-text);
 
-      &:hover,
-      &.#{$ns}-active {
+      &:hover {
         background-color: var(--color-sidebar-preferences-item-hover-background);
         color: var(--color-sidebar-preferences-item-hover-text);
+      }
+      &.#{$ns}-active {
+        &,
+        &:hover,
+        &::before {
+          background-color: var(--color-accent);
+          color: #fff;
+        }
       }
     }
   }

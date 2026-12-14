@@ -30,35 +30,35 @@ const organizationsDrawerSearchFormGroupCss = css`
 
 const organizationsDrawerInputSearchCss = css`
   width: 100%;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
-  color: #fff;
+  background: var(--color-fill);
+  border: 1px solid var(--color-separator);
+  border-radius: var(--radius-control);
+  color: var(--color-label);
   box-shadow: none;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--color-label-placeholder);
   }
 
   .${NS}-icon {
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--color-label-placeholder);
   }
 
   &:focus,
   &.${NS}-active {
-    border-color: rgba(17, 131, 218, 0.55);
-    box-shadow: 0 0 0 1px rgba(17, 131, 218, 0.35);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
   }
 `;
 
 const organizationsDrawerCreateBtnCss = css`
   flex-shrink: 0 !important;
-  color: rgba(255, 255, 255, 0.7) !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: var(--color-label) !important;
+  border-color: var(--color-separator-strong) !important;
 
   &:hover {
-    color: #fff !important;
-    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--color-label) !important;
+    background: var(--color-fill-hover) !important;
   }
 `;
 
@@ -141,8 +141,8 @@ function OrganizationsListDrawerContentRoot({
             <x.h2
               m={0}
               fontSize="20px"
-              fontWeight={400}
-              color="#fff"
+              fontWeight={600}
+              color="var(--color-label)"
               letterSpacing="-0.02em"
             >
               {intl.get('workspaces.organizations_list_count_title', {

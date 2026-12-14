@@ -28,7 +28,7 @@
   .bigcapital-datatable {
     .table {
       // max-height: 300px;
-      border: 1px solid #d1dee2;
+      border: 1px solid var(--color-separator);
       min-width: auto;
 
       .#{$ns}-dark & {
@@ -47,7 +47,7 @@
         .tr .td {
           padding: 0.4rem;
           margin-left: -1px;
-          border-left: 1px solid #ececec;
+          border-left: 1px solid var(--color-separator);
 
           .#{$ns}-dark & {
             border-left-color: var(--color-dark-gray5);
@@ -65,8 +65,8 @@
             }
 
             &:focus{
-              box-shadow: 0 0 0 1px #116cd0;
-              border-color: #116cd0;
+              box-shadow: 0 0 0 1px var(--color-accent);
+              border-color: var(--color-accent);
             }
           }
         }

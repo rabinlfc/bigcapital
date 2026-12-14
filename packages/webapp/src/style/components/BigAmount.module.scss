@@ -1,12 +1,12 @@
 @import '@/style/_common';
 
 .root{
-  --x-color-amount-text: #343463;
-  --x-color-label-text: #5d6f90;
+  --x-color-amount-text: var(--color-label);
+  --x-color-label-text: var(--color-label-secondary);
 
   :global(.#{$ns}-dark) & {
-    --x-color-label-text: rgba(255, 255, 255, 0.7);
-    --x-color-amount-text: rgba(255, 255, 255, 0.9);
+    --x-color-label-text: var(--color-label-secondary);
+    --x-color-amount-text: var(--color-label);
   }
   text-align: right;
 }
@@ -22,7 +22,9 @@
   margin: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  font-variant-numeric: tabular-nums;
   margin-top: 6px;
   color: var(--x-color-amount-text);
   line-height: 1;

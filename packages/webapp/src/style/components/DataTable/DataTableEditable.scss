@@ -5,13 +5,13 @@
     margin-bottom: 0;
   }
   .table {
-    border: 1px solid #d2dce2;
+    border: 1px solid var(--color-separator);
     border-left: transparent;
-    background-color: #FFF;
+    background-color: var(--color-surface);
 
     .th,
     .td {
-      border-left: 1px solid #e2e2e2;
+      border-left: 1px solid var(--color-separator);
 
       &.index {
         text-align: center;
@@ -22,17 +22,17 @@
         }
       }
       &:first-child {
-        border-left: 1px solid #d2dce2;
+        border-left: 1px solid var(--color-separator);
       }
     }
 
     .thead {
       .tr .th {
         padding: 10px 10px;
-        background-color: #f0f2f8;
+        background-color: var(--color-surface-grouped);
         font-size: 14px;
-        color: #415060;
-        border-bottom: 1px solid #d2dce2;
+        color: var(--color-label-secondary);
+        border-bottom: 1px solid var(--color-separator);
 
         &.index > div {
           width: 100%;
@@ -44,12 +44,12 @@
       .tr .td {
         padding: 4px;
         border-bottom: 0;
-        border-top: 1px solid #d8d8d8;
+        border-top: 1px solid var(--color-separator);
         min-height: 40px;
 
         &.index {
-          background-color: #f0f2f8;
-          color: #718294;
+          background-color: var(--color-surface-grouped);
+          color: var(--color-label-secondary);
 
           > span {
             margin-top: auto;
@@ -66,7 +66,7 @@
           .#{$ns}-control-indicator{
             height: 18px;
             width: 18px;
-            border-color: #dbdbdb;
+            border-color: var(--color-separator);
           }
         }
       }
@@ -74,7 +74,7 @@
         .#{$ns}-form-group:not(.#{$ns}-intent-danger) .#{$ns}-input,
         .form-group--select-list .#{$ns}-button {
           border-color: #ffffff;
-          color: #222;
+          color: var(--color-label);
           border-radius: 3px;
         }
         .#{$ns}-form-group:not(.#{$ns}-intent-danger) .#{$ns}-input {
@@ -83,7 +83,7 @@
           padding-right: 4px;
 
           &:focus {
-            box-shadow: 0 0 0 2px #116cd0;
+            box-shadow: 0 0 0 2px var(--color-accent);
           }
         }
         .form-group--select-list .#{$ns}-button {
@@ -113,10 +113,10 @@
         .td.actions {
           .#{$ns}-button {
             background-color: transparent;
-            color: #e66d6d;
+            color: var(--color-red-400);
 
             &:hover {
-              color: #c23030;
+              color: var(--color-red-400);
             }
 
             svg {
@@ -150,13 +150,13 @@
       }
     }
     .th {
-      color: #444;
+      color: var(--color-label);
       font-weight: 600;
-      border-bottom: 1px dotted #666;
+      border-bottom: 1px dotted var(--color-separator-strong);
     }
 
     .td {
-      border-bottom: 1px dotted #999;
+      border-bottom: 1px dotted var(--color-separator-strong);
     }
 
     .actions.td {
@@ -189,7 +189,7 @@
     .tbody {
       .tr .td.actions .#{$ns}-button {
         background-color: transparent;
-        color: #e66d6d;
+        color: var(--color-red-400);
 
         svg {
           color: inherit;
@@ -222,23 +222,23 @@
     .credit.td {
       > span {
         font-weight: 600;
-        color: #444;
+        color: var(--color-label);
       }
     }
     .td {
       border-top-width: 2px;
-      border-top-color: #e9e9ef;
+      border-top-color: var(--color-separator);
       border-top-style: solid;
       min-height: 40px;
       font-weight: 500;
 
 
       &:not(.index) {
-        background-color: #fcfcfd;
+        background-color: var(--color-surface-grouped);
       }
 
       &:first-of-type{
-        background-color: #f0f2f8;
+        background-color: var(--color-surface-grouped);
       }
 
 

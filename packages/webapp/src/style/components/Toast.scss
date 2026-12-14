@@ -1,4 +1,4 @@
 @import '@/style/_common';
 .#{$ns}-toast {
-  box-shadow: none;
+  box-shadow: var(--shadow-popover);
 }

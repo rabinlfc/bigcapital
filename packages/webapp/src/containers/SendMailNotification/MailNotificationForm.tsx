@@ -109,7 +109,7 @@ const HeaderBox = styled('div')`
 
   .${NS}-label {
     min-width: 65px;
-    color: #738091;
+    color: var(--color-label-secondary);
   }
 
   .${NS}-input {

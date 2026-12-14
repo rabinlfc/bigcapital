@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  max-inline-size: 920px;
-  gap: 24px;
+  max-inline-size: 1180px;
+  gap: 20px;
 }
 
 @container (max-width: 670px) {

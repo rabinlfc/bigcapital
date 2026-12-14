@@ -156,7 +156,7 @@ const NotificationDescription = styled.div`
 `;
 
 const MessageBox = styled.div`
-  --x-message-bg: #fbfbfb;
+  --x-message-bg: var(--color-surface-grouped);
   --x-message-border: #dcdcdc;
 
   .${NS}-dark & {

@@ -128,7 +128,7 @@ export const WarehousesList = styled.div`
 
 export const WarehouseBoxRoot = styled.div`
   --x-box-border-color: #c8cad0;
-  --x-box-background-color: #fff;
+  --x-box-background-color: var(--color-surface);
   --x-box-hover-border-color: #0153cc;
 
   .${NS}-dark & {
@@ -161,7 +161,7 @@ export const WarehouseHeader = styled.div`
 `;
 
 export const WarehouseTitle = styled.div`
-  --x-title-color: #000;
+  --x-title-color: var(--color-label);
   --x-title-icon-color: #e1b31d;
 
   .${NS}-dark & {

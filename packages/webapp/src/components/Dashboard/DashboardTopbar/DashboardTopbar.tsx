@@ -154,10 +154,11 @@ function DashboardTopbar({
                       fontSize: '11px',
                       lineHeight: '18px',
                       borderRadius: '9px',
-                      backgroundColor: '#db3737',
+                      backgroundColor: '#d70015',
                       color: 'white',
                       textAlign: 'center',
                       fontWeight: 600,
+                      pointerEvents: 'none',
                     }}
                   >
                     {unreadCount > 99 ? '99+' : unreadCount}

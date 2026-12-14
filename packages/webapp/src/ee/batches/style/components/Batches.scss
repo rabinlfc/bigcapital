@@ -16,7 +16,7 @@
 
   .batch-form__required {
     margin-left: 3px;
-    color: var(--color-red1, #cd4246);
+    color: var(--color-red1, var(--color-red-400));
   }
 
   .batch-form__hint {
@@ -36,7 +36,7 @@
 .batch-form__cell-error {
   display: block;
   margin-top: 2px;
-  color: var(--color-red1, #cd4246);
+  color: var(--color-red1, var(--color-red-400));
   font-size: 11px;
 }
 

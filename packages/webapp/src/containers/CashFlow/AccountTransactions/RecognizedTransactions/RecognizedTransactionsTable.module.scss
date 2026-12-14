@@ -1,6 +1,6 @@
 @import '@/style/_common';
 .emptyState{
-  --x-color-text: #738091;
+  --x-color-text: var(--color-label-secondary);
 
   :global(.#{$ns}-dark) & {
       --x-color-text: rgba(255, 255, 255, 0.6);

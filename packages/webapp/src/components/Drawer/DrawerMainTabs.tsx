@@ -25,13 +25,10 @@ export function DrawerMainTabs({
 
 const DrawerMainTabsRoot = styled.div`
   .${NS}-tabs {
-    --x-tab-list-background: #fff;
-    --x-tab-list-border: #e1e2e8;
-    --x-tab-item-text: #7f8596;
+    --x-tab-list-border: var(--color-separator);
+    --x-tab-item-text: var(--color-label-secondary);
 
     --x-tab-list-background: transparent;
-    --x-tab-list-border: rgba(255, 255, 255, 0.2);
-    --x-tab-item-text: var(--color-light-gray1);
 
     --x-tab-item-height: 36px;
 

@@ -16,7 +16,8 @@
   &__title {
     h2 {
       font-size: 22px;
-      font-weight: 400;
+      font-weight: 600;
+      letter-spacing: -0.018em;
       margin: 0;
       color: var(--color-preferences-topbar-title);
     }
@@ -30,7 +31,6 @@
     .#{$ns}-button:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
       padding: 0;
       background-size: contain;
-      background-color: #eed1f2;
       border-radius: 50%;
       height: 32px;
       width: 32px;
@@ -42,7 +42,7 @@
       &,
       &:hover,
       &:focus {
-        background-color: #cb20e5;
+        background: linear-gradient(180deg, #a5abb8, #858a96);
         border: 0;
         box-shadow: none;
       }
@@ -53,10 +53,10 @@
     margin-left: auto;
     padding-right: 15px;
     margin-right: 15px;
-    border-right: 1px solid #e5e5e5;
+    border-right: 1px solid var(--color-separator);
 
     .#{$ns}-dark &{
-      border-right-color: rgba(255, 255, 255, 0.2);
+      border-right-color: var(--color-separator);
     }
     .#{$ns}-button + .#{$ns}-button {
       margin-left: 10px;

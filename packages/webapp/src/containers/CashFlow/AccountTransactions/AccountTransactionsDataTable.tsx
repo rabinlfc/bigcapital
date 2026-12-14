@@ -174,9 +174,7 @@ const DashboardConstrantTable = styled(DataTable)`
   .table {
     .thead {
       .th {
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        font-size: 13px;
+        font-size: 12px;
       }
     }
 
@@ -200,7 +198,7 @@ const CashflowTransactionsTable = styled(DashboardConstrantTable)`
       .td {
         padding: 2rem 0;
         font-size: 14px;
-        color: #888;
+        color: var(--color-label-secondary);
         font-weight: 400;
         border-bottom: 0;
       }

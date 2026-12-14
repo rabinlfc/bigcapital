@@ -89,7 +89,7 @@ export function InvoiceFormFooterRight() {
 }
 
 const InvoiceTotalLines = styled(TotalLines)`
-  --x-color-text: #555;
+  --x-color-text: var(--color-label-secondary);
 
   .${NS}-dark & {
     --x-color-text: var(--color-light-gray4);

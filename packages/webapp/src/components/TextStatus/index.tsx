@@ -15,7 +15,7 @@ const TextStatusRoot = styled.span`
   ${(props) =>
     props.intent === 'danger' &&
     `
-  color: #f17377;`}
+  color: var(--color-red-400);`}
 
   ${(props) =>
     props.intent === 'success' &&
@@ -25,10 +25,10 @@ const TextStatusRoot = styled.span`
   ${(props) =>
     props.intent === 'none' &&
     `
-  color: #777;`}
+  color: var(--color-label-secondary);`}
 
   ${(props) =>
     props.intent === 'primary' &&
     `
-  color: #1652c8;`}
+  color: var(--color-primary);`}
 `;

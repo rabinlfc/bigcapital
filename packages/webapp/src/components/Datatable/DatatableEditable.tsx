@@ -24,20 +24,20 @@ export function DataTableEditable({
 }
 
 const DatatableEditableRoot = styled.div`
-  --x-table-background: #fff;
-  --x-table-border: #d2dce2;
-  --x-table-head-border: #d2dce2;
-  --x-table-head-background: #f2f3fb;
-  --x-table-head-text: #415060;
-  --x-color-table-body-input-text: #222;
-  --x-color-table-cell-border: #d8d8d8;
+  --x-table-background: var(--color-surface);
+  --x-table-border: var(--color-separator);
+  --x-table-head-border: var(--color-separator);
+  --x-table-head-background: var(--color-datatable-head-background);
+  --x-table-head-text: var(--color-label-secondary);
+  --x-color-table-body-input-text: var(--color-label);
+  --x-color-table-cell-border: var(--color-separator);
 
   .${NS}-dark & {
     --x-table-background: var(--color-dark-gray1);
     --x-table-border: rgba(255, 255, 255, 0.1);
     --x-table-head-background: var(--color-dark-gray2);
     --x-table-head-border: rgba(255, 255, 255, 0.1);
-    --x-table-head-text: rgba(--color-light-gray1);
+    --x-table-head-text: var(--color-label-secondary);
     --x-color-table-body-input-text: var(--color-light-gray2);
     --x-color-table-cell-border: rgba(255, 255, 255, 0.1);
   }
@@ -48,7 +48,14 @@ const DatatableEditableRoot = styled.div`
   .table {
     border: 1px solid var(--x-table-border);
     background-color: var(--x-table-background);
-    border-radius: 5px;
+    border-radius: var(--radius-card);
+
+    .thead .tr .th:first-of-type {
+      border-start-start-radius: calc(var(--radius-card) - 1px);
+    }
+    .thead .tr .th:last-of-type {
+      border-start-end-radius: calc(var(--radius-card) - 1px);
+    }
 
     .th,
     .td {
@@ -108,7 +115,7 @@ const DatatableEditableRoot = styled.div`
           padding-right: 14px;
 
           &:focus {
-            box-shadow: 0 0 0 2px #116cd0;
+            box-shadow: 0 0 0 2px var(--color-accent);
           }
         }
         .form-group--select-list .${NS}-button {
@@ -130,7 +137,7 @@ const DatatableEditableRoot = styled.div`
         }
         .td.actions {
           .${NS}-button {
-            color: #80858f;
+            color: var(--color-label-secondary);
           }
         }
       }

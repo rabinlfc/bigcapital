@@ -4,9 +4,9 @@
   $self: '.page-form';
   padding: 20px;
 
-  --x-border: #e4e4e4;
-  --x-color-tabs-border: #f0f0f0;
-  --x-color-tabs-tab-item-text: #888;
+  --x-border: var(--color-separator);
+  --x-color-tabs-border: var(--color-separator);
+  --x-color-tabs-tab-item-text: var(--color-label-secondary);
 
   .#{$ns}-dark & {
     --x-border: var(--color-dark-gray3);
@@ -91,7 +91,7 @@
 
     h4 {
       font-weight: 500;
-      color: #888;
+      color: var(--color-label-secondary);
       margin-bottom: 1.2rem;
       font-size: 14px;
     }

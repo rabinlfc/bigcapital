@@ -62,8 +62,8 @@ export function TrialBalanceSheetTable({
 }
 
 const TrialBalanceDataTable = styled(ReportDataTable)`
-  --color-table-text-color: #252a31;
-  --color-table-total-text-color: #000;
+  --color-table-text-color: var(--color-label);
+  --color-table-total-text-color: var(--color-label);
 
   .${NS}-dark & {
     --color-table-text-color: var(--color-light-gray1);

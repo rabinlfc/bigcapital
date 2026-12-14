@@ -1,52 +1,35 @@
 .root {
   --homepage-background: var(--color-dashboard-insider-background);
   --homepage-card: var(--color-dashboard-card-background);
-  --homepage-text: #252c36;
-  --homepage-muted: #5f6b7c;
-  --homepage-caption: #606b79;
-  --homepage-border: #d5dce4;
-  --homepage-divider: #dce2e9;
-  --homepage-chart-grid: #e9edf2;
-  --homepage-accent: #255ea5;
-  --homepage-warning: #9b501d;
-  --homepage-warning-marker: #cd4246;
-  --homepage-connected: #15834b;
-  --homepage-chart-line: #406faa;
-  --homepage-cash-fill: #e7effa;
-  --homepage-previous-period: #7b8897;
-  --homepage-current-bar: #6594cd;
-  --homepage-overdue-bar: #ad7e5b;
-  --homepage-balance-track: #ced6e0;
-  --homepage-balance-overdue: #6496d3;
+  --homepage-text: var(--color-label);
+  --homepage-muted: var(--color-label-secondary);
+  --homepage-caption: var(--color-label-secondary);
+  --homepage-border: var(--color-separator);
+  --homepage-divider: var(--color-separator);
+  --homepage-chart-grid: var(--color-separator);
+  --homepage-accent: var(--color-primary);
+  --homepage-warning: var(--color-orange-400);
+  --homepage-warning-marker: var(--color-red-300);
+  --homepage-connected: var(--color-green-300);
+  --homepage-chart-line: var(--color-accent);
+  --homepage-cash-fill: var(--color-accent-soft);
+  --homepage-previous-period: var(--color-gray2);
+  --homepage-current-bar: var(--color-accent);
+  --homepage-overdue-bar: var(--color-orange-200);
+  --homepage-balance-track: var(--color-fill-hover);
+  --homepage-balance-overdue: var(--color-primary);
 
   flex: 1 0 auto;
   min-inline-size: 0;
-  padding: 22px 24px 44px;
+  padding: 20px 24px 44px;
   background-color: var(--homepage-background);
   color: var(--homepage-text);
   container-type: inline-size;
 }
 
 :global(.bp6-dark) .root {
-  --homepage-background: #1b2129;
-  --homepage-card: var(--homepage-background);
-  --homepage-text: #f4f6f8;
-  --homepage-muted: #a2acb9;
-  --homepage-caption: #929aa5;
-  --homepage-border: #3d4249;
-  --homepage-divider: #383f49;
-  --homepage-chart-grid: #2a3038;
-  --homepage-accent: #add2ff;
-  --homepage-warning: #e2a277;
-  --homepage-warning-marker: #e76a7c;
-  --homepage-connected: #35ca67;
-  --homepage-chart-line: #7fa1d2;
-  --homepage-cash-fill: #293340;
-  --homepage-previous-period: #7b8897;
-  --homepage-current-bar: #80abdf;
-  --homepage-overdue-bar: #836451;
-  --homepage-balance-track: #44505f;
-  --homepage-balance-overdue: var(--homepage-accent);
+  --homepage-chart-line: var(--color-primary);
+  --homepage-current-bar: var(--color-primary);
 }
 
 .toolbar {

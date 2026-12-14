@@ -1,0 +1,498 @@
+// Apple-style theme layer.
+// -----------------------------------------------------------------------------
+// Re-maps Blueprint's `--bp-*` design tokens onto the app tokens declared in
+// `_variables.scss`, then adjusts the handful of components whose shape can't be
+// expressed through tokens. Keep it last in `App.scss`.
+
+$font-system:
+  -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans', 'Segoe UI',
+  'Helvetica Neue', blueprint-icons-16, sans-serif;
+
+// Light / shared tokens.
+// -----------------------------------------------------------------------------
+:root {
+  --bp-palette-black: #1d1d1f;
+  --bp-palette-white: #fff;
+
+  --bp-palette-dark-gray-1: var(--color-dark-gray1);
+  --bp-palette-dark-gray-2: var(--color-dark-gray2);
+  --bp-palette-dark-gray-3: var(--color-dark-gray3);
+  --bp-palette-dark-gray-4: var(--color-dark-gray4);
+  --bp-palette-dark-gray-5: var(--color-dark-gray5);
+  --bp-palette-gray-1: #6e6e73;
+  --bp-palette-gray-2: #86868b;
+  --bp-palette-gray-3: #98989d;
+  --bp-palette-gray-4: #aeaeb2;
+  --bp-palette-gray-5: #c7c7cc;
+  --bp-palette-light-gray-1: #d2d2d7;
+  --bp-palette-light-gray-2: #dcdce0;
+  --bp-palette-light-gray-3: #e8e8ed;
+  --bp-palette-light-gray-4: #f0f0f3;
+  --bp-palette-light-gray-5: #f5f5f7;
+
+  --bp-palette-blue-1: #005bb8;
+  --bp-palette-blue-2: #0066cc;
+  --bp-palette-blue-3: #0071e3;
+  --bp-palette-blue-4: #2997ff;
+  --bp-palette-blue-5: #6cb8ff;
+  --bp-palette-blue-6: #9ccfff;
+  --bp-palette-green-1: #0a5c22;
+  --bp-palette-green-2: #12702c;
+  --bp-palette-green-3: #1a8a39;
+  --bp-palette-green-4: #30d158;
+  --bp-palette-green-5: #7ee29a;
+  --bp-palette-green-6: #a5edb8;
+  --bp-palette-orange-1: #7a3e00;
+  --bp-palette-orange-2: #a04f00;
+  --bp-palette-orange-3: #e07b00;
+  --bp-palette-orange-4: #ff9f0a;
+  --bp-palette-orange-5: #ffc46b;
+  --bp-palette-orange-6: #ffd89a;
+  --bp-palette-red-1: #a3000f;
+  --bp-palette-red-2: #c8102e;
+  --bp-palette-red-3: #d9272e;
+  --bp-palette-red-4: #ff6961;
+  --bp-palette-red-5: #ff9d97;
+  --bp-palette-red-6: #ffbcb8;
+
+  --bp-intent-primary-rest: var(--color-accent);
+  --bp-intent-primary-hover: var(--color-accent-hover);
+  --bp-intent-primary-active: var(--color-accent-active);
+
+  --bp-surface-border-radius: var(--radius-control);
+  --bp-surface-border-color-default: var(--color-separator);
+  --bp-surface-border-color-strong: var(--color-separator-strong);
+  --bp-surface-shadow-0: 0 0 0 1px var(--color-separator);
+  --bp-surface-shadow-1: 0 0 0 1px var(--color-separator), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --bp-surface-shadow-2: 0 0 0 1px var(--color-separator), 0 3px 10px rgba(0, 0, 0, 0.07);
+  --bp-surface-shadow-3: var(--shadow-popover);
+  --bp-surface-shadow-4: var(--shadow-sheet);
+
+  --bp-typography-family-default: #{$font-system};
+  --bp-typography-color-muted: var(--color-label-secondary);
+  --bp-typography-color-default-rest: var(--color-label);
+  --bp-typography-color-default-hover: var(--color-label);
+
+  --bp-emphasis-transition-duration: 160ms;
+  --bp-emphasis-ease-default: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.#{$ns}-dark {
+  --bp-palette-black: #000;
+  --bp-surface-border-color-default: var(--color-separator);
+  --bp-surface-border-color-strong: var(--color-separator-strong);
+  --bp-surface-shadow-0: 0 0 0 1px var(--color-separator);
+  --bp-surface-shadow-1: 0 0 0 1px var(--color-separator);
+  --bp-surface-shadow-2: 0 0 0 1px var(--color-separator), 0 4px 14px rgba(0, 0, 0, 0.3);
+  --bp-surface-shadow-3: var(--shadow-popover);
+  --bp-surface-shadow-4: var(--shadow-sheet);
+  --bp-typography-color-muted: var(--color-label-secondary);
+  --bp-typography-color-default-rest: var(--color-label);
+  --bp-typography-color-default-hover: #fff;
+}
+
+// Base.
+// -----------------------------------------------------------------------------
+body {
+  color: var(--color-label);
+  font-family: $font-system;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  accent-color: var(--color-accent);
+}
+
+::selection {
+  background: var(--color-focus-ring);
+}
+
+a,
+.#{$ns}-dark a:where(:not(.#{$ns}-button, .#{$ns}-menu-item, .#{$ns}-breadcrumb)) {
+  color: var(--color-primary);
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.#{$ns}-heading {
+  color: var(--color-label);
+  letter-spacing: -0.012em;
+
+  html[lang^='ar'] & {
+    letter-spacing: 0;
+  }
+}
+
+// Buttons.
+// -----------------------------------------------------------------------------
+.#{$ns}-button {
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+
+  &.#{$ns}-intent-primary:not(.#{$ns}-minimal, .#{$ns}-outlined) {
+    font-weight: 500;
+  }
+}
+
+.#{$ns}-button:not([class*='#{$ns}-intent-']) {
+  &,
+  .#{$ns}-dark & {
+    color: var(--color-label);
+  }
+}
+
+.#{$ns}-button:not([class*='#{$ns}-intent-']):where(:not(.#{$ns}-minimal, .#{$ns}-outlined)) {
+  &,
+  .#{$ns}-dark & {
+    background-color: var(--color-fill);
+    box-shadow: none;
+
+    &:hover {
+      background-color: var(--color-fill-hover);
+    }
+    &:active,
+    &.#{$ns}-active {
+      background-color: var(--color-fill-active);
+    }
+    &:disabled,
+    &.#{$ns}-disabled {
+      color: var(--color-label-secondary);
+      opacity: 0.55;
+    }
+  }
+}
+
+.#{$ns}-button.#{$ns}-outlined:not([class*='#{$ns}-intent-']) {
+  &,
+  .#{$ns}-dark & {
+    border-color: var(--color-separator-strong);
+  }
+}
+
+// Segmented control.
+// -----------------------------------------------------------------------------
+.#{$ns}-segmented-control {
+  &,
+  .#{$ns}-dark & {
+    padding: 2px;
+    border-radius: 9px;
+    background-color: var(--color-fill);
+  }
+
+  > .#{$ns}-button {
+    border-radius: 7px;
+
+    &[aria-checked='true'] {
+      background-color: var(--color-surface);
+      box-shadow:
+        0 0 0 0.5px rgba(0, 0, 0, 0.06),
+        0 1px 4px rgba(0, 0, 0, 0.12);
+      color: var(--color-label);
+
+      .#{$ns}-dark & {
+        background-color: var(--color-dark-gray6);
+      }
+    }
+  }
+}
+
+// Text inputs.
+// -----------------------------------------------------------------------------
+.#{$ns}-input,
+.#{$ns}-dark .#{$ns}-input {
+  color: var(--color-label);
+  background-color: var(--color-ui-input-background);
+
+  &::placeholder {
+    color: var(--color-label-placeholder);
+    opacity: 1;
+  }
+
+  &:disabled,
+  &.#{$ns}-disabled {
+    background-color: var(--color-fill);
+    color: var(--color-label-secondary);
+  }
+}
+
+// Checkbox, radio and switch.
+// -----------------------------------------------------------------------------
+.#{$ns}-control.#{$ns}-checkbox .#{$ns}-control-indicator {
+  border-radius: 4.5px;
+}
+
+.#{$ns}-control input:not(:checked):not(:indeterminate) ~ .#{$ns}-control-indicator {
+  &,
+  .#{$ns}-dark & {
+    box-shadow: inset 0 0 0 1px var(--color-separator-strong);
+  }
+}
+
+.#{$ns}-control.#{$ns}-switch .#{$ns}-control-indicator::before {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+.#{$ns}-control.#{$ns}-switch input:not(:checked) ~ .#{$ns}-control-indicator {
+  &,
+  .#{$ns}-dark & {
+    background: var(--color-fill-active);
+    box-shadow: none;
+  }
+}
+
+.#{$ns}-control.#{$ns}-switch input ~ .#{$ns}-control-indicator::before {
+  &,
+  .#{$ns}-dark & {
+    background: #fff;
+  }
+}
+
+// Menus and popovers: frosted panels with inset, rounded rows.
+// -----------------------------------------------------------------------------
+.#{$ns}-popover:not(.#{$ns}-tooltip) {
+  &,
+  .#{$ns}-dark & {
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-popover);
+  }
+
+  > .#{$ns}-popover-content {
+    &,
+    .#{$ns}-dark & {
+      border-radius: var(--radius-card);
+      background-color: var(--color-surface-popover);
+      color: var(--color-label);
+      -webkit-backdrop-filter: var(--material-blur);
+      backdrop-filter: var(--material-blur);
+    }
+  }
+
+  .#{$ns}-popover-arrow-fill {
+    &,
+    .#{$ns}-dark & {
+      fill: var(--color-surface-popover);
+    }
+  }
+}
+
+.#{$ns}-menu {
+  &,
+  .#{$ns}-dark & {
+    padding: 6px;
+    border-radius: var(--radius-card);
+    background: transparent;
+    color: var(--color-label);
+  }
+}
+
+.#{$ns}-menu-item {
+  border-radius: var(--radius-small);
+}
+
+.#{$ns}-menu-item:not([class*='#{$ns}-intent-']) {
+  &,
+  .#{$ns}-dark & {
+    &::before,
+    > .#{$ns}-icon {
+      color: var(--color-label-secondary);
+    }
+  }
+}
+
+.#{$ns}-menu-divider {
+  &,
+  .#{$ns}-dark & {
+    margin: 6px 10px;
+    border-top-color: var(--color-separator);
+  }
+}
+
+// Dialogs and alerts.
+// -----------------------------------------------------------------------------
+.#{$ns}-overlay-backdrop {
+  background-color: rgba(0, 0, 0, 0.32);
+}
+
+.#{$ns}-dialog {
+  &,
+  .#{$ns}-dark & {
+    border-radius: var(--radius-sheet);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sheet);
+  }
+}
+
+.#{$ns}-dialog-header {
+  &,
+  .#{$ns}-dark & {
+    min-height: 52px;
+    padding-left: 20px;
+    padding-right: 12px;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    background: transparent;
+    box-shadow: 0 1px 0 var(--color-separator);
+  }
+
+  .#{$ns}-heading {
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.#{$ns}-dialog-footer-fixed {
+  &,
+  .#{$ns}-dark & {
+    border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    background: transparent;
+  }
+}
+
+.#{$ns}-alert {
+  border-radius: var(--radius-sheet);
+}
+
+// Drawers.
+// -----------------------------------------------------------------------------
+.#{$ns}-drawer {
+  &,
+  .#{$ns}-dark & {
+    background-color: var(--color-surface-grouped);
+    box-shadow: -18px 0 60px rgba(0, 0, 0, 0.14);
+  }
+}
+
+// Cards, callouts, tags and feedback.
+// -----------------------------------------------------------------------------
+.#{$ns}-card {
+  &,
+  .#{$ns}-dark &,
+  &.#{$ns}-dark {
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    box-shadow: none;
+  }
+}
+
+.#{$ns}-callout {
+  border-radius: 10px;
+}
+
+.#{$ns}-tag {
+  border-radius: var(--radius-small);
+  font-weight: 500;
+
+  &.#{$ns}-round {
+    border-radius: 100px;
+  }
+}
+
+.#{$ns}-toast {
+  &,
+  .#{$ns}-dark & {
+    border-radius: 14px;
+    box-shadow: var(--shadow-popover);
+  }
+}
+
+.#{$ns}-tooltip .#{$ns}-popover-content {
+  border-radius: var(--radius-control);
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+// Tabs.
+// -----------------------------------------------------------------------------
+.#{$ns}-tab {
+  color: var(--color-label-secondary);
+
+  &[aria-selected='true'],
+  &:not([aria-disabled='true']):hover {
+    color: var(--color-label);
+  }
+
+  &[aria-selected='true'] {
+    font-weight: 500;
+    box-shadow: none;
+  }
+}
+
+.#{$ns}-tab-indicator-wrapper .#{$ns}-tab-indicator {
+  border-radius: 2px 2px 0 0;
+  background-color: var(--color-accent);
+}
+
+// Data grid: rows split by hairlines, no vertical rules, no filler cells.
+// -----------------------------------------------------------------------------
+.#{$ns}-table-container {
+  &,
+  .#{$ns}-dark & {
+    --bp6-table-background-color: var(--color-surface);
+    --bp6-table-dark-background-color: var(--color-surface);
+    --bp6-table-cell-border-color: var(--color-separator);
+    --bp6-table-dark-cell-border-color: var(--color-separator);
+
+    background-color: var(--color-surface);
+    box-shadow: none;
+  }
+
+  .#{$ns}-table-cell-client .#{$ns}-table-cell,
+  .#{$ns}-dark & .#{$ns}-table-cell-client .#{$ns}-table-cell,
+  .#{$ns}-table-row-headers .#{$ns}-table-row-selection-cell.#{$ns}-table-header,
+  .#{$ns}-dark & .#{$ns}-table-row-headers .#{$ns}-table-row-selection-cell.#{$ns}-table-header {
+    box-shadow: inset 0 -1px 0 var(--color-separator);
+  }
+
+  .#{$ns}-table-cell-client .#{$ns}-table-cell-ghost,
+  .#{$ns}-dark & .#{$ns}-table-cell-client .#{$ns}-table-cell-ghost,
+  .#{$ns}-table-row-headers .#{$ns}-table-row-selection-cell.#{$ns}-table-cell-ghost-row,
+  .#{$ns}-dark & .#{$ns}-table-row-headers .#{$ns}-table-row-selection-cell.#{$ns}-table-cell-ghost-row {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .#{$ns}-table-resize-handle {
+    background-color: var(--color-accent);
+  }
+}
+
+// Keyboard focus. One visible ring across the app.
+// -----------------------------------------------------------------------------
+:where(a, button, [role='button'], [role='tab'], .#{$ns}-button):focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .#{$ns}-button,
+  .#{$ns}-menu-item {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  .#{$ns}-dark {
+    --color-surface-popover: var(--color-surface);
+    --material-blur: none;
+  }
+}
+
+// Date picker: month and year read as plain text with a caret.
+// -----------------------------------------------------------------------------
+.rdp-caption_dropdowns .#{$ns}-html-select {
+  &::after {
+    margin-right: 6px;
+  }
+
+  select {
+    background: transparent;
+    box-shadow: none;
+
+    &:hover {
+      background: var(--color-fill);
+    }
+  }
+}

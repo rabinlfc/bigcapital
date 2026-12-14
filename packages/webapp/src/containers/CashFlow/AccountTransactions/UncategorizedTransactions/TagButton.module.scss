@@ -1,7 +1,7 @@
 @import '@/style/_common';
 .root {
-  --color-background: #fff;
-  --color-border: #e1e2e8;
+  --color-background: var(--color-surface);
+  --color-border: var(--color-separator);
   --color-text: var(--color-dark-gray1);
   
   :global(.#{$ns}-dark) & {

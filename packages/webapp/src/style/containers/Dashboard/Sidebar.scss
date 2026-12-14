@@ -2,6 +2,7 @@
 
 .sidebar {
   background: var(--color-sidebar-background);
+  box-shadow: inset -1px 0 0 var(--color-separator);
   width: 100%;
   height: 100%;
   z-index: $sidebar-zindex;
@@ -37,12 +38,12 @@
   }
 
   &__head {
-    padding: 20px 20px;
+    padding: 18px 20px 12px;
 
     &-logo {
       position: absolute;
       top: 16px;
-      left: 12px;
+      left: 11px;
       opacity: 0;
       visibility: hidden;
 
@@ -62,7 +63,7 @@
         font-size: 15px;
 
         &:not([class*="#{$ns}-intent-"]):not(.#{$ns}-minimal) {
-          color: rgb(255, 255, 255);
+          color: var(--color-sidebar-text);
         }
 
         &:hover,
@@ -81,7 +82,7 @@
         }
 
         svg {
-          fill: rgba(255, 255, 255, 0.3);
+          fill: var(--color-label-secondary);
         }
       }
 
@@ -108,14 +109,14 @@
     margin-top: auto;
     padding: 0 20px 20px;
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--color-sidebar-menu-label-color);
   }
 
   &__inner {
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 0;
   }
 
   &__head-organization {
@@ -128,17 +129,26 @@
 
   &-menu {
     background: transparent;
-    padding: 0;
+    &,
+    .#{$ns}-dark & {
+      background: transparent;
+      padding: 0 8px;
+      border-radius: 0;
+    }
     min-width: $sidebar-width;
     border-radius: 0;
     padding-bottom: 2rem;
 
     .#{$ns}-menu-item {
       color: var(--color-sidebar-menu-item-text);
-      border-radius: 0;
-      padding: 8px 20px;
-      font-size: 15px;
+      align-items: center;
+      border-radius: var(--radius-control);
+      padding: 7px 10px;
+      margin-bottom: 1px;
+      font-size: 14px;
+      line-height: 18px;
       font-weight: 400;
+      transition: background-color 120ms ease;
 
       &:hover {
         background: var(--color-sidebar-menu-item-hover-background);
@@ -148,35 +158,37 @@
       &:active {
         background: var(--color-sidebar-menu-item-focus-background);
       }
-      &.#{$ns}-active.#{$ns}-intent-primary {
+      &.#{$ns}-active,
+      &.#{$ns}-active:hover {
         background: var(--color-sidebar-menu-item-active-background);
         color: var(--color-sidebar-menu-item-active-text);
+        font-weight: 500;
       }
-      >.#{$ns}-icon {
-        color: #767b9b;
-        margin-right: 16px;
-        margin-top: 0;
+      gap: 10px;
+
+      &:not([class*='#{$ns}-intent-']) > .#{$ns}-icon,
+      .#{$ns}-dark &:not([class*='#{$ns}-intent-']) > .#{$ns}-icon,
+      > .#{$ns}-icon {
+        color: var(--color-primary);
+        margin: 0;
       }
 
       >.#{$ns}-icon-caret-right {
         margin-right: -4px;
         margin-top: 3px;
-        color: rgba(255, 255, 255, 0.25);
+        color: var(--color-label-secondary);
       }
 
       &-labeler {
         display: block;
         color: var(--color-sidebar-menu-label-color);
-        font-size: 11px;
-        padding: 8px 20px;
-        margin-top: 4px;
-        text-transform: uppercase;
-        font-weight: 500;
-        letter-spacing: 1px;
+        font-size: 12px;
+        padding: 6px 10px;
+        margin-top: 12px;
+        font-weight: 600;
 
         html[lang^="ar"] & {
           font-size: 12px;
-          letter-spacing: 0;
         }
       }
 
@@ -188,14 +200,14 @@
     .#{$ns}-submenu {
       .#{$ns}-collapse {
         &-body {
-          background-color: rgba(255, 255, 255, 0.03);
+          background-color: transparent;
           padding-bottom: 6px;
           padding-top: 6px;
         }
 
         .#{$ns}-menu-item {
-          padding: 8px 20px;
-          font-size: 15px;
+          padding: 7px 10px;
+          font-size: 14px;
           color: $sidebar-submenu-item-color;
 
           &:hover,
@@ -220,12 +232,12 @@
     }
 
     .#{$ns}-popover-target.#{$ns}-popover-open .#{$ns}-menu-item {
-      color: $sidebar-menu-item-color;
+      color: var(--color-label);
     }
 
     .#{$ns}-menu-divider {
-      border-top-color: rgba(255, 255, 255, 0.1);
-      color: #6b708c;
+      border-top-color: var(--color-separator);
+      color: var(--color-label-secondary);
       margin: 4px 0;
     }
 
@@ -257,10 +269,22 @@
       }
     }
 
-    .sidebar__menu,
     .sidebar__version {
-      transition: opacity 0.3s ease-in-out;
+      transition: opacity 0.2s ease-in-out;
       opacity: 0;
+    }
+
+    // Collapsed rail: keep the icons, fade out everything textual.
+    .sidebar-menu .#{$ns}-menu-item {
+      > .#{$ns}-icon {
+        margin-left: -1px;
+      }
+      > .#{$ns}-fill,
+      > .#{$ns}-menu-item-label,
+      &-labeler {
+        transition: opacity 0.2s ease-in-out;
+        opacity: 0;
+      }
     }
 
     .sidebar__scroll-wrapper {
@@ -272,15 +296,24 @@
         overflow: hidden !important;
       }
       &:hover {
-        min-width: 190px;
+        min-width: 200px;
 
         .sidebar__head-logo {
           opacity: 0;
           transition-delay: 0s;
         }
 
+        .sidebar-menu .#{$ns}-menu-item {
+          > .#{$ns}-fill,
+          > .#{$ns}-menu-item-label,
+          &-labeler {
+            opacity: 1;
+          }
+        }
+
+        box-shadow: var(--shadow-popover);
+
         .sidebar__head-organization,
-        .sidebar__menu,
         .sidebar__version {
           opacity: 1;
         }
@@ -304,7 +337,7 @@
 
     &:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal):not(:disabled) {
       .#{$ns}-icon {
-        color: rgba(255, 255, 255, 0.4);
+        color: var(--color-label-secondary);
       }
 
       &,
@@ -316,10 +349,10 @@
       }
 
       &:hover {
-        background-color: rgba(255, 255, 255, 0.12);
+        background-color: var(--color-fill);
 
         .#{$ns}-icon {
-          color: rgba(255, 255, 255, 0.6);
+          color: var(--color-label);
         }
       }
     }

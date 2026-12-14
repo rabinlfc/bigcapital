@@ -20,18 +20,34 @@
     margin-bottom: 16px;
     margin-left: 16px;
     border: 1px solid var(--color-report-item-border);
-    border-top: 3px solid var(--color-report-item-top-border);
+    border-radius: var(--radius-card);
+    transition: box-shadow 200ms ease, transform 200ms ease;
     background: var(--color-report-item-background);
     padding: 18px;
 
+    &:hover {
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
+
     .title {
-      font-size: 16px;
+      font-size: 15px;
+      font-weight: 600;
     }
 
     .desc {
       color: var(--color-report-item-text);
-      line-height: 1.55;
-      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 6px;
       margin-bottom: 0;
     }
   }

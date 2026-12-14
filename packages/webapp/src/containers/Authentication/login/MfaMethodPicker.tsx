@@ -76,7 +76,7 @@ const MethodButton = styled.button`
   padding: 12px 14px;
   text-align: left;
   cursor: pointer;
-  border: 1px solid var(--x-color-border, #d5d5d5);
+  border: 1px solid var(--x-color-border, var(--color-separator));
   border-radius: 3px;
   background: transparent;
   color: inherit;

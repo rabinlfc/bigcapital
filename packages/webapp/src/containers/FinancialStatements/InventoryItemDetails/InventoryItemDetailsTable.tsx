@@ -57,12 +57,11 @@ export function InventoryItemDetailsTable({
 }
 
 const InventoryItemDetailsDataTable = styled(ReportDataTable)`
-  --color-table-text: var(--color-light-gray1);
-  --color-table-total-text: var(--color-light-gray4);
-  --color-table-border: #ececec;
-  --color-report-table-border: var(--color-dark-gray4);
-  --color-table-total-border: #ddd;
-  --color-table-total-border: var(--color-dark-gray4);
+  --color-table-text: var(--color-label);
+  --color-table-total-text: var(--color-label);
+  --color-table-border: var(--color-separator);
+  --color-report-table-border: var(--color-separator);
+  --color-table-total-border: var(--color-separator);
 
   .table {
     .tbody {
