@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "lerna run dev",
+    "dev:all": "(trap 'kill 0' INT; lsof -ti:3001 -sTCP:LISTEN >/dev/null || pnpm dev:server & lsof -ti:4001 -sTCP:LISTEN >/dev/null || pnpm dev:webapp & pgrep -x cloudflared >/dev/null || cloudflared tunnel run mailflare & wait)",
     "build": "lerna run build",
     "typecheck": "lerna run typecheck",
     "dev:webapp": "lerna run dev --scope \"@bigcapital/webapp\" --scope \"@bigcapital/utils\" --scope \"@bigcapital/pdf-templates\"",

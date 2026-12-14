@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="7d624fba-5800-47fe-ab0b-917562c902e9" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/BankingPlaid/queries/GetPlaidLinkToken.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/BankingPlaid/queries/GetPlaidLinkToken.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/commands/BillPaymentAccrualGL.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/commands/BillPaymentAccrualGL.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/commands/BillPaymentCashGL.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/commands/BillPaymentCashGL.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/commands/BillPaymentGLEntries.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/commands/BillPaymentGLEntries.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/commands/BillPaymentValidators.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/commands/BillPaymentValidators.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/models/BillPayment.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/BillPayments/models/BillPayment.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Dialogs/QuickPaymentMadeFormDialog/QuickPaymentMadeFormFields.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Dialogs/QuickPaymentMadeFormDialog/QuickPaymentMadeFormFields.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/PaymentsMade/PaymentForm/PaymentMadeFormHeaderFields.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/PaymentsMade/PaymentForm/PaymentMadeFormHeaderFields.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pnpm-workspace.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pnpm-workspace.yaml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;rabinlfc&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/bigcapitalhq/bigcapital.git&quot;,
+    &quot;accountId&quot;: &quot;29c96346-d674-444e-af3c-78d6e32fe48d&quot;
+  }
+}</component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="3LhXXHCfmzg9isvyHEtY3ct2mJv" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/rabinlfc/Projects/public-github-projects/bigcapital",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "pnpm",
+    "npm.dev:all.executor": "Run",
+    "npm.dev:server.executor": "Run",
+    "settings.editor.selected.configurable": "vcs.Git",
+    "ts.external.directory.path": "/Users/rabinlfc/Applications/IntelliJ IDEA.app/Contents/plugins/javascript-plugin/jsLanguageServicesImpl/external",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mariadb"
+    ]
+  }
+}]]></component>
+  <component name="RunManager" selected="npm.dev:all">
+    <configuration default="true" type="AZURE_FUNCTION_SUPPORT" factoryName="Run Functions">
+      <option name="appName" />
+      <option name="appServicePlanName" />
+      <option name="appServicePlanResourceGroup" />
+      <option name="appSettingsKey" value="dc40b818-8c0b-4844-966c-62dc52f94492" />
+      <option name="artifact" />
+      <option name="debugOptions" />
+      <option name="deployment" />
+      <option name="deploymentStagingDirectoryPath" />
+      <option name="funcPath" />
+      <option name="functionHostArguments" />
+      <option name="hostJsonPath" />
+      <option name="insightsName" />
+      <option name="instrumentationKey" />
+      <option name="javaVersion" />
+      <option name="localSettingsJsonPath" />
+      <option name="moduleName" />
+      <option name="os" />
+      <option name="pricingTier" />
+      <option name="providerMap">
+        <map />
+      </option>
+      <option name="region" />
+      <option name="resourceGroup" />
+      <option name="stagingFolder" />
+      <option name="subscription" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="dev:all" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev:all" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="dev:server" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev:server" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.dev:all" />
+        <item itemvalue="npm.dev:server" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.30387.90" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="7d624fba-5800-47fe-ab0b-917562c902e9" name="Changes" comment="" />
+      <created>1793907310938</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1793907310938</updated>
+      <workItem from="1793907312070" duration="2705000" />
+      <workItem from="1793934525480" duration="2807000" />
+      <workItem from="1796155990737" duration="809000" />
+      <workItem from="1796266709203" duration="1771000" />
+      <workItem from="1796495529291" duration="19799000" />
+      <workItem from="1796850168934" duration="6000" />
+      <workItem from="1796872079206" duration="185000" />
+      <workItem from="1796873536722" duration="5869000" />
+      <workItem from="1797177975394" duration="4346000" />
+      <workItem from="1797204138500" duration="446000" />
+      <workItem from="1797217834826" duration="7922000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

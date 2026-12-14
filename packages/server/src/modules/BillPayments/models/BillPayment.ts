@@ -1,5 +1,6 @@
 import { Model } from 'objection';
 import { BillPaymentEntry } from './BillPaymentEntry';
+import type { Account } from '@/modules/Accounts/models/Account.model';
 import { Vendor } from '@/modules/Vendors/models/Vendor';
 import { Document } from '@/modules/ChromiumlyTenancy/models/Document';
 import { ImportableModel } from '@/modules/Import/decorators/Import.decorator';
@@ -36,6 +37,7 @@ export class BillPayment extends TenantBaseModel {
 
   entries?: BillPaymentEntry[];
   vendor?: Vendor;
+  paymentAccount?: Account;
   attachments?: Document[];
 
   /**

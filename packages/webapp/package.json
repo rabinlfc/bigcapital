@@ -149,7 +149,7 @@
     "vite": "^5.1.6"
   },
   "scripts": {
-    "dev": "cross-env PORT=4000 vite",
+    "dev": "vite",
     "build": "vite build",
     "start": "cross-env PORT=4173 vite preview",
     "typecheck": "tsc --noEmit",

@@ -144,7 +144,11 @@ export class BillPaymentAccrualGL {
       ...commonEntry,
       credit: this.billPayment.localAmount,
       accountId: this.billPayment.paymentAccountId,
-      accountNormal: AccountNormal.DEBIT,
+      // Credit card accounts are credit-normal, unlike cash and bank accounts.
+      accountNormal:
+        this.billPayment.paymentAccount?.accountNormal === 'credit'
+          ? AccountNormal.CREDIT
+          : AccountNormal.DEBIT,
       index: 2,
     };
   }

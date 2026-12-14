@@ -33,6 +33,7 @@ export class PlaidLinkTokenService {
       language: 'en',
       webhook: this.configService.get('plaid.linkWebhook'),
       access_token: accessToken,
+      transactions: { days_requested: 365 },
     };
     const createResponse =
       await this.plaidClient.linkTokenCreate(linkTokenParams);

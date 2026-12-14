@@ -37,7 +37,8 @@ export class BillPaymentGLEntries {
     const payment = await this.billPaymentModel()
       .query(trx)
       .findById(billPaymentId)
-      .withGraphFetched('entries.bill.entries.item');
+      .withGraphFetched('entries.bill.entries.item')
+      .withGraphFetched('paymentAccount');
 
     // Retrieves the given tenant metadata.
     const tenantMeta = await this.tenancyContext.getTenantMetadata();
