@@ -19,12 +19,15 @@ import { castArray } from 'lodash';
 import { BankingMatchingApplication } from './BankingMatchingApplication';
 import { MatchBankTransactionDto } from './dtos/MatchBankTransaction.dto';
 import { GetMatchedTransactionsQueryDto } from './dtos/GetMatchedTransactionsQuery.dto';
-import { GetMatchedTransactionsResponseDto } from './dtos/GetMatchedTransactionsResponse.dto';
+import {
+  GetMatchedTransactionsResponseDto,
+  PerfectMatchedTransactionDto,
+} from './dtos/GetMatchedTransactionsResponse.dto';
 import { ApiCommonHeaders } from '@/common/decorators/ApiCommonHeaders';
 
 @Controller('banking/matching')
 @ApiTags('Banking Transactions Matching')
-@ApiExtraModels(GetMatchedTransactionsResponseDto)
+@ApiExtraModels(GetMatchedTransactionsResponseDto, PerfectMatchedTransactionDto)
 @ApiCommonHeaders()
 export class BankingMatchingController {
   constructor(
@@ -57,6 +60,36 @@ export class BankingMatchingController {
       ids,
       filter as any,
     );
+  }
+
+  @Get('perfect')
+  @ApiOperation({
+    summary:
+      'Retrieves the single perfect invoice/bill match of each given uncategorized transaction.',
+  })
+  @ApiQuery({
+    name: 'uncategorizedTransactionIds',
+    required: true,
+    type: [Number],
+    isArray: true,
+    description: 'Uncategorized transaction IDs to look up perfect matches for',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Perfect matches, one entry per transaction that has one.',
+    schema: {
+      type: 'array',
+      items: { $ref: getSchemaPath(PerfectMatchedTransactionDto) },
+    },
+  })
+  async getPerfectMatchedTransactions(
+    @Query('uncategorizedTransactionIds') uncategorizedTransactionIds: number[],
+  ) {
+    const ids = castArray(uncategorizedTransactionIds ?? [])
+      .map((id) => Number(id))
+      .filter((id) => Number.isInteger(id));
+
+    return this.bankingMatchingApplication.getPerfectMatchedTransactions(ids);
   }
 
   @Post('/match')

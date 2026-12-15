@@ -112,6 +112,7 @@ export const UncategorizedTransactionsDateFilter = FF.pipe(
         _helpers: FormikHelpers<AccountTransactionsDateFilterFormValues>,
       ) => {
         const filter: UncategorizedTransactionsFilter = {
+          ...uncategorizedTransactionsFilter,
           fromDate: toDateFilterString(values.fromDate),
           toDate: toDateFilterString(values.toDate),
         };

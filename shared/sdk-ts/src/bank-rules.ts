@@ -12,6 +12,7 @@ export const BANK_RULES_ROUTES = {
   ACCOUNTS_PAUSE: '/api/banking/accounts/{id}/pause',
   ACCOUNTS_RESUME: '/api/banking/accounts/{id}/resume',
   MATCHING_MATCHED: '/api/banking/matching/matched',
+  MATCHING_PERFECT: '/api/banking/matching/perfect',
   MATCHING_MATCH: '/api/banking/matching/match',
   MATCHING_UNMATCH: '/api/banking/matching/unmatch/{uncategorizedTransactionId}',
   EXCLUDE: '/api/banking/exclude/{id}',
@@ -43,6 +44,9 @@ export type MatchedTransactionsResponse = OpResponseBody<OpForPath<typeof BANK_R
 
 /** Query params for GET /api/banking/matching/matched. */
 export type GetMatchedTransactionsQuery = OpQueryParams<OpForPath<typeof BANK_RULES_ROUTES.MATCHING_MATCHED, 'get'>>;
+
+/** Response for GET /api/banking/matching/perfect: one entry per transaction with a single perfect invoice/bill match. */
+export type PerfectMatchedTransactionsResponse = OpResponseBody<OpForPath<typeof BANK_RULES_ROUTES.MATCHING_PERFECT, 'get'>>;
 
 /** Body for POST /api/banking/matching/match (use referenceType, referenceId - camelCase). */
 export type MatchTransactionBody = OpRequestBody<OpForPath<typeof BANK_RULES_ROUTES.MATCHING_MATCH, 'post'>>;
@@ -174,6 +178,21 @@ export async function fetchMatchedTransactions(
   const { payload, init } = withNestedQuery({
     uncategorizedTransactionIds: ids,
     ...query,
+  });
+  const { data } = await get(payload, init);
+  return data;
+}
+
+export async function fetchPerfectMatchedTransactions(
+  fetcher: ApiFetcher,
+  uncategorizedTransactionIds: number[]
+): Promise<PerfectMatchedTransactionsResponse> {
+  const get = fetcher
+    .path(BANK_RULES_ROUTES.MATCHING_PERFECT)
+    .method('get')
+    .create();
+  const { payload, init } = withNestedQuery({
+    uncategorizedTransactionIds: uncategorizedTransactionIds.map(String),
   });
   const { data } = await get(payload, init);
   return data;

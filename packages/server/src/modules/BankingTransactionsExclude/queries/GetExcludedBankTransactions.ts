@@ -55,6 +55,9 @@ export class GetExcludedBankTransactionsService {
         if (_query.maxAmount) {
           q.modify('maxAmount', _query.maxAmount);
         }
+        if (_query.description) {
+          q.modify('descriptionContains', _query.description);
+        }
       })
       .pagination(_query.page - 1, _query.pageSize);
 

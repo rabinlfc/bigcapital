@@ -347,11 +347,15 @@ export const valueParser =
       const relationQuery = RelationModel.query(trx);
       const relationKeys = castArray(field?.relationImportMatch);
 
-      relationQuery.where(function () {
-        relationKeys.forEach((relationKey: string) => {
-          this.orWhereRaw('LOWER(??) = LOWER(?)', [relationKey, value]);
-        });
-      });
+      // A single raw clause, not a `where(function () { orWhere… })` group:
+      // models with an `onBuild` scope (e.g. Customer adds
+      // `contact_service = 'customer'`) inject that scope into the nested
+      // group too, turning it into `(scope OR match)` — which matches every
+      // row, so `.first()` silently returned the first customer.
+      relationQuery.whereRaw(
+        `(${relationKeys.map(() => 'LOWER(??) = LOWER(?)').join(' OR ')})`,
+        relationKeys.flatMap((relationKey: string) => [relationKey, value]),
+      );
       const result = await relationQuery.first();
       _value = get(result, 'id');
     } else if (field.fieldType === 'collection') {

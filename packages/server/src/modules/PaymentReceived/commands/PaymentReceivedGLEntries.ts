@@ -9,7 +9,6 @@ import { AccountRepository } from '@/modules/Accounts/repositories/Account.repos
 import { Injectable } from '@nestjs/common';
 import { Inject } from '@nestjs/common';
 import { TenancyContext } from '@/modules/Tenancy/TenancyContext.service';
-import { Account } from '@/modules/Accounts/models/Account.model';
 import { TenantModelProxy } from '@/modules/System/models/TenantBaseModel';
 
 @Injectable()
@@ -110,9 +109,8 @@ export class PaymentReceivedGLEntries {
         trx,
       );
     // Exchange gain/loss account.
-    const exGainLossAccount = (await this.accountRepository.findBySlug(
-      'exchange-grain-loss',
-    )) as Account;
+    const exGainLossAccount =
+      await this.accountRepository.findOrCreateExchangeGainLossAccount({}, trx);
 
     const paymentReceivedAccrualGL = new PaymentReceivedAccrualGL(
       paymentReceive,

@@ -27,11 +27,21 @@ const ContentTabItemRoot = styled.button<ContentTabItemRootProps>`
     `}
 
   ${(props) =>
+    props.colored &&
+    `
+      background: color-mix(in srgb, var(--tab-color) 5%, var(--color-card-background));
+
+      ${ContentTabTitle} {
+        color: var(--tab-color);
+      }
+    `}
+
+  ${(props) =>
     props.active &&
     `
-      border-color: var(--color-content-tab-active-border);
+      border-color: var(--tab-color, var(--color-content-tab-active-border));
       color: var(--color-content-tab-active-text);
-      box-shadow: 0 0 0 1px var(--color-accent);
+      box-shadow: 0 0 0 1px var(--tab-color, var(--color-accent));
 
       ${ContentTabTitle} {
         font-weight: 500;
@@ -39,9 +49,15 @@ const ContentTabItemRoot = styled.button<ContentTabItemRootProps>`
       ${ContentTabDesc} {
       }
     `}
+  ${(props) =>
+    props.active &&
+    props.colored &&
+    `
+      background: color-mix(in srgb, var(--tab-color) 12%, var(--color-card-background));
+    `}
   &:hover,
   &:active {
-    border-color: var(--color-content-tab-hover-border);
+    border-color: var(--tab-color, var(--color-content-tab-hover-border));
   }
 `;
 const ContentTabTitle = styled('h3')`
@@ -62,6 +78,8 @@ interface ContentTabsItemProps {
   active?: boolean;
   className?: string;
   small?: booean;
+  /** Optional CSS color that highlights the tab, e.g. `var(--color-green-400)`. */
+  color?: string;
 }
 
 const ContentTabsItem = ({
@@ -71,6 +89,7 @@ const ContentTabsItem = ({
   onClick,
   small,
   className,
+  color,
 }: ContentTabsItemProps) => {
   return (
     <ContentTabItemRoot
@@ -78,6 +97,8 @@ const ContentTabsItem = ({
       onClick={onClick}
       className={className}
       small={small}
+      colored={!!color}
+      style={color ? { '--tab-color': color } : undefined}
     >
       <ContentTabTitle>{title}</ContentTabTitle>
       {description && <ContentTabDesc>{description}</ContentTabDesc>}

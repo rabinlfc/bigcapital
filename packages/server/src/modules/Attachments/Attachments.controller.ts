@@ -1,4 +1,4 @@
-import mime from 'mime-types';
+import * as mime from 'mime-types';
 import { Response } from 'express';
 import {
   ApiBody,
@@ -28,9 +28,7 @@ import {
   UploadAttachmentDto,
 } from './dtos/Attachment.dto';
 import { AttachmentsApplication } from './AttachmentsApplication';
-import { AttachmentUploadPipeline } from './S3UploadPipeline';
 import { FileInterceptor } from '@/common/interceptors/file.interceptor';
-import { ConfigService } from '@nestjs/config';
 import { ApiCommonHeaders } from '@/common/decorators/ApiCommonHeaders';
 import { RequirePermission } from '@/modules/Roles/RequirePermission.decorator';
 import { PermissionGuard } from '@/modules/Roles/Permission.guard';
@@ -45,23 +43,20 @@ import { AttachmentAction } from './Attachments.types';
 export class AttachmentsController {
   /**
    * @param {AttachmentsApplication} attachmentsApplication - Attachments application.
-   * @param uploadPipelineService
    */
   constructor(
     private readonly attachmentsApplication: AttachmentsApplication,
-    private readonly uploadPipelineService: AttachmentUploadPipeline,
-    private readonly configService: ConfigService,
   ) {}
 
   /**
-   * Uploads the attachments to S3 and store the file metadata to DB.
+   * Uploads the attachment to the file storage and stores its metadata to DB.
    */
   @Post()
   @HttpCode(200)
   @UseInterceptors(FileInterceptor('file'))
   @ApiConsumes('multipart/form-data')
   @RequirePermission(AttachmentAction.Create, AbilitySubject.Attachment)
-  @ApiOperation({ summary: 'Upload attachment to S3' })
+  @ApiOperation({ summary: 'Upload attachment' })
   @ApiBody({ description: 'Upload attachment', type: UploadAttachmentDto })
   @ApiResponse({
     status: 200,
@@ -101,14 +96,12 @@ export class AttachmentsController {
   ): Promise<Response | void> {
     const data = await this.attachmentsApplication.get(documentId);
 
-    const byte = await data.Body.transformToByteArray();
-    const contentType = data.ContentType || 'application/octet-stream';
+    const contentType = data.contentType || 'application/octet-stream';
     const extension = mime.extension(contentType) || 'bin';
-    const buffer = Buffer.from(byte);
 
     res.set('Content-Disposition', `filename="${documentId}.${extension}"`);
     res.set('Content-Type', contentType);
-    res.send(buffer);
+    res.send(data.body);
   }
 
   /**

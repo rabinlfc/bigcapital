@@ -1496,6 +1496,7 @@
   "banking.label_account_transactions": "Kontoöverföringar",
   "banking.transactions_for_review": "Transaktioner för granskning",
   "banking.label.deposit": "Insättning",
+  "banking.label.match": "Matcha",
   "banking.label.withdrawal": "Återkallande",
   "banking.label.running_balance": "Löpande balans",
   "banking.label.add_cash_account": "Lägg till kassakonto",
@@ -2596,5 +2597,6 @@
   "homepage.tasks.view_expenses": "Visa kostnader",
   "homepage.tasks.view_invoices": "Visa kundfakturor",
   "homepage.title": "Bokföringsöversikt",
-  "homepage.widget_actions": "Åtgärder för {title}"
+  "homepage.widget_actions": "Åtgärder för {title}",
+  "contact_drawer.no_transactions": "Inga transaktioner har registrerats för den här kontakten ännu."
 }

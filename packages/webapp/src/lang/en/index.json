@@ -1620,6 +1620,7 @@
   "banking.label_account_transactions": "Account Transactions",
   "banking.transactions_for_review": "Transactions for review",
   "banking.label.deposit": "Deposit",
+  "banking.label.match": "Match",
   "banking.label.withdrawal": "Withdrawal",
   "banking.label.running_balance": "Running balance",
   "banking.label.add_cash_account": "Add Cash account",
@@ -3183,5 +3184,6 @@
   "homepage.tasks.view_expenses": "View expenses",
   "homepage.tasks.view_invoices": "View invoices",
   "homepage.title": "Accounting dashboard",
-  "homepage.widget_actions": "{title} actions"
+  "homepage.widget_actions": "{title} actions",
+  "contact_drawer.no_transactions": "No transactions recorded for this contact yet."
 }

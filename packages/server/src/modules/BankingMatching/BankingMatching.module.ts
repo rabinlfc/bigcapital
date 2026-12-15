@@ -3,6 +3,7 @@ import { MatchedBankTransaction } from './models/MatchedBankTransaction';
 import { RegisterTenancyModel } from '../Tenancy/TenancyModels/Tenancy.module';
 import { BankingMatchingApplication } from './BankingMatchingApplication';
 import { GetMatchedTransactions } from './queries/GetMatchedTransactions.service';
+import { GetPerfectMatchedTransactions } from './queries/GetPerfectMatchedTransactions.service';
 import { UnmatchMatchedBankTransaction } from './commands/UnmatchMatchedTransaction.service';
 import { GetMatchedTransactionsByBills } from './queries/GetMatchedTransactionsByBills.service';
 import { GetMatchedTransactionsByCashflow } from './queries/GetMatchedTransactionsByCashflow';
@@ -44,6 +45,7 @@ const models = [RegisterTenancyModel(MatchedBankTransaction)];
     GetMatchedTransactionsByManualJournals,
     BankingMatchingApplication,
     GetMatchedTransactions,
+    GetPerfectMatchedTransactions,
     UnmatchMatchedBankTransaction,
     ValidateMatchingOnExpenseDeleteSubscriber,
     ValidateMatchingOnPaymentReceivedDeleteSubscriber,

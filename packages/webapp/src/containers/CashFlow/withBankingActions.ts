@@ -26,6 +26,12 @@ import {
 export interface UncategorizedTransactionsFilter {
   fromDate?: string;
   toDate?: string;
+  /** Case-insensitive "contains" match on the transaction description. */
+  description?: string;
+  /** Minimum absolute amount (deposits and withdrawals alike). */
+  minAmount?: number;
+  /** Maximum absolute amount (deposits and withdrawals alike). */
+  maxAmount?: number;
 }
 
 export interface WithBankingActionsProps {

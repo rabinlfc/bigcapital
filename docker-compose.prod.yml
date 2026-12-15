@@ -56,6 +56,9 @@ services:
       - bigcapital_network
     env_file:
       - .env
+    volumes:
+      # Uploaded files, when S3_ACCESS_KEY_ID is empty.
+      - local_files:/app/local-files
     environment:
       # Service discovery: always override `.env` so the server talks to the
       # compose network instead of localhost.
@@ -70,6 +73,9 @@ services:
       # Required secrets: fail fast instead of booting with a broken config.
       - 'APP_JWT_SECRET=${APP_JWT_SECRET:?APP_JWT_SECRET is required in .env - generate one with openssl rand -base64 48}'
       - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD:?CLICKHOUSE_PASSWORD is required in .env - generate one with openssl rand -base64 32}
+
+      # Keep the uploaded files in the `local_files` volume.
+      - LOCAL_FILES_PATH=/app/local-files
 
       # Defaults for vars parsed with `??` in the server config, where an empty
       # string would break parsing (see common/config/throttle.ts).
@@ -187,6 +193,10 @@ volumes:
 
   garage:
     name: bigcapital_prod_garage
+    driver: local
+
+  local_files:
+    name: bigcapital_prod_local_files
     driver: local
 
   clickhouse:

@@ -1,3 +1,4 @@
+import type React from 'react';
 import {
   Navbar,
   NavbarGroup,
@@ -12,7 +13,7 @@ import {
   Popover,
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 import {
   DashboardHamburgerButton,
   DashboardQuickSearchButton,
@@ -21,10 +22,18 @@ import type { WithDashboardProps } from '@/containers/Dashboard/withDashboard';
 import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import type { WithUniversalSearchActionsProps } from '@/containers/UniversalSearch/withUniversalSearchActions';
-import { FormattedMessage as T, Icon, Hint, If } from '@/components';
+import { Can, FormattedMessage as T, Icon, Hint, If } from '@/components';
 import DashboardBackLink from '@/components/Dashboard/DashboardBackLink';
 import DashboardBreadcrumbs from '@/components/Dashboard/DashboardBreadcrumbs';
 import DashboardTopbarUser from '@/components/Dashboard/TopbarUser';
+import {
+  AbilitySubject,
+  AccountAction,
+  BillAction,
+  CashflowAction,
+  ReportsAction,
+  SaleInvoiceAction,
+} from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import {
@@ -38,6 +47,47 @@ import { QuickNewDropdown } from '@/containers/QuickNewDropdown/QuickNewDropdown
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { useNotificationsUnreadCount } from '@/hooks/query/notifications';
 import { useDrawerActions } from '@/hooks/state/dashboard';
+
+/**
+ * Quick navigation links shown in the dashboard topbar.
+ */
+const TOPBAR_LINKS = [
+  {
+    text: <T id={'invoices'} />,
+    href: '/invoices',
+    color: 'var(--color-accent)',
+    ability: SaleInvoiceAction.View,
+    subject: AbilitySubject.Invoice,
+  },
+  {
+    text: <T id={'bills'} />,
+    href: '/bills',
+    color: 'var(--color-orange-400)',
+    ability: BillAction.View,
+    subject: AbilitySubject.Bill,
+  },
+  {
+    text: <T id={'sidebar.bank_accounts'} />,
+    href: '/bank-accounts',
+    color: 'var(--color-green-400)',
+    ability: CashflowAction.View,
+    subject: AbilitySubject.Cashflow,
+  },
+  {
+    text: <T id={'sidebar.accounts_chart'} />,
+    href: '/accounts',
+    color: 'var(--color-purple-400)',
+    ability: AccountAction.View,
+    subject: AbilitySubject.Account,
+  },
+  {
+    text: <T id={'sidebar.trial_balance_sheet'} />,
+    href: '/financial-reports/trial-balance-sheet',
+    color: 'var(--color-teal-400)',
+    ability: ReportsAction.READ_TRIAL_BALANCE_SHEET,
+    subject: AbilitySubject.Report,
+  },
+];
 
 type DashboardTopbarProps = Pick<
   WithDashboardProps,
@@ -69,6 +119,7 @@ function DashboardTopbar({
   openDialog,
 }: DashboardTopbarProps) {
   const history = useHistory();
+  const location = useLocation();
   const { openDrawer } = useDrawerActions();
   const { data: unreadCount = 0 } = useNotificationsUnreadCount();
 
@@ -129,6 +180,18 @@ function DashboardTopbar({
       <div className="dashboard__topbar-right">
         <Navbar className="dashboard__topbar-navbar">
           <NavbarGroup>
+            {TOPBAR_LINKS.map((link) => (
+              <Can key={link.href} I={link.ability} a={link.subject}>
+                <Button
+                  className={`${Classes.MINIMAL} dashboard__topbar-link`}
+                  style={{ '--link-color': link.color } as React.CSSProperties}
+                  text={link.text}
+                  active={location.pathname.startsWith(link.href)}
+                  onClick={() => history.push(link.href)}
+                />
+              </Can>
+            ))}
+            <NavbarDivider />
             <DashboardQuickSearchButton onClick={() => openGlobalSearch()} />
             <QuickNewDropdown />
             <Tooltip

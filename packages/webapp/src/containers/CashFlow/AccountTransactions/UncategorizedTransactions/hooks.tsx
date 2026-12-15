@@ -1,4 +1,5 @@
 import {
+  Button,
   Checkbox,
   Classes,
   Intent,
@@ -12,7 +13,10 @@ import React from 'react';
 import intl from 'react-intl-universal';
 import styles from './AccountTransactionsUncategorizedTable.module.scss';
 import type { DataTableColumn } from '@/components/Datatable/types';
-import type { UncategorizedTransactionResponse } from '@bigcapital/sdk-ts';
+import type {
+  PerfectMatchedTransactionsResponse,
+  UncategorizedTransactionResponse,
+} from '@bigcapital/sdk-ts';
 import { Box, Icon } from '@/components';
 import {
   useAddTransactionsToCategorizeSelected,
@@ -64,6 +68,52 @@ function statusAccessor(transaction: UncategorizedTransactionRow) {
   ) : null;
 }
 
+export type PerfectMatchedTransaction =
+  PerfectMatchedTransactionsResponse[number]['match'];
+
+interface TransactionMatchButtonProps {
+  match: PerfectMatchedTransaction;
+  loading: boolean;
+  disabled: boolean;
+  onClick: () => void;
+}
+
+/**
+ * One-click match button of a transaction with a perfect invoice/bill match.
+ */
+function TransactionMatchButton({
+  match,
+  loading,
+  disabled,
+  onClick,
+}: TransactionMatchButtonProps) {
+  const handleClick = (event: React.MouseEvent) => {
+    // Prevent the row click from opening the categorize aside.
+    event.stopPropagation();
+    onClick();
+  };
+  return (
+    <Tooltip
+      interactionKind={PopoverInteractionKind.HOVER}
+      position={Position.TOP}
+      content={`${match.transactionNo || match.referenceNo || ''} · ${
+        match.amountFormatted
+      } · ${match.dateFormatted}`}
+    >
+      <Button
+        small
+        outlined
+        intent={Intent.PRIMARY}
+        loading={loading}
+        disabled={disabled}
+        onClick={handleClick}
+      >
+        {intl.get('banking.label.match')}
+      </Button>
+    </Tooltip>
+  );
+}
+
 interface TransactionSelectCheckboxProps {
   transactionId: number;
 }
@@ -96,10 +146,64 @@ function TransactionSelectCheckbox({
   );
 }
 
+interface UncategorizedTransactionsColumnsOptions {
+  /** Perfect invoice/bill match keyed by uncategorized transaction id. */
+  perfectMatches?: Map<number, PerfectMatchedTransaction>;
+  /** Id of the transaction currently being matched, if any. */
+  matchingTransactionId?: number | null;
+  onMatch?: (
+    transaction: UncategorizedTransactionRow,
+    match: PerfectMatchedTransaction,
+  ) => void;
+}
+
 /**
  * Retrieve account uncategorized transctions table columns.
  */
-export function useAccountUncategorizedTransactionsColumns(): DataTableColumn<UncategorizedTransactionRow>[] {
+export function useAccountUncategorizedTransactionsColumns({
+  perfectMatches,
+  matchingTransactionId = null,
+  onMatch,
+}: UncategorizedTransactionsColumnsOptions = {}): DataTableColumn<UncategorizedTransactionRow>[] {
+  const hasPerfectMatches = !!perfectMatches && perfectMatches.size > 0;
+
+  // Keep the latest callback without re-creating the columns on each render.
+  const onMatchRef = React.useRef(onMatch);
+  onMatchRef.current = onMatch;
+
+  const matchColumn: DataTableColumn<UncategorizedTransactionRow> | null =
+    React.useMemo(
+      () =>
+        hasPerfectMatches
+          ? {
+              id: 'match',
+              Header: intl.get('banking.label.match'),
+              accessor: (transaction: UncategorizedTransactionRow) => {
+                const match =
+                  transaction.id != null
+                    ? perfectMatches?.get(transaction.id)
+                    : undefined;
+                if (!match) return null;
+
+                return (
+                  <TransactionMatchButton
+                    match={match}
+                    loading={matchingTransactionId === transaction.id}
+                    disabled={
+                      matchingTransactionId != null &&
+                      matchingTransactionId !== transaction.id
+                    }
+                    onClick={() => onMatchRef.current?.(transaction, match)}
+                  />
+                );
+              },
+              width: 40,
+              align: 'center',
+            }
+          : null,
+      [hasPerfectMatches, perfectMatches, matchingTransactionId],
+    );
+
   return React.useMemo(
     () => [
       {
@@ -140,6 +244,7 @@ export function useAccountUncategorizedTransactionsColumns(): DataTableColumn<Un
         Header: 'Status',
         accessor: statusAccessor,
       },
+      ...(matchColumn ? [matchColumn] : []),
       {
         id: 'deposit',
         Header: intl.get('banking.label.deposit'),
@@ -173,6 +278,6 @@ export function useAccountUncategorizedTransactionsColumns(): DataTableColumn<Un
         className: 'categorize_include selection-checkbox',
       },
     ],
-    [],
+    [matchColumn],
   );
 }

@@ -8,7 +8,7 @@ import {
 } from 'formik';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { withBanking } from '../withBanking';
 import { withBankingActions } from '../withBankingActions';
 import styles from './CategorizeTransactionAside.module.scss';
@@ -32,9 +32,53 @@ import { AppToaster, Box, FormatNumber, Group, Stack } from '@/components';
 import { useMatchUncategorizedTransaction } from '@/hooks/query/banking';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
 
-const initialValues: MatchingTransactionFormValues = {
-  matched: {},
-};
+/**
+ * Builds the form initial values, pre-checking the first perfect match.
+ * Only one is checked since each perfect match alone equals the bank
+ * transaction amount; checking more would leave a non-zero pending amount.
+ */
+function useMatchingTransactionInitialValues(): MatchingTransactionFormValues {
+  const { perfectMatches } = useMatchingTransactionBoot();
+
+  return useMemo(() => {
+    const firstPerfectMatch = perfectMatches?.[0];
+
+    return {
+      matched: firstPerfectMatch
+        ? {
+            [`${firstPerfectMatch.referenceType}-${firstPerfectMatch.referenceId}`]:
+              true,
+          }
+        : {},
+    };
+    // Initial values are computed once on mount; refetches must not reset
+    // the user's selection.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}
+
+interface MatchingBankTransactionFormProps {
+  onSubmit: (
+    values: MatchingTransactionFormValues,
+    helpers: FormikHelpers<MatchingTransactionFormValues>,
+  ) => void;
+}
+
+/**
+ * Matching bank transaction Formik form, rendered inside the boot provider
+ * so the initial values can depend on the fetched matches.
+ */
+function MatchingBankTransactionForm({
+  onSubmit,
+}: MatchingBankTransactionFormProps) {
+  const initialValues = useMatchingTransactionInitialValues();
+
+  return (
+    <Formik initialValues={initialValues} onSubmit={onSubmit}>
+      <MatchingBankTransactionFormContent />
+    </Formik>
+  );
+}
 
 interface MatchingBankTransactionRootProps
   extends Pick<WithBankingActionsProps, 'closeMatchingTransactionAside'>,
@@ -110,9 +154,7 @@ function MatchingBankTransactionRoot({
     <MatchingTransactionBoot
       uncategorizedTransactionsIds={uncategorizedTransactionIds}
     >
-      <Formik initialValues={initialValues} onSubmit={handleSubmit}>
-        <MatchingBankTransactionFormContent />
-      </Formik>
+      <MatchingBankTransactionForm onSubmit={handleSubmit} />
     </MatchingTransactionBoot>
   );
 }

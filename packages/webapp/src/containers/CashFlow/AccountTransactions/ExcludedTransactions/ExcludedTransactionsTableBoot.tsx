@@ -50,6 +50,9 @@ function ExcludedBankTransactionsTableBootRoot({
     accountId,
     minDate: uncategorizedTransactionsFilter?.fromDate || undefined,
     maxDate: uncategorizedTransactionsFilter?.toDate || undefined,
+    description: uncategorizedTransactionsFilter?.description || undefined,
+    minAmount: uncategorizedTransactionsFilter?.minAmount,
+    maxAmount: uncategorizedTransactionsFilter?.maxAmount,
   });
   // Memorized the excluded bank transactions.
   const excludedBankTransactions = useFlattenInfinityPages<

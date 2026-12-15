@@ -166,12 +166,43 @@ export class UncategorizedBankTransaction extends TenantBaseModel {
         query.where('pending', true);
       },
 
+      /**
+       * Filters transactions whose absolute amount is at least the given
+       * value, so deposits and withdrawals are matched alike.
+       * Columns are table-qualified because the uncategorized list joins
+       * `matched_bank_transactions`, which also has an `amount` column.
+       */
       minAmount(query, minAmount) {
-        query.where('amount', '>=', minAmount);
+        query.whereRaw('ABS(??) >= ?', [
+          `${query.tableRefFor(query.modelClass())}.amount`,
+          Number(minAmount),
+        ]);
       },
 
+      /**
+       * Filters transactions whose absolute amount is at most the given value.
+       */
       maxAmount(query, maxAmount) {
-        query.where('amount', '<=', maxAmount);
+        query.whereRaw('ABS(??) <= ?', [
+          `${query.tableRefFor(query.modelClass())}.amount`,
+          Number(maxAmount),
+        ]);
+      },
+
+      /**
+       * Filters transactions whose description contains the given text,
+       * case-insensitively.
+       */
+      descriptionContains(query, description: string) {
+        const escaped = String(description)
+          .trim()
+          .toLowerCase()
+          .replace(/[\\%_]/g, (char) => `\\${char}`);
+
+        query.whereRaw('LOWER(??) LIKE ?', [
+          `${query.tableRefFor(query.modelClass())}.description`,
+          `%${escaped}%`,
+        ]);
       },
 
       toDate(query, toDate) {

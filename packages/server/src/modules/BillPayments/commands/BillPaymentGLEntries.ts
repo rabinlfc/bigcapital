@@ -4,7 +4,6 @@ import { BillPaymentCashGL } from './BillPaymentCashGL';
 import { Inject, Injectable } from '@nestjs/common';
 import { LedgerStorageService } from '@/modules/Ledger/LedgerStorage.service';
 import { Ledger } from '@/modules/Ledger/Ledger';
-import { Account } from '@/modules/Accounts/models/Account.model';
 import { BillPayment } from '../models/BillPayment';
 import { AccountRepository } from '@/modules/Accounts/repositories/Account.repository';
 import { TenancyContext } from '@/modules/Tenancy/TenancyContext.service';
@@ -19,9 +18,6 @@ export class BillPaymentGLEntries {
 
     @Inject(BillPayment.name)
     private readonly billPaymentModel: TenantModelProxy<typeof BillPayment>,
-
-    @Inject(Account.name)
-    private readonly accountModel: TenantModelProxy<typeof Account>,
   ) {}
 
   /**
@@ -108,10 +104,8 @@ export class BillPaymentGLEntries {
       trx,
     );
     // Exchange gain or loss account.
-    const EXGainLossAccount = await this.accountModel()
-      .query(trx)
-      .modify('findBySlug', 'exchange-grain-loss')
-      .first();
+    const EXGainLossAccount =
+      await this.accountRepository.findOrCreateExchangeGainLossAccount({}, trx);
 
     const billPaymentAccrualGL = new BillPaymentAccrualGL(billPayment)
       .setAPAccountId(APAccount.id)

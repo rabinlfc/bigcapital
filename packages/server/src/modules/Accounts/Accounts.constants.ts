@@ -83,6 +83,17 @@ export const OtherChargesAccount = {
   predefined: true,
 };
 
+export const ExchangeGainLossAccount = {
+  name: 'Exchange Gain or Loss',
+  slug: 'exchange-grain-loss',
+  accountType: 'other-expense',
+  code: '40005',
+  description: 'Tracks the gain and losses of the exchange differences.',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
 export const SeedAccounts = [
   {
     name: 'Bank Account',

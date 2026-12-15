@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Configuration, PlaidApi, PlaidEnvironments } from 'plaid';
+import { createPlaidHttpClient } from './plaid-http-client';
 
 export const PLAID_CLIENT = 'PLAID_CLIENT';
 
@@ -19,7 +20,12 @@ export const PLAID_CLIENT = 'PLAID_CLIENT';
             },
           },
         });
-        return new PlaidApi(configuration);
+        return new PlaidApi(
+          configuration,
+          undefined,
+          // The SDK is typed against its own, older axios version.
+          createPlaidHttpClient() as any,
+        );
       },
       inject: [ConfigService],
     },

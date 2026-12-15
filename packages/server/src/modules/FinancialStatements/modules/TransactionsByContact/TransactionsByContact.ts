@@ -34,8 +34,9 @@ export class TransactionsByContact extends FinancialSheet {
       currencyCode: this.baseCurrency,
       transactionNumber: entry.transactionNumber,
 
-      // transactionType: this.i18n.t(entry.referenceTypeFormatted),
-      transactionType: '',
+      transactionType: entry.referenceTypeFormatted
+        ? (this.i18n.t(entry.referenceTypeFormatted) as string)
+        : '',
       date: entry.date as string | Date,
       createdAt: entry.createdAt,
     };
@@ -65,6 +66,9 @@ export class TransactionsByContact extends FinancialSheet {
           accountNormal === 'credit'
             ? transaction.credit.amount
             : -1 * transaction.credit.amount;
+
+        // Round to cents to drop floating-point drift (e.g. "-$0.00").
+        _openingBalance = Math.round(_openingBalance * 100) / 100 || 0;
 
         const runningBalance = this.getTotalAmountMeta(
           _openingBalance,

@@ -176,13 +176,12 @@ export class TransactionsByCustomersRepository extends TransactionsByContactRepo
       toDate,
     );
 
-    return transactions
-      .map((trans) => assoc('accountNormal', 'debit', trans))
-      .map((trans) => ({
-        ...trans,
-        referenceTypeFormatted: '' as string,
-        // referenceTypeFormatted: trans.referenceTypeFormatted,
-      })) as unknown as ILedgerEntry[];
+    return transactions.map((trans) => ({
+      ...trans,
+      accountNormal: 'debit',
+      // A model getter, so it must be read before the entry is copied.
+      referenceTypeFormatted: trans.referenceTypeFormatted,
+    })) as unknown as ILedgerEntry[];
   }
 
   /**
@@ -261,6 +260,11 @@ export class TransactionsByCustomersRepository extends TransactionsByContactRepo
 
         // Filter by accounts.
         query.whereIn('accountId', receivableAccountsIds);
+
+        // Chronological order, so the running balance accumulates correctly.
+        query.orderBy('date', 'ASC');
+        query.orderBy('createdAt', 'ASC');
+        query.orderBy('id', 'ASC');
       });
     return transactions;
   }

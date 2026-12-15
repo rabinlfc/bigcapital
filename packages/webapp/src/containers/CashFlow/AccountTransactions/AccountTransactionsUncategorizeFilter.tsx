@@ -4,6 +4,10 @@ import * as FO from 'fp-ts/Option';
 import React, { useMemo } from 'react';
 import { useAccountTransactionsContext } from './AccountTransactionsProvider';
 import { AccountUncategorizedDateFilter } from './UncategorizedTransactions/AccountUncategorizedDateFilter';
+import {
+  AccountUncategorizedAmountFilter,
+  AccountUncategorizedDescriptionFilter,
+} from './UncategorizedTransactions/AccountUncategorizedSearchFilter';
 import { Group } from '@/components';
 import { TagsControl } from '@/components/TagsControl';
 import { useAppQueryString } from '@/hooks';
@@ -12,6 +16,7 @@ import { when } from '@/utils/fp';
 interface TagsControlOption {
   value: string;
   label: React.ReactNode;
+  color?: string;
 }
 
 export function AccountTransactionsUncategorizeFilter() {
@@ -33,6 +38,7 @@ export function AccountTransactionsUncategorizeFilter() {
     const baseOptions: TagsControlOption[] = [
       {
         value: 'all',
+        color: 'var(--color-accent)',
         label: (
           <>
             All <strong>({totalUncategorized})</strong>
@@ -41,6 +47,7 @@ export function AccountTransactionsUncategorizeFilter() {
       },
       {
         value: 'recognized',
+        color: 'var(--color-green-400)',
         label: (
           <>
             Recognized <strong>({totalRecognized})</strong>
@@ -57,6 +64,7 @@ export function AccountTransactionsUncategorizeFilter() {
           ...tags,
           {
             value: 'pending',
+            color: 'var(--color-orange-400)',
             label: (
               <>
                 Pending <strong>({totalPending})</strong>
@@ -73,17 +81,24 @@ export function AccountTransactionsUncategorizeFilter() {
     <Group position={'apart'} style={{ marginBottom: 14 }}>
       <Group align={'stretch'} spacing={10}>
         <TagsControl
-          // @ts-expect-error TagsControl types label as string but renders JSX at runtime
           options={options}
           value={locationQuery?.uncategorizedFilter || 'all'}
           onValueChange={handleTabsChange}
         />
         <Divider />
         <AccountUncategorizedDateFilter />
+        <AccountUncategorizedAmountFilter />
+        <AccountUncategorizedDescriptionFilter />
       </Group>
 
       <TagsControl
-        options={[{ value: 'excluded', label: 'Excluded' }]}
+        options={[
+          {
+            value: 'excluded',
+            label: 'Excluded',
+            color: 'var(--color-red-400)',
+          },
+        ]}
         value={locationQuery?.uncategorizedFilter || 'all'}
         onValueChange={handleTabsChange}
       />

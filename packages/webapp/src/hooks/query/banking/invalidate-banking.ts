@@ -28,6 +28,7 @@ export const invalidateBankingQueries = (queryClient: QueryClient) => {
     bankingKeys.excludedTransactionsInfinity().slice(0, 1),
     bankingKeys.pendingTransactionsInfinity().slice(0, 1),
     bankingKeys.pendingTransactions(),
+    bankingKeys.perfectMatches().slice(0, 1),
 
     // Ledger side.
     accountsKeys.all(),

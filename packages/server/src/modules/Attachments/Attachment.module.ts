@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import * as multerS3 from 'multer-s3';
 import { ClsService } from 'nestjs-cls';
-import { S3_CLIENT, S3Module } from '../S3/S3.module';
+import { FileStorage } from '../FileStorage/FileStorage';
+import { FileStorageModule } from '../FileStorage/FileStorage.module';
 import { DeleteAttachment } from './DeleteAttachment';
 import { GetAttachment } from './GetAttachment';
 import { GetAttachmentPresignedUrl } from './GetAttachmentPresignedUrl';
@@ -25,10 +25,7 @@ import { DocumentModel } from './models/Document.model';
 import { DocumentLinkModel } from './models/DocumentLink.model';
 import { AttachmentsApplication } from './AttachmentsApplication';
 import { UploadDocument } from './UploadDocument';
-import { AttachmentUploadPipeline } from './S3UploadPipeline';
 import { MULTER_MODULE_OPTIONS } from '@/common/constants/files.constants';
-import { ConfigService } from '@nestjs/config';
-import { S3Client } from '@aws-sdk/client-s3';
 
 const models = [
   RegisterTenancyModel(DocumentModel),
@@ -36,7 +33,7 @@ const models = [
 ];
 
 @Module({
-  imports: [S3Module, ...models],
+  imports: [FileStorageModule, ...models],
   exports: [...models, GetAttachmentPresignedUrl],
   controllers: [AttachmentsController],
   providers: [
@@ -58,38 +55,16 @@ const models = [
     AttachmentsOnSaleEstimates,
     AttachmentsApplication,
     UploadDocument,
-    AttachmentUploadPipeline,
     {
       provide: MULTER_MODULE_OPTIONS,
-      inject: [ConfigService, S3_CLIENT, ClsService],
-      useFactory: (
-        configService: ConfigService,
-        s3: S3Client,
-        cls: ClsService,
-      ) => ({
-        storage: multerS3({
-          s3,
-          bucket: configService.get('s3.bucket'),
-          contentType: multerS3.AUTO_CONTENT_TYPE,
-          metadata: function (req, file, cb) {
-            cb(null, { fieldName: file.fieldname });
-          },
-          key: function (req, file, cb) {
-            const organizationId = cls.get<string>('organizationId');
-            if (!organizationId) {
-              return cb(
-                new Error('Tenant context required for upload.'),
-                undefined as any,
-              );
-            }
-            cb(null, `${organizationId}/${randomUUID()}`);
-          },
-          acl: function (req, file, cb) {
-            // Conditionally set file to public or private based on isPublic flag
-            const aclValue = true ? 'public-read' : 'private';
-            // Set ACL based on the isPublic flag
-            cb(null, aclValue);
-          },
+      inject: [FileStorage, ClsService],
+      useFactory: (fileStorage: FileStorage, cls: ClsService) => ({
+        storage: fileStorage.createUploadEngine(() => {
+          const organizationId = cls.get<string>('organizationId');
+          if (!organizationId) {
+            throw new Error('Tenant context required for upload.');
+          }
+          return `${organizationId}/${randomUUID()}`;
         }),
       }),
     },

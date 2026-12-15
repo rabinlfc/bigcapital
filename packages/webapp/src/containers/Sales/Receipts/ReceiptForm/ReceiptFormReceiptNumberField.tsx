@@ -72,6 +72,7 @@ export const ReceiptFormReceiptNumberField = FF.pipe(
           <FInputGroup
             name={'receiptNumber'}
             value={values.receiptNumber}
+            asyncControl={true}
             onBlur={handleReceiptNoBlur}
             onChange={() => {}}
           />

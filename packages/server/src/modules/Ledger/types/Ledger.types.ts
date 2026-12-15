@@ -56,6 +56,8 @@ export interface ILedgerEntry {
   transactionId: number;
 
   transactionNumber?: string;
+  /** i18n key of the transaction type, set by reports that read it. */
+  referenceTypeFormatted?: string;
 
   referenceNumber?: string;
   index: number;

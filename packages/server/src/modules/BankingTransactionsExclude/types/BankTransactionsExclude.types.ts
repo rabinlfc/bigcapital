@@ -9,6 +9,7 @@ export interface ExcludedBankTransactionsQuery {
   maxDate?: Date;
   minAmount?: number;
   maxAmount?: number;
+  description?: string;
 }
 
 export interface IBankTransactionUnexcludingEventPayload {

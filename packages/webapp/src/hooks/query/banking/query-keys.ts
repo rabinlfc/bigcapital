@@ -2,6 +2,8 @@
 export const BANK_ACCOUNT_SUMMARY_META = 'BANK_ACCOUNT_SUMMARY_META';
 export const BANK_RULES = 'BANK_RULE';
 export const BANK_TRANSACTION_MATCHES = 'BANK_TRANSACTION_MATCHES';
+export const BANK_TRANSACTION_PERFECT_MATCHES =
+  'BANK_TRANSACTION_PERFECT_MATCHES';
 export const RECOGNIZED_BANK_TRANSACTION = 'RECOGNIZED_BANK_TRANSACTION';
 export const RECOGNIZED_BANK_TRANSACTIONS_INFINITY =
   'RECOGNIZED_BANK_TRANSACTIONS_INFINITY';
@@ -25,6 +27,8 @@ export const bankingKeys = {
     [BANK_ACCOUNT_SUMMARY_META, bankAccountId] as const,
   transactionMatches: (uncategorizedTransactionIds: number[]) =>
     [BANK_TRANSACTION_MATCHES, uncategorizedTransactionIds] as const,
+  perfectMatches: (uncategorizedTransactionIds?: number[]) =>
+    [BANK_TRANSACTION_PERFECT_MATCHES, uncategorizedTransactionIds] as const,
   recognizedTransaction: (uncategorizedTransactionId: number) =>
     [RECOGNIZED_BANK_TRANSACTION, uncategorizedTransactionId] as const,
   recognizedTransactionsInfinity: (query?: Record<string, unknown>) =>
@@ -51,6 +55,7 @@ export const BankingQueryKeys = {
   BANK_ACCOUNT_SUMMARY_META,
   BANK_RULES,
   BANK_TRANSACTION_MATCHES,
+  BANK_TRANSACTION_PERFECT_MATCHES,
   RECOGNIZED_BANK_TRANSACTION,
   RECOGNIZED_BANK_TRANSACTIONS_INFINITY,
   EXCLUDED_BANK_TRANSACTIONS_INFINITY,

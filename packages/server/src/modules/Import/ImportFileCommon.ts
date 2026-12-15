@@ -11,13 +11,15 @@ import {
 } from './interfaces';
 import { getUniqueImportableValue, trimObject } from './_utils';
 import { ResourceService } from '../Resource/ResourceService';
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { ServiceError } from '../Items/ServiceError';
 import { ImportModelShape } from './models/Import';
 import { ImportableRegistry } from './ImportableRegistry';
 
 @Injectable()
 export class ImportFileCommon {
+  private readonly logger = new Logger(ImportFileCommon.name);
+
   constructor(
     private readonly importFileValidator: ImportFileDataValidator,
     private readonly resource: ResourceService,
@@ -80,10 +82,14 @@ export class ImportFileCommon {
             ];
             failed.push({ index, error });
           } else {
+            this.logger.error(
+              `Import row ${rowNumber} of ${importFile.resource} failed`,
+              err?.stack || err,
+            );
             const error: ImportInsertError[] = [
               {
                 errorCode: 'UnknownError',
-                errorMessage: 'Unknown error occurred',
+                errorMessage: err?.message || 'Unknown error occurred',
                 ...errorContext,
               },
             ];

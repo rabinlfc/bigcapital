@@ -1717,6 +1717,7 @@
   "siebar.banking.bank_accounts": "حسابات نقدية والمصارف ",
   "banking.label_account_transactions": "معاملات الحساب",
   "banking.label.deposit": "الإيداع",
+  "banking.label.match": "مطابقة",
   "banking.label.withdrawal": "السحب",
   "banking.label.running_balance": "الرصيد التحليلي",
   "banking.label.add_cash_account": "اضافة حساب نقدية",
@@ -2620,5 +2621,6 @@
   "homepage.tasks.view_expenses": "عرض المصروفات",
   "homepage.tasks.view_invoices": "عرض فواتير العملاء",
   "homepage.title": "لوحة المعلومات المحاسبية",
-  "homepage.widget_actions": "إجراءات {title}"
+  "homepage.widget_actions": "إجراءات {title}",
+  "contact_drawer.no_transactions": "لا توجد معاملات مسجلة لجهة الاتصال هذه بعد."
 }

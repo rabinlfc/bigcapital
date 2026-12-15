@@ -55,6 +55,11 @@ export interface MatchedTransactionPOJO {
   transactionType: string;
 }
 
+export interface PerfectMatchedTransactionPOJO {
+  uncategorizedTransactionId: number;
+  match: MatchedTransactionPOJO;
+}
+
 export type MatchedTransactionsPOJO = {
   perfectMatches: Array<MatchedTransactionPOJO>;
   possibleMatches: Array<MatchedTransactionPOJO>;

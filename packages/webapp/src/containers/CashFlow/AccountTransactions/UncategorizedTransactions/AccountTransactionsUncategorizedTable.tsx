@@ -10,9 +10,13 @@ import { BankAccountDataTable } from '../components/BankAccountDataTable';
 import styles from './AccountTransactionsUncategorizedTable.module.scss';
 import { ActionsMenu } from './components';
 import { useAccountUncategorizedTransactionsColumns } from './hooks';
-import type { UncategorizedTransactionRow } from './hooks';
+import type {
+  PerfectMatchedTransaction,
+  UncategorizedTransactionRow,
+} from './hooks';
 import type { WithBankingProps } from '../../withBanking';
 import type { WithBankingActionsProps } from '../../withBankingActions';
+import type { MatchTransactionBody } from '@bigcapital/sdk-ts';
 import {
   TableFastCell,
   TableSkeletonRows,
@@ -22,7 +26,11 @@ import {
 } from '@/components';
 import { isSmallTableSize, TABLES } from '@/constants/tables';
 import { useMemorizedColumnsWidths } from '@/hooks';
-import { useExcludeUncategorizedTransaction } from '@/hooks/query/banking';
+import {
+  useExcludeUncategorizedTransaction,
+  useGetBankTransactionsPerfectMatches,
+  useMatchUncategorizedTransaction,
+} from '@/hooks/query/banking';
 
 interface AccountTransactionsDataTableProps
   extends Pick<
@@ -48,8 +56,6 @@ function AccountTransactionsDataTable({
   addTransactionsToCategorizeSelected,
   setTransactionsToCategorizeSelected,
 }: AccountTransactionsDataTableProps) {
-  // Retrieve table columns.
-  const columns = useAccountUncategorizedTransactionsColumns();
   const { scrollableRef, cashflowTransactionsSettings } =
     useAccountTransactionsContext();
   const cashflowTansactionsTableSize =
@@ -64,6 +70,76 @@ function AccountTransactionsDataTable({
 
   const { mutateAsync: excludeTransaction } =
     useExcludeUncategorizedTransaction();
+
+  const { mutateAsync: matchTransaction } = useMatchUncategorizedTransaction();
+  const [matchingTransactionId, setMatchingTransactionId] = React.useState<
+    number | null
+  >(null);
+
+  // Retrieve the perfect invoice/bill match of the loaded transactions.
+  const transactionIds = React.useMemo(
+    () =>
+      ((uncategorizedTransactions || []) as UncategorizedTransactionRow[])
+        .map((t) => t.id)
+        .filter((id): id is number => id != null),
+    [uncategorizedTransactions],
+  );
+  const { data: perfectMatchesData } =
+    useGetBankTransactionsPerfectMatches(transactionIds);
+
+  const perfectMatches = React.useMemo(
+    () =>
+      new Map<number, PerfectMatchedTransaction>(
+        (perfectMatchesData || []).map((item) => [
+          item.uncategorizedTransactionId,
+          item.match,
+        ]),
+      ),
+    [perfectMatchesData],
+  );
+
+  // Matches the transaction to its perfect invoice/bill match.
+  const handleMatchTransaction = (
+    transaction: UncategorizedTransactionRow,
+    match: PerfectMatchedTransaction,
+  ) => {
+    if (transaction.id == null || matchingTransactionId != null) return;
+    setMatchingTransactionId(transaction.id);
+
+    // SDK `MatchTransactionBody.matchedTransactions` is typed as `string[]`
+    // but the schema example and runtime expect objects.
+    const body = {
+      uncategorizedTransactions: [transaction.id],
+      matchedTransactions: [
+        {
+          referenceType: match.transactionType,
+          referenceId: match.transactionId,
+        },
+      ],
+    } as unknown as MatchTransactionBody;
+
+    matchTransaction(body)
+      .then(() => {
+        AppToaster.show({
+          intent: Intent.SUCCESS,
+          message: 'The bank transaction has been matched successfully.',
+        });
+      })
+      .catch(() => {
+        AppToaster.show({
+          intent: Intent.DANGER,
+          message: 'Something went wrong.',
+        });
+      })
+      .finally(() => setMatchingTransactionId(null));
+  };
+
+  // Retrieve table columns.
+  const columns = useAccountUncategorizedTransactionsColumns({
+    perfectMatches,
+    matchingTransactionId,
+    onMatch: handleMatchTransaction,
+  });
 
   // Local storage memorizing columns widths.
   const [initialColumnsWidths, , handleColumnResizing] =

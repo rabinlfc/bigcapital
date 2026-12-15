@@ -3,6 +3,9 @@ node_modules/
 # Docker volumes data directory
 /data
 
+# Uploaded files, when they are stored locally instead of S3
+/local-files
+
 # Production env file 
 .env
 

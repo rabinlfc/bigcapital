@@ -2,6 +2,7 @@ import {
   excludeBankTransaction,
   excludeBankTransactionsBulk,
   fetchMatchedTransactions,
+  fetchPerfectMatchedTransactions,
   matchTransaction,
   uncategorizeTransactionsBulk,
   unexcludeBankTransaction,
@@ -24,6 +25,7 @@ import type {
   ExcludeBankTransactionsBulkBody,
   MatchTransactionBody,
   MatchedTransactionsResponse,
+  PerfectMatchedTransactionsResponse,
   UnmatchMatchedTransactionParams,
 } from '@bigcapital/sdk-ts';
 import type { QueryClient } from '@tanstack/react-query';
@@ -39,6 +41,28 @@ export function useGetBankTransactionsMatches(
     queryKey: bankingKeys.transactionMatches(uncategorizedTransactionIds),
     queryFn: () =>
       fetchMatchedTransactions(fetcher, uncategorizedTransactionIds),
+  });
+}
+
+/**
+ * Retrieves the single perfect invoice/bill match (same amount and date)
+ * of each given uncategorized transaction.
+ */
+export function useGetBankTransactionsPerfectMatches(
+  uncategorizedTransactionIds: number[],
+  options?: Omit<
+    UseQueryOptions<PerfectMatchedTransactionsResponse, Error>,
+    'queryKey' | 'queryFn'
+  >,
+): UseQueryResult<PerfectMatchedTransactionsResponse, Error> {
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+
+  return useQuery({
+    enabled: uncategorizedTransactionIds.length > 0,
+    ...options,
+    queryKey: bankingKeys.perfectMatches(uncategorizedTransactionIds),
+    queryFn: () =>
+      fetchPerfectMatchedTransactions(fetcher, uncategorizedTransactionIds),
   });
 }
 

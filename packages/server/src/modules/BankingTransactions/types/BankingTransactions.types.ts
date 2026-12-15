@@ -25,6 +25,7 @@ export interface IGetRecognizedTransactionsQuery {
   maxDate?: Date;
   minAmount?: number;
   maxAmount?: number;
+  description?: string;
 }
 
 export interface ICashflowCommandDTO {
@@ -131,6 +132,7 @@ export interface IGetUncategorizedTransactionsQuery {
   maxDate?: Date;
   minAmount?: number;
   maxAmount?: number;
+  description?: string;
 }
 
 export interface ICashflowAccountTransactionsQuery {

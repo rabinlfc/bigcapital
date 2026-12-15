@@ -7,6 +7,7 @@ import { I18nService } from 'nestjs-i18n';
 import { TenancyContext } from '@/modules/Tenancy/TenancyContext.service';
 import {
   DiscountExpenseAccount,
+  ExchangeGainLossAccount,
   OtherChargesAccount,
   OtherExpensesAccount,
   PrepardExpenses,
@@ -383,6 +384,35 @@ export class AccountRepository extends TenantRepository {
       result = await this.model.query(trx).insertAndFetch({
         ...OtherExpensesAccount,
         ..._extraAttrs,
+      });
+    }
+    return result;
+  }
+
+  /**
+   * Finds the exchange gain or loss account, or creates it when the tenant
+   * has none (e.g. it was never seeded or has been removed).
+   * @param {Record<string, string>} extraAttrs - Attributes for the created account.
+   * @param {Knex.Transaction} trx - Knex transaction.
+   * @returns {Promise<Account>}
+   */
+  public async findOrCreateExchangeGainLossAccount(
+    extraAttrs: Record<string, string> = {},
+    trx?: Knex.Transaction,
+  ) {
+    // Match by slug only, regardless of currency, as the account is shared
+    // across the payment currencies.
+    let result = await this.model
+      .query(trx)
+      .findOne({ slug: ExchangeGainLossAccount.slug });
+
+    if (!result) {
+      const tenantMeta = await this.tenancyContext.getTenantMetadata();
+
+      result = await this.model.query(trx).insertAndFetch({
+        ...ExchangeGainLossAccount,
+        currencyCode: tenantMeta.baseCurrency,
+        ...extraAttrs,
       });
     }
     return result;

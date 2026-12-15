@@ -12,7 +12,15 @@ interface StorePlaidState {
   transactionsToCategorizeSelected: Array<number | string>;
   enableMultipleCategorization: boolean;
   categorizedTransactionsSelected: Array<number | string>;
-  uncategorizedFilter: { fromDate?: string; toDate?: string };
+  uncategorizedFilter: UncategorizedFilterState;
+}
+
+export interface UncategorizedFilterState {
+  fromDate?: string;
+  toDate?: string;
+  description?: string;
+  minAmount?: number;
+  maxAmount?: number;
 }
 
 export const PlaidSlice = createSlice({
@@ -205,11 +213,11 @@ export const PlaidSlice = createSlice({
     /**
      * Sets the uncategorized transactions filter.
      * @param {StorePlaidState} state
-     * @param {PayloadAction<{ filter: { fromDate?: string; toDate?: string } }>} action
+     * @param {PayloadAction<{ filter: UncategorizedFilterState }>} action
      */
     setUncategorizedTransactionsFilter: (
       state: StorePlaidState,
-      action: PayloadAction<{ filter: { fromDate?: string; toDate?: string } }>,
+      action: PayloadAction<{ filter: UncategorizedFilterState }>,
     ) => {
       state.uncategorizedFilter = action.payload.filter;
     },

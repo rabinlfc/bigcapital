@@ -1,5 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsNumber, IsDateString } from 'class-validator';
+import { IsOptional, IsNumber, IsDateString, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class GetExcludedBankTransactionsQueryDto {
@@ -37,15 +37,27 @@ export class GetExcludedBankTransactionsQueryDto {
   @IsDateString()
   maxDate?: string;
 
-  @ApiPropertyOptional({ description: 'Minimum amount', example: 0 })
+  @ApiPropertyOptional({ description: 'Minimum absolute amount', example: 0 })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
   minAmount?: number;
 
-  @ApiPropertyOptional({ description: 'Maximum amount', example: 10000 })
+  @ApiPropertyOptional({
+    description: 'Maximum absolute amount',
+    example: 10000,
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber()
   maxAmount?: number;
+
+  @ApiPropertyOptional({
+    description:
+      'Filters transactions whose description contains this text (case-insensitive)',
+    example: 'Amazon',
+  })
+  @IsOptional()
+  @IsString()
+  description?: string;
 }

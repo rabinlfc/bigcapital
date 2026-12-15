@@ -56,6 +56,9 @@ export class GetRecognizedTransactionsService {
           if (_query.maxAmount) {
             q.modify('maxAmount', _query.maxAmount);
           }
+          if (_query.description) {
+            q.modify('descriptionContains', _query.description);
+          }
           if (_query.accountId) {
             q.where('accountId', _query.accountId);
           }

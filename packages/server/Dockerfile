@@ -76,6 +76,9 @@ ENV NODE_ENV=production
 ENV NEW_RELIC_NO_CONFIG_FILE=true
 ENV PORT=3000
 
+# Folder of the uploaded files when S3 isn't configured (mount a volume here)
+RUN mkdir -p /app/local-files && chown nodejs:nodejs /app/local-files
+
 # Switch to non-root user
 USER nodejs
 

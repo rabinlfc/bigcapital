@@ -29,6 +29,7 @@ export function AccountTransactionsFilterTabs() {
       <ContentTabs.Tab
         id={'dashboard'}
         title={'Dashboard'}
+        color={'var(--color-accent)'}
         description={'Account Summary'}
       />
       {hasUncategorizedTransx && (
@@ -43,12 +44,14 @@ export function AccountTransactionsFilterTabs() {
             </>
           }
           description={'For Bank Statement'}
+          color={'var(--color-orange-400)'}
         />
       )}
       <ContentTabs.Tab
         id="all"
         title={'All Transactions'}
         description={'In Bigcapital'}
+        color={'var(--color-green-400)'}
       />
     </AccountContentTabs>
   );

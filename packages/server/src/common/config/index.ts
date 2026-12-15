@@ -6,6 +6,7 @@ import signup from './signup';
 import gotenberg from './gotenberg';
 import plaid from './plaid';
 import s3 from './s3';
+import fileStorage from './file-storage';
 import openExchange from './open-exchange';
 import posthog from './posthog';
 import stripePayment from './stripe-payment';
@@ -37,6 +38,7 @@ export const config = [
   gotenberg,
   plaid,
   s3,
+  fileStorage,
   openExchange,
   posthog,
   stripePayment,

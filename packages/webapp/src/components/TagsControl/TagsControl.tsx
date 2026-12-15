@@ -1,10 +1,17 @@
 import { Tag } from '@blueprintjs/core';
+import clsx from 'classnames';
+import type React from 'react';
 import { Box } from '../Layout';
 import styles from './TagsControl.module.scss';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
 
 interface TagsControProps {
-  options: Array<{ label: string; value: string }>;
+  options: Array<{
+    label: React.ReactNode;
+    value: string;
+    /** Optional CSS color that highlights the tag, e.g. `var(--color-green-400)`. */
+    color?: string;
+  }>;
   initialValue?: string;
   value?: string;
   onValueChange?: (value: string) => void;
@@ -32,7 +39,12 @@ export function TagsControl({
           interactive
           onClick={() => handleChange(option.value)}
           minimal={option.value !== _value}
-          className={styles.tag}
+          className={clsx(styles.tag, { [styles.colored]: !!option.color })}
+          style={
+            option.color
+              ? ({ '--tag-color': option.color } as React.CSSProperties)
+              : undefined
+          }
         >
           {option.label}
         </Tag>

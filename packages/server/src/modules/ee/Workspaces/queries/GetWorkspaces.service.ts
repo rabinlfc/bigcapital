@@ -1,13 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { ConfigService } from '@nestjs/config';
 import { UserTenant } from '@/modules/System/models/UserTenant.model';
 import { SystemUser } from '@/modules/System/models/SystemUser';
 import { WorkspaceDto } from '../dtos/WorkspaceResponse.dto';
 import { WorkspaceTransformer } from '../transformers/WorkspaceTransformer';
 import { TransformerInjectable } from '@/modules/Transformer/TransformerInjectable.service';
-import { S3_CLIENT } from '@/modules/S3/S3.module';
+import { FileStorage } from '@/modules/FileStorage/FileStorage';
 import { WorkspacesFinancialsService } from './WorkspacesFinancials.service';
 import { OrgFinancialTotalsMap } from '@/modules/Analytics/Analytics.constants';
 
@@ -22,25 +19,10 @@ export class GetWorkspacesService {
 
     private readonly transformer: TransformerInjectable,
 
-    @Inject(S3_CLIENT)
-    private readonly s3Client: S3Client,
-
-    private readonly configService: ConfigService,
+    private readonly fileStorage: FileStorage,
 
     private readonly workspacesFinancials: WorkspacesFinancialsService,
   ) {}
-
-  /**
-   * Generates a presigned URL for the given S3 key.
-   */
-  private async getPresignedUrl(key: string): Promise<string> {
-    const config = this.configService.get('s3');
-    const command = new GetObjectCommand({
-      Bucket: config.bucket,
-      Key: key,
-    });
-    return getSignedUrl(this.s3Client, command, { expiresIn: 300 });
-  }
 
   /**
    * Returns all workspaces (organizations) the given user belongs to,
@@ -75,7 +57,7 @@ export class GetWorkspacesService {
         const logoKey = membership.tenant.metadata.logoKey;
         const orgId = membership.tenant.organizationId;
         try {
-          const logoUri = await this.getPresignedUrl(logoKey);
+          const logoUri = await this.fileStorage.getSignedUrl(logoKey);
           logoUris[orgId] = logoUri;
         } catch {
           // If presigned URL generation fails, skip this logo

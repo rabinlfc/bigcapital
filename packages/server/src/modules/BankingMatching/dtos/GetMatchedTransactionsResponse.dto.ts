@@ -26,6 +26,18 @@ export class MatchedTransactionItemDto {
   transactionType: string;
 }
 
+export class PerfectMatchedTransactionDto {
+  @ApiProperty({ description: 'Uncategorized transaction ID', example: 1 })
+  uncategorizedTransactionId: number;
+
+  @ApiProperty({
+    description:
+      'The single invoice/bill that perfectly matches the transaction',
+    type: MatchedTransactionItemDto,
+  })
+  match: MatchedTransactionItemDto;
+}
+
 export class GetMatchedTransactionsResponseDto {
   @ApiProperty({
     description: 'Perfect matches (amount and date match)',

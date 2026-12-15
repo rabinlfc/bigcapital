@@ -22,7 +22,7 @@ import { TenantDBManagerModule } from '@/modules/TenantDBManager/TenantDBManager
 import { GetBuildOrganizationBuildJob } from '@/modules/Organization/commands/GetBuildOrganizationJob.service';
 import { TenantRepository } from '@/modules/System/repositories/Tenant.repository';
 import { SocketModule } from '@/modules/Socket/Socket.module';
-import { S3Module } from '@/modules/S3/S3.module';
+import { FileStorageModule } from '@/modules/FileStorage/FileStorage.module';
 import { WorkspaceDeletedSubscriber } from './subscribers/WorkspaceDeleted.subscriber';
 import { WorkspacesFinancialsService } from './queries/WorkspacesFinancials.service';
 import { AnalyticsCoreModule } from '@/modules/Analytics/AnalyticsCore.module';
@@ -36,7 +36,7 @@ import { AnalyticsCoreModule } from '@/modules/Analytics/AnalyticsCore.module';
     TenantDBManagerModule,
     OrganizationModule,
     SocketModule,
-    S3Module,
+    FileStorageModule,
     AnalyticsCoreModule,
   ],
   controllers: [WorkspacesController],

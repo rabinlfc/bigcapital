@@ -21,3 +21,22 @@
     }
   }
 }
+
+// Tags with their own highlight color: tinted when unselected, filled when selected.
+.tag.colored {
+  &:global(.#{$ns}-tag) {
+    background: var(--tag-color);
+    border: 1px solid var(--tag-color);
+    color: #fff;
+  }
+
+  &:global(.#{$ns}-minimal) {
+    background: color-mix(in srgb, var(--tag-color) 8%, var(--color-surface));
+    border: 1px solid color-mix(in srgb, var(--tag-color) 40%, transparent);
+    color: var(--tag-color);
+
+    &:global(.#{$ns}-interactive:hover) {
+      background: color-mix(in srgb, var(--tag-color) 16%, var(--color-surface));
+    }
+  }
+}

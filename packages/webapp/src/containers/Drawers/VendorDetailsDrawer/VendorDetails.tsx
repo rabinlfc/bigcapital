@@ -2,6 +2,7 @@ import clsx from 'classnames';
 import { VendorDetailsActionsBar } from './VendorDetailsActionsBar';
 import Style from './VendorDetailsDrawer.module.scss';
 import { VendorDetailsHeader } from './VendorDetailsHeader';
+import { VendorTransactions } from './VendorTransactions';
 import { Card } from '@/components';
 
 /**
@@ -15,6 +16,8 @@ export function VendorDetails() {
       <Card>
         <VendorDetailsHeader />
       </Card>
+
+      <VendorTransactions />
     </div>
   );
 }

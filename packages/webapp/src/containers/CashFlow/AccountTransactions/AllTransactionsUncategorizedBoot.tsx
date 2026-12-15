@@ -48,6 +48,9 @@ function AccountUncategorizedTransactionsBootRoot({
     pageSize: 50,
     minDate: uncategorizedTransactionsFilter?.fromDate,
     maxDate: uncategorizedTransactionsFilter?.toDate,
+    description: uncategorizedTransactionsFilter?.description || undefined,
+    minAmount: uncategorizedTransactionsFilter?.minAmount,
+    maxAmount: uncategorizedTransactionsFilter?.maxAmount,
   });
   // Memorized the cashflow account transactions.
   const uncategorizedTransactions = useFlattenInfinityPages(

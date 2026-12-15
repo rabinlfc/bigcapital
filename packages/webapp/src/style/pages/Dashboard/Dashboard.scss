@@ -94,6 +94,22 @@ $dashboard-views-bar-height: 44px;
         }
       }
 
+      // Quick links, each highlighted with its own color.
+      .#{$ns}-button.dashboard__topbar-link {
+        color: var(--link-color);
+
+        &:hover,
+        &:focus {
+          background-color: color-mix(in srgb, var(--link-color) 10%, transparent);
+        }
+
+        &.#{$ns}-active,
+        &:active {
+          background-color: color-mix(in srgb, var(--link-color) 18%, transparent);
+          font-weight: 500;
+        }
+      }
+
       .#{$ns}-navbar-divider {
         margin: 0 8px;
       }

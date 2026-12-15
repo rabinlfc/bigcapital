@@ -2628,5 +2628,6 @@
   "homepage.tasks.view_expenses": "Ver gastos",
   "homepage.tasks.view_invoices": "Ver facturas de venta",
   "homepage.title": "Panel de contabilidad",
-  "homepage.widget_actions": "Acciones de {title}"
+  "homepage.widget_actions": "Acciones de {title}",
+  "contact_drawer.no_transactions": "Todavía no hay transacciones registradas para este contacto."
 }

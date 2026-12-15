@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { GetMatchedTransactions } from './queries/GetMatchedTransactions.service';
+import { GetPerfectMatchedTransactions } from './queries/GetPerfectMatchedTransactions.service';
 import { MatchBankTransactions } from './commands/MatchTransactions';
 import { UnmatchMatchedBankTransaction } from './commands/UnmatchMatchedTransaction.service';
 import { GetMatchedTransactionsFilter } from './types';
@@ -11,7 +12,21 @@ export class BankingMatchingApplication {
     private readonly getMatchedTransactionsService: GetMatchedTransactions,
     private readonly matchTransactionService: MatchBankTransactions,
     private readonly unmatchMatchedTransactionService: UnmatchMatchedBankTransaction,
+    private readonly getPerfectMatchedTransactionsService: GetPerfectMatchedTransactions,
   ) {}
+
+  /**
+   * Retrieves the single perfect invoice/bill match of each given
+   * uncategorized transaction (same amount and date).
+   * @param {Array<number>} uncategorizedTransactionIds
+   */
+  public getPerfectMatchedTransactions(
+    uncategorizedTransactionIds: Array<number>,
+  ) {
+    return this.getPerfectMatchedTransactionsService.getPerfectMatches(
+      uncategorizedTransactionIds,
+    );
+  }
 
   /**
    * Retrieves the matched transactions.
