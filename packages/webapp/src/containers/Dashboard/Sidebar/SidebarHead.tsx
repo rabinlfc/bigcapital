@@ -11,18 +11,29 @@ import styled, { x } from '@xstyled/emotion';
 import * as FF from 'fp-ts/function';
 import { useMemo, useState } from 'react';
 import intl from 'react-intl-universal';
+import { useHistory } from 'react-router-dom';
 import type { ComponentType } from 'react';
 import { Icon, IconProps, FormattedMessage as T } from '@/components';
+import { AbilitySubject, PreferencesAbility } from '@/constants/abilityOption';
 import { NS } from '@/constants/classes';
 import { DRAWERS } from '@/constants/drawers';
+import { Features } from '@/constants/features';
 import {
   withDrawerActions,
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
 import { useWorkspaces } from '@/ee/workspaces/hooks/query';
 import { useSwitchOrganization } from '@/ee/workspaces/hooks/useSwitchOrganization';
-import { useCurrentOrganizationMetadata } from '@/hooks/query';
-import { useAuthOrganizationId, useAuthActions } from '@/hooks/state';
+import {
+  useCurrentOrganizationMetadata,
+  useDashboardMeta,
+} from '@/hooks/query';
+import {
+  useAuthOrganizationId,
+  useAuthActions,
+  useFeatureCan,
+} from '@/hooks/state';
+import { useAbilityContext } from '@/hooks/utils/useAbilityContext';
 import { firstLettersArgs } from '@/utils';
 
 // Popover modifiers.
@@ -123,7 +134,19 @@ function SidebarHeadJSX({
   openDrawer,
 }: SidebarHeadProps) {
   const metadata = useCurrentOrganizationMetadata();
-  const { data: workspaces } = useWorkspaces();
+  const { data: dashboard } = useDashboardMeta();
+  const showUpgrade =
+    dashboard?.isBigcapitalCloud === false &&
+    dashboard.enterpriseLicenseActive === false;
+  const history = useHistory();
+  const canManageLicense = useAbilityContext().can(
+    PreferencesAbility.Mutate,
+    AbilitySubject.Preferences,
+  );
+  const { featureCan } = useFeatureCan();
+  const canUseWorkspaces = featureCan(Features.Workspaces);
+  const { data: cachedWorkspaces } = useWorkspaces();
+  const workspaces = canUseWorkspaces ? cachedWorkspaces : undefined;
   const currentOrganizationId = useAuthOrganizationId();
   const switchOrganization = useSwitchOrganization();
   const { setLogout } = useAuthActions();
@@ -146,6 +169,11 @@ function SidebarHeadJSX({
     }
     switchOrganization(organizationId);
   };
+
+  /** Opens the license form for users who can manage preferences. */
+  function openEnterprisePreferences() {
+    history.push('/preferences/enterprise');
+  }
 
   const handleLogout = () => {
     setLogout();
@@ -194,14 +222,17 @@ function SidebarHeadJSX({
                   {metadata?.name}
                 </x.div>
               </x.div>
-              <MenuDivider />
-
-              <MenuItem
-                icon={<SidebarIcon icon={'list'} size={16} />}
-                text={<T id={'workspaces.view_all_workspaces'} />}
-                onClick={() => openDrawer(DRAWERS.ORGANIZATIONS_LIST)}
-              />
-              <MenuDivider />
+              {canUseWorkspaces && (
+                <>
+                  <MenuDivider />
+                  <MenuItem
+                    icon={<SidebarIcon icon={'list'} size={16} />}
+                    text={<T id={'workspaces.view_all_workspaces'} />}
+                    onClick={() => openDrawer(DRAWERS.ORGANIZATIONS_LIST)}
+                  />
+                  <MenuDivider />
+                </>
+              )}
 
               {(workspaces?.length ?? 0) > WORKSPACES_SEARCH_MIN_COUNT && (
                 <x.div mb={'10px'} px={'2px'} flexShrink={0}>
@@ -291,26 +322,48 @@ function SidebarHeadJSX({
                   );
                 })}
 
-                {searchQuery && filteredWorkspaces.length === 0 && (
-                  <x.div
-                    py={'12px'}
-                    px={'10px'}
-                    fontSize={13}
-                    color="var(--color-label-secondary)"
-                  >
-                    {intl.get('workspaces.no_workspaces_found', {
-                      fallback: 'No workspaces found.',
-                    })}
-                  </x.div>
-                )}
+                {canUseWorkspaces &&
+                  searchQuery &&
+                  filteredWorkspaces.length === 0 && (
+                    <x.div
+                      py={'12px'}
+                      px={'10px'}
+                      fontSize={13}
+                      color="var(--color-label-secondary)"
+                    >
+                      {intl.get('workspaces.no_workspaces_found', {
+                        fallback: 'No workspaces found.',
+                      })}
+                    </x.div>
+                  )}
               </x.div>
 
-              <MenuDivider />
-              <MenuItem
-                icon={<SidebarIcon icon={'plus'} size={16} />}
-                text={<T id={'workspaces.create_workspace'} />}
-                onClick={() => openDrawer(DRAWERS.CREATE_WORKSPACE)}
-              />
+              {canUseWorkspaces && (
+                <>
+                  <MenuDivider />
+                  <MenuItem
+                    icon={<SidebarIcon icon={'plus'} size={16} />}
+                    text={<T id={'workspaces.create_workspace'} />}
+                    onClick={() => openDrawer(DRAWERS.CREATE_WORKSPACE)}
+                  />
+                </>
+              )}
+              {showUpgrade && (
+                <>
+                  <MenuDivider />
+                  <MenuItem
+                    icon="office"
+                    text={<T id="enterprise.upgrade" />}
+                    {...(canManageLicense
+                      ? { onClick: openEnterprisePreferences }
+                      : {
+                          href: 'https://license.bigcapital.app/',
+                          target: '_blank',
+                          rel: 'noopener noreferrer',
+                        })}
+                  />
+                </>
+              )}
               <MenuDivider />
               <MenuItem
                 icon={<SidebarIcon icon={'log-out'} size={16} />}

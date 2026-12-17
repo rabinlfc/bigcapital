@@ -211,7 +211,7 @@ export const PlaidSlice = createSlice({
     },
 
     /**
-     * Sets the uncategorized transactions filter.
+     * Sets the uncategorized transactions filter and clears the previous range’s bulk selections.
      * @param {StorePlaidState} state
      * @param {PayloadAction<{ filter: UncategorizedFilterState }>} action
      */
@@ -219,14 +219,24 @@ export const PlaidSlice = createSlice({
       state: StorePlaidState,
       action: PayloadAction<{ filter: UncategorizedFilterState }>,
     ) => {
+      const { fromDate, toDate } = action.payload.filter;
+      if (
+        fromDate !== state.uncategorizedFilter.fromDate ||
+        toDate !== state.uncategorizedFilter.toDate
+      ) {
+        state.uncategorizedTransactionsSelected = [];
+        state.excludedTransactionsSelected = [];
+      }
       state.uncategorizedFilter = action.payload.filter;
     },
 
     /**
-     * Resets the uncategorized transactions filter.
+     * Resets the uncategorized transactions filter and its associated bulk selections.
      * @param {StorePlaidState} state
      */
     resetUncategorizedTranasctionsFilter: (state: StorePlaidState) => {
+      state.uncategorizedTransactionsSelected = [];
+      state.excludedTransactionsSelected = [];
       state.uncategorizedFilter = {};
     },
   },

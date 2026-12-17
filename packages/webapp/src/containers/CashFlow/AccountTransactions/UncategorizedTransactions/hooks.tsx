@@ -1,22 +1,24 @@
 import {
   Button,
   Checkbox,
-  Classes,
   Intent,
   PopoverInteractionKind,
   Position,
   Tag,
   Tooltip,
 } from '@blueprintjs/core';
-import clsx from 'classnames';
 import React from 'react';
 import intl from 'react-intl-universal';
+import {
+  bankFeedReferenceColumn,
+  createBankFeedColumns,
+} from '../components/bankFeedColumns';
 import styles from './AccountTransactionsUncategorizedTable.module.scss';
-import type { DataTableColumn } from '@/components/Datatable/types';
 import type {
   PerfectMatchedTransactionsResponse,
   UncategorizedTransactionResponse,
 } from '@bigcapital/sdk-ts';
+import type { BP_TableProps } from '@bigcapitalhq/blueprintjs-react-table';
 import { Box, Icon } from '@/components';
 import {
   useAddTransactionsToCategorizeSelected,
@@ -29,7 +31,10 @@ import {
  * response schema is empty). Surface fields the runtime actually sends.
  */
 export type UncategorizedTransactionRow = UncategorizedTransactionResponse & {
-  id?: number;
+  id: number;
+  date: string;
+  deposit: number;
+  withdrawal: number;
   isRecognized?: boolean;
   assignedCategoryFormatted?: string;
   assignedAccountName?: string;
@@ -41,6 +46,7 @@ export type UncategorizedTransactionRow = UncategorizedTransactionResponse & {
   payee?: string;
 };
 
+/** Shows a recognized transaction's category and account in a tooltip. */
 function statusAccessor(transaction: UncategorizedTransactionRow) {
   return transaction.isRecognized ? (
     <Tooltip
@@ -118,6 +124,7 @@ interface TransactionSelectCheckboxProps {
   transactionId: number;
 }
 
+/** Toggles one transaction in the multi-categorization panel. */
 function TransactionSelectCheckbox({
   transactionId,
 }: TransactionSelectCheckboxProps) {
@@ -130,6 +137,7 @@ function TransactionSelectCheckbox({
   const isTransactionSelected =
     useIsTransactionToCategorizeSelected(transactionId);
 
+  /** Adds or removes this transaction without changing the bulk exclusion selection. */
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     event.target.checked
       ? addTransactionsToCategorizeSelected(transactionId)
@@ -139,6 +147,7 @@ function TransactionSelectCheckbox({
   return (
     <Checkbox
       large
+      aria-label={`Categorize transaction ${transactionId}`}
       checked={isTransactionSelected}
       onChange={handleChange}
       className={styles.categorizeCheckbox}
@@ -157,127 +166,76 @@ interface UncategorizedTransactionsColumnsOptions {
   ) => void;
 }
 
-/**
- * Retrieve account uncategorized transctions table columns.
- */
+/** Retrieves the account's uncategorized transaction columns. */
 export function useAccountUncategorizedTransactionsColumns({
   perfectMatches,
   matchingTransactionId = null,
   onMatch,
-}: UncategorizedTransactionsColumnsOptions = {}): DataTableColumn<UncategorizedTransactionRow>[] {
+}: UncategorizedTransactionsColumnsOptions = {}) {
   const hasPerfectMatches = !!perfectMatches && perfectMatches.size > 0;
 
   // Keep the latest callback without re-creating the columns on each render.
   const onMatchRef = React.useRef(onMatch);
   onMatchRef.current = onMatch;
 
-  const matchColumn: DataTableColumn<UncategorizedTransactionRow> | null =
-    React.useMemo(
-      () =>
-        hasPerfectMatches
-          ? {
-              id: 'match',
-              Header: intl.get('banking.label.match'),
-              accessor: (transaction: UncategorizedTransactionRow) => {
-                const match =
-                  transaction.id != null
-                    ? perfectMatches?.get(transaction.id)
-                    : undefined;
-                if (!match) return null;
-
-                return (
-                  <TransactionMatchButton
-                    match={match}
-                    loading={matchingTransactionId === transaction.id}
-                    disabled={
-                      matchingTransactionId != null &&
-                      matchingTransactionId !== transaction.id
-                    }
-                    onClick={() => onMatchRef.current?.(transaction, match)}
-                  />
-                );
-              },
-              width: 40,
-              align: 'center',
-            }
-          : null,
-      [hasPerfectMatches, perfectMatches, matchingTransactionId],
-    );
-
-  return React.useMemo(
+  return React.useMemo<BP_TableProps<UncategorizedTransactionRow>['columns']>(
+    /** Adds the reference, recognition status and optional categorization checkbox. */
     () => [
-      {
-        id: 'date',
-        Header: intl.get('date'),
-        accessor: 'formattedDate',
-        width: 40,
-        clickable: true,
-        textOverview: true,
-      },
-      {
-        id: 'description',
-        Header: 'Description',
-        accessor: 'description',
-        width: 160,
-        textOverview: true,
-        clickable: true,
-        className: clsx(Classes.TEXT_MUTED),
-      },
-      {
-        id: 'payee',
-        Header: 'Payee',
-        accessor: 'payee',
-        width: 60,
-        clickable: true,
-        textOverview: true,
-      },
-      {
-        id: 'reference_number',
-        Header: 'Ref.#',
-        accessor: 'referenceNo',
-        width: 50,
-        clickable: true,
-        textOverview: true,
-      },
-      {
-        id: 'status',
-        Header: 'Status',
-        accessor: statusAccessor,
-      },
-      ...(matchColumn ? [matchColumn] : []),
-      {
-        id: 'deposit',
-        Header: intl.get('banking.label.deposit'),
-        accessor: 'formattedDepositAmount',
-        align: 'right',
-        width: 40,
-        textOverview: true,
-        clickable: true,
-        money: true,
-      },
-      {
-        id: 'withdrawal',
-        Header: intl.get('banking.label.withdrawal'),
-        accessor: 'formattedWithdrawalAmount',
-        width: 40,
-        textOverview: true,
-        align: 'right',
-        clickable: true,
-        money: true,
-      },
+      ...createBankFeedColumns<UncategorizedTransactionRow>([
+        bankFeedReferenceColumn,
+        {
+          accessorKey: 'isRecognized',
+          id: 'status',
+          header: intl.get('status'),
+          size: 120,
+          /** Shows the category hint for a recognized transaction. */
+          cell: ({ row }) => statusAccessor(row.original),
+        },
+        ...(hasPerfectMatches
+          ? [
+              {
+                id: 'match',
+                header: intl.get('banking.label.match'),
+                size: 90,
+                enableResizing: false,
+                meta: { textAlign: 'center' as const },
+                /** One-click match to the transaction's perfect invoice/bill match. */
+                cell: ({
+                  row,
+                }: {
+                  row: { original: UncategorizedTransactionRow };
+                }) => {
+                  const transaction = row.original;
+                  const match = perfectMatches?.get(transaction.id);
+                  if (!match) return null;
+
+                  return (
+                    <TransactionMatchButton
+                      match={match}
+                      loading={matchingTransactionId === transaction.id}
+                      disabled={
+                        matchingTransactionId != null &&
+                        matchingTransactionId !== transaction.id
+                      }
+                      onClick={() => onMatchRef.current?.(transaction, match)}
+                    />
+                  );
+                },
+              },
+            ]
+          : []),
+      ]),
       {
         id: 'categorize_include',
-        Header: '',
-        accessor: (value: UncategorizedTransactionRow) => (
-          <TransactionSelectCheckbox transactionId={value.id ?? 0} />
+        size: 40,
+        enableResizing: false,
+        meta: { textAlign: 'center' },
+        /** Selects a transaction for the open categorization panel. */
+        cell: ({ row }) => (
+          <TransactionSelectCheckbox transactionId={row.original.id} />
         ),
-        width: 20,
-        minWidth: 20,
-        maxWidth: 20,
-        align: 'right',
-        className: 'categorize_include selection-checkbox',
       },
     ],
-    [matchColumn],
+    [hasPerfectMatches, perfectMatches, matchingTransactionId],
   );
 }

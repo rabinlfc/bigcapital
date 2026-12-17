@@ -12,7 +12,6 @@ import * as FF from 'fp-ts/function';
 import { useEffect, useRef, useState } from 'react';
 import { withBanking } from '../../withBanking';
 import { withBankingActions } from '../../withBankingActions';
-import { TagButton } from './TagButton';
 import type { WithBankingProps } from '../../withBanking';
 import type { WithBankingActionsProps } from '../../withBankingActions';
 import { Box, Group, Icon, Stack } from '@/components';
@@ -206,13 +205,15 @@ function AccountUncategorizedAmountFilterRoot({
       isOpen={isOpen}
       onClose={() => setIsOpen(false)}
     >
-      <TagButton
-        outlined
+      <Button
+        size="small"
+        intent={appliedMin != null || appliedMax != null ? 'primary' : 'none'}
+        variant="outlined"
         icon={<Icon icon={'filter-16'} iconSize={16} />}
         onClick={() => (isOpen ? setIsOpen(false) : handleOpen())}
       >
         {formatAmountLabel(appliedMin, appliedMax)}
-      </TagButton>
+      </Button>
     </Popover>
   );
 }

@@ -7,6 +7,7 @@ import type { ApiError } from 'openapi-typescript-fetch';
 import { AppToaster } from '@/components/AppToaster';
 import { ERROR } from '@/constants/errors';
 import { handleUnauthorized } from '@/services/auth-session';
+import { isReconciliationLockError } from '@/utils/transaction-errors';
 
 interface InsufficientStockItem {
   itemId: number;
@@ -53,6 +54,14 @@ export function useApiFetcherOnError() {
       }
       if (status === 400 && Array.isArray(data?.errors)) {
         const errors = data.errors as ApiErrorEntry[];
+        if (isReconciliationLockError(error)) {
+          AppToaster.show({
+            intent: Intent.DANGER,
+            message: intl.get(
+              'banking.reconciliation.error.BANK_RECONCILIATION_TRANSACTION_LOCKED',
+            ),
+          });
+        }
         const lockedError = errors.find(
           (e) => e.type === 'TRANSACTIONS_DATE_LOCKED',
         );
@@ -88,13 +97,6 @@ export function useApiFetcherOnError() {
           errors.find((e) => e.type === 'ORGANIZATION.SUBSCRIPTION.INACTIVE')
         ) {
           setGlobalErrors({ subscriptionInactive: true });
-        }
-        if (
-          errors.find(
-            (e) => e.type === 'ORGANIZATION.SUBSCRIPTION.TRIAL_EXPIRED',
-          )
-        ) {
-          setGlobalErrors({ trialExpired: true });
         }
         if (errors.find((e) => e.type === 'USER_INACTIVE')) {
           setGlobalErrors({ userInactive: true });

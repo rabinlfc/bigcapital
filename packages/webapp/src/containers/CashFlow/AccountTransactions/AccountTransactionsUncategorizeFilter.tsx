@@ -1,7 +1,5 @@
-import { Divider } from '@blueprintjs/core';
-import * as FF from 'fp-ts/function';
-import * as FO from 'fp-ts/Option';
-import React, { useMemo } from 'react';
+import { Button, type ButtonProps, Divider } from '@blueprintjs/core';
+import intl from 'react-intl-universal';
 import { useAccountTransactionsContext } from './AccountTransactionsProvider';
 import { AccountUncategorizedDateFilter } from './UncategorizedTransactions/AccountUncategorizedDateFilter';
 import {
@@ -9,19 +7,20 @@ import {
   AccountUncategorizedDescriptionFilter,
 } from './UncategorizedTransactions/AccountUncategorizedSearchFilter';
 import { Group } from '@/components';
-import { TagsControl } from '@/components/TagsControl';
-import { useAppQueryString } from '@/hooks';
-import { when } from '@/utils/fp';
 
-interface TagsControlOption {
-  value: string;
-  label: React.ReactNode;
-  color?: string;
+type TransactionFilter = 'all' | 'recognized' | 'pending' | 'excluded';
+
+interface AccountTransactionsUncategorizeFilterProps {
+  activeFilter: string;
+  onChange: (filter: TransactionFilter) => void;
 }
 
-export function AccountTransactionsUncategorizeFilter() {
+/** Renders the status, date, amount and description filters for uncategorized transactions. */
+export function AccountTransactionsUncategorizeFilter({
+  activeFilter,
+  onChange,
+}: AccountTransactionsUncategorizeFilterProps) {
   const { bankAccountMetaSummary } = useAccountTransactionsContext();
-  const [locationQuery, setLocationQuery] = useAppQueryString();
 
   const totalUncategorized =
     bankAccountMetaSummary?.totalUncategorizedTransactions ?? 0;
@@ -30,78 +29,44 @@ export function AccountTransactionsUncategorizeFilter() {
 
   const totalPending = bankAccountMetaSummary?.totalPendingTransactions ?? 0;
 
-  const handleTabsChange = (value: string) => {
-    setLocationQuery({ uncategorizedFilter: value });
-  };
-
-  const options = useMemo<TagsControlOption[]>(() => {
-    const baseOptions: TagsControlOption[] = [
-      {
-        value: 'all',
-        color: 'var(--color-accent)',
-        label: (
-          <>
-            All <strong>({totalUncategorized})</strong>
-          </>
-        ),
+  /** Keeps each button's pressed state and selection in sync with the URL. */
+  function getFilterButtonProps(filter: TransactionFilter): ButtonProps {
+    const active = activeFilter === filter;
+    return {
+      size: 'small',
+      intent: active ? 'primary' : 'none',
+      variant: 'outlined',
+      'aria-pressed': active,
+      /** Switches the transaction table to this filter. */
+      onClick() {
+        onChange(filter);
       },
-      {
-        value: 'recognized',
-        color: 'var(--color-green-400)',
-        label: (
-          <>
-            Recognized <strong>({totalRecognized})</strong>
-          </>
-        ),
-      },
-    ];
-
-    return FF.pipe(
-      baseOptions,
-      when(
-        () => totalPending > 0,
-        (tags: TagsControlOption[]) => [
-          ...tags,
-          {
-            value: 'pending',
-            color: 'var(--color-orange-400)',
-            label: (
-              <>
-                Pending <strong>({totalPending})</strong>
-              </>
-            ),
-          },
-        ],
-      ),
-      FO.match(() => baseOptions, FF.identity),
-    );
-  }, [totalPending, totalRecognized, totalUncategorized]);
+    };
+  }
 
   return (
-    <Group position={'apart'} style={{ marginBottom: 14 }}>
-      <Group align={'stretch'} spacing={10}>
-        <TagsControl
-          options={options}
-          value={locationQuery?.uncategorizedFilter || 'all'}
-          onValueChange={handleTabsChange}
-        />
+    <Group position="apart" style={{ marginBottom: 14 }}>
+      <Group align="stretch" spacing={6}>
+        <Button {...getFilterButtonProps('all')}>
+          {intl.get('cash_flow.filters.all', { count: totalUncategorized })}
+        </Button>
+        <Button {...getFilterButtonProps('recognized')}>
+          {intl.get('cash_flow.filters.recognized', { count: totalRecognized })}
+        </Button>
+        {totalPending > 0 && (
+          <Button {...getFilterButtonProps('pending')}>
+            {intl.get('cash_flow.filters.pending', { count: totalPending })}
+          </Button>
+        )}
         <Divider />
         <AccountUncategorizedDateFilter />
         <AccountUncategorizedAmountFilter />
         <AccountUncategorizedDescriptionFilter />
       </Group>
 
-      <TagsControl
-        options={[
-          {
-            value: 'excluded',
-            label: 'Excluded',
-            color: 'var(--color-red-400)',
-          },
-        ]}
-        value={locationQuery?.uncategorizedFilter || 'all'}
-        onValueChange={handleTabsChange}
-      />
+      <Button {...getFilterButtonProps('excluded')}>
+        {intl.get('cash_flow.filters.excluded')}
+      </Button>
     </Group>
   );
 }

@@ -27,7 +27,8 @@ export class S3FileStorage extends FileStorage {
       s3: this.s3Client,
       bucket: this.bucket,
       contentType: multerS3.AUTO_CONTENT_TYPE,
-      acl: 'public-read',
+      // Omits multer-s3's default "private" ACL so ACL-disabled buckets accept uploads.
+      acl: (_req, _file, cb) => cb(null, undefined),
       metadata: (req, file, cb) => cb(null, { fieldName: file.fieldname }),
       key: (req, file, cb) => {
         try {

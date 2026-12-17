@@ -51,6 +51,7 @@ export const events = {
 
   settings: {
     accountingBasisUpdated: 'onAccountingBasisUpdated',
+    enterpriseLicenseChanged: 'onEnterpriseLicenseChanged',
   },
 
   /**
@@ -140,20 +141,6 @@ export const events = {
 
     onPublished: 'onManualJournalPublished',
     onPublishing: 'onManualJournalPublishing',
-  },
-
-  /**
-   * Budgets service.
-   */
-  budgets: {
-    onCreating: 'onBudgetCreating',
-    onCreated: 'onBudgetCreated',
-
-    onEditing: 'onBudgetEditing',
-    onEdited: 'onBudgetEdited',
-
-    onDeleting: 'onBudgetDeleting',
-    onDeleted: 'onBudgetDeleted',
   },
 
   /**
@@ -834,6 +821,5 @@ export const events = {
     onVendorTransactionsViewed: 'onVendorTransactionsViewed',
     onSalesByItemViewed: 'onSalesByItemViewed',
     onPurchasesByItemViewed: 'onPurchasesByItemViewed',
-    onBudgetVsActualViewed: 'onBudgetVsActualViewed',
   },
 };

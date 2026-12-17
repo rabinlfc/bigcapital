@@ -19,6 +19,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import { useApiFetcher } from '../../../useRequest';
+import { cashflowAccountsKeys } from '../../cashflow-accounts/query-keys';
 import { invalidateBankingQueries } from '../invalidate-banking';
 import { bankingKeys } from '../query-keys';
 import type {
@@ -149,6 +150,7 @@ type UnmatchUncategorizedTransactionValues = {
   id: UnmatchMatchedTransactionParams['uncategorizedTransactionId'];
 };
 
+/** Unlinks a feed transaction and refreshes the register and open cashflow details. */
 export function useUnmatchMatchedUncategorizedTransaction(
   props?: UseMutationOptions<
     void,
@@ -161,10 +163,15 @@ export function useUnmatchMatchedUncategorizedTransaction(
 
   return useMutation({
     ...props,
+    /** Sends the source feed ID to the unmatch endpoint. */
     mutationFn: ({ id }: UnmatchUncategorizedTransactionValues) =>
       unmatchMatchedTransaction(fetcher, id),
+    /** Refreshes the drawer because the matched cashflow remains open after unlinking. */
     onSuccess: () => {
       invalidateBankingQueries(queryClient);
+      queryClient.invalidateQueries({
+        queryKey: cashflowAccountsKeys.transaction().slice(0, 1),
+      });
     },
   });
 }

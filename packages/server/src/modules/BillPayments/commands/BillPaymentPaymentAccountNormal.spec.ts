@@ -75,6 +75,7 @@ describe('BillPaymentValidators.getPaymentAccountOrThrowError', () => {
       null,
       null,
       null,
+      null,
       accountModel,
     ).getPaymentAccountOrThrowError(PAYMENT_ACCOUNT_ID);
   };
