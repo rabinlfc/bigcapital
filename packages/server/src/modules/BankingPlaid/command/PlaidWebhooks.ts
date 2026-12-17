@@ -1,15 +1,9 @@
 import { TenantModelProxy } from '@/modules/System/models/TenantBaseModel';
 import { PlaidItem } from '../models/PlaidItem';
 import { Inject, Injectable } from '@nestjs/common';
-import { InjectQueue } from '@nestjs/bullmq';
-import { Queue } from 'bullmq';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { events } from '@/common/events/events';
-import {
-  IPlaidWebhookReceivedEventPayload,
-  UpdateBankingPlaidTransitionsJob,
-  UpdateBankingPlaidTransitionsQueueJob,
-} from '../types/BankingPlaid.types';
+import { IPlaidWebhookReceivedEventPayload } from '../types/BankingPlaid.types';
 
 @Injectable()
 export class PlaidWebooks {
@@ -31,9 +25,6 @@ export class PlaidWebooks {
 
     @Inject(PlaidItem.name)
     private readonly plaidItemModel: TenantModelProxy<typeof PlaidItem>,
-
-    @InjectQueue(UpdateBankingPlaidTransitionsQueueJob)
-    private readonly updateTransitionsQueue: Queue,
   ) {}
 
   /**
@@ -120,26 +111,13 @@ export class PlaidWebooks {
 
     switch (webhookCode) {
       case 'SYNC_UPDATES_AVAILABLE': {
-        if (plaidItem.isPaused) {
-          this.serverLogAndEmitSocket(
-            'Plaid item syncing is paused.',
-            webhookCode,
-            plaidItemId,
-          );
-          return;
-        }
-        // Fired when new transactions data becomes available. Enqueue a
-        // transaction sync job deduplicated by the Plaid item id so that
-        // overlapping webhooks (or Plaid retries) coalesce into a single
-        // in-flight sync instead of running concurrently.
-        await this.updateTransitionsQueue.add(
-          UpdateBankingPlaidTransitionsJob,
-          { plaidItemId },
-          { deduplication: { id: plaidItemId } },
-        );
-
+        // Transactions are not fetched automatically: the user fetches them
+        // on demand from the bank accounts page (`POST
+        // /banking/accounts/:id/refresh`), so the webhook is only logged.
         this.serverLogAndEmitSocket(
-          'Transactions sync queued.',
+          plaidItem.isPaused
+            ? 'Plaid item syncing is paused.'
+            : 'Updates available; waiting for a manual fetch.',
           webhookCode,
           plaidItemId,
         );

@@ -11,6 +11,7 @@ import { isEmpty } from 'lodash';
 import React from 'react';
 import { useHistory } from 'react-router-dom';
 import { useBillsListContext } from './BillsListProvider';
+import { BillsUnpaidTotal } from './BillsUnpaidTotal';
 import { useBulkDeleteBillsDialog } from './hooks/use-bulk-delete-bills-dialog';
 import { withBills } from './withBills';
 import { withBillsActions } from './withBillsActions';
@@ -183,6 +184,7 @@ function BillActionsBar({
         <NavbarDivider />
       </NavbarGroup>
       <NavbarGroup align={Alignment.RIGHT}>
+        <BillsUnpaidTotal />
         <DashboardSearchButton
           value={searchKeyword}
           onChange={(searchKeyword) => setBillsTableState({ searchKeyword })}

@@ -1,4 +1,12 @@
-import { Intent, Menu, MenuItem, MenuDivider, Tag } from '@blueprintjs/core';
+import {
+  Button,
+  Icon as BlueprintIcon,
+  Intent,
+  Menu,
+  MenuItem,
+  MenuDivider,
+  Tag,
+} from '@blueprintjs/core';
 import { createColumnHelper } from '@tanstack/react-table';
 import clsx from 'classnames';
 import React from 'react';
@@ -150,7 +158,13 @@ export function StatusAccessor(bill: BillTableRow) {
 
 const column = createColumnHelper<BP_TableFeatures, BillTableRow>();
 
-export function useBillsTableColumns() {
+interface BillsTableColumnsOptions {
+  onViewAttachments?: (bill: BillTableRow) => void;
+}
+
+export function useBillsTableColumns({
+  onViewAttachments,
+}: BillsTableColumnsOptions = {}) {
   return React.useMemo(
     () =>
       column.columns([
@@ -197,13 +211,35 @@ export function useBillsTableColumns() {
           size: 140,
           cell: ({ getValue }) => <FormatDate value={getValue()} />,
         }),
-        column.accessor('referenceNo', {
-          id: 'reference_no',
-          header: intl.get('reference_no'),
-          size: 140,
-          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
+        column.accessor((bill) => bill.attachments?.length ?? 0, {
+          id: 'attachments',
+          header: '',
+          size: 50,
+          enableSorting: false,
+          meta: { textAlign: 'center' },
+          cell: ({ row, getValue }) =>
+            getValue() > 0 ? (
+              <Button
+                minimal
+                small
+                aria-label={intl.get('attachment')}
+                title={intl.get('attachment')}
+                icon={
+                  <BlueprintIcon
+                    icon="paperclip"
+                    size={14}
+                    className={CLASSES.TEXT_MUTED}
+                  />
+                }
+                onClick={(event: React.MouseEvent) => {
+                  // Prevents the row click from opening the bill details drawer.
+                  event.stopPropagation();
+                  onViewAttachments?.(row.original);
+                }}
+              />
+            ) : null,
         }),
       ]),
-    [],
+    [onViewAttachments],
   );
 }

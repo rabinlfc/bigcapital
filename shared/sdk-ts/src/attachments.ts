@@ -51,9 +51,10 @@ export interface AttachmentPresignedUrlResponse {
 
 export async function fetchAttachmentPresignedUrl(
   fetcher: ApiFetcher,
-  id: string
+  id: string,
+  options?: { inline?: boolean }
 ): Promise<AttachmentPresignedUrlResponse> {
   const get = fetcher.path(ATTACHMENTS_ROUTES.PRESIGNED_URL).method('get').create();
-  const { data } = await get({ id });
+  const { data } = await get({ id, ...(options?.inline && { inline: true }) });
   return data as unknown as AttachmentPresignedUrlResponse;
 }

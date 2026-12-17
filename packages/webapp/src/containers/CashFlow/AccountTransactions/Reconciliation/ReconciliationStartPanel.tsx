@@ -9,6 +9,7 @@ import {
 import React from 'react';
 import intl from 'react-intl-universal';
 import styled from 'styled-components';
+import { SignedAmount } from '../components/SignedAmount';
 import { formatReconciliationDate } from './utils';
 import type { BankReconciliationsListResponse } from '@bigcapital/sdk-ts';
 
@@ -113,13 +114,17 @@ export function ReconciliationStartPanel({
           <BalanceLabel>
             {intl.get('banking.reconciliation.book_balance')}
           </BalanceLabel>
-          <BalanceValue>{meta.formattedAccountAmount}</BalanceValue>
+          <BalanceValue>
+            <SignedAmount value={meta.formattedAccountAmount} />
+          </BalanceValue>
         </BalanceItem>
         <BalanceItem>
           <BalanceLabel>
             {intl.get('banking.reconciliation.bank_balance')}
           </BalanceLabel>
-          <BalanceValue>{meta.formattedBankBalance || '—'}</BalanceValue>
+          <BalanceValue>
+            <SignedAmount value={meta.formattedBankBalance || '—'} />
+          </BalanceValue>
         </BalanceItem>
         <BalanceItem>
           <BalanceLabel>

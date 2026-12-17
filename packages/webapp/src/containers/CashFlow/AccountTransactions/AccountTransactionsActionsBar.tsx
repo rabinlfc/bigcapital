@@ -156,13 +156,13 @@ function AccountTransactionsActionsBarInner({
     updateBankAccount({ bankAccountId: accountId })
       .then(() => {
         AppToaster.show({
-          message: 'The transactions of the bank account has been updated.',
+          message: intl.get('banking.fetch_from_plaid.queued'),
           intent: Intent.SUCCESS,
         });
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: intl.get('banking.fetch_from_plaid.failed'),
           intent: Intent.DANGER,
         });
       });
@@ -421,11 +421,11 @@ function AccountTransactionsActionsBarInner({
           }}
           content={
             <Menu>
-              <If condition={isSyncingOwner && isFeedsActive}>
+              <If condition={isSyncingOwner && isFeedsActive && !isFeedsPaused}>
                 <MenuItem
                   icon={<Icon icon="refresh-16" iconSize={16} />}
                   onClick={handleBankUpdateClick}
-                  text={'Update'}
+                  text={intl.get('banking.fetch_from_plaid')}
                 />
                 <MenuDivider />
               </If>

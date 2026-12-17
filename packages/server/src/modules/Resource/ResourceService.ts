@@ -30,12 +30,26 @@ export class ResourceService {
    */
   public getResourceModel(inputModelName: string) {
     const modelName = resourceToModelName(inputModelName);
-    const resourceModel = this.moduleRef.get(modelName, { strict: false });
+    const resourceModel =
+      this.getModelProvider(modelName) ??
+      this.getModelProvider(`${modelName}Model`);
 
     if (!resourceModel) {
       throw new ServiceError(ERRORS.RESOURCE_MODEL_NOT_FOUND);
     }
     return resourceModel;
+  }
+
+  /**
+   * Retrieves the registered model provider of the given name, if any.
+   * @param {string} name - Provider name.
+   */
+  private getModelProvider(name: string) {
+    try {
+      return this.moduleRef.get(name, { strict: false });
+    } catch {
+      return null;
+    }
   }
 
   /**

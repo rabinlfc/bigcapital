@@ -46,6 +46,7 @@ export class GetBillsService {
       .onBuild((builder) => {
         builder.withGraphFetched('vendor');
         builder.withGraphFetched('entries.item');
+        builder.withGraphFetched('attachments');
         dynamicFilter.buildQuery()(builder);
 
         // Filter query.

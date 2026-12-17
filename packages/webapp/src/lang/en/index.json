@@ -3185,5 +3185,8 @@
   "homepage.tasks.view_invoices": "View invoices",
   "homepage.title": "Accounting dashboard",
   "homepage.widget_actions": "{title} actions",
-  "contact_drawer.no_transactions": "No transactions recorded for this contact yet."
+  "contact_drawer.no_transactions": "No transactions recorded for this contact yet.",
+  "banking.fetch_from_plaid": "Fetch transactions from Plaid",
+  "banking.fetch_from_plaid.queued": "Fetching transactions from Plaid. They will appear shortly.",
+  "banking.fetch_from_plaid.failed": "Couldn't fetch transactions from Plaid."
 }

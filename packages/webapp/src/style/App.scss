@@ -45,6 +45,7 @@
 
 // Theme layer, keep it after every Blueprint and object style.
 @import 'themes/apple';
+@import 'themes/apple-interaction';
 
 body {
   background-color: var(--color-app-body);

@@ -4,6 +4,8 @@
 // Query key factory (for future use)
 export const attachmentsKeys = {
   all: () => ['ATTACHMENTS'] as const,
+  presignedUrl: (key: string, inline = false) =>
+    ['ATTACHMENTS', 'PRESIGNED_URL', key, { inline }] as const,
 } as const;
 
 // Grouped object for use in components/hooks

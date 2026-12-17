@@ -1,6 +1,7 @@
 import React from 'react';
 import intl from 'react-intl-universal';
 import styled from 'styled-components';
+import { SignedAmount } from '../components/SignedAmount';
 import { getReconciliationDifference } from './utils';
 import type { BankReconciliationResponse } from '@bigcapital/sdk-ts';
 import { Money, MoneyInputGroup } from '@/components';
@@ -39,10 +40,12 @@ export function ReconciliationSummary({
           {intl.get('banking.reconciliation.beginning_balance')}
         </SummaryLabel>
         <SummaryValue>
-          <Money
-            amount={reconciliation.beginningBalance}
-            currency={currencyCode}
-          />
+          <SignedAmount value={reconciliation.beginningBalance}>
+            <Money
+              amount={reconciliation.beginningBalance}
+              currency={currencyCode}
+            />
+          </SignedAmount>
         </SummaryValue>
         <SummaryHint>
           {intl.get('banking.reconciliation.from_register')}
@@ -54,7 +57,9 @@ export function ReconciliationSummary({
           {intl.get('banking.reconciliation.cleared_balance')}
         </SummaryLabel>
         <SummaryValue>
-          <Money amount={clearedBalance} currency={currencyCode} />
+          <SignedAmount value={clearedBalance}>
+            <Money amount={clearedBalance} currency={currencyCode} />
+          </SignedAmount>
         </SummaryValue>
         <SummaryHint>
           {intl.get('banking.reconciliation.cleared_balance_hint')}
@@ -75,7 +80,9 @@ export function ReconciliationSummary({
         ) : (
           <SummaryValue>
             {hasEndingBalance ? (
-              <Money amount={parsedEndingBalance} currency={currencyCode} />
+              <SignedAmount value={parsedEndingBalance}>
+                <Money amount={parsedEndingBalance} currency={currencyCode} />
+              </SignedAmount>
             ) : (
               '—'
             )}
@@ -92,7 +99,9 @@ export function ReconciliationSummary({
         </SummaryLabel>
         <SummaryValue>
           {hasEndingBalance ? (
-            <Money amount={difference} currency={currencyCode} />
+            <SignedAmount value={difference}>
+              <Money amount={difference} currency={currencyCode} />
+            </SignedAmount>
           ) : (
             '—'
           )}

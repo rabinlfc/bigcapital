@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { TenantModelProxy } from '../System/models/TenantBaseModel';
 import { DocumentModel } from './models/Document.model';
-import { FileStorage } from '../FileStorage/FileStorage';
+import { FileStorage, isInlineContentType } from '../FileStorage/FileStorage';
 
 @Injectable()
 export class GetAttachmentPresignedUrl {
@@ -15,9 +15,11 @@ export class GetAttachmentPresignedUrl {
   /**
    * Retrieves the presigned url of the given attachment key with the original filename.
    * @param {string} key -
+   * @param {boolean} inline - Renders the file in the browser instead of
+   *  downloading it, only for PDFs and images, the rest are still downloaded.
    * @returns {string}
    */
-  async getPresignedUrl(key: string) {
+  async getPresignedUrl(key: string, inline = false) {
     const foundDocument = await this.documentModel()
       .query()
       .findOne({ key })
@@ -26,6 +28,7 @@ export class GetAttachmentPresignedUrl {
     return this.fileStorage.getSignedUrl(key, {
       // Falls back to the key, so the browser downloads the file either way.
       filename: foundDocument.originName || key.split('/').pop(),
+      inline: inline && isInlineContentType(foundDocument.mimeType),
     });
   }
 }

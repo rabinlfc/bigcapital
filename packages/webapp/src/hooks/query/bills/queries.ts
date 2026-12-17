@@ -19,6 +19,7 @@ import {
 } from '@tanstack/react-query';
 import { useApiFetcher } from '../../useRequest';
 import { billsKeys } from './query-keys';
+import { dashboardKeys } from '../dashboard/query-keys';
 import type {
   Bill,
   BillsListResponse,
@@ -33,6 +34,8 @@ const commonInvalidateQueries = (
   queryClient: ReturnType<typeof useQueryClient>,
 ) => {
   queryClient.invalidateQueries({ queryKey: billsKeys.all() });
+  // Unpaid bills total (payables summary).
+  queryClient.invalidateQueries({ queryKey: dashboardKeys.payables() });
 };
 
 export function useCreateBill(
@@ -186,7 +189,10 @@ export function useDueBills(
 export function useRefreshBills() {
   const queryClient = useQueryClient();
   return {
-    refresh: () => queryClient.invalidateQueries({ queryKey: billsKeys.all() }),
+    refresh: () => {
+      queryClient.invalidateQueries({ queryKey: billsKeys.all() });
+      queryClient.invalidateQueries({ queryKey: dashboardKeys.payables() });
+    },
   };
 }
 

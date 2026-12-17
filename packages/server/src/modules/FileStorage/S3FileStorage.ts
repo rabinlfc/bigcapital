@@ -7,6 +7,7 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { StorageEngine } from 'multer';
 import * as multerS3 from 'multer-s3';
 import {
+  contentDisposition,
   FileStorage,
   SIGNED_URL_EXPIRES_IN,
   SignedUrlOptions,
@@ -55,11 +56,14 @@ export class S3FileStorage extends FileStorage {
   }
 
   getSignedUrl(key: string, options: SignedUrlOptions = {}): Promise<string> {
+    // The object type was detected on upload, so `inline` is only asked for
+    // the types that are safe to render, see `GetAttachmentPresignedUrl`.
+    const type = options.inline ? 'inline' : 'attachment';
     const command = new GetObjectCommand({
       Bucket: this.bucket,
       Key: key,
-      ...(options.filename && {
-        ResponseContentDisposition: `attachment; filename="${options.filename}"`,
+      ...((options.filename || options.inline) && {
+        ResponseContentDisposition: contentDisposition(type, options.filename),
       }),
     });
     return getSignedUrl(this.s3Client, command, {

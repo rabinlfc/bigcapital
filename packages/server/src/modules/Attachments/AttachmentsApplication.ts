@@ -70,7 +70,7 @@ export class AttachmentsApplication {
    * @param {string} key
    * @returns {Promise<string>}
    */
-  public getPresignedUrl(key: string): Promise<string> {
-    return this.getPresignedUrlService.getPresignedUrl(key);
+  public getPresignedUrl(key: string, inline?: boolean): Promise<string> {
+    return this.getPresignedUrlService.getPresignedUrl(key, inline);
   }
 }

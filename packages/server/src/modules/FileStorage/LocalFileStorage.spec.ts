@@ -115,6 +115,7 @@ describe('LocalFileStorage', () => {
     for (const change of [
       { key: 'other/file' },
       { filename: 'other.pdf' },
+      { disposition: 'inline' },
       { expires: String(Number(params.expires) + 1) },
       { signature: 'x' },
       { signature: undefined },
@@ -122,6 +123,22 @@ describe('LocalFileStorage', () => {
     ]) {
       expect(storage.verifySignedParams({ ...params, ...change })).toBe(false);
     }
+  });
+
+  it('signs the inline disposition into the url', async () => {
+    const url = new URL(
+      await storage.getSignedUrl('org/file', {
+        filename: 'a.pdf',
+        inline: true,
+      }),
+    );
+    const params = Object.fromEntries(url.searchParams) as any;
+
+    expect(params.disposition).toBe('inline');
+    expect(storage.verifySignedParams(params)).toBe(true);
+    expect(
+      storage.verifySignedParams({ ...params, disposition: 'attachment' }),
+    ).toBe(false);
   });
 
   it('expires the signed urls', async () => {

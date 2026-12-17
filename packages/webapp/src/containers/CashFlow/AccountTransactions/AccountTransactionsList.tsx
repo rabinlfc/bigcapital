@@ -45,6 +45,7 @@ function AccountTransactionsMain() {
 
   return (
     <AppContentShell.Main
+      className="account-transactions-page"
       ref={(e: HTMLDivElement | null) => setScrollableRef(e)}
     >
       <AccountTransactionsActionsBar />

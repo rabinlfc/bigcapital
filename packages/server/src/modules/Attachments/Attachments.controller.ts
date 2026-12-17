@@ -5,6 +5,7 @@ import {
   ApiConsumes,
   ApiOperation,
   ApiParam,
+  ApiQuery,
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
@@ -17,6 +18,7 @@ import {
   HttpCode,
   Param,
   Post,
+  Query,
   Res,
   UploadedFile,
   UseGuards,
@@ -186,14 +188,26 @@ export class AttachmentsController {
   @Get('/:id/presigned-url')
   @ApiOperation({ summary: 'Get presigned URL for attachment' })
   @ApiParam({ name: 'id', description: 'Attachment ID' })
+  @ApiQuery({
+    name: 'inline',
+    required: false,
+    type: Boolean,
+    description:
+      'Renders PDFs and images in the browser instead of downloading them.',
+  })
   @ApiResponse({
     status: 200,
     description: 'Returns the presigned URL for the attachment',
   })
   @RequirePermission(AttachmentAction.View, AbilitySubject.Attachment)
-  async getAttachmentPresignedUrl(@Param('id') documentKey: string) {
-    const presignedUrl =
-      await this.attachmentsApplication.getPresignedUrl(documentKey);
+  async getAttachmentPresignedUrl(
+    @Param('id') documentKey: string,
+    @Query('inline') inline?: string,
+  ) {
+    const presignedUrl = await this.attachmentsApplication.getPresignedUrl(
+      documentKey,
+      inline === 'true' || inline === '1',
+    );
 
     return { presignedUrl };
   }

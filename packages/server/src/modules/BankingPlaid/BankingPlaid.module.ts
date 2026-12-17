@@ -3,7 +3,6 @@ import { BullMQAdapter } from '@bull-board/api/bullMQAdapter';
 import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { SocketModule } from '../Socket/Socket.module';
-import { PlaidUpdateTransactionsOnItemCreatedSubscriber } from './subscribers/PlaidUpdateTransactionsOnItemCreatedSubscriber';
 import { PlaidUpdateTransactions } from './command/PlaidUpdateTransactions';
 import { PlaidSyncDb } from './command/PlaidSyncDB';
 import { PlaidWebooks } from './command/PlaidWebhooks';
@@ -30,6 +29,18 @@ import { RecognizeSyncedBankTranasctionsSubscriber } from './subscribers/Recogni
 
 const models = [RegisterTenancyModel(PlaidItem)];
 
+// Shared so the bank accounts module can queue a manual transactions fetch.
+const PlaidTransactionsQueueModule = BullModule.registerQueue({
+  name: UpdateBankingPlaidTransitionsQueueJob,
+  defaultJobOptions: {
+    attempts: 3,
+    backoff: { type: 'exponential', delay: 1000 },
+    removeOnComplete: true,
+    // Per-item deduplication ends on failure, so retained jobs won't block future syncs.
+    removeOnFail: 100,
+  },
+});
+
 @Module({
   imports: [
     TenancyModule,
@@ -39,16 +50,7 @@ const models = [RegisterTenancyModel(PlaidItem)];
     BankingCategorizeModule,
     BankingTransactionsModule,
     BankingTransactionsRegonizeModule,
-    BullModule.registerQueue({
-      name: UpdateBankingPlaidTransitionsQueueJob,
-      defaultJobOptions: {
-        attempts: 3,
-        backoff: { type: 'exponential', delay: 1000 },
-        removeOnComplete: true,
-        // Per-item deduplication ends on failure, so retained jobs won't block future syncs.
-        removeOnFail: 100,
-      },
-    }),
+    PlaidTransactionsQueueModule,
     BullBoardModule.forFeature({
       name: UpdateBankingPlaidTransitionsQueueJob,
       adapter: BullMQAdapter,
@@ -66,10 +68,9 @@ const models = [RegisterTenancyModel(PlaidItem)];
     SetupPlaidItemTenantService,
     PlaidWebhookVerificationService,
     PlaidFetchTransactionsProcessor,
-    PlaidUpdateTransactionsOnItemCreatedSubscriber,
     RecognizeSyncedBankTranasctionsSubscriber,
   ],
-  exports: [...models],
+  exports: [...models, PlaidTransactionsQueueModule],
   controllers: [BankingPlaidController, BankingPlaidWebhooksController],
 })
 export class BankingPlaidModule {}

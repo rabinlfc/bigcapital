@@ -125,9 +125,8 @@ export class GetPerfectMatchedTransactions {
   }
 
   /**
-   * Unpaid, published and not matched bills on the withdrawals dates.
-   * The bill amount must equal its due amount since matching validates
-   * against the former and the created payment pays the latter.
+   * Unpaid, published and not matched bills on the withdrawals dates,
+   * matched on their due amount (total incl. tax, discount and adjustment).
    */
   private async getBillCandidates(
     withdrawals: Array<UncategorizedBankTransaction>,
@@ -143,13 +142,11 @@ export class GetPerfectMatchedTransactions {
         q.where('billDate', '>=', fromDate);
         q.where('billDate', '<', toDate);
       });
-    const fullyDueBills = bills.filter(
-      (bill) =>
-        bill.amount > 0 && amountKey(bill.amount) === amountKey(bill.dueAmount),
-    );
-    return this.transformer.transform(
-      fullyDueBills,
-      new GetMatchedTransactionBillsTransformer(),
-    );
+    const matches: Array<MatchedTransactionPOJO> =
+      await this.transformer.transform(
+        bills,
+        new GetMatchedTransactionBillsTransformer(),
+      );
+    return matches.filter((m) => m.amount > 0);
   }
 }

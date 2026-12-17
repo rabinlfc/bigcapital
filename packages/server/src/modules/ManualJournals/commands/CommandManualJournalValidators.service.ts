@@ -143,6 +143,10 @@ export class CommandManualJournalValidators {
       .query()
       .findOne('slug', accountBySlug);
 
+    // No account with this slug exists, so no entry can reference it.
+    if (!account) {
+      return;
+    }
     // Retrieve all stored contacts on the storage from contacts entries.
     const storedContacts = await this.contactModel()
       .query()

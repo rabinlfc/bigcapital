@@ -35,7 +35,7 @@ const transformer = {
             transactionType: 'SaleInvoice',
           }
         : {
-            amount: doc.amount,
+            amount: doc.dueAmount,
             date: doc.billDate,
             transactionId: doc.id,
             transactionType: 'Bill',
@@ -97,10 +97,24 @@ describe('GetPerfectMatchedTransactions', () => {
     expect(await service.getPerfectMatches([1])).toEqual([]);
   });
 
-  it('skips bills whose due amount differs from the bill amount', async () => {
+  it('matches bills on their due amount (total incl. tax and discount)', async () => {
+    const service = buildService({
+      transactions: [{ id: 2, amount: -55, date: '2026-01-11' }],
+      // Subtotal 50 + exclusive tax 5 = due 55.
+      bills: [{ id: 21, amount: 50, dueAmount: 55, billDate: '2026-01-11' }],
+    });
+    expect(await service.getPerfectMatches([2])).toEqual([
+      {
+        uncategorizedTransactionId: 2,
+        match: expect.objectContaining({ transactionId: 21 }),
+      },
+    ]);
+  });
+
+  it('skips fully settled bills with no due amount', async () => {
     const service = buildService({
       transactions: [{ id: 2, amount: -50, date: '2026-01-11' }],
-      bills: [{ id: 21, amount: 50, dueAmount: 30, billDate: '2026-01-11' }],
+      bills: [{ id: 21, amount: 50, dueAmount: 0, billDate: '2026-01-11' }],
     });
     expect(await service.getPerfectMatches([2])).toEqual([]);
   });

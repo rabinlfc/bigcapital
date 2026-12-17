@@ -94,4 +94,5 @@ export enum DialogsName {
   ApiKeysGenerate = 'api-keys-generate',
   WorkspaceDelete = 'workspace-delete',
   WorkspaceInactivate = 'workspace-inactivate',
+  AttachmentsViewer = 'attachments-viewer',
 }

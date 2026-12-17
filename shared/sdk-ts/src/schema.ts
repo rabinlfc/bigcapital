@@ -25584,7 +25584,10 @@ export interface operations {
     };
     AttachmentsController_getAttachmentPresignedUrl: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Renders PDFs and images in the browser instead of downloading them. */
+                inline?: boolean;
+            };
             header: {
                 /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
                 Authorization: string;

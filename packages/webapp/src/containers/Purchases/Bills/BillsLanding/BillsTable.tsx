@@ -1,4 +1,6 @@
 import * as FF from 'fp-ts/function';
+import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { BillsEmptyStatus } from './BillsEmptyStatus';
 import { useBillsListContext } from './BillsListProvider';
@@ -12,6 +14,7 @@ import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions'
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import type { WithDrawerActionsProps } from '@/containers/Drawer/withDrawerActions';
 import { createDashboardListTable } from '@/components/Datatable/DashboardListTable';
+import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import { isSmallTableSize, TABLES } from '@/constants/tables';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
@@ -51,7 +54,21 @@ function BillsDataTable({
   } = useBillsListContext();
 
   const history = useHistory();
-  const columns = useBillsTableColumns();
+
+  const handleViewAttachments = React.useCallback(
+    (bill: BillTableRow) => {
+      openDialog(DialogsName.AttachmentsViewer, {
+        title: bill.billNumber
+          ? `${intl.get('attachment')} · ${bill.billNumber}`
+          : intl.get('attachment'),
+        attachments: bill.attachments ?? [],
+      });
+    },
+    [openDialog],
+  );
+  const columns = useBillsTableColumns({
+    onViewAttachments: handleViewAttachments,
+  });
 
   const handleEditBill = (bill: BillTableRow) => {
     history.push(`/bills/${bill.id}/edit`);

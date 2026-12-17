@@ -2622,5 +2622,8 @@
   "homepage.tasks.view_invoices": "عرض فواتير العملاء",
   "homepage.title": "لوحة المعلومات المحاسبية",
   "homepage.widget_actions": "إجراءات {title}",
-  "contact_drawer.no_transactions": "لا توجد معاملات مسجلة لجهة الاتصال هذه بعد."
+  "contact_drawer.no_transactions": "لا توجد معاملات مسجلة لجهة الاتصال هذه بعد.",
+  "banking.fetch_from_plaid": "جلب المعاملات من Plaid",
+  "banking.fetch_from_plaid.queued": "جارٍ جلب المعاملات من Plaid. ستظهر قريبًا.",
+  "banking.fetch_from_plaid.failed": "تعذّر جلب المعاملات من Plaid."
 }

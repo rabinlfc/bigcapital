@@ -7,6 +7,7 @@ import * as FF from 'fp-ts/function';
 import React from 'react';
 import '@/style/components/Drawer.scss';
 import { DrawerProvider } from './DrawerProvider';
+import { useSwipeToDismiss } from './useSwipeToDismiss';
 import {
   withDrawerActions,
   WithDrawerActionsProps,
@@ -21,6 +22,20 @@ export interface DrawerProps extends Omit<BlueprintDrawerProps, 'isOpen'> {
 type DrawerInnerProps = DrawerProps & WithDrawerActionsProps;
 
 /**
+ * Invisible anchor that enables swipe-to-dismiss on the drawer it renders in.
+ */
+function DrawerSwipeToDismiss({
+  onDismiss,
+  enabled,
+}: {
+  onDismiss: () => void;
+  enabled: boolean;
+}) {
+  const ref = useSwipeToDismiss<HTMLSpanElement>(onDismiss, enabled);
+  return <span ref={ref} hidden />;
+}
+
+/**
  * Drawer component.
  */
 function DrawerComponent(props: DrawerInnerProps) {
@@ -31,6 +46,7 @@ function DrawerComponent(props: DrawerInnerProps) {
     children,
     onClose,
     closeDrawer,
+    position = Position.RIGHT,
     ...restProps
   } = props;
 
@@ -45,11 +61,19 @@ function DrawerComponent(props: DrawerInnerProps) {
       size={'700px'}
       canOutsideClickClose={true}
       canEscapeKeyClose={true}
-      position={Position.RIGHT}
+      position={position}
       onClose={handleClose}
       portalClassName={'drawer-portal'}
       {...restProps}
     >
+      <DrawerSwipeToDismiss
+        enabled={position === Position.RIGHT}
+        onDismiss={() => {
+          closeDrawer(name);
+          onClose &&
+            onClose(undefined as unknown as React.SyntheticEvent<HTMLElement>);
+        }}
+      />
       <DrawerProvider name={name} payload={payload}>
         {children}
       </DrawerProvider>

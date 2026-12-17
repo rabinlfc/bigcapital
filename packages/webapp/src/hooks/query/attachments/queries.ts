@@ -3,8 +3,13 @@ import {
   fetchAttachmentPresignedUrl,
   uploadAttachment,
 } from '@bigcapital/sdk-ts';
-import { useMutation, UseMutationOptions } from '@tanstack/react-query';
+import {
+  useMutation,
+  UseMutationOptions,
+  useQuery,
+} from '@tanstack/react-query';
 import { useApiFetcher } from '../../useRequest';
+import { attachmentsKeys } from './query-keys';
 import type { AttachmentPresignedUrlResponse } from '@bigcapital/sdk-ts';
 
 type UploadAttachmentResponse = Awaited<ReturnType<typeof uploadAttachment>>;
@@ -52,5 +57,28 @@ export function useGetPresignedUrlAttachment(
   return useMutation({
     ...props,
     mutationFn: (key: string) => fetchAttachmentPresignedUrl(fetcher, key),
+  });
+}
+
+/**
+ * Retrieves a presigned url of the given attachment key.
+ * With `inline`, PDFs and images open in the browser instead of downloading.
+ * Presigned urls expire, so the cached url is considered stale after a few minutes.
+ */
+export function useAttachmentPresignedUrl(
+  key: string | null | undefined,
+  props?: { enabled?: boolean; inline?: boolean },
+) {
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+  const inline = props?.inline ?? false;
+
+  return useQuery({
+    queryKey: attachmentsKeys.presignedUrl(key ?? '', inline),
+    queryFn: () =>
+      fetchAttachmentPresignedUrl(fetcher, key as string, { inline }),
+    enabled: !!key && (props?.enabled ?? true),
+    // The signed urls expire after 5 minutes on the server.
+    staleTime: 4 * 60 * 1000,
+    gcTime: 4 * 60 * 1000,
   });
 }

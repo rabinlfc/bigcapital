@@ -15,7 +15,7 @@ interface BillsState {
 }
 
 export const defaultTableQuery = {
-  pageSize: 20,
+  pageSize: 150,
   pageIndex: 0,
   filterRoles: [],
   viewSlug: null,

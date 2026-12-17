@@ -41,12 +41,13 @@ export class GetMatchedTransactionBillsTransformer extends Transformer {
   }
 
   /**
-   * Retrieve the amount of the bill.
+   * Retrieve the due amount of the bill (total incl. tax, discount and
+   * adjustment, less payments and credits), the amount a match pays.
    * @param {Object} bill - The bill object.
    * @returns {number}
    */
   protected amount(bill) {
-    return bill.amount;
+    return bill.dueAmount;
   }
 
   /**
@@ -55,7 +56,7 @@ export class GetMatchedTransactionBillsTransformer extends Transformer {
    * @returns {string}
    */
   protected amountFormatted(bill) {
-    return this.formatNumber(bill.amount, {
+    return this.formatNumber(bill.dueAmount, {
       currencyCode: bill.currencyCode,
       money: true,
     });

@@ -2,7 +2,11 @@ import { Controller, Get, NotFoundException, Query, Res } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import { Response } from 'express';
 import { PublicRoute } from '@/modules/Auth/guards/jwt.guard';
-import { FileStorage } from './FileStorage';
+import {
+  contentDisposition,
+  FileStorage,
+  isInlineContentType,
+} from './FileStorage';
 import { LocalFileStorage, SignedFileParams } from './LocalFileStorage';
 
 /**
@@ -30,10 +34,26 @@ export class LocalFilesController {
 
     // The files are uploaded by users and share the origin of the application, so
     // they are downloaded and never run as a page. Images still load in `<img>`.
-    res.attachment(params.filename || undefined);
+    // Only PDFs and raster images, detected from the content, may render inline:
+    // the browser shows them in its own viewer, where no script of ours runs.
+    const inline =
+      params.disposition === 'inline' && isInlineContentType(file.contentType);
+
+    res.set(
+      'Content-Disposition',
+      contentDisposition(
+        inline ? 'inline' : 'attachment',
+        params.filename || undefined,
+      ),
+    );
     res.set('Content-Type', file.contentType || 'application/octet-stream');
     res.set('X-Content-Type-Options', 'nosniff');
-    res.set('Content-Security-Policy', "default-src 'none'; sandbox");
+    // Browsers don't load their PDF viewer in a document whose policy blocks
+    // plugins or sandboxes it, so an inline PDF goes without the policy; the
+    // viewer runs apart from the page and no script runs in our origin.
+    if (!(inline && file.contentType === 'application/pdf')) {
+      res.set('Content-Security-Policy', "default-src 'none'; sandbox");
+    }
     res.set('Cross-Origin-Resource-Policy', 'cross-origin');
     res.set('Cache-Control', 'private, max-age=300');
     res.send(file.body);

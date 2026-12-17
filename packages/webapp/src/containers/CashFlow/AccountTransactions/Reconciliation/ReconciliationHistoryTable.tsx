@@ -2,6 +2,7 @@ import { Button, Tag } from '@blueprintjs/core';
 import React from 'react';
 import intl from 'react-intl-universal';
 import styled from 'styled-components';
+import { SignedAmount } from '../components/SignedAmount';
 import {
   getStatusIntent,
   formatReconciliationPeriod,
@@ -71,15 +72,21 @@ export function ReconciliationHistoryTable({
                 </Tag>
               </td>
               <td className="money">
-                {reconciliation.formattedBeginningBalance}
+                <SignedAmount
+                  value={reconciliation.formattedBeginningBalance}
+                />
               </td>
               <td className="money">
-                {reconciliation.formattedClearedBalance}
+                <SignedAmount value={reconciliation.formattedClearedBalance} />
               </td>
               <td className="money">
-                {reconciliation.formattedEndingBalance || '—'}
+                <SignedAmount
+                  value={reconciliation.formattedEndingBalance || '—'}
+                />
               </td>
-              <td className="money">{reconciliation.formattedDifference}</td>
+              <td className="money">
+                <SignedAmount value={reconciliation.formattedDifference} />
+              </td>
               <td>
                 {intl.get('banking.reconciliation.number', {
                   count: reconciliation.transactionsCount,

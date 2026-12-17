@@ -9,6 +9,7 @@ import type { Cell, Row } from 'react-table';
 import { If, Skeleton } from '@/components';
 import { useAppIntlContext } from '@/components/AppIntlProvider';
 import { saveInvoke, ignoreEventFromSelectors } from '@/utils';
+import { getAmountSign } from '@/utils/amountSign';
 
 const ROW_CLICK_SELECTORS_INGORED = ['.expand-toggle', '.selection-checkbox'];
 
@@ -76,6 +77,8 @@ export default function TableCell({ cell, row, index }: TableCellProps) {
           [`td-${cellType}-type`]: !!cellType,
           'is-negative-amount':
             !!cell.column.money && isNegativeAmount(cell.value),
+          'is-positive-amount':
+            !!cell.column.money && getAmountSign(cell.value) === 'positive',
         }),
         ...(cellTestId ? { 'data-testId': cellTestId(row, cell) } : {}),
       })}

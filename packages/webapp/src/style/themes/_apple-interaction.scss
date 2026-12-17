@@ -1,0 +1,357 @@
+// Apple-style interaction layer.
+// -----------------------------------------------------------------------------
+// Sits on top of `_apple.scss` (static look) and adds how the interface feels:
+// instant press feedback, overlays that enter and exit along the same path,
+// scroll-edge chrome, size-specific typography, and reduced-motion /
+// reduced-transparency / increased-contrast fallbacks. Keep it after
+// `themes/apple` in `App.scss`.
+
+// Motion tokens.
+// -----------------------------------------------------------------------------
+// The curves approximate a critically damped spring (no overshoot): fast out of
+// the gate, long gentle settle. Durations are settle times, kept short so the
+// UI never makes people wait on it.
+:root {
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-press: 100ms;
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-sheet: 340ms;
+  --press-scale: 0.97;
+}
+
+// 1. Response: feedback on pointer-down, not on release.
+// -----------------------------------------------------------------------------
+.#{$ns}-button {
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard),
+    color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-spring);
+
+  &:not(:disabled, .#{$ns}-disabled):active {
+    transform: scale(var(--press-scale));
+    // Pressing lands instantly; only the release animates.
+    transition-duration: var(--motion-press);
+  }
+}
+
+// Small, dense targets press less so text doesn't visibly wobble.
+.#{$ns}-button.#{$ns}-small:not(:disabled, .#{$ns}-disabled):active,
+.#{$ns}-tag.#{$ns}-interactive:active {
+  transform: scale(0.98);
+}
+
+.#{$ns}-tag.#{$ns}-interactive {
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-spring);
+
+  &:active {
+    transition-duration: var(--motion-press);
+  }
+}
+
+// Menu rows and table rows highlight the moment they are pressed.
+.#{$ns}-menu-item:not(.#{$ns}-disabled):active {
+  background-color: var(--color-fill-active);
+  transition: none;
+}
+
+.bigcapital-datatable .tbody .tr:active .td {
+  background-color: var(--color-fill);
+}
+
+.#{$ns}-tab {
+  transition: color var(--motion-fast) var(--ease-standard);
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+// 7. Spatial consistency: overlays enter and exit along the same path.
+// -----------------------------------------------------------------------------
+// Popovers grow from their trigger (Blueprint sets `transform-origin` toward the
+// target) and shrink back into it.
+.#{$ns}-popover-enter > .#{$ns}-popover,
+.#{$ns}-popover-appear > .#{$ns}-popover {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.#{$ns}-popover-enter-active > .#{$ns}-popover,
+.#{$ns}-popover-appear-active > .#{$ns}-popover {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    transform var(--motion-base) var(--ease-spring);
+}
+
+.#{$ns}-popover-exit > .#{$ns}-popover {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.#{$ns}-popover-exit-active > .#{$ns}-popover {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--motion-fast) var(--ease-exit),
+    transform var(--motion-fast) var(--ease-exit);
+}
+
+// Dialogs: a sheet that settles into place, leaving the way it came.
+.#{$ns}-dialog-container.#{$ns}-overlay-enter > .#{$ns}-dialog,
+.#{$ns}-dialog-container.#{$ns}-overlay-appear > .#{$ns}-dialog {
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+}
+
+.#{$ns}-dialog-container.#{$ns}-overlay-enter-active > .#{$ns}-dialog,
+.#{$ns}-dialog-container.#{$ns}-overlay-appear-active > .#{$ns}-dialog {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    transform var(--motion-sheet) var(--ease-spring);
+}
+
+.#{$ns}-dialog-container.#{$ns}-overlay-exit > .#{$ns}-dialog {
+  opacity: 1;
+  transform: none;
+}
+
+.#{$ns}-dialog-container.#{$ns}-overlay-exit-active > .#{$ns}-dialog {
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition:
+    opacity var(--motion-fast) var(--ease-exit),
+    transform var(--motion-base) var(--ease-exit);
+}
+
+// Right drawers: in from the right edge, out to the right edge.
+.#{$ns}-drawer.#{$ns}-position-right.#{$ns}-overlay-enter-active,
+.#{$ns}-drawer.#{$ns}-position-right.#{$ns}-overlay-appear-active {
+  transition: transform var(--motion-sheet) var(--ease-spring);
+}
+
+.#{$ns}-drawer.#{$ns}-position-right.#{$ns}-overlay-exit-active {
+  transition: transform var(--motion-base) var(--ease-exit);
+}
+
+.#{$ns}-overlay-backdrop.#{$ns}-overlay-enter-active,
+.#{$ns}-overlay-backdrop.#{$ns}-overlay-appear-active,
+.#{$ns}-overlay-backdrop.#{$ns}-overlay-exit-active {
+  transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+// Drawer header is the grab handle for swipe-to-dismiss (see useSwipeToDismiss).
+.#{$ns}-drawer.#{$ns}-position-right .#{$ns}-drawer-header {
+  cursor: grab;
+  touch-action: pan-y;
+
+  :is(button, a, input, select, textarea, [role='button']) {
+    cursor: pointer;
+  }
+}
+
+.#{$ns}-drawer[data-swipe-dragging] {
+  user-select: none;
+
+  .#{$ns}-drawer-header {
+    cursor: grabbing;
+  }
+}
+
+// 12. Materials: scroll edge instead of a hard divider.
+// -----------------------------------------------------------------------------
+// The topbar separator only appears once content scrolls beneath it.
+.dashboard__topbar {
+  position: relative;
+  z-index: 2;
+  border-bottom-color: transparent;
+  transition:
+    border-color var(--motion-base) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-standard);
+
+  &[data-scrolled] {
+    border-bottom-color: var(--color-dashboard-topbar-border-color);
+    box-shadow: 0 6px 16px -12px rgba(0, 0, 0, 0.35);
+
+    .#{$ns}-dark & {
+      box-shadow: 0 6px 16px -12px rgba(0, 0, 0, 0.8);
+    }
+  }
+}
+
+// 15. Typography: tracking and leading are size-specific.
+// -----------------------------------------------------------------------------
+// Larger text tightens, small text opens up a touch; leading goes the other way.
+:where(h1, .#{$ns}-heading:is(h1)) {
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+}
+
+:where(h2, .#{$ns}-heading:is(h2)) {
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+:where(h3, .#{$ns}-heading:is(h3)) {
+  letter-spacing: -0.016em;
+  line-height: 1.25;
+}
+
+:where(h4, .#{$ns}-heading:is(h4)) {
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+:where(h5, h6, .#{$ns}-heading:is(h5, h6)) {
+  letter-spacing: -0.004em;
+}
+
+.dashboard__title h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+:where(p, .#{$ns}-running-text) {
+  line-height: 1.5;
+}
+
+// Small labels: slightly positive tracking keeps them legible.
+:where(small, .#{$ns}-text-small, .#{$ns}-form-helper-text, .#{$ns}-tag) {
+  letter-spacing: 0.01em;
+}
+
+// Numbers line up in columns: amounts, totals and reports.
+.bigcapital-datatable :is(.td, .th),
+.financial-sheet,
+.#{$ns}-table-cell,
+.#{$ns}-input:is([inputmode='decimal'], [inputmode='numeric'], [type='number']),
+:where(.money, .amount, [class*='amount']) {
+  font-variant-numeric: tabular-nums;
+}
+
+// Arabic and other connected scripts never get extra tracking.
+html[lang^='ar'] {
+  :where(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      small,
+      .#{$ns}-heading,
+      .#{$ns}-text-small,
+      .#{$ns}-form-helper-text,
+      .#{$ns}-tag
+    ),
+  .dashboard__title h1 {
+    letter-spacing: 0;
+  }
+}
+
+// 14. Accessibility preferences.
+// -----------------------------------------------------------------------------
+// Reduced motion keeps the feedback but swaps movement for short cross-fades.
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale: 1;
+  }
+
+  .#{$ns}-button,
+  .#{$ns}-tag.#{$ns}-interactive {
+    transform: none !important;
+  }
+
+  .#{$ns}-popover-enter > .#{$ns}-popover,
+  .#{$ns}-popover-appear > .#{$ns}-popover,
+  .#{$ns}-popover-exit-active > .#{$ns}-popover,
+  .#{$ns}-dialog-container.#{$ns}-overlay-enter > .#{$ns}-dialog,
+  .#{$ns}-dialog-container.#{$ns}-overlay-appear > .#{$ns}-dialog,
+  .#{$ns}-dialog-container.#{$ns}-overlay-exit-active > .#{$ns}-dialog {
+    transform: none;
+  }
+
+  .#{$ns}-popover-enter-active > .#{$ns}-popover,
+  .#{$ns}-popover-appear-active > .#{$ns}-popover,
+  .#{$ns}-popover-exit-active > .#{$ns}-popover,
+  .#{$ns}-dialog-container.#{$ns}-overlay-enter-active > .#{$ns}-dialog,
+  .#{$ns}-dialog-container.#{$ns}-overlay-appear-active > .#{$ns}-dialog,
+  .#{$ns}-dialog-container.#{$ns}-overlay-exit-active > .#{$ns}-dialog {
+    transition: opacity var(--motion-fast) var(--ease-standard);
+  }
+
+  // Drawers fade instead of sliding across the screen.
+  .#{$ns}-drawer.#{$ns}-position-right {
+    &.#{$ns}-overlay-enter,
+    &.#{$ns}-overlay-appear,
+    &.#{$ns}-overlay-exit-active {
+      transform: none;
+      opacity: 0;
+    }
+
+    &.#{$ns}-overlay-enter-active,
+    &.#{$ns}-overlay-appear-active,
+    &.#{$ns}-overlay-exit {
+      transform: none;
+      opacity: 1;
+    }
+
+    &.#{$ns}-overlay-enter-active,
+    &.#{$ns}-overlay-appear-active,
+    &.#{$ns}-overlay-exit-active {
+      transition: opacity var(--motion-base) var(--ease-standard);
+    }
+  }
+
+  .dashboard__topbar {
+    transition: none;
+  }
+}
+
+// Reduced transparency: frosted surfaces become solid.
+@media (prefers-reduced-transparency: reduce) {
+  .bigcapital-datatable .thead .th,
+  [data-sticky-td] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: var(--color-datatable-head-background) !important;
+  }
+}
+
+// Increased contrast: solid surfaces, defined borders, a stronger focus ring.
+@media (prefers-contrast: more) {
+  :root {
+    --color-separator: rgba(0, 0, 0, 0.42);
+    --color-separator-strong: rgba(0, 0, 0, 0.6);
+    --color-label-secondary: #424245;
+    --color-focus-ring: var(--color-accent);
+    --color-surface-popover: var(--color-surface);
+    --material-blur: none;
+  }
+
+  .#{$ns}-dark {
+    --color-separator: rgba(255, 255, 255, 0.45);
+    --color-separator-strong: rgba(255, 255, 255, 0.65);
+    --color-label-secondary: #d1d1d6;
+    --color-focus-ring: var(--color-accent);
+    --color-surface-popover: var(--color-surface);
+    --material-blur: none;
+  }
+
+  .#{$ns}-button:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
+    box-shadow: inset 0 0 0 1px var(--color-separator-strong) !important;
+  }
+
+  .dashboard__topbar {
+    border-bottom-color: var(--color-dashboard-topbar-border-color);
+  }
+}

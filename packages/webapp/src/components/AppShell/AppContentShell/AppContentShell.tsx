@@ -1,3 +1,4 @@
+import clsx from 'classnames';
 import React, { forwardRef } from 'react';
 import { Box, BoxProps } from '../../Layout';
 import styles from './AppContentShell.module.scss';
@@ -59,7 +60,9 @@ const AppContentShellMain = forwardRef<
   if (hideMain === true) {
     return null;
   }
-  return <Box {...props} className={styles.main} ref={ref} />;
+  return (
+    <Box {...props} className={clsx(styles.main, props.className)} ref={ref} />
+  );
 });
 
 AppContentShellMain.displayName = 'AppContentShellMain';

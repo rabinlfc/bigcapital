@@ -13,6 +13,7 @@ import {
   Popover,
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
+import { useEffect } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import {
   DashboardHamburgerButton,
@@ -47,6 +48,7 @@ import { QuickNewDropdown } from '@/containers/QuickNewDropdown/QuickNewDropdown
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { useNotificationsUnreadCount } from '@/hooks/query/notifications';
 import { useDrawerActions } from '@/hooks/state/dashboard';
+import { useScrollEdge } from '@/hooks/useScrollEdge';
 
 /**
  * Quick navigation links shown in the dashboard topbar.
@@ -122,6 +124,12 @@ function DashboardTopbar({
   const location = useLocation();
   const { openDrawer } = useDrawerActions();
   const { data: unreadCount = 0 } = useNotificationsUnreadCount();
+  const topbarRef = useScrollEdge<HTMLDivElement>();
+
+  // A new page starts unscrolled.
+  useEffect(() => {
+    topbarRef.current?.removeAttribute('data-scrolled');
+  }, [location.pathname, topbarRef]);
 
   const handlerClickEditView = () => {
     history.push(`/custom_views/${editViewId}/edit`);
@@ -136,7 +144,11 @@ function DashboardTopbar({
   };
 
   return (
-    <div className="dashboard__topbar" data-testId={'dashboard-topbar'}>
+    <div
+      ref={topbarRef}
+      className="dashboard__topbar"
+      data-testId={'dashboard-topbar'}
+    >
       <div className="dashboard__topbar-left">
         <div className="dashboard__topbar-sidebar-toggle">
           <Tooltip

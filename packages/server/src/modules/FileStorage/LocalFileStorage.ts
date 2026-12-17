@@ -26,6 +26,8 @@ export interface SignedFileParams {
   key: string;
   expires: string;
   filename: string;
+  // `inline` asks to render the file, anything else downloads it.
+  disposition?: string;
   signature: string;
 }
 
@@ -70,13 +72,20 @@ export class LocalFileStorage extends FileStorage {
 
   async getSignedUrl(
     key: string,
-    { filename = '' }: SignedUrlOptions = {},
+    { filename = '', inline = false }: SignedUrlOptions = {},
   ): Promise<string> {
     const expires = String(
       Math.floor(Date.now() / 1000) + SIGNED_URL_EXPIRES_IN,
     );
-    const signature = this.sign(key, expires, filename);
-    const params = new URLSearchParams({ key, expires, filename, signature });
+    const disposition = inline ? 'inline' : 'attachment';
+    const signature = this.sign(key, expires, filename, disposition);
+    const params = new URLSearchParams({
+      key,
+      expires,
+      filename,
+      disposition,
+      signature,
+    });
     const baseUrl = (this.options.baseUrl ?? '').replace(/\/+$/, '');
 
     return `${baseUrl}/api/local-files?${params}`;
@@ -87,12 +96,15 @@ export class LocalFileStorage extends FileStorage {
    */
   verifySignedParams(params: SignedFileParams): boolean {
     const { key, expires, filename, signature } = params;
-    const values = [key, expires, filename, signature];
+    const disposition = params.disposition ?? 'attachment';
+    const values = [key, expires, filename, disposition, signature];
 
     if (!values.every((value) => typeof value === 'string')) {
       return false;
     }
-    const expected = Buffer.from(this.sign(key, expires, filename));
+    const expected = Buffer.from(
+      this.sign(key, expires, filename, disposition),
+    );
     const actual = Buffer.from(signature);
 
     return (
@@ -124,9 +136,16 @@ export class LocalFileStorage extends FileStorage {
     return { key, size: output.bytesWritten };
   }
 
-  private sign(key: string, expires: string, filename: string): string {
+  private sign(
+    key: string,
+    expires: string,
+    filename: string,
+    disposition: string,
+  ): string {
     return createHmac('sha256', this.options.secret)
-      .update(JSON.stringify(['local-files', key, expires, filename]))
+      .update(
+        JSON.stringify(['local-files', key, expires, filename, disposition]),
+      )
       .digest('hex');
   }
 

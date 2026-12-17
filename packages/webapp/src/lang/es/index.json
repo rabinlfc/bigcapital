@@ -2629,5 +2629,8 @@
   "homepage.tasks.view_invoices": "Ver facturas de venta",
   "homepage.title": "Panel de contabilidad",
   "homepage.widget_actions": "Acciones de {title}",
-  "contact_drawer.no_transactions": "Todavía no hay transacciones registradas para este contacto."
+  "contact_drawer.no_transactions": "Todavía no hay transacciones registradas para este contacto.",
+  "banking.fetch_from_plaid": "Obtener transacciones de Plaid",
+  "banking.fetch_from_plaid.queued": "Obteniendo transacciones de Plaid. Aparecerán en breve.",
+  "banking.fetch_from_plaid.failed": "No se pudieron obtener las transacciones de Plaid."
 }

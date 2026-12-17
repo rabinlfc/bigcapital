@@ -2598,5 +2598,8 @@
   "homepage.tasks.view_invoices": "Visa kundfakturor",
   "homepage.title": "Bokföringsöversikt",
   "homepage.widget_actions": "Åtgärder för {title}",
-  "contact_drawer.no_transactions": "Inga transaktioner har registrerats för den här kontakten ännu."
+  "contact_drawer.no_transactions": "Inga transaktioner har registrerats för den här kontakten ännu.",
+  "banking.fetch_from_plaid": "Hämta transaktioner från Plaid",
+  "banking.fetch_from_plaid.queued": "Hämtar transaktioner från Plaid. De visas inom kort.",
+  "banking.fetch_from_plaid.failed": "Det gick inte att hämta transaktioner från Plaid."
 }
