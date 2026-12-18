@@ -76,6 +76,12 @@ function BillDetailActionsBarInner({
     closeDrawer(DRAWERS.BILL_DETAILS);
   };
 
+  // Handle duplicate bill.
+  const handleDuplicateBill = () => {
+    history.push(`/bills/new?duplicate_from=${billId}`);
+    closeDrawer(DRAWERS.BILL_DETAILS);
+  };
+
   // Handle delete bill.
   const onDeleteBill = () => {
     openAlert('bill-delete', { billId });
@@ -129,6 +135,7 @@ function BillDetailActionsBarInner({
             isLandedCostEnabled={isLandedCostEnabled}
             payload={{
               onConvert: handleConvertToVendorCredit,
+              onDuplicate: handleDuplicateBill,
               onAllocateLandedCost: handleAllocateCostClick,
             }}
           />

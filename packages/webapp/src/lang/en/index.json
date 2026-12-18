@@ -1759,6 +1759,7 @@
   "banking.label_account_transactions": "Account Transactions",
   "banking.transactions_for_review": "Transactions for review",
   "banking.label.deposit": "Deposit",
+  "banking.duplicate.tooltip": "Possible duplicate: an earlier imported transaction has the same date, amount and description.",
   "banking.label.match": "Match",
   "banking.label.withdrawal": "Withdrawal",
   "banking.label.running_balance": "Running balance",

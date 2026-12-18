@@ -10,6 +10,7 @@ import {
   FTextArea,
   Icon,
 } from '@/components';
+import { ACCOUNT_TYPE } from '@/constants/accountTypes';
 import { useDateInputFormatter } from '@/hooks';
 
 export function CategorizeTransactionToAccount() {
@@ -55,7 +56,13 @@ export function CategorizeTransactionToAccount() {
         <AccountsSelect
           name={'creditAccountId'}
           items={accounts}
-          filterByRootTypes={['asset']}
+          // Match the server's allowed account types for a transfer out.
+          filterByTypes={[
+            ACCOUNT_TYPE.CASH,
+            ACCOUNT_TYPE.BANK,
+            ACCOUNT_TYPE.CREDIT_CARD,
+            ACCOUNT_TYPE.OTHER_CURRENT_ASSET,
+          ]}
           fastField
           fill
           allowCreate

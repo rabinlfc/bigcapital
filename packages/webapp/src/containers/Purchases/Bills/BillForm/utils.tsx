@@ -167,6 +167,42 @@ export const transformToEditForm = (bill: Bill): BillFormValues => {
 };
 
 /**
+ * Transforms an existing bill to initial values of a new bill that copies its
+ * vendor, lines and settings, leaving the dates, bill number, amounts and
+ * attachments empty to be filled in.
+ */
+export const transformToDuplicateForm = (bill: Bill): BillFormValues => {
+  const values = transformToEditForm(bill);
+
+  const entries = FF.pipe(
+    values.entries.map((entry) => ({
+      ...entry,
+      rate: '',
+      amount: '',
+      discount: '',
+      taxAmount: '',
+      // Inventory batches belong to the original bill's receipt.
+      batchId: null,
+      batch: null,
+      batches: [],
+    })),
+    updateItemsEntriesTotal,
+  );
+
+  return {
+    ...values,
+    billDate: '',
+    dueDate: '',
+    billNumber: '',
+    open: '',
+    adjustment: '',
+    discount: '',
+    attachments: [],
+    entries,
+  };
+};
+
+/**
  * Transformes bill entries to submit request.
  */
 export const transformEntriesToSubmit = (

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import { BillForm } from './BillForm';
 import { BillFormProvider } from './BillFormProvider';
 
@@ -9,8 +9,21 @@ export function BillFormPage() {
   const { id } = useParams<{ id?: string }>();
   const billId = id ? parseInt(id, 10) : undefined;
 
+  // `/bills/new?duplicate_from=:id` pre-fills a new bill from an existing one.
+  const { search } = useLocation();
+  const duplicateFrom = parseInt(
+    new URLSearchParams(search).get('duplicate_from') ?? '',
+    10,
+  );
+  const duplicateFromBillId =
+    !billId && Number.isFinite(duplicateFrom) ? duplicateFrom : undefined;
+
   return (
-    <BillFormProvider billId={billId}>
+    <BillFormProvider
+      key={duplicateFromBillId ?? 'bill'}
+      billId={billId}
+      duplicateFromBillId={duplicateFromBillId}
+    >
       <BillForm />
     </BillFormProvider>
   );

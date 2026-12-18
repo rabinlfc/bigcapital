@@ -2713,5 +2713,6 @@
   "contact_drawer.no_transactions": "Todavía no hay transacciones registradas para este contacto.",
   "banking.fetch_from_plaid": "Obtener transacciones de Plaid",
   "banking.fetch_from_plaid.queued": "Obteniendo transacciones de Plaid. Aparecerán en breve.",
-  "banking.fetch_from_plaid.failed": "No se pudieron obtener las transacciones de Plaid."
+  "banking.fetch_from_plaid.failed": "No se pudieron obtener las transacciones de Plaid.",
+  "banking.duplicate.tooltip": "Posible duplicado: una transacción importada anteriormente tiene la misma fecha, importe y descripción."
 }

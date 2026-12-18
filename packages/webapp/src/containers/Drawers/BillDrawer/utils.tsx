@@ -18,7 +18,9 @@ import {
   FormattedMessage as T,
   Choose,
   Icon,
+  Can,
 } from '@/components';
+import { AbilitySubject, BillAction } from '@/constants/abilityOption';
 import { Features } from '@/constants/features';
 import { getEntryBatchAllocationsSummary } from '@/ee/batches/components';
 import { useFeatureCan } from '@/hooks/state';
@@ -30,6 +32,7 @@ interface BillDetailsStatusProps {
 
 interface BillMenuItemPayload {
   onConvert: () => void;
+  onDuplicate: () => void;
   onAllocateLandedCost: () => void;
 }
 
@@ -188,6 +191,12 @@ export const BillMenuItem = ({
             onClick={payload.onConvert}
             text={<T id={'bill.convert_to_credit_note'} />}
           />
+          <Can I={BillAction.Create} a={AbilitySubject.Bill}>
+            <MenuItem
+              onClick={payload.onDuplicate}
+              text={<T id={'duplicate'} />}
+            />
+          </Can>
         </Menu>
       }
     >

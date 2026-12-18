@@ -17,6 +17,7 @@ import {
   defaultBill,
   filterNonZeroEntries,
   transformToEditForm,
+  transformToDuplicateForm,
   transformFormValuesToRequest,
   handleErrors,
   type BillFormValues,
@@ -39,20 +40,28 @@ function BillFormInner() {
   const history = useHistory();
 
   // Bill form context.
-  const { bill, isNewMode, submitPayload, createBillMutate, editBillMutate } =
-    useBillFormContext();
+  const {
+    bill,
+    duplicateSourceBill,
+    isNewMode,
+    submitPayload,
+    createBillMutate,
+    editBillMutate,
+  } = useBillFormContext();
 
   // Initial values in create and edit mode.
   const initialValues = useMemo<BillFormValues>(
     () => ({
       ...(!isEmpty(bill)
         ? transformToEditForm(bill!)
-        : {
-            ...defaultBill,
-            currencyCode: baseCurrency ?? '',
-          }),
+        : !isEmpty(duplicateSourceBill)
+          ? transformToDuplicateForm(duplicateSourceBill!)
+          : {
+              ...defaultBill,
+              currencyCode: baseCurrency ?? '',
+            }),
     }),
-    [bill, baseCurrency],
+    [bill, duplicateSourceBill, baseCurrency],
   );
 
   // Handles form submit.

@@ -116,6 +116,7 @@ export function TransferToAccountFormFields() {
                 ACCOUNT_TYPE.CASH,
                 ACCOUNT_TYPE.BANK,
                 ACCOUNT_TYPE.CREDIT_CARD,
+                ACCOUNT_TYPE.OTHER_CURRENT_ASSET,
               ]}
             />
           </FFormGroup>

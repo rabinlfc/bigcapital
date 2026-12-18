@@ -44,10 +44,42 @@ export type UncategorizedTransactionRow = UncategorizedTransactionResponse & {
   referenceNo?: string;
   description?: string;
   payee?: string;
+  /** Set when an earlier feed line has the same date, amount and description. */
+  isDuplicate?: boolean;
+  duplicateOfId?: number | null;
 };
 
-/** Shows a recognized transaction's category and account in a tooltip. */
+/** Warns that the line repeats an already imported transaction. */
+function DuplicateIndicator() {
+  const label = intl.get('banking.duplicate.tooltip');
+  return (
+    <Tooltip
+      interactionKind={PopoverInteractionKind.HOVER}
+      position={Position.TOP}
+      content={label}
+    >
+      <Icon
+        icon={'duplicate-24'}
+        iconSize={16}
+        color={'var(--color-orange-500, #c87619)'}
+        title={label}
+      />
+    </Tooltip>
+  );
+}
+
+/** Shows the duplicate warning and the recognized category of a transaction. */
 function statusAccessor(transaction: UncategorizedTransactionRow) {
+  return (
+    <Box style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+      {transaction.isDuplicate && <DuplicateIndicator />}
+      {recognizedAccessor(transaction)}
+    </Box>
+  );
+}
+
+/** Shows a recognized transaction's category and account in a tooltip. */
+function recognizedAccessor(transaction: UncategorizedTransactionRow) {
   return transaction.isRecognized ? (
     <Tooltip
       interactionKind={PopoverInteractionKind.HOVER}

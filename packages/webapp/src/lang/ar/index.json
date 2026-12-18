@@ -1855,6 +1855,7 @@
   "siebar.banking.bank_accounts": "حسابات نقدية والمصارف ",
   "banking.label_account_transactions": "معاملات الحساب",
   "banking.label.deposit": "الإيداع",
+  "banking.duplicate.tooltip": "تكرار محتمل: توجد معاملة مستوردة سابقًا بنفس التاريخ والمبلغ والوصف.",
   "banking.label.match": "مطابقة",
   "banking.label.withdrawal": "السحب",
   "banking.label.running_balance": "الرصيد التحليلي",

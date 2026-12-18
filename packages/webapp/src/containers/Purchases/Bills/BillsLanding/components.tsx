@@ -33,6 +33,7 @@ interface BillActionsPayload {
   onConvert: (bill: BillTableRow) => void;
   onViewDetails: (bill: BillTableRow) => void;
   onAllocateLandedCost: (bill: BillTableRow) => void;
+  onDuplicate: (bill: BillTableRow) => void;
 }
 
 interface ActionsMenuProps {
@@ -49,6 +50,7 @@ export function ActionsMenu({
     onConvert,
     onViewDetails,
     onAllocateLandedCost,
+    onDuplicate,
   },
   row: { original },
 }: ActionsMenuProps) {
@@ -82,6 +84,13 @@ export function ActionsMenu({
             onClick={safeCallback(onOpen, original)}
           />
         </If>
+      </Can>
+      <Can I={BillAction.Create} a={AbilitySubject.Bill}>
+        <MenuItem
+          icon={<Icon icon="duplicate-24" iconSize={16} />}
+          text={intl.get('duplicate')}
+          onClick={safeCallback(onDuplicate, original)}
+        />
       </Can>
       <Can I={PaymentMadeAction.Create} a={AbilitySubject.PaymentMade}>
         <If condition={!!(original.isOpen && !original.isFullyPaid)}>

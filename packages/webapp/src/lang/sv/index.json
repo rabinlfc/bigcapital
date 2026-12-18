@@ -2682,5 +2682,6 @@
   "contact_drawer.no_transactions": "Inga transaktioner har registrerats för den här kontakten ännu.",
   "banking.fetch_from_plaid": "Hämta transaktioner från Plaid",
   "banking.fetch_from_plaid.queued": "Hämtar transaktioner från Plaid. De visas inom kort.",
-  "banking.fetch_from_plaid.failed": "Det gick inte att hämta transaktioner från Plaid."
+  "banking.fetch_from_plaid.failed": "Det gick inte att hämta transaktioner från Plaid.",
+  "banking.duplicate.tooltip": "Möjlig dubblett: en tidigare importerad transaktion har samma datum, belopp och beskrivning."
 }

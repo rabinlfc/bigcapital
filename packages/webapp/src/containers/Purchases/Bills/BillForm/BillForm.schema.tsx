@@ -4,10 +4,20 @@ import * as Yup from 'yup';
 import { DATATYPES_LENGTH } from '@/constants/dataTypes';
 import { isBlank } from '@/utils';
 
+/** Casts an empty date input to `null`, so `required()` reports it as missing. */
+const emptyDateToNull = (value: Date, originalValue: unknown) =>
+  originalValue === '' ? null : value;
+
 const BillFormSchema = Yup.object().shape({
   vendorId: Yup.number().required().label(intl.get('vendor_name_')),
-  billDate: Yup.date().required().label(intl.get('bill_date_')),
+  billDate: Yup.date()
+    .transform(emptyDateToNull)
+    .nullable()
+    .required()
+    .label(intl.get('bill_date_')),
   dueDate: Yup.date()
+    .transform(emptyDateToNull)
+    .nullable()
     .min(Yup.ref('billDate'), ({ path, min }) =>
       intl.get('bill.validation.due_date', {
         path,

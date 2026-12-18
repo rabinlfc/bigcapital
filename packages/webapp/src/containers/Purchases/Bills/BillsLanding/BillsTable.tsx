@@ -74,6 +74,10 @@ function BillsDataTable({
     history.push(`/bills/${bill.id}/edit`);
   };
 
+  const handleDuplicateBill = ({ id }: BillTableRow) => {
+    history.push(`/bills/new?duplicate_from=${id}`);
+  };
+
   const handleConvertToVendorCredit = ({ id }: BillTableRow) => {
     history.push(`/vendor-credits/new?from_bill_id=${id}`, { billId: id });
   };
@@ -122,6 +126,7 @@ function BillsDataTable({
         onAllocateLandedCost: handleAllocateLandedCost,
         onViewDetails: handleViewDetailBill,
         onConvert: handleConvertToVendorCredit,
+        onDuplicate: handleDuplicateBill,
       }}
     />
   );

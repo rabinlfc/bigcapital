@@ -36,6 +36,8 @@ type BillFormContextValue = {
   vendors: Vendor[];
   items: Item[];
   bill: Bill | undefined;
+  /** The bill being duplicated when creating a new bill from an existing one. */
+  duplicateSourceBill: Bill | undefined;
   warehouses: WarehousesListResponse;
   branches: BranchesListResponse;
   taxRates: TaxRatesListResponse | undefined;
@@ -83,13 +85,18 @@ const stringifiedFilterRoles = JSON.stringify([
 
 type BillFormProviderProps = {
   billId?: number;
+  duplicateFromBillId?: number;
   children?: React.ReactNode;
 };
 
 /**
  * Bill form provider.
  */
-function BillFormProvider({ billId, ...props }: BillFormProviderProps) {
+function BillFormProvider({
+  billId,
+  duplicateFromBillId,
+  ...props
+}: BillFormProviderProps) {
   // Features guard.
   const { featureCan } = useFeatureCan();
   const isWarehouseFeatureCan = featureCan(Features.Warehouses);
@@ -111,6 +118,10 @@ function BillFormProvider({ billId, ...props }: BillFormProviderProps) {
   const { data: bill, isLoading: isBillLoading } = useBill(billId, {
     enabled: !!billId,
   });
+
+  // Handle fetch the bill to duplicate from.
+  const { data: duplicateSourceBill, isLoading: isDuplicateSourceLoading } =
+    useBill(duplicateFromBillId, { enabled: !billId && !!duplicateFromBillId });
 
   // Fetch warehouses list.
   const {
@@ -152,6 +163,7 @@ function BillFormProvider({ billId, ...props }: BillFormProviderProps) {
     vendors: vendorsData?.data ?? [],
     items: itemsData?.data ?? [],
     bill,
+    duplicateSourceBill,
     warehouses: warehouses ?? [],
     branches: branches ?? [],
     taxRates: taxRates ?? [],
@@ -178,7 +190,11 @@ function BillFormProvider({ billId, ...props }: BillFormProviderProps) {
   return (
     <DashboardInsider
       loading={
-        isVendorsLoading || isItemsLoading || isAccountsLoading || isBillLoading
+        isVendorsLoading ||
+        isItemsLoading ||
+        isAccountsLoading ||
+        isBillLoading ||
+        isDuplicateSourceLoading
       }
       name={'bill-form'}
     >
