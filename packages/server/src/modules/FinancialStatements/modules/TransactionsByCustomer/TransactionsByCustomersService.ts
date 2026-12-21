@@ -53,8 +53,11 @@ export class TransactionsByCustomersSheet {
       { query },
     );
 
+    const data = reportInstance.reportData();
+
     return {
-      data: reportInstance.reportData(),
+      data,
+      total: reportInstance.reportTotal(data),
       query: filter,
       meta,
     };

@@ -17,6 +17,7 @@ import {
 import { downloadFile } from '../../useDownloadFile';
 import { useApiFetcher } from '../../useRequest';
 import { invalidateBankRecognitionQueries } from '../banking/invalidate-banking';
+import { bankingKeys } from '../banking/query-keys';
 import { billsKeys } from '../bills/query-keys';
 import { cashflowAccountsKeys } from '../cashflow-accounts/query-keys';
 import { creditNotesKeys } from '../credit-note/query-keys';
@@ -300,6 +301,10 @@ const invalidateResourcesOnImport = (
       });
       queryClient.invalidateQueries({
         queryKey: cashflowAccountsKeys.uncategorizedTransaction().slice(0, 1),
+      });
+      // Imported duplicates land directly in the excluded transactions.
+      queryClient.invalidateQueries({
+        queryKey: bankingKeys.excludedTransactionsInfinity().slice(0, 1),
       });
       invalidateBankRecognitionQueries(queryClient);
       break;

@@ -50,7 +50,7 @@ export function AccountTransactionsFilterTabs() {
       <ContentTabs.Tab
         id="all"
         title={'All Transactions'}
-        description={'In Bigcapital'}
+        description={'In SimrikBooks'}
         color={'var(--color-green-400)'}
       />
     </AccountContentTabs>

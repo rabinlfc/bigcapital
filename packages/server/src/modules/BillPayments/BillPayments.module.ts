@@ -51,6 +51,7 @@ import { ValidateBulkDeleteBillPaymentsService } from './ValidateBulkDeleteBillP
   ],
   exports: [
     BillPaymentValidators,
+    DeleteBillPayment,
     CreateBillPaymentService,
     BillPaymentsExportable,
     BillPaymentsImportable,

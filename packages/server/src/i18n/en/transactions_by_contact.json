@@ -10,5 +10,6 @@
   "customers_sheet_name": "Transactions By Customers",
   "vendors_sheet_name": "Transactions By Vendor",
   "opening_balance": "Opening balance",
-  "closing_balance": "Closing balance"
+  "closing_balance": "Closing balance",
+  "total": "Total"
 }

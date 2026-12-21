@@ -27,6 +27,7 @@ export class TransactionsByCustomersTableInjectable {
 
     const table = new TransactionsByCustomersTable(
       customersTransactions.data,
+      customersTransactions.total,
       this.i18n,
       customersTransactions.meta.dateFormat,
     );

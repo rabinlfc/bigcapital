@@ -9,11 +9,15 @@ import {
   ImportDropzoneFieldProps,
 } from '@/containers/Import/ImportDropzoneFile';
 import {
+  useAttachmentUploadLimits,
   useGetPresignedUrlAttachment,
   useUploadAttachments,
 } from '@/hooks/query/attachments';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
 import { formatBytes } from '@/utils/format-bytes';
+
+// Used when the server's file storage doesn't set a limit.
+const DEFAULT_MAX_FILE_SIZE = 5 * 1024 ** 2;
 
 export interface AttachmentFile {
   originName: string;
@@ -45,6 +49,9 @@ export function UploadAttachmentsPopoverContent({
   onUploadedChange,
   dropzoneFieldProps,
 }: UploadAttachmentsPopoverContentProps) {
+  const { data: uploadLimits } = useAttachmentUploadLimits();
+  const maxFileSize = uploadLimits?.maxFileSize ?? DEFAULT_MAX_FILE_SIZE;
+
   // Controlled/uncontrolled value state.
   const [localFiles, handleFilesChange] = useUncontrolled<AttachmentFile[]>({
     finalValue: [],
@@ -130,6 +137,7 @@ export function UploadAttachmentsPopoverContent({
             classNames={{ root: styles.dropzoneRoot }}
             onChange={handleChangeDropzone}
             dropzoneProps={{
+              maxSize: maxFileSize,
               accept: [
                 MIME_TYPES.doc,
                 MIME_TYPES.docx,
@@ -141,7 +149,7 @@ export function UploadAttachmentsPopoverContent({
             {...dropzoneFieldProps}
           />
           <Group className={styles.hintText}>
-            <Box>Maximum: 25MB</Box>
+            <Box>Maximum: {formatBytes(maxFileSize)}</Box>
           </Group>
         </Stack>
 

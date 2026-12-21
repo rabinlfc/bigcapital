@@ -25,6 +25,7 @@ export class DeleteRefundVendorCreditService {
   /** Validates the locked refund before changing the vendor credit or its postings. */
   public async deleteRefundVendorCreditRefund(
     refundCreditId: number,
+    trx?: Knex.Transaction,
   ): Promise<void> {
     return this.uow.withTransaction(async (trx: Knex.Transaction) => {
       const oldRefundCredit = await this.refundVendorCreditModel()
@@ -62,6 +63,6 @@ export class DeleteRefundVendorCreditService {
         events.vendorCredit.onRefundDeleted,
         eventPayload,
       );
-    });
+    }, trx);
   }
 }

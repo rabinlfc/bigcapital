@@ -141,7 +141,19 @@ export class GetBankAccountTransactionsRepository {
 
     const matchedBankTransactions = await this.matchedBankTransactionModel()
       .query()
-      .whereIn(['referenceType', 'referenceId'], refs)
+      .select('matched_bank_transactions.*', 'feed.accountId as feedAccountId')
+      .leftJoin(
+        'uncategorized_cashflow_transactions as feed',
+        'feed.id',
+        'matched_bank_transactions.uncategorizedTransactionId',
+      )
+      .whereIn(
+        [
+          'matched_bank_transactions.referenceType',
+          'matched_bank_transactions.referenceId',
+        ],
+        refs,
+      )
       .orderBy('uncategorizedTransactionId');
     this.matchedBankTransactions = matchedBankTransactions;
     this.matchedBankTransactionsMapByRef = groupMatchedBankTransactions(

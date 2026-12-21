@@ -47,7 +47,10 @@ import { DialogsName } from '@/constants/dialogs';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { useRefreshCashflowTransactions, useSaveSettings } from '@/hooks/query';
-import { useUpdateBankAccount } from '@/hooks/query/banking';
+import {
+  useExcludeDuplicateBankTransactions,
+  useUpdateBankAccount,
+} from '@/hooks/query/banking';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 interface AccountTransactionsActionsBarInnerProps
@@ -83,6 +86,8 @@ function AccountTransactionsActionsBarInner({
   const { refresh } = useRefreshCashflowTransactions();
 
   const { mutateAsync: updateBankAccount } = useUpdateBankAccount();
+  const { mutateAsync: excludeDuplicates, isPending: isExcludingDuplicates } =
+    useExcludeDuplicateBankTransactions();
 
   // Retrieves the money in/out buttons options.
   const addMoneyInOptions = useMemo(() => getAddMoneyInOptions(), []);
@@ -154,6 +159,25 @@ function AccountTransactionsActionsBarInner({
           intent: Intent.DANGER,
         });
       });
+  };
+  // Excludes the repeated copies of the account's bank transactions.
+  const handleExcludeDuplicatesClick = async () => {
+    try {
+      const { excludedCount } = await excludeDuplicates(Number(accountId));
+      AppToaster.show({
+        message: excludedCount
+          ? intl.get('banking.exclude_duplicates.success', {
+              count: excludedCount,
+            })
+          : intl.get('banking.exclude_duplicates.none'),
+        intent: excludedCount ? Intent.SUCCESS : Intent.NONE,
+      });
+    } catch {
+      AppToaster.show({
+        message: intl.get('banking.exclude_duplicates.failed'),
+        intent: Intent.DANGER,
+      });
+    }
   };
   // Handle the refresh button click.
   const handleRefreshBtnClick = () => {
@@ -373,6 +397,12 @@ function AccountTransactionsActionsBarInner({
                 icon={<Icon icon="flow-branch" iconSize={16} />}
                 onClick={handleBankRulesClick}
                 text={'Bank rules'}
+              />
+              <MenuItem
+                icon={<Icon icon="duplicate-24" iconSize={16} />}
+                onClick={handleExcludeDuplicatesClick}
+                disabled={isExcludingDuplicates}
+                text={intl.get('banking.exclude_duplicates')}
               />
               <MenuDivider />
               <If condition={isSyncingOwner && isFeedsActive}>

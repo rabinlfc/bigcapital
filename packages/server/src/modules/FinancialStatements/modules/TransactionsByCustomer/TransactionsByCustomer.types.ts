@@ -15,7 +15,15 @@ export interface ITransactionsByCustomersCustomer {
   customerName: string;
   openingBalance: ITransactionsByCustomersAmount;
   closingBalance: ITransactionsByCustomersAmount;
+  totalCredit: ITransactionsByCustomersAmount;
+  totalDebit: ITransactionsByCustomersAmount;
   transactions: ITransactionsByCustomersTransaction[];
+}
+
+/** Credit and debit totals of all the customers in the report. */
+export interface ITransactionsByCustomersTotal {
+  credit: ITransactionsByCustomersAmount;
+  debit: ITransactionsByCustomersAmount;
 }
 
 export interface ITransactionsByCustomersFilter
@@ -27,6 +35,7 @@ export type ITransactionsByCustomersData = ITransactionsByCustomersCustomer[];
 
 export interface ITransactionsByCustomersStatement {
   data: ITransactionsByCustomersData;
+  total: ITransactionsByCustomersTotal;
   query: ITransactionsByCustomersFilter;
   meta: ITransactionsByCustomersMeta;
 }

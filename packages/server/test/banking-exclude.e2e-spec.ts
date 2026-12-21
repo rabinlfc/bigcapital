@@ -30,6 +30,15 @@ describe('Banking Exclude (e2e)', () => {
     expect([200, 404]).toContain(response.status);
   });
 
+  it('/banking/exclude/duplicates (PUT)', () => {
+    return request(app.getHttpServer())
+      .put('/banking/exclude/duplicates')
+      .set('organization-id', orgainzationId)
+      .set('Authorization', AuthorizationHeader)
+      .send({ accountId: 0 })
+      .expect(200);
+  });
+
   it('/banking/exclude/:id (DELETE)', async () => {
     const response = await request(app.getHttpServer())
       .delete('/banking/exclude/1')

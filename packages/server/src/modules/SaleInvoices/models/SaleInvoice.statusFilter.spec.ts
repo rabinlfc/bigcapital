@@ -36,7 +36,7 @@ describe('SaleInvoice status filter', () => {
 
     expect(sql).toContain('`delivered_at` is not null');
     expect(sql).toContain('GREATEST(');
-    expect(sql).toContain('COALESCE(BALANCE, 0)');
+    expect(sql).toContain('COALESCE(SALES_INVOICES.BALANCE, 0)');
     expect(sql).toContain('COALESCE(DISCOUNT, 0)');
     expect(sql).toContain('COALESCE(TAX_AMOUNT_WITHHELD, 0)');
     expect(sql).toContain('COALESCE(WRITTENOFF_AMOUNT, 0)');

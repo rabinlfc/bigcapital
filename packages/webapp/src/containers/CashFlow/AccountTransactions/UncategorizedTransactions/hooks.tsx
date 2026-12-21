@@ -107,7 +107,11 @@ function recognizedAccessor(transaction: UncategorizedTransactionRow) {
 }
 
 export type PerfectMatchedTransaction =
-  PerfectMatchedTransactionsResponse[number]['match'];
+  PerfectMatchedTransactionsResponse[number]['match'] & {
+    // Missing from the SDK type but returned by the server.
+    referenceType?: string;
+    transsactionTypeFormatted?: string;
+  };
 
 interface TransactionMatchButtonProps {
   match: PerfectMatchedTransaction;
@@ -117,7 +121,7 @@ interface TransactionMatchButtonProps {
 }
 
 /**
- * One-click match button of a transaction with a perfect invoice/bill match.
+ * One-click match button of a transaction with a perfect invoice/bill/transfer match.
  */
 function TransactionMatchButton({
   match,
@@ -134,9 +138,14 @@ function TransactionMatchButton({
     <Tooltip
       interactionKind={PopoverInteractionKind.HOVER}
       position={Position.TOP}
-      content={`${match.transactionNo || match.referenceNo || ''} · ${
-        match.amountFormatted
-      } · ${match.dateFormatted}`}
+      content={[
+        match.transsactionTypeFormatted,
+        match.transactionNo || match.referenceNo,
+        match.amountFormatted,
+        match.dateFormatted,
+      ]
+        .filter(Boolean)
+        .join(' · ')}
     >
       <Button
         small
@@ -188,7 +197,7 @@ function TransactionSelectCheckbox({
 }
 
 interface UncategorizedTransactionsColumnsOptions {
-  /** Perfect invoice/bill match keyed by uncategorized transaction id. */
+  /** Perfect invoice/bill/transfer match keyed by uncategorized transaction id. */
   perfectMatches?: Map<number, PerfectMatchedTransaction>;
   /** Id of the transaction currently being matched, if any. */
   matchingTransactionId?: number | null;
@@ -231,7 +240,7 @@ export function useAccountUncategorizedTransactionsColumns({
                 size: 90,
                 enableResizing: false,
                 meta: { textAlign: 'center' as const },
-                /** One-click match to the transaction's perfect invoice/bill match. */
+                /** One-click match to the transaction's perfect invoice/bill/transfer match. */
                 cell: ({
                   row,
                 }: {

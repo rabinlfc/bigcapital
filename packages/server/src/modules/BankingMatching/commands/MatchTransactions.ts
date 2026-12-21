@@ -1,4 +1,4 @@
-import { castArray } from 'lodash';
+import { castArray, first } from 'lodash';
 import { Knex } from 'knex';
 import { Inject, Injectable } from '@nestjs/common';
 import { PromisePool } from '@supercharge/promise-pool';
@@ -89,6 +89,7 @@ export class MatchBankTransactions {
         await getMatchedTransactionsService.getMatchedTransaction(
           matchedTransaction.referenceId,
           trx,
+          first(uncategorizedTransactions)?.accountId,
         );
       if (!foundMatchedTransaction) {
         throw new ServiceError(ERRORS.RESOURCE_ID_MATCHING_TRANSACTION_INVALID);

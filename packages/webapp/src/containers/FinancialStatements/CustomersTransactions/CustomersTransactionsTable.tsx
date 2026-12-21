@@ -94,6 +94,11 @@ const CustomersTransactionsDataTable = styled(DataTable)`
         &--CLOSING_BALANCE {
           font-weight: 500;
         }
+        &--TOTAL .td {
+          font-weight: 600;
+          border-top: 1px solid var(--color-table-customer-border-color);
+          border-bottom: 3px double var(--color-table-customer-border-color);
+        }
         &--CUSTOMER {
           &.is-expanded {
             .td.running_balance .cell-inner {

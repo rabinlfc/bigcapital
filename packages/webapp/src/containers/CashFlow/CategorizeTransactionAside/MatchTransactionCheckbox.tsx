@@ -11,6 +11,10 @@ export interface MatchTransactionCheckboxProps {
   onChange?: (state: boolean) => void;
   label: string | React.ReactNode;
   date: string;
+  /** The document number, e.g. `Bill No: B-0001`. */
+  documentNo?: string;
+  /** Highlights the item with a green border. */
+  highlighted?: boolean;
 }
 
 export function MatchTransactionCheckbox({
@@ -19,6 +23,8 @@ export function MatchTransactionCheckbox({
   onChange,
   label,
   date,
+  documentNo,
+  highlighted,
 }: MatchTransactionCheckboxProps) {
   const [_active, handleChange] = useUncontrolled<boolean>({
     value: active,
@@ -39,13 +45,16 @@ export function MatchTransactionCheckbox({
     <Group
       className={clsx(styles.root, {
         [styles.active]: _active,
+        [styles.highlighted]: highlighted,
       })}
       position="apart"
       onClick={handleClick}
     >
       <Stack spacing={2}>
         <span className={styles.label}>{label}</span>
-        <Text className={styles.date}>Date: {date}</Text>
+        <Text className={styles.date}>
+          {documentNo && `${documentNo} · `}Date: {date}
+        </Text>
       </Stack>
 
       <Checkbox

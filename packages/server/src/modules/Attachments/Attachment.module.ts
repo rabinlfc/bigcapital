@@ -66,6 +66,10 @@ const models = [
           }
           return `${organizationId}/${randomUUID()}`;
         }),
+        // Multer also rejects the files that are exactly at the limit.
+        limits: fileStorage.maxFileSize
+          ? { fileSize: fileStorage.maxFileSize + 1 }
+          : undefined,
       }),
     },
   ],

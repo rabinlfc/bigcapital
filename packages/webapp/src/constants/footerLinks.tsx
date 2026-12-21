@@ -18,7 +18,7 @@ export const getFooterLinks = (): Array<{ title: string; link: string }> => [
     link: 'https://docs.bigcapital.ly',
   },
   {
-    title: 'Bigcapital',
+    title: 'SimrikBooks',
     link: 'http://bigcapital.ly',
   },
 ];

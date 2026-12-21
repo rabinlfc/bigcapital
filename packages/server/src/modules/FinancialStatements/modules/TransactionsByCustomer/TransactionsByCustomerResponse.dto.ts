@@ -110,6 +110,20 @@ export class TransactionsByCustomerQueryResponseDto {
   noneZero: boolean;
 }
 
+export class TransactionsByCustomerTotalDto {
+  @ApiProperty({
+    description: 'Total credit of all customers',
+    type: FinancialReportTotalDto,
+  })
+  credit: FinancialReportTotalDto;
+
+  @ApiProperty({
+    description: 'Total debit of all customers',
+    type: FinancialReportTotalDto,
+  })
+  debit: FinancialReportTotalDto;
+}
+
 export class TransactionsByCustomerResponseDto {
   @ApiProperty({
     description: 'Query parameters used to generate the report',
@@ -122,6 +136,12 @@ export class TransactionsByCustomerResponseDto {
     type: [CustomerWithTransactionsDto],
   })
   data: CustomerWithTransactionsDto[];
+
+  @ApiProperty({
+    description: 'Credit and debit totals of all customers',
+    type: TransactionsByCustomerTotalDto,
+  })
+  total: TransactionsByCustomerTotalDto;
 
   @ApiProperty({
     description: 'Report metadata',

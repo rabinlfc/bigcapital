@@ -4,7 +4,6 @@ import { RefundCreditNote } from '../models/RefundCreditNote';
 import { Ledger } from '@/modules/Ledger/Ledger';
 import { Knex } from 'knex';
 import { TenantModelProxy } from '@/modules/System/models/TenantBaseModel';
-import { Account } from '@/modules/Accounts/models/Account.model';
 import { ILedgerEntry } from '@/modules/Ledger/types/Ledger.types';
 import { AccountNormal } from '@/interfaces/Account';
 import { AccountingBasis } from '@/common/types/AccountingBasis';
@@ -16,9 +15,6 @@ export class RefundCreditNoteGLEntries {
   constructor(
     private readonly ledgerStorage: LedgerStorageService,
     private readonly accountRepository: AccountRepository,
-
-    @Inject(Account.name)
-    private readonly accountModel: TenantModelProxy<typeof Account>,
 
     @Inject(RefundCreditNote.name)
     private readonly refundCreditNoteModel: TenantModelProxy<
@@ -173,10 +169,13 @@ export class RefundCreditNoteGLEntries {
       .findById(refundCreditNoteId)
       .withGraphFetched('creditNote.entries.item');
 
-    // Receivable account A/R.
-    const receivableAccount = await this.accountModel()
-      .query()
-      .findOne('slug', 'accounts-receivable');
+    // Receivable account A/R, matching the one the credit note was posted to.
+    const receivableAccount =
+      await this.accountRepository.findOrCreateAccountReceivable(
+        refundCreditNote.creditNote?.currencyCode,
+        {},
+        trx,
+      );
 
     // Retrieve refund credit ledger entries.
     const ledger = await this.getRefundCreditNoteGLedger(

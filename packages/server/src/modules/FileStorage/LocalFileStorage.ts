@@ -13,6 +13,9 @@ import {
   StoredFile,
 } from './FileStorage';
 
+// The largest file stored in the local folder, in bytes (15MB).
+export const LOCAL_MAX_FILE_SIZE = 15 * 1024 * 1024;
+
 interface LocalFileStorageOptions {
   // Absolute path of the folder the files are stored in.
   rootPath: string;
@@ -32,6 +35,8 @@ export interface SignedFileParams {
 }
 
 export class LocalFileStorage extends FileStorage {
+  readonly maxFileSize = LOCAL_MAX_FILE_SIZE;
+
   constructor(private readonly options: LocalFileStorageOptions) {
     super();
   }

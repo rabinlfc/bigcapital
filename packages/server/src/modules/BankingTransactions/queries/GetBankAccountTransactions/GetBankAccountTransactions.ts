@@ -5,10 +5,7 @@ import {
   ICashflowAccountTransactionsQuery,
 } from '../../types/BankingTransactions.types';
 import { FinancialSheet } from '@/modules/FinancialStatements/common/FinancialSheet';
-import {
-  formatBankTransactionsStatus,
-  getBankTransactionFeedLink,
-} from './_utils';
+import { formatBankTransactionsStatus, getAccountFeedLink } from './_utils';
 import { GetBankAccountTransactionsRepository } from './GetBankAccountTransactionsRepo.service';
 import { runningBalance } from '@/utils/running-balance';
 import { I18nService } from 'nestjs-i18n';
@@ -45,10 +42,10 @@ export class GetBankAccountTransactions extends FinancialSheet {
   /** Formats a ledger row with its reconciliation status and the underlying transaction's feed action. */
   private transactionNode = (transaction: any): ICashflowAccountTransaction => {
     const ref = `${transaction.referenceType}-${transaction.referenceId}`;
-    const { status, uncategorizedTransactionId } = getBankTransactionFeedLink(
-      this.repo.uncategorizedTransactionsMapByRef.get(ref)?.[0]?.id,
-      this.repo.matchedBankTransactionsMapByRef.get(ref)?.[0]
-        ?.uncategorizedTransactionId,
+    const { status, uncategorizedTransactionId } = getAccountFeedLink(
+      transaction.accountId,
+      this.repo.uncategorizedTransactionsMapByRef.get(ref),
+      this.repo.matchedBankTransactionsMapByRef.get(ref),
     );
 
     return {

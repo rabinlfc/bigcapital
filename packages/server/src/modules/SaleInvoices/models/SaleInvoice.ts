@@ -11,39 +11,23 @@ import { Account } from '@/modules/Accounts/models/Account.model';
 import type { Branch } from '@/modules/Branches/models/Branch.model';
 import type { Customer } from '@/modules/Customers/models/Customer';
 import { ISearchRole } from '@/modules/DynamicListing/DynamicFilter/DynamicFilter.types';
+import {
+  searchByContactName,
+  searchByEntryDescription,
+} from '@/modules/DynamicListing/DynamicFilter/searchQueries';
 import { sanitizeSortDirection } from '@/modules/DynamicListing/DynamicFilter/sanitizeSortDirection';
 import { TenantBaseModel } from '@/modules/System/models/TenantBaseModel';
 import { TransactionPaymentServiceEntry } from '@/modules/PaymentServices/models/TransactionPaymentServiceEntry.model';
 import { InjectAttachable } from '@/modules/Attachments/decorators/InjectAttachable.decorator';
 import { ExportableModel } from '@/modules/Export/decorators/ExportableModel.decorator';
 import { InjectModelMeta } from '@/modules/Tenancy/TenancyModels/decorators/InjectModelMeta.decorator';
+import {
+  SALE_INVOICE_DUE_AMOUNT_SQL,
+  SALE_INVOICE_TOTAL_SQL,
+} from './SaleInvoice.sql';
 import { SaleInvoiceMeta } from './SaleInvoice.meta';
 import { InjectModelDefaultViews } from '@/modules/Views/decorators/InjectModelDefaultViews.decorator';
 import { SaleInvoiceDefaultViews } from '../constants';
-
-/**
- * Invoice total amount SQL expression that mirrors the `total` getter.
- */
-const SALE_INVOICE_TOTAL_SQL = `(
-  COALESCE(BALANCE, 0)
-  - CASE
-      WHEN DISCOUNT_TYPE = 'amount' THEN COALESCE(DISCOUNT, 0)
-      ELSE COALESCE(BALANCE, 0) * (COALESCE(DISCOUNT, 0) / 100)
-    END
-  + COALESCE(ADJUSTMENT, 0)
-  + CASE WHEN IS_INCLUSIVE_TAX THEN 0 ELSE COALESCE(TAX_AMOUNT_WITHHELD, 0) END
-)`;
-
-/**
- * Invoice due amount SQL expression that mirrors the `dueAmount` getter.
- */
-const SALE_INVOICE_DUE_AMOUNT_SQL = `GREATEST(
-  ${SALE_INVOICE_TOTAL_SQL}
-  - COALESCE(PAYMENT_AMOUNT, 0)
-  - COALESCE(WRITTENOFF_AMOUNT, 0)
-  - COALESCE(CREDITED_AMOUNT, 0),
-  0
-)`;
 
 @InjectAttachable()
 @ExportableModel()
@@ -818,8 +802,24 @@ export class SaleInvoice extends TenantBaseModel {
   static get searchRoles(): ISearchRole[] {
     return [
       { fieldKey: 'invoice_no', comparator: 'contains' },
-      // { condition: 'or', fieldKey: 'reference_no', comparator: 'contains' },
-      // { condition: 'or', fieldKey: 'amount', comparator: 'equals' },
+      { condition: 'or', fieldKey: 'reference_no', comparator: 'contains' },
+      { condition: 'or', fieldKey: 'amount', comparator: 'equals' },
+      { condition: 'or', fieldKey: 'invoice_message', comparator: 'contains' },
+      {
+        condition: 'or',
+        fieldKey: 'customer',
+        comparator: 'contains',
+        customQuery: searchByContactName('sales_invoices.customer_id'),
+      },
+      {
+        condition: 'or',
+        fieldKey: 'entries',
+        comparator: 'contains',
+        customQuery: searchByEntryDescription(
+          'sales_invoices.id',
+          'SaleInvoice',
+        ),
+      },
     ];
   }
 

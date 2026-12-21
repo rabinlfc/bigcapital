@@ -4,6 +4,7 @@ import { paths } from './schema';
 export const ATTACHMENTS_ROUTES = {
   LIST: '/api/attachments',
   BY_ID: '/api/attachments/{id}',
+  UPLOAD_LIMITS: '/api/attachments/upload-limits',
   PRESIGNED_URL: '/api/attachments/{id}/presigned-url',
 } as const satisfies Record<string, keyof paths>;
 
@@ -43,6 +44,20 @@ export async function uploadAttachment(
 export async function deleteAttachment(fetcher: ApiFetcher, id: string): Promise<void> {
   const del = fetcher.path(ATTACHMENTS_ROUTES.BY_ID).method('delete').create();
   await del({ id });
+}
+
+export interface AttachmentUploadLimitsResponse {
+  /** The largest file accepted in bytes, null when unlimited. */
+  maxFileSize: number | null;
+}
+
+/** Retrieves the upload limits, they depend on where the server stores files. */
+export async function fetchAttachmentUploadLimits(
+  fetcher: ApiFetcher
+): Promise<AttachmentUploadLimitsResponse> {
+  const get = fetcher.path(ATTACHMENTS_ROUTES.UPLOAD_LIMITS).method('get').create();
+  const { data } = await get({} as never);
+  return data as unknown as AttachmentUploadLimitsResponse;
 }
 
 export interface AttachmentPresignedUrlResponse {

@@ -7,10 +7,12 @@ export const COMPARATOR_TYPE = {
 
   BIGGER_THAN: 'bigger_than',
   BIGGER: 'bigger',
+  BIGGER_OR_EQUAL: 'bigger_or_equal',
   BIGGER_OR_EQUALS: 'bigger_or_equals',
 
   SMALLER_THAN: 'smaller_than',
   SMALLER: 'smaller',
+  SMALLER_OR_EQUAL: 'smaller_or_equal',
   SMALLER_OR_EQUALS: 'smaller_or_equals',
 
   IS: 'is',
@@ -18,8 +20,8 @@ export const COMPARATOR_TYPE = {
 
   CONTAINS: 'contains',
   CONTAIN: 'contain',
-  NOT_CONTAINS: 'contains',
-  NOT_CONTAIN: 'contain',
+  NOT_CONTAINS: 'not_contains',
+  NOT_CONTAIN: 'not_contain',
 
   AFTER: 'after',
   BEFORE: 'before',

@@ -4,6 +4,7 @@ import { GetExcludedBankTransactionsService } from './queries/GetExcludedBankTra
 import { ExcludedBankTransactionsQuery } from './types/BankTransactionsExclude.types';
 import { UnexcludeBankTransactionsService } from './commands/UnexcludeBankTransactions.service';
 import { ExcludeBankTransactionsService } from './commands/ExcludeBankTransactions.service';
+import { ExcludeDuplicateBankTransactionsService } from './commands/ExcludeDuplicateBankTransactions.service';
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
@@ -14,7 +15,19 @@ export class ExcludeBankTransactionsApplication {
     private readonly getExcludedBankTransactionsService: GetExcludedBankTransactionsService,
     private readonly excludeBankTransactionsService: ExcludeBankTransactionsService,
     private readonly unexcludeBankTransactionsService: UnexcludeBankTransactionsService,
+    private readonly excludeDuplicateBankTransactionsService: ExcludeDuplicateBankTransactionsService,
   ) {}
+
+  /**
+   * Excludes the repeated copies of the given account's bank transactions.
+   * @param {number} accountId - Bank account id.
+   * @returns {Promise<{ excludedCount: number }>}
+   */
+  public excludeDuplicateBankTransactions(accountId: number) {
+    return this.excludeDuplicateBankTransactionsService.excludeAccountDuplicates(
+      accountId,
+    );
+  }
 
   /**
    * Marks a bank transaction as excluded.

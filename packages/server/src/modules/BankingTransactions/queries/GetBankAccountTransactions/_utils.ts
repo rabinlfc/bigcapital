@@ -24,6 +24,34 @@ export function getBankTransactionFeedLink(
   };
 }
 
+/**
+ * Resolves the feed link of a ledger row on the given bank account. Both sides
+ * of a transfer can be tied to their own feed, so the account's own link wins
+ * over the link of the account on the other end.
+ */
+export function getAccountFeedLink(
+  accountId: number,
+  categorized: Array<{ id: number; accountId: number }> = [],
+  matched: Array<{
+    uncategorizedTransactionId: number;
+    feedAccountId: number;
+  }> = [],
+) {
+  const ownCategorized = categorized.find((t) => t.accountId === accountId);
+  const ownMatched = matched.find((t) => t.feedAccountId === accountId);
+
+  if (ownCategorized || ownMatched) {
+    return getBankTransactionFeedLink(
+      ownCategorized?.id,
+      ownMatched?.uncategorizedTransactionId,
+    );
+  }
+  return getBankTransactionFeedLink(
+    categorized[0]?.id,
+    matched[0]?.uncategorizedTransactionId,
+  );
+}
+
 export const groupUncategorizedTransactions = (
   uncategorizedTransactions: any,
 ): Map<string, any> => {

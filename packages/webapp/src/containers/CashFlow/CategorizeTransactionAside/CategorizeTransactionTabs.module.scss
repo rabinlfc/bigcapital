@@ -10,11 +10,13 @@
 .tabs :global .#{$ns}-tab-list{
   // background: #fff;
   border-bottom: 1px solid var(--color-aside-divider);
-  padding: 0 22px;
+  // Fits the three tabs in the minimum width of the aside (400px).
+  gap: 10px;
+  padding: 0 10px;
 }
 
 .tabs :global .#{$ns}-large > .#{$ns}-tab{
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .tabs {

@@ -19,6 +19,10 @@ import { PaginatedResponseDto } from '@/common/dtos/PaginatedResults.dto';
 import { ApiCommonHeaders } from '@/common/decorators/ApiCommonHeaders';
 import { GetExcludedBankTransactionResponseDto } from './dtos/GetExcludedBankTransactionResponse.dto';
 import { ExcludeBankTransactionsBulkDto } from './dtos/ExcludeBankTransactionsBulk.dto';
+import {
+  ExcludeDuplicateBankTransactionsDto,
+  ExcludeDuplicateBankTransactionsResponseDto,
+} from './dtos/ExcludeDuplicateBankTransactions.dto';
 import { GetExcludedBankTransactionsQueryDto } from './dtos/GetExcludedBankTransactionsQuery.dto';
 
 @Controller('banking/exclude')
@@ -57,6 +61,23 @@ export class BankingTransactionsExcludeController {
   ) {
     return this.excludeBankTransactionsApplication.unexcludeBankTransactions(
       body.ids,
+    );
+  }
+
+  @Put('duplicates')
+  @ApiOperation({
+    summary: 'Exclude the duplicate transactions of the given bank account.',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'Duplicate bank transactions excluded successfully.',
+    type: ExcludeDuplicateBankTransactionsResponseDto,
+  })
+  public excludeDuplicateBankTransactions(
+    @Body() body: ExcludeDuplicateBankTransactionsDto,
+  ) {
+    return this.excludeBankTransactionsApplication.excludeDuplicateBankTransactions(
+      body.accountId,
     );
   }
 

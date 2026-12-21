@@ -90,7 +90,7 @@ test("bank accounts show feed status, logos, balances, and account-specific acti
     "Status",
     "Type",
     "Bank balance",
-    "Bigcapital Balance",
+    "SimrikBooks Balance",
   ]);
   await expect(
     table.locator(

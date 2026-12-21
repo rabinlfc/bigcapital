@@ -1,6 +1,7 @@
 import {
   excludeBankTransaction,
   excludeBankTransactionsBulk,
+  excludeDuplicateBankTransactions,
   fetchMatchedTransactions,
   fetchPerfectMatchedTransactions,
   matchTransaction,
@@ -24,6 +25,7 @@ import { invalidateBankingQueries } from '../invalidate-banking';
 import { bankingKeys } from '../query-keys';
 import type {
   ExcludeBankTransactionsBulkBody,
+  ExcludeDuplicateBankTransactionsResponse,
   MatchTransactionBody,
   MatchedTransactionsResponse,
   PerfectMatchedTransactionsResponse,
@@ -111,6 +113,25 @@ export function useExcludeUncategorizedTransactions(
     ...options,
     mutationFn: (value: ExcludeBankTransactionsBulkBody) =>
       excludeBankTransactionsBulk(fetcher, value),
+    onSuccess: () => onValidateExcludeUncategorizedTransaction(queryClient),
+  });
+}
+
+/** Excludes the repeated copies of an account's transactions, keeping one of each. */
+export function useExcludeDuplicateBankTransactions(
+  options?: UseMutationOptions<
+    ExcludeDuplicateBankTransactionsResponse,
+    Error,
+    number
+  >,
+): UseMutationResult<ExcludeDuplicateBankTransactionsResponse, Error, number> {
+  const queryClient = useQueryClient();
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+
+  return useMutation({
+    ...options,
+    mutationFn: (accountId: number) =>
+      excludeDuplicateBankTransactions(fetcher, accountId),
     onSuccess: () => onValidateExcludeUncategorizedTransaction(queryClient),
   });
 }

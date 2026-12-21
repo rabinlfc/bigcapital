@@ -5775,6 +5775,51 @@
           },
           "400": {
             "description": "Bad request - no file was provided in the upload"
+          },
+          "413": {
+            "description": "The file is larger than the file storage accepts"
+          }
+        },
+        "tags": [
+          "Attachments"
+        ]
+      }
+    },
+    "/api/attachments/upload-limits": {
+      "get": {
+        "operationId": "AttachmentsController_getUploadLimits",
+        "summary": "Get the attachments upload limits",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the upload limits of the file storage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentUploadLimitsDto"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -17619,6 +17664,58 @@
         "responses": {
           "200": {
             "description": "Bank transactions unexcluded successfully."
+          }
+        },
+        "tags": [
+          "Banking Transactions"
+        ]
+      }
+    },
+    "/api/banking/exclude/duplicates": {
+      "put": {
+        "operationId": "BankingTransactionsExcludeController_excludeDuplicateBankTransactions",
+        "summary": "Exclude the duplicate transactions of the given bank account.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExcludeDuplicateBankTransactionsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Duplicate bank transactions excluded successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExcludeDuplicateBankTransactionsResponseDto"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -36977,6 +37074,20 @@
         "type": "object",
         "properties": {}
       },
+      "AttachmentUploadLimitsDto": {
+        "type": "object",
+        "properties": {
+          "maxFileSize": {
+            "type": "number",
+            "nullable": true,
+            "description": "The largest file accepted in bytes, null when unlimited.",
+            "example": 15728640
+          }
+        },
+        "required": [
+          "maxFileSize"
+        ]
+      },
       "UploadAttachmentDto": {
         "type": "object",
         "properties": {
@@ -48016,6 +48127,32 @@
         },
         "required": [
           "ids"
+        ]
+      },
+      "ExcludeDuplicateBankTransactionsDto": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "number",
+            "description": "Bank account whose duplicate transactions are excluded",
+            "example": 1
+          }
+        },
+        "required": [
+          "accountId"
+        ]
+      },
+      "ExcludeDuplicateBankTransactionsResponseDto": {
+        "type": "object",
+        "properties": {
+          "excludedCount": {
+            "type": "number",
+            "description": "Number of transactions that were excluded",
+            "example": 12
+          }
+        },
+        "required": [
+          "excludedCount"
         ]
       },
       "MatchedTransactionItemDto": {

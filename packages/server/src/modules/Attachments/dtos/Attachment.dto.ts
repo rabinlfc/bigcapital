@@ -1,6 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsString } from 'class-validator';
 
+export class AttachmentUploadLimitsDto {
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: 'The largest file accepted in bytes, null when unlimited.',
+    example: 15728640,
+  })
+  maxFileSize: number | null;
+}
+
 export class AttachmentLinkDto {
   @IsString()
   @IsNotEmpty()

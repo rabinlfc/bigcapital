@@ -1792,6 +1792,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/attachments/upload-limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the attachments upload limits */
+        get: operations["AttachmentsController_getUploadLimits"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/attachments/{id}": {
         parameters: {
             query?: never;
@@ -4678,6 +4695,23 @@ export interface paths {
         post?: never;
         /** Unexclude the given bank transactions. */
         delete: operations["BankingTransactionsExcludeController_unexcludeBankTransactions"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/banking/exclude/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Exclude the duplicate transactions of the given bank account. */
+        put: operations["BankingTransactionsExcludeController_excludeDuplicateBankTransactions"];
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -10044,6 +10078,13 @@ export interface components {
         };
         CreatePdfTemplateDto: Record<string, never>;
         EditPdfTemplateDto: Record<string, never>;
+        AttachmentUploadLimitsDto: {
+            /**
+             * @description The largest file accepted in bytes, null when unlimited.
+             * @example 15728640
+             */
+            maxFileSize: number | null;
+        };
         UploadAttachmentDto: {
             /** Format: binary */
             file: string;
@@ -17298,6 +17339,20 @@ export interface components {
              *     ]
              */
             ids: number[];
+        };
+        ExcludeDuplicateBankTransactionsDto: {
+            /**
+             * @description Bank account whose duplicate transactions are excluded
+             * @example 1
+             */
+            accountId: number;
+        };
+        ExcludeDuplicateBankTransactionsResponseDto: {
+            /**
+             * @description Number of transactions that were excluded
+             * @example 12
+             */
+            excludedCount: number;
         };
         MatchedTransactionItemDto: {
             /**
@@ -25905,6 +25960,38 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description The file is larger than the file storage accepts */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AttachmentsController_getUploadLimits: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Returns the upload limits of the file storage */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttachmentUploadLimitsDto"];
+                };
+            };
         };
     };
     AttachmentsController_getAttachment: {
@@ -32537,6 +32624,35 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    BankingTransactionsExcludeController_excludeDuplicateBankTransactions: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExcludeDuplicateBankTransactionsDto"];
+            };
+        };
+        responses: {
+            /** @description Duplicate bank transactions excluded successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExcludeDuplicateBankTransactionsResponseDto"];
+                };
             };
         };
     };

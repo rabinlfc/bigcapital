@@ -39,7 +39,7 @@ export class RefundCreditNoteService {
    * @param {Account} account
    */
   public validateRefundWithdrawwalAccountType = (account: Account): void => {
-    const supportedTypes = ['bank', 'cash', 'fixed-asset'];
+    const supportedTypes = ['bank', 'cash', 'credit-card', 'fixed-asset'];
 
     if (supportedTypes.indexOf(account.accountType) === -1) {
       throw new ServiceError(ERRORS.ACCOUNT_INVALID_TYPE);

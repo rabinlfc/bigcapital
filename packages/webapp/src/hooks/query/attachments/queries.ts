@@ -1,6 +1,7 @@
 import {
   deleteAttachment,
   fetchAttachmentPresignedUrl,
+  fetchAttachmentUploadLimits,
   uploadAttachment,
 } from '@bigcapital/sdk-ts';
 import {
@@ -37,6 +38,20 @@ export function useUploadAttachments(
   return useMutation({
     ...props,
     mutationFn: (values) => uploadAttachment(fetcher, toFormData(values)),
+  });
+}
+
+/**
+ * Retrieves the attachments upload limits of the server's file storage.
+ */
+export function useAttachmentUploadLimits() {
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+
+  return useQuery({
+    queryKey: attachmentsKeys.uploadLimits(),
+    queryFn: () => fetchAttachmentUploadLimits(fetcher),
+    // The limits only change with the server configuration.
+    staleTime: Infinity,
   });
 }
 

@@ -1,5 +1,7 @@
 import { IFilterRole } from './DynamicFilter.types';
 import { DynamicFilterFilterRoles } from './DynamicFilterFilterRoles';
+import { FIELD_TYPE } from './constants';
+import { parseNumericValue } from './parseNumericValue';
 
 export interface IDynamicFilterSearchResponseMeta {
   searchKeyword: string;
@@ -32,12 +34,24 @@ export class DynamicFilterSearch extends DynamicFilterFilterRoles {
    */
   private getModelSearchFilterRoles(searchKeyword: string): IFilterRole[] {
     const model = this.getModel();
+    const keyword = searchKeyword.trim();
+    const numericKeyword = parseNumericValue(keyword);
 
-    return model.searchRoles.map((searchRole, index) => ({
-      ...searchRole,
-      value: searchKeyword,
-      index: index + 1,
-    }));
+    if (!keyword) return [];
+
+    return model.searchRoles
+      .map((searchRole) => {
+        const isNumberField =
+          !searchRole.customQuery &&
+          model.getField(searchRole.fieldKey)?.fieldType === FIELD_TYPE.NUMBER;
+
+        return {
+          ...searchRole,
+          value: isNumberField ? numericKeyword : keyword,
+        };
+      })
+      .filter((role) => role.value !== null)
+      .map((role, index) => ({ ...role, index: index + 1 }));
   }
 
   /**

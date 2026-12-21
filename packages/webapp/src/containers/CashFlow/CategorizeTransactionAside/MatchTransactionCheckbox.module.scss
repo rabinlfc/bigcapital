@@ -3,6 +3,7 @@
   --item-background: var(--color-surface);
   --item-border: #d6dbe3;
   --item-active-border: #88abdb;
+  --item-highlight-border: #238551;
   --item-label-text: #252a33;
   --item-date-text: var(--color-label-secondary);
   --item-border-hover: #c0c0c0;
@@ -31,6 +32,13 @@
   }
   &:hover:not(.active) {
     border-color: var(--item-border-hover);
+  }
+
+  // Green border of the match with the same amount and the nearest date.
+  &.highlighted,
+  &.highlighted:hover {
+    border-color: var(--item-highlight-border);
+    box-shadow: inset 0 0 0 1px var(--item-highlight-border);
   }
 }
 

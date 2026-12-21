@@ -41,6 +41,9 @@ export interface IModelMetaFieldCommon {
   unique?: number;
   dataTransferObjectKey?: string;
   filterCustomQuery?: (...args: any[]) => any;
+
+  // SQL expression to filter by, for fields that have no database column.
+  filterExpression?: () => string;
   sortCustomQuery?: (...args: any[]) => any;
 }
 

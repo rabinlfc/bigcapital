@@ -27,6 +27,7 @@ import { AccountsModule } from '../Accounts/Accounts.module';
     RefundSyncCreditRefundedAmount,
     RefundSyncVendorCreditBalanceSubscriber,
   ],
+  exports: [CreateRefundVendorCredit, DeleteRefundVendorCreditService],
   controllers: [VendorCreditsRefundController],
 })
 export class VendorCreditsRefundModule {}

@@ -25,6 +25,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import {
+  AttachmentUploadLimitsDto,
   LinkAttachmentDto,
   UnlinkAttachmentDto,
   UploadAttachmentDto,
@@ -68,6 +69,10 @@ export class AttachmentsController {
     status: 400,
     description: 'Bad request - no file was provided in the upload',
   })
+  @ApiResponse({
+    status: 413,
+    description: 'The file is larger than the file storage accepts',
+  })
   async uploadAttachment(@UploadedFile() file: Express.Multer.File) {
     if (!file) {
       throw new BadRequestException({
@@ -82,6 +87,20 @@ export class AttachmentsController {
       message: 'The document has uploaded successfully.',
       data,
     };
+  }
+
+  /**
+   * Retrieves the upload limits. Declared before `/:id` to take precedence.
+   */
+  @Get('/upload-limits')
+  @ApiOperation({ summary: 'Get the attachments upload limits' })
+  @ApiResponse({
+    status: 200,
+    description: 'Returns the upload limits of the file storage',
+    type: AttachmentUploadLimitsDto,
+  })
+  getUploadLimits(): AttachmentUploadLimitsDto {
+    return this.attachmentsApplication.getUploadLimits();
   }
 
   /**

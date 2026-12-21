@@ -4,6 +4,7 @@
 // Query key factory (for future use)
 export const attachmentsKeys = {
   all: () => ['ATTACHMENTS'] as const,
+  uploadLimits: () => ['ATTACHMENTS', 'UPLOAD_LIMITS'] as const,
   presignedUrl: (key: string, inline = false) =>
     ['ATTACHMENTS', 'PRESIGNED_URL', key, { inline }] as const,
 } as const;

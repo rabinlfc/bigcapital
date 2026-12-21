@@ -20,6 +20,13 @@
   font-weight: 500;
 }
 
+.emptyMessage {
+  margin: 0;
+  padding: 24px 16px;
+  font-size: 14px;
+  color: var(--color-label-secondary);
+}
+
 .footer {
   background-color: var(--color-bank-transaction-matching-aside-footer);
 }

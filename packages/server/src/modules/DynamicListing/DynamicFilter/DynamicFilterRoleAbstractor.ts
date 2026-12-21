@@ -8,6 +8,8 @@ import { BaseModel } from '@/models/Model';
 import { IModelMetaRelationField } from '@/interfaces/Model';
 import { MetableModel } from '../types/DynamicList.types';
 import { Knex } from 'knex';
+import { raw } from 'objection';
+import { parseNumericValue } from './parseNumericValue';
 
 export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
   public filterRoles: IFilterRole[] = [];
@@ -93,30 +95,13 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
   };
 
   /**
-   * Retrieve relation column of comparator fieldز
-   */
-  protected getFieldComparatorRelationColumn(field: any): string {
-    const relation = this.model.relationMappings[field.relationKey];
-
-    if (relation) {
-      const relationModel = relation.modelClass;
-      const relationColumn =
-        field.relationEntityKey === 'id'
-          ? 'id'
-          : relationModel.getField(field.relationEntityKey, 'column');
-
-      return `${relationModel.tableName}.${relationColumn}`;
-    }
-  }
-
-  /**
    * Retrieve the comparator field column.
    * @param {IModel} model -
    * @param {} -
    */
-  protected getFieldComparatorColumn = (field) => {
-    return field.fieldType === FIELD_TYPE.RELATION
-      ? this.getFieldComparatorRelationColumn(field)
+  protected getFieldComparatorColumn = (field): any => {
+    return field.filterExpression
+      ? raw(field.filterExpression())
       : `${this.tableName}.${field.column}`;
   };
 
@@ -130,6 +115,8 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
       COMPARATOR_TYPE.IS_NOT,
       COMPARATOR_TYPE.NOT_EQUAL,
       COMPARATOR_TYPE.NOT_EQUALS,
+      COMPARATOR_TYPE.NOT_CONTAIN,
+      COMPARATOR_TYPE.NOT_CONTAINS,
     ].includes(comparator);
   };
 
@@ -139,6 +126,12 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
    * @param {Object} role -
    */
   protected buildRoleQuery = (model: MetableModel, role: IFilterRole) => {
+    // Roles sent by the client are parsed from JSON, so they can't hold functions.
+    if (typeof role.customQuery === 'function') {
+      return (builder) => {
+        role.customQuery(builder, role.value);
+      };
+    }
     const field = model.getField(role.fieldKey);
 
     // Field relation custom query.
@@ -155,6 +148,9 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
         }
       };
     }
+    if (field.fieldType === FIELD_TYPE.RELATION) {
+      return this.relationRoleQueryBuilder(role, field);
+    }
     const comparatorColumn = this.getFieldComparatorColumn(field);
 
     switch (field.fieldType) {
@@ -169,6 +165,78 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
       default:
         return this.textRoleQueryBuilder(role, comparatorColumn);
     }
+  };
+
+  /**
+   * Relation field query builder. Compares the label of the related record, e.g.
+   * the vendor name, and its key for the equal comparators.
+   * Uses a subquery rather than a join to not conflict with the sort joins.
+   * @param {IFilterRole} role
+   * @param {any} field
+   * @returns {Function}
+   */
+  protected relationRoleQueryBuilder = (role: IFilterRole, field: any) => {
+    const { modelClass, join } = this.model.relationMappings[
+      field.relationKey
+    ] as any;
+    const table = modelClass.tableName;
+    const isKeyId = field.relationEntityKey === 'id';
+    const labelColumn = modelClass.getField(
+      field.relationEntityLabel,
+      'column',
+    );
+    const keyColumn = isKeyId
+      ? 'id'
+      : modelClass.getField(field.relationEntityKey, 'column');
+
+    const isEqualComparator = ![
+      COMPARATOR_TYPE.CONTAIN,
+      COMPARATOR_TYPE.CONTAINS,
+      COMPARATOR_TYPE.NOT_CONTAIN,
+      COMPARATOR_TYPE.NOT_CONTAINS,
+      COMPARATOR_TYPE.STARTS_WITH,
+      COMPARATOR_TYPE.START_WITH,
+      COMPARATOR_TYPE.ENDS_WITH,
+      COMPARATOR_TYPE.END_WITH,
+    ].includes(role.comparator);
+
+    // Text ids would be casted by MySQL, e.g. "12 Main Store" to 12.
+    const isKeyComparable =
+      isEqualComparator &&
+      keyColumn &&
+      (!isKeyId || /^\d+$/.test(String(role.value)));
+
+    const isNegative = this.isNegativeComparator(role.comparator);
+    const positiveComparator = !isNegative
+      ? role.comparator
+      : isEqualComparator
+        ? COMPARATOR_TYPE.EQUAL
+        : COMPARATOR_TYPE.CONTAIN;
+
+    const relatedQuery = (query) => {
+      query
+        .select(join.to)
+        .from(table)
+        .where((q) => {
+          this.textRoleQueryBuilder(
+            { ...role, comparator: positiveComparator },
+            `${table}.${labelColumn}`,
+          )(q);
+
+          if (isKeyComparable) {
+            q.orWhere(`${table}.${keyColumn}`, role.value);
+          }
+        });
+    };
+    return (builder) => {
+      if (isNegative) {
+        builder.where((q) => {
+          q.whereNotIn(join.from, relatedQuery).orWhereNull(join.from);
+        });
+      } else {
+        builder.whereIn(join.from, relatedQuery);
+      }
+    };
   };
 
   /**
@@ -208,35 +276,45 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
     role: IFilterRole,
     comparatorColumn: string,
   ) => {
+    const value = parseNumericValue(role.value);
+
+    // Non-numeric values can't match any number.
+    if (value === null) {
+      return (builder) => {
+        builder.whereRaw('1 = 0');
+      };
+    }
     switch (role.comparator) {
       case COMPARATOR_TYPE.EQUALS:
       case COMPARATOR_TYPE.EQUAL:
       default:
         return (builder) => {
-          builder.where(comparatorColumn, '=', role.value);
+          builder.where(comparatorColumn, '=', value);
         };
       case COMPARATOR_TYPE.NOT_EQUAL:
       case COMPARATOR_TYPE.NOT_EQUALS:
         return (builder) => {
-          builder.whereNot(comparatorColumn, role.value);
+          builder.whereNot(comparatorColumn, value);
         };
       case COMPARATOR_TYPE.BIGGER_THAN:
       case COMPARATOR_TYPE.BIGGER:
         return (builder) => {
-          builder.where(comparatorColumn, '>', role.value);
+          builder.where(comparatorColumn, '>', value);
         };
+      case COMPARATOR_TYPE.BIGGER_OR_EQUAL:
       case COMPARATOR_TYPE.BIGGER_OR_EQUALS:
         return (builder) => {
-          builder.where(comparatorColumn, '>=', role.value);
+          builder.where(comparatorColumn, '>=', value);
         };
       case COMPARATOR_TYPE.SMALLER_THAN:
       case COMPARATOR_TYPE.SMALLER:
         return (builder) => {
-          builder.where(comparatorColumn, '<', role.value);
+          builder.where(comparatorColumn, '<', value);
         };
+      case COMPARATOR_TYPE.SMALLER_OR_EQUAL:
       case COMPARATOR_TYPE.SMALLER_OR_EQUALS:
         return (builder) => {
-          builder.where(comparatorColumn, '<=', role.value);
+          builder.where(comparatorColumn, '<=', value);
         };
     }
   };
@@ -263,7 +341,12 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
       case COMPARATOR_TYPE.NOT_EQUAL:
       case COMPARATOR_TYPE.IS_NOT:
         return (builder) => {
-          builder.whereNot(comparatorColumn, role.value);
+          // Empty columns don't hold the value as well.
+          builder.where((q) => {
+            q.whereNot(comparatorColumn, role.value).orWhereNull(
+              comparatorColumn,
+            );
+          });
         };
       case COMPARATOR_TYPE.CONTAIN:
       case COMPARATOR_TYPE.CONTAINS:
@@ -273,7 +356,12 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
       case COMPARATOR_TYPE.NOT_CONTAIN:
       case COMPARATOR_TYPE.NOT_CONTAINS:
         return (builder) => {
-          builder.whereNot(comparatorColumn, 'LIKE', `%${role.value}%`);
+          // Empty columns don't hold the value as well.
+          builder.where((q) => {
+            q.whereNot(comparatorColumn, 'LIKE', `%${role.value}%`).orWhereNull(
+              comparatorColumn,
+            );
+          });
         };
       case COMPARATOR_TYPE.STARTS_WITH:
       case COMPARATOR_TYPE.START_WITH:
@@ -324,10 +412,10 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
   ) => {
     const hasTimeFormat = moment(
       role.value,
-      'YYYY-MM-DD HH:MM',
+      'YYYY-MM-DD HH:mm',
       true,
     ).isValid();
-    const dateFormat = 'YYYY-MM-DD HH:MM:SS';
+    const dateFormat = 'YYYY-MM-DD HH:mm:ss';
 
     if (hasTimeFormat) {
       const targetDateTime = moment(role.value).format(dateFormat);
@@ -355,11 +443,11 @@ export abstract class DynamicFilterRoleAbstractor implements IDynamicFilter {
     const comparator = role.comparator === COMPARATOR_TYPE.BEFORE ? '<' : '>';
     const hasTimeFormat = moment(
       role.value,
-      'YYYY-MM-DD HH:MM',
+      'YYYY-MM-DD HH:mm',
       true,
     ).isValid();
     const targetDate = moment(role.value);
-    const dateFormat = 'YYYY-MM-DD HH:MM:SS';
+    const dateFormat = 'YYYY-MM-DD HH:mm:ss';
 
     if (!hasTimeFormat) {
       if (role.comparator === COMPARATOR_TYPE.BEFORE) {

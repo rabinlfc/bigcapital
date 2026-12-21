@@ -4,7 +4,11 @@ import React from 'react';
 import { CategorizeTransactionContent } from '../CategorizeTransaction/drawers/CategorizeTransactionDrawer/CategorizeTransactionContent';
 import { useCategorizeTransactionTabsBoot } from './CategorizeTransactionTabsBoot';
 import styles from './CategorizeTransactionTabs.module.scss';
-import { MatchingBankTransaction } from './MatchingTransaction';
+import {
+  MatchingBankTransaction,
+  PerfectMatchBankTransaction,
+} from './MatchingTransaction';
+import { findNearestAmountMatch } from './utils';
 import { useGetBankTransactionsMatches } from '@/hooks/query/banking';
 
 export function CategorizeTransactionTabs() {
@@ -20,11 +24,20 @@ export function CategorizeTransactionTabs() {
   if (isLoading) {
     return <Spinner size={40} />;
   }
-  const hasMatches =
-    !isEmpty(matchingTransactions?.perfectMatches) ||
-    !isEmpty(matchingTransactions?.possibleMatches);
-
-  const defaultSelectedTabId = hasMatches ? 'matching' : 'categorize';
+  const matches: Array<any> = [
+    ...(matchingTransactions?.perfectMatches ?? []),
+    ...(matchingTransactions?.possibleMatches ?? []),
+  ];
+  const hasPerfectMatch = !!findNearestAmountMatch(
+    matches,
+    matchingTransactions?.totalPending ?? 0,
+  );
+  // The perfect match comes first, then the other matches to choose from.
+  const defaultSelectedTabId = hasPerfectMatch
+    ? 'perfect-match'
+    : !isEmpty(matches)
+      ? 'matching'
+      : 'categorize';
 
   return (
     <Tabs
@@ -33,6 +46,11 @@ export function CategorizeTransactionTabs() {
       defaultSelectedTabId={defaultSelectedTabId}
       className={styles.tabs}
     >
+      <Tab
+        id="perfect-match"
+        title="Perfect Match"
+        panel={<PerfectMatchBankTransaction />}
+      />
       <Tab
         id="categorize"
         title="Categorize Transaction"

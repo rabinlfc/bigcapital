@@ -1,4 +1,5 @@
 import { Features } from '@/common/types/Features';
+import { SALE_INVOICE_DUE_AMOUNT_SQL } from './SaleInvoice.sql';
 
 export const SaleInvoiceMeta = {
   defaultFilterField: 'customer',
@@ -75,6 +76,7 @@ export const SaleInvoiceMeta = {
       column: 'due_amount',
       fieldType: 'number',
       virtualColumn: true,
+      filterExpression: () => SALE_INVOICE_DUE_AMOUNT_SQL,
     },
     status: {
       name: 'invoice.field.status',

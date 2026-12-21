@@ -2,14 +2,6 @@ import { DynamicFilterRoleAbstractor } from './DynamicFilterRoleAbstractor';
 
 export class DynamicFilterFilterRoles extends DynamicFilterRoleAbstractor {
   /**
-   * On initialize filter roles.
-   */
-  public onInitialize() {
-    super.onInitialize();
-    this.setFilterRolesRelations();
-  }
-
-  /**
    * Builds filter roles logic expression.
    * @return {string}
    */
@@ -27,6 +19,9 @@ export class DynamicFilterFilterRoles extends DynamicFilterRoleAbstractor {
    * Builds database query of view roles.
    */
   public buildQuery() {
+    if (this.filterRoles.length === 0) {
+      return () => {};
+    }
     const logicExpression = this.buildLogicExpression();
 
     return (builder) => {
@@ -36,14 +31,5 @@ export class DynamicFilterFilterRoles extends DynamicFilterRoleAbstractor {
         logicExpression,
       )(builder);
     };
-  }
-
-  /**
-   * Sets filter roles relations if field was relation type.
-   */
-  private setFilterRolesRelations() {
-    this.filterRoles.forEach((relationRole) => {
-      this.setRelationIfRelationField(relationRole.fieldKey);
-    });
   }
 }

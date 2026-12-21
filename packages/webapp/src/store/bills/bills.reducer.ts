@@ -18,6 +18,7 @@ export const defaultTableQuery = {
   pageSize: 150,
   pageIndex: 0,
   filterRoles: [],
+  sortBy: [{ id: 'bill_date', desc: true }],
   viewSlug: null,
 };
 

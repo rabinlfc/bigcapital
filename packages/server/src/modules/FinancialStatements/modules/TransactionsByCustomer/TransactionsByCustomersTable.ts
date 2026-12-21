@@ -1,7 +1,10 @@
 import { I18nService } from 'nestjs-i18n';
 import { constant, flow } from 'fp-ts/function';
 import { when } from '@/common/fp';
-import { ITransactionsByCustomersCustomer } from './TransactionsByCustomer.types';
+import {
+  ITransactionsByCustomersCustomer,
+  ITransactionsByCustomersTotal,
+} from './TransactionsByCustomer.types';
 import { ITableRow, ITableColumn } from '../../types/Table.types';
 import { TransactionsByContactsTableRows } from '../TransactionsByContact/TransactionsByContactTableRows';
 import { tableRowMapper } from '../../utils/Table.utils';
@@ -11,22 +14,27 @@ enum ROW_TYPE {
   CLOSING_BALANCE = 'CLOSING_BALANCE',
   TRANSACTION = 'TRANSACTION',
   CUSTOMER = 'CUSTOMER',
+  TOTAL = 'TOTAL',
 }
 
 export class TransactionsByCustomersTable extends TransactionsByContactsTableRows {
   private customersTransactions: ITransactionsByCustomersCustomer[];
+  private total: ITransactionsByCustomersTotal;
 
   /**
    * Constructor method.
    * @param {ITransactionsByCustomersCustomer[]} customersTransactions - Customers transactions.
+   * @param {ITransactionsByCustomersTotal} total - Credit and debit totals of all customers.
    */
   constructor(
     customersTransactions: ITransactionsByCustomersCustomer[],
+    total: ITransactionsByCustomersTotal,
     i18n: I18nService,
     dateFormat: string,
   ) {
     super();
     this.customersTransactions = customersTransactions;
+    this.total = total;
     this.i18n = i18n;
     this.dateFormat = dateFormat;
   }
@@ -41,7 +49,9 @@ export class TransactionsByCustomersTable extends TransactionsByContactsTableRow
   ): ITableRow => {
     const columns = [
       { key: 'customerName', accessor: 'customerName' },
-      ...Array(5).fill({ key: 'empty', value: '' }),
+      ...Array(3).fill({ key: 'empty', value: '' }),
+      { key: 'totalCredit', accessor: 'totalCredit.formattedAmount' },
+      { key: 'totalDebit', accessor: 'totalDebit.formattedAmount' },
       {
         key: 'closingBalanceValue',
         accessor: 'closingBalance.formattedAmount',
@@ -81,7 +91,32 @@ export class TransactionsByCustomersTable extends TransactionsByContactsTableRow
    * @returns {ITableRow[]} - Table rows.
    */
   public tableRows = (): ITableRow[] => {
-    return this.customersTransactions.map(this.customerRowsMapper);
+    const customersRows = this.customersTransactions.map(
+      this.customerRowsMapper,
+    );
+    return customersRows.length > 0
+      ? [...customersRows, this.totalRow()]
+      : customersRows;
+  };
+
+  /**
+   * Retrieves the table row of the credit and debit totals of all customers.
+   * @returns {ITableRow}
+   */
+  private totalRow = (): ITableRow => {
+    const columns = [
+      {
+        key: 'totalLabel',
+        value: this.i18n.t('transactions_by_contact.total') as string,
+      },
+      ...Array(3).fill({ key: 'empty', value: '' }),
+      { key: 'credit', accessor: 'credit.formattedAmount' },
+      { key: 'debit', accessor: 'debit.formattedAmount' },
+      { key: 'empty', value: '' },
+    ];
+    return tableRowMapper(this.total, columns, {
+      rowTypes: [ROW_TYPE.TOTAL],
+    });
   };
 
   /**

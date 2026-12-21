@@ -98,6 +98,7 @@ function RefundVendorCreditFormFieldsInner(): React.ReactElement {
               filterByTypes={[
                 ACCOUNT_TYPE.BANK,
                 ACCOUNT_TYPE.CASH,
+                ACCOUNT_TYPE.CREDIT_CARD,
                 ACCOUNT_TYPE.FIXED_ASSET,
               ]}
             />

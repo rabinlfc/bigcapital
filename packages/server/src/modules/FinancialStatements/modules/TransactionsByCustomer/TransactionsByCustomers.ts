@@ -1,4 +1,4 @@
-import { isEmpty } from 'lodash';
+import { isEmpty, sumBy } from 'lodash';
 import { flow } from 'fp-ts/function';
 import { when } from '@/common/fp';
 import { I18nService } from 'nestjs-i18n';
@@ -8,6 +8,7 @@ import {
   ITransactionsByCustomersFilter,
   ITransactionsByCustomersCustomer,
   ITransactionsByCustomersData,
+  ITransactionsByCustomersTotal,
 } from './TransactionsByCustomer.types';
 import { TransactionsByContact } from '../TransactionsByContact/TransactionsByContact';
 import { Customer } from '@/modules/Customers/models/Customer';
@@ -99,6 +100,14 @@ export class TransactionsByCustomers extends TransactionsByContact {
       customerName: customer.displayName,
       openingBalance: this.getTotalAmountMeta(openingBalance, currencyCode),
       closingBalance: this.getTotalAmountMeta(closingBalance, currencyCode),
+      totalCredit: this.getTotalAmountMeta(
+        sumBy(transactions, (t) => t.credit.amount),
+        currencyCode,
+      ),
+      totalDebit: this.getTotalAmountMeta(
+        sumBy(transactions, (t) => t.debit.amount),
+        currencyCode,
+      ),
       transactions,
     };
   }
@@ -149,5 +158,27 @@ export class TransactionsByCustomers extends TransactionsByContact {
    */
   public reportData(): ITransactionsByCustomersData {
     return this.customersMapper(this.repository.customers);
+  }
+
+  /**
+   * Retrieves the credit and debit totals of the given report customers.
+   * @param {ITransactionsByCustomersData} customers - Report customers.
+   * @returns {ITransactionsByCustomersTotal}
+   */
+  public reportTotal(
+    customers: ITransactionsByCustomersData,
+  ): ITransactionsByCustomersTotal {
+    const currencyCode = this.baseCurrency;
+
+    return {
+      credit: this.getTotalAmountMeta(
+        sumBy(customers, (c) => c.totalCredit.amount),
+        currencyCode,
+      ),
+      debit: this.getTotalAmountMeta(
+        sumBy(customers, (c) => c.totalDebit.amount),
+        currencyCode,
+      ),
+    };
   }
 }

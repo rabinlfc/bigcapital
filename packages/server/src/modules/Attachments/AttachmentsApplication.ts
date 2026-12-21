@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { FileStorage } from '../FileStorage/FileStorage';
 import { UploadDocument } from './UploadDocument';
 import { DeleteAttachment } from './DeleteAttachment';
 import { GetAttachment } from './GetAttachment';
@@ -15,7 +16,16 @@ export class AttachmentsApplication {
     private readonly linkDocumentService: LinkAttachment,
     private readonly unlinkDocumentService: UnlinkAttachment,
     private readonly getPresignedUrlService: GetAttachmentPresignedUrl,
+    private readonly fileStorage: FileStorage,
   ) {}
+
+  /**
+   * Retrieves the limits of the uploads, they depend on the file storage.
+   * @returns {{ maxFileSize: number | null }}
+   */
+  public getUploadLimits(): { maxFileSize: number | null } {
+    return { maxFileSize: this.fileStorage.maxFileSize ?? null };
+  }
 
   /**
    * Saves the metadata of uploaded document to S3 on database.

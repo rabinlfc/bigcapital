@@ -9,6 +9,11 @@ import { GetMatchedTransactionsByBills } from './queries/GetMatchedTransactionsB
 import { GetMatchedTransactionsByCashflow } from './queries/GetMatchedTransactionsByCashflow';
 import { GetMatchedTransactionsByExpenses } from './queries/GetMatchedTransactionsByExpenses';
 import { GetMatchedTransactionsByInvoices } from './queries/GetMatchedTransactionsByInvoices.service';
+import { GetMatchedTransactionsByVendorCredits } from './queries/GetMatchedTransactionsByVendorCredits.service';
+import { GetMatchedTransactionsByCreditNotes } from './queries/GetMatchedTransactionsByCreditNotes.service';
+import { ValidateMatchingOnRefundCreditNoteDeleteSubscriber } from './events/ValidateMatchingOnRefundCreditNoteDelete';
+import { ValidateMatchingOnRefundVendorCreditDeleteSubscriber } from './events/ValidateMatchingOnRefundVendorCreditDelete';
+import { DeleteMatchCreatedTransactionsOnUnmatch } from './events/DeleteMatchCreatedTransactionsOnUnmatch';
 import { ValidateMatchingOnExpenseDeleteSubscriber } from './events/ValidateMatchingOnExpenseDelete';
 import { ValidateMatchingOnPaymentReceivedDeleteSubscriber } from './events/ValidateMatchingOnPaymentReceivedDelete';
 import { DecrementUncategorizedTransactionOnMatchingSubscriber } from './events/DecrementUncategorizedTransactionsOnMatch';
@@ -18,6 +23,8 @@ import { ValidateMatchingOnCashflowDeleteSubscriber } from './events/ValidateMat
 import { BillPaymentsModule } from '../BillPayments/BillPayments.module';
 import { BankingTransactionsModule } from '../BankingTransactions/BankingTransactions.module';
 import { PaymentsReceivedModule } from '../PaymentReceived/PaymentsReceived.module';
+import { VendorCreditsRefundModule } from '../VendorCreditsRefund/VendorCreditsRefund.module';
+import { CreditNoteRefundsModule } from '../CreditNoteRefunds/CreditNoteRefunds.module';
 import { MatchBankTransactions } from './commands/MatchTransactions';
 import { MatchTransactionsTypes } from './commands/MatchTransactionsTypes';
 import { GetMatchedTransactionsByManualJournals } from './queries/GetMatchedTransactionsByManualJournals.service';
@@ -33,6 +40,8 @@ const models = [RegisterTenancyModel(MatchedBankTransaction)];
     BillPaymentsModule,
     BankingTransactionsModule,
     PaymentsReceivedModule,
+    VendorCreditsRefundModule,
+    CreditNoteRefundsModule,
   ],
   providers: [
     ValidateTransactionMatched,
@@ -43,6 +52,8 @@ const models = [RegisterTenancyModel(MatchedBankTransaction)];
     GetMatchedTransactionsByExpenses,
     GetMatchedTransactionsByInvoices,
     GetMatchedTransactionsByManualJournals,
+    GetMatchedTransactionsByVendorCredits,
+    GetMatchedTransactionsByCreditNotes,
     BankingMatchingApplication,
     GetMatchedTransactions,
     GetPerfectMatchedTransactions,
@@ -53,6 +64,9 @@ const models = [RegisterTenancyModel(MatchedBankTransaction)];
     ValidateMatchingOnPaymentMadeDeleteSubscriber,
     ValidateMatchingOnManualJournalDeleteSubscriber,
     ValidateMatchingOnCashflowDeleteSubscriber,
+    ValidateMatchingOnRefundVendorCreditDeleteSubscriber,
+    ValidateMatchingOnRefundCreditNoteDeleteSubscriber,
+    DeleteMatchCreatedTransactionsOnUnmatch,
   ],
   exports: [...models],
 })

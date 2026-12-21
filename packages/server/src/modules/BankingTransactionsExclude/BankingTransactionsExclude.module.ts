@@ -4,8 +4,10 @@ import { ExcludeBankTransactionService } from './commands/ExcludeBankTransaction
 import { UnexcludeBankTransactionService } from './commands/UnexcludeBankTransaction.service';
 import { GetExcludedBankTransactionsService } from './queries/GetExcludedBankTransactions';
 import { ExcludeBankTransactionsService } from './commands/ExcludeBankTransactions.service';
+import { ExcludeDuplicateBankTransactionsService } from './commands/ExcludeDuplicateBankTransactions.service';
 import { UnexcludeBankTransactionsService } from './commands/UnexcludeBankTransactions.service';
 import { DecrementUncategorizedTransactionOnExclude } from './subscribers/DecrementUncategorizedTransactionOnExclude';
+import { ExcludeDuplicatesOnBankFeedAdded } from './subscribers/ExcludeDuplicatesOnBankFeedAdded';
 import { BankingTransactionsExcludeController } from './BankingTransactionsExclude.controller';
 import { BankingTransactionsModule } from '../BankingTransactions/BankingTransactions.module';
 
@@ -19,6 +21,8 @@ import { BankingTransactionsModule } from '../BankingTransactions/BankingTransac
     ExcludeBankTransactionsService,
     UnexcludeBankTransactionsService,
     DecrementUncategorizedTransactionOnExclude,
+    ExcludeDuplicateBankTransactionsService,
+    ExcludeDuplicatesOnBankFeedAdded,
   ],
   controllers: [BankingTransactionsExcludeController],
 })

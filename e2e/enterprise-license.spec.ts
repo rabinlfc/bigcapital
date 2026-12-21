@@ -233,7 +233,7 @@ test("Enterprise revocation requires a matching key and returns to activation", 
   await expect(page.getByTestId("enterprise-license-activate")).toBeDisabled();
   await expect(key).toHaveValue("");
   await expect(
-    page.getByRole("link", { name: "Bigcapital License Portal", exact: true }),
+    page.getByRole("link", { name: "SimrikBooks License Portal", exact: true }),
   ).toHaveAttribute("href", "https://license.bigcapital.app/");
   expect(attempts).toBe(2);
 });

@@ -30,7 +30,7 @@ export class GetSaleInvoicesService {
   }> {
     const _filterDto = {
       sortOrder: 'desc',
-      columnSortBy: 'created_at',
+      columnSortBy: 'invoice_date',
       page: 1,
       pageSize: 12,
       ...filterDTO,

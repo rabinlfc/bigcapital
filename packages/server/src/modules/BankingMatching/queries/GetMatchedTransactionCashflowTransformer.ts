@@ -1,5 +1,13 @@
 import { Transformer } from '@/modules/Transformer/Transformer';
+import {
+  CASHFLOW_TRANSACTION_TYPE,
+  CashflowTransactionTypes,
+} from '@/modules/BankingTransactions/constants';
 
+/**
+ * Presents a cashflow as a bank match candidate, from the point of view of the
+ * bank account given in the `accountId` option.
+ */
 export class GetMatchedTransactionCashflowTransformer extends Transformer {
   /**
    * Include these attributes to sale credit note object.
@@ -106,21 +114,67 @@ export class GetMatchedTransactionCashflowTransformer extends Transformer {
   }
 
   /**
-   * Retrieve the invoice formatted transaction type.
-   * @param invoice
-   * @returns {string}
+   * Detarmines whether the bank account is the other side of the cashflow, i.e.
+   * a transfer recorded from the account on the other end.
+   * @param transaction
+   * @returns {boolean}
    */
-  protected transsactionTypeFormatted(transaction) {
-    return transaction.transactionTypeFormatted;
+  private isOtherSide(transaction): boolean {
+    const accountId = this.options?.accountId;
+
+    return (
+      accountId != null &&
+      transaction.cashflowAccountId !== accountId &&
+      transaction.creditAccountId === accountId
+    );
   }
 
   /**
-   * Retrieve the cashflow transaction normal (credit or debit).
+   * Detarmines whether the cashflow takes money out of the bank account.
+   * @param transaction
+   * @returns {boolean}
+   */
+  private isMoneyOut(transaction): boolean {
+    return this.isOtherSide(transaction)
+      ? transaction.isCashDebit
+      : transaction.isCashCredit;
+  }
+
+  /**
+   * Retrieve the formatted transaction type. Transfers name the account on the
+   * other end, e.g. `Transfer to account (Savings)`.
+   * @param transaction
+   * @returns {string}
+   */
+  protected transsactionTypeFormatted(transaction) {
+    const { TRANSFER_TO_ACCOUNT, TRANSFER_FROM_ACCOUNT } =
+      CASHFLOW_TRANSACTION_TYPE;
+    const isTransfer = [TRANSFER_TO_ACCOUNT, TRANSFER_FROM_ACCOUNT].includes(
+      transaction.transactionType,
+    );
+    if (!isTransfer) {
+      return this.context.i18n.t(
+        CashflowTransactionTypes[transaction.transactionType],
+      );
+    }
+    const type = this.isMoneyOut(transaction)
+      ? TRANSFER_TO_ACCOUNT
+      : TRANSFER_FROM_ACCOUNT;
+    const label = this.context.i18n.t(CashflowTransactionTypes[type]);
+    const otherAccount = this.isOtherSide(transaction)
+      ? transaction.cashflowAccount
+      : transaction.creditAccount;
+
+    return otherAccount?.name ? `${label} (${otherAccount.name})` : label;
+  }
+
+  /**
+   * Retrieve the cashflow transaction normal (credit or debit) on the bank account.
    * @param transaction
    * @returns {string}
    */
   protected transactionNormal(transaction) {
-    return transaction.isCashCredit ? 'credit' : 'debit';
+    return this.isMoneyOut(transaction) ? 'credit' : 'debit';
   }
 
   /**

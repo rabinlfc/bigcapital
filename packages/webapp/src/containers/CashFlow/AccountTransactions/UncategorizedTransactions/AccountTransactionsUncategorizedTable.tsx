@@ -61,7 +61,7 @@ function AccountTransactionsDataTable({
     number | null
   >(null);
 
-  // Retrieve the perfect invoice/bill match of the loaded transactions.
+  // Retrieve the perfect invoice/bill/transfer match of the loaded transactions.
   const transactionIds = React.useMemo(
     () =>
       ((data || []) as UncategorizedTransactionRow[])
@@ -83,7 +83,7 @@ function AccountTransactionsDataTable({
     [perfectMatchesData],
   );
 
-  // Matches the transaction to its perfect invoice/bill match.
+  // Matches the transaction to its perfect invoice/bill/transfer match.
   const handleMatchTransaction = (
     transaction: UncategorizedTransactionRow,
     match: PerfectMatchedTransaction,
@@ -97,7 +97,7 @@ function AccountTransactionsDataTable({
       uncategorizedTransactions: [transaction.id],
       matchedTransactions: [
         {
-          referenceType: match.transactionType,
+          referenceType: match.referenceType ?? match.transactionType,
           referenceId: match.transactionId,
         },
       ],

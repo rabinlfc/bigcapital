@@ -57,6 +57,11 @@ export const SIGNED_URL_EXPIRES_IN = 300;
  */
 export abstract class FileStorage {
   /**
+   * The largest file accepted, in bytes. Unlimited when it's not set.
+   */
+  readonly maxFileSize?: number;
+
+  /**
    * Creates the multer engine that writes the uploads, and sets `file.key`.
    * @param {() => string} generateKey - Generates the key of the uploaded file.
    */

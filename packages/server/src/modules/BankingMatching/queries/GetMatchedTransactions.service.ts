@@ -12,6 +12,8 @@ import { GetMatchedTransactionsByBills } from './GetMatchedTransactionsByBills.s
 import { GetMatchedTransactionsByManualJournals } from './GetMatchedTransactionsByManualJournals.service';
 import { GetMatchedTransactionsByCashflow } from './GetMatchedTransactionsByCashflow';
 import { GetMatchedTransactionsByInvoices } from './GetMatchedTransactionsByInvoices.service';
+import { GetMatchedTransactionsByVendorCredits } from './GetMatchedTransactionsByVendorCredits.service';
+import { GetMatchedTransactionsByCreditNotes } from './GetMatchedTransactionsByCreditNotes.service';
 import { UncategorizedBankTransaction } from '@/modules/BankingTransactions/models/UncategorizedBankTransaction';
 import { sortClosestMatchTransactions } from '../_utils';
 import { TenantModelProxy } from '@/modules/System/models/TenantBaseModel';
@@ -24,6 +26,8 @@ export class GetMatchedTransactions {
     private readonly getMatchedManualJournalService: GetMatchedTransactionsByManualJournals,
     private readonly getMatchedExpensesService: GetMatchedTransactionsByExpenses,
     private readonly getMatchedCashflowService: GetMatchedTransactionsByCashflow,
+    private readonly getMatchedVendorCreditsService: GetMatchedTransactionsByVendorCredits,
+    private readonly getMatchedCreditNotesService: GetMatchedTransactionsByCreditNotes,
 
     @Inject(UncategorizedBankTransaction.name)
     private readonly uncategorizedBankTransactionModel: TenantModelProxy<
@@ -41,6 +45,8 @@ export class GetMatchedTransactions {
       { type: 'Expense', service: this.getMatchedExpensesService },
       { type: 'ManualJournal', service: this.getMatchedManualJournalService },
       { type: 'Cashflow', service: this.getMatchedCashflowService },
+      { type: 'VendorCredit', service: this.getMatchedVendorCreditsService },
+      { type: 'CreditNote', service: this.getMatchedCreditNotesService },
     ];
   }
 
@@ -61,6 +67,7 @@ export class GetMatchedTransactions {
         .throwIfNotFound();
 
     const totalPending = sumBy(uncategorizedTransactions, 'amount');
+    const accountId = first(uncategorizedTransactions)?.accountId;
 
     const filtered = filter.transactionType
       ? this.registered.filter((item) => item.type === filter.transactionType)
@@ -69,7 +76,7 @@ export class GetMatchedTransactions {
     const matchedTransactions = await PromisePool.withConcurrency(2)
       .for(filtered)
       .process(async ({ type: _type, service }) => {
-        return service.getMatchedTransactions(filter);
+        return service.getMatchedTransactions({ ...filter, accountId });
       });
     const { perfectMatches, possibleMatches } = this.groupMatchedResults(
       uncategorizedTransactions,

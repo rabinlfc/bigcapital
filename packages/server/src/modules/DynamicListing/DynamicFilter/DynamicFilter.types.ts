@@ -18,6 +18,7 @@ export interface IFilterRole {
   condition?: string;
   index?: number;
   comparator?: string;
+  customQuery?: SearchRoleCustomQuery;
 }
 export interface IDynamicListFilter {
   customViewId?: number;
@@ -38,4 +39,10 @@ export interface IDynamicListService {
 export interface ISearchRole {
   fieldKey: string;
   comparator: string;
+  condition?: string;
+
+  // Overrides the field query, for searching columns of related tables.
+  customQuery?: SearchRoleCustomQuery;
 }
+
+export type SearchRoleCustomQuery = (builder: any, keyword: string) => void;

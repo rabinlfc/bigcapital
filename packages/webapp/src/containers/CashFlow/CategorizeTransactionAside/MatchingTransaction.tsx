@@ -20,9 +20,11 @@ import {
 } from './MatchingTransactionBoot';
 import { MatchTransactionCheckbox } from './MatchTransactionCheckbox';
 import {
+  getMatchDocumentNo,
   transformToReq,
   useGetPendingAmountMatched,
   useIsShowReconcileTransactionLink,
+  useNearestAmountMatch,
 } from './utils';
 import type { MatchTransactionCheckboxProps } from './MatchTransactionCheckbox';
 import type { MatchingTransactionFormValues } from './types';
@@ -65,6 +67,32 @@ interface MatchingBankTransactionFormProps {
 }
 
 /**
+ * Perfect match Formik form, with the perfect match pre-checked so it can be
+ * matched right away.
+ */
+function PerfectMatchBankTransactionForm({
+  onSubmit,
+}: MatchingBankTransactionFormProps) {
+  const match = useNearestAmountMatch();
+  const matchKey = match ? `${match.referenceType}-${match.referenceId}` : '';
+
+  return (
+    // The key resets the form once a refetch changes the perfect match, so a
+    // match that is no longer displayed can't stay checked.
+    <Formik<MatchingTransactionFormValues>
+      key={matchKey}
+      initialValues={{ matched: matchKey ? { [matchKey]: true } : {} }}
+      onSubmit={onSubmit}
+    >
+      <>
+        <PerfectMatchBankTransactionContent />
+        <MatchTransactionFooter />
+      </>
+    </Formik>
+  );
+}
+
+/**
  * Matching bank transaction Formik form, rendered inside the boot provider
  * so the initial values can depend on the fetched matches.
  */
@@ -82,7 +110,10 @@ function MatchingBankTransactionForm({
 
 interface MatchingBankTransactionRootProps
   extends Pick<WithBankingActionsProps, 'closeMatchingTransactionAside'>,
-    Pick<WithBankingProps, 'transactionsToCategorizeIdsSelected'> {}
+    Pick<WithBankingProps, 'transactionsToCategorizeIdsSelected'> {
+  /** The form that lists the matches to choose from. */
+  form: React.ComponentType<MatchingBankTransactionFormProps>;
+}
 
 interface ReconcileSubmitPayload {
   refId: number;
@@ -95,6 +126,9 @@ interface ReconcileSubmitPayload {
 function MatchingBankTransactionRoot({
   // #withBankingActions
   closeMatchingTransactionAside,
+
+  // #ownProps
+  form: MatchForm,
 }: MatchingBankTransactionRootProps) {
   const { uncategorizedTransactionIds } = useCategorizeTransactionTabsBoot();
   const { mutateAsync: matchTransaction } = useMatchUncategorizedTransaction();
@@ -154,18 +188,33 @@ function MatchingBankTransactionRoot({
     <MatchingTransactionBoot
       uncategorizedTransactionsIds={uncategorizedTransactionIds}
     >
-      <MatchingBankTransactionForm onSubmit={handleSubmit} />
+      <MatchForm onSubmit={handleSubmit} />
     </MatchingTransactionBoot>
   );
 }
 
-export const MatchingBankTransaction = FF.pipe(
+const MatchBankTransaction = FF.pipe(
   MatchingBankTransactionRoot,
   withBanking(({ transactionsToCategorizeIdsSelected }) => ({
     transactionsToCategorizeIdsSelected,
   })),
   withBankingActions,
 );
+
+/**
+ * Matches the bank transaction with any of the available transactions.
+ */
+export function MatchingBankTransaction() {
+  return <MatchBankTransaction form={MatchingBankTransactionForm} />;
+}
+
+/**
+ * Matches the bank transaction with the single transaction that has the same
+ * amount and the nearest date.
+ */
+export function PerfectMatchBankTransaction() {
+  return <MatchBankTransaction form={PerfectMatchBankTransactionForm} />;
+}
 
 interface MatchingBankTransactionFormContentProps
   extends Pick<WithBankingProps, 'openReconcileMatchingTransaction'> {}
@@ -247,10 +296,44 @@ function MatchingBankTransactionContent() {
   );
 }
 
+/**
+ * Renders the single perfect match, or a message if there is none.
+ */
+function PerfectMatchBankTransactionContent() {
+  const match = useNearestAmountMatch();
+
+  return (
+    <Box className={styles.root}>
+      {match ? (
+        <Box style={{ padding: '12px 15px' }}>
+          <MatchTransactionField
+            label={
+              <>
+                {`${match.transsactionTypeFormatted} for `}
+                <strong>{match.amountFormatted}</strong>
+              </>
+            }
+            date={match.dateFormatted}
+            documentNo={getMatchDocumentNo(match)}
+            transactionId={match.referenceId}
+            transactionType={match.referenceType}
+            highlighted
+          />
+        </Box>
+      ) : (
+        <p className={styles.emptyMessage}>
+          No transaction has the same amount as this bank transaction.
+        </p>
+      )}
+    </Box>
+  );
+}
+
 interface MatchItem {
   transsactionTypeFormatted: string;
   amountFormatted: string;
   dateFormatted: string;
+  transactionNo?: string | null;
   referenceType: string;
   referenceId: number;
 }
@@ -260,6 +343,7 @@ interface MatchItem {
  */
 function PerfectMatchingTransactions() {
   const { perfectMatches, perfectMatchesCount } = useMatchingTransactionBoot();
+  const nearestMatch = useNearestAmountMatch();
 
   // Can't continue if the perfect matches is empty.
   if (isEmpty(perfectMatches)) {
@@ -282,8 +366,10 @@ function PerfectMatchingTransactions() {
             key={index}
             label={`${match.transsactionTypeFormatted} for ${match.amountFormatted}`}
             date={match.dateFormatted}
+            documentNo={getMatchDocumentNo(match)}
             transactionId={match.referenceId}
             transactionType={match.referenceType}
+            highlighted={match === nearestMatch}
           />
         ))}
       </Stack>
@@ -296,6 +382,7 @@ function PerfectMatchingTransactions() {
  */
 function PossibleMatchingTransactions() {
   const { possibleMatches } = useMatchingTransactionBoot();
+  const nearestMatch = useNearestAmountMatch();
 
   // Can't continue if the possible matches is empty.
   if (isEmpty(possibleMatches)) {
@@ -320,8 +407,10 @@ function PossibleMatchingTransactions() {
               </>
             }
             date={match.dateFormatted}
+            documentNo={getMatchDocumentNo(match)}
             transactionId={match.referenceId}
             transactionType={match.referenceType}
+            highlighted={match === nearestMatch}
           />
         ))}
       </Stack>
@@ -341,15 +430,19 @@ interface MatchTransactionFieldProps
 function MatchTransactionField({
   transactionId,
   transactionType,
+  highlighted,
   ...props
 }: MatchTransactionFieldProps) {
   const name = `matched.${transactionType}-${transactionId}`;
 
   return (
-    <FastField name={name}>
+    // `FastField` ignores changes of non-Formik props, so the key re-mounts it
+    // once the highlight state changes.
+    <FastField key={`${name}-${!!highlighted}`} name={name}>
       {({ form, field: { value } }: FastFieldProps) => (
         <MatchTransactionCheckbox
           {...props}
+          highlighted={highlighted}
           active={!!value}
           onChange={(state: boolean) => {
             form.setFieldValue(name, state);

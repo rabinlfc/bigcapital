@@ -43,7 +43,7 @@ export class RefundVendorCreditService {
    * @param {Account} account
    */
   public validateRefundDepositAccountType = (account: Account): void => {
-    const supportedTypes = ['bank', 'cash', 'fixed-asset'];
+    const supportedTypes = ['bank', 'cash', 'credit-card', 'fixed-asset'];
 
     if (supportedTypes.indexOf(account.accountType) === -1) {
       throw new ServiceError(ERRORS.DEPOSIT_ACCOUNT_INVALID_TYPE);

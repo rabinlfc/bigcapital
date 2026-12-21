@@ -9,6 +9,11 @@ import { ExportableModel } from '@/modules/Export/decorators/ExportableModel.dec
 import { InjectModelMeta } from '@/modules/Tenancy/TenancyModels/decorators/InjectModelMeta.decorator';
 import { BillMeta } from './Bill.meta';
 import { sanitizeSortDirection } from '@/modules/DynamicListing/DynamicFilter/sanitizeSortDirection';
+import { ISearchRole } from '@/modules/DynamicListing/DynamicFilter/DynamicFilter.types';
+import {
+  searchByContactName,
+  searchByEntryDescription,
+} from '@/modules/DynamicListing/DynamicFilter/searchQueries';
 import { InjectModelDefaultViews } from '@/modules/Views/decorators/InjectModelDefaultViews.decorator';
 import { BillDefaultViews } from '../Bills.constants';
 import { InjectAttachable } from '@/modules/Attachments/decorators/InjectAttachable.decorator';
@@ -681,11 +686,24 @@ export class Bill extends TenantBaseModel {
   /**
    * Model search attributes.
    */
-  static get searchRoles() {
+  static get searchRoles(): ISearchRole[] {
     return [
       { fieldKey: 'bill_number', comparator: 'contains' },
       { condition: 'or', fieldKey: 'reference_no', comparator: 'contains' },
       { condition: 'or', fieldKey: 'amount', comparator: 'equals' },
+      { condition: 'or', fieldKey: 'note', comparator: 'contains' },
+      {
+        condition: 'or',
+        fieldKey: 'vendor',
+        comparator: 'contains',
+        customQuery: searchByContactName('bills.vendor_id'),
+      },
+      {
+        condition: 'or',
+        fieldKey: 'entries',
+        comparator: 'contains',
+        customQuery: searchByEntryDescription('bills.id', 'Bill'),
+      },
     ];
   }
 

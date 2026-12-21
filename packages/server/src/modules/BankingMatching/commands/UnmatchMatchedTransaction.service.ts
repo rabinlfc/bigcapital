@@ -1,5 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { IBankTransactionUnmatchingEventPayload } from '../types';
+import {
+  IBankTransactionUnmatchedEventPayload,
+  IBankTransactionUnmatchingEventPayload,
+} from '../types';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { UnitOfWork } from '../../Tenancy/TenancyDB/UnitOfWork.service';
 import { events } from '@/common/events/events';
@@ -63,8 +66,12 @@ export class UnmatchMatchedBankTransaction {
 
       await this.eventPublisher.emitAsync(events.bankMatch.onUnmatched, {
         uncategorizedTransactionId,
+        matches: matches.map(({ referenceType, referenceId }) => ({
+          referenceType,
+          referenceId,
+        })),
         trx,
-      } as IBankTransactionUnmatchingEventPayload);
+      } as IBankTransactionUnmatchedEventPayload);
     });
   }
 }

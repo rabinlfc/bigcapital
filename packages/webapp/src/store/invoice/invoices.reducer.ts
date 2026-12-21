@@ -15,9 +15,10 @@ interface InvoicesState {
 }
 
 export const defaultTableQuery: Partial<TableQuery> = {
-  pageSize: 20,
+  pageSize: 150,
   pageIndex: 0,
   filterRoles: [],
+  sortBy: [{ id: 'invoice_date', desc: true }],
   viewSlug: null,
 };
 

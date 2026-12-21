@@ -23,6 +23,8 @@ export interface IBankTransactionUnmatchingEventPayload {
 export interface IBankTransactionUnmatchedEventPayload {
   // tenantId: number;
   uncategorizedTransactionId: number;
+  /** The match links that were removed from the bank line. */
+  matches?: Array<IMatchTransactionDTO>;
   trx?: Knex.Transaction;
 }
 
@@ -42,6 +44,8 @@ export interface GetMatchedTransactionsFilter {
   minAmount: number;
   maxAmount: number;
   transactionType: string;
+  /** The bank account of the feed rows being matched. */
+  accountId?: number;
 }
 
 export interface MatchedTransactionPOJO {
@@ -53,6 +57,8 @@ export interface MatchedTransactionPOJO {
   transactionNo: string;
   transactionId: number;
   transactionType: string;
+  transactionNormal?: string;
+  referenceType?: string;
 }
 
 export interface PerfectMatchedTransactionPOJO {

@@ -4,6 +4,8 @@ import { GetMatchedTransactionsByManualJournals } from '../queries/GetMatchedTra
 import { MatchTransactionsTypesRegistry } from './MatchTransactionsTypesRegistry';
 import { GetMatchedTransactionsByInvoices } from '../queries/GetMatchedTransactionsByInvoices.service';
 import { GetMatchedTransactionsByCashflow } from '../queries/GetMatchedTransactionsByCashflow';
+import { GetMatchedTransactionsByVendorCredits } from '../queries/GetMatchedTransactionsByVendorCredits.service';
+import { GetMatchedTransactionsByCreditNotes } from '../queries/GetMatchedTransactionsByCreditNotes.service';
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
@@ -19,6 +21,8 @@ export class MatchTransactionsTypes {
     private readonly getMatchedExpensesService: GetMatchedTransactionsByExpenses,
     private readonly getMatchedManualJournalsService: GetMatchedTransactionsByManualJournals,
     private readonly getMatchedCashflowService: GetMatchedTransactionsByCashflow,
+    private readonly getMatchedVendorCreditsService: GetMatchedTransactionsByVendorCredits,
+    private readonly getMatchedCreditNotesService: GetMatchedTransactionsByCreditNotes,
   ) {
     this.boot();
   }
@@ -35,6 +39,14 @@ export class MatchTransactionsTypes {
       {
         type: 'CashflowTransaction',
         service: this.getMatchedCashflowService,
+      },
+      {
+        type: 'VendorCredit',
+        service: this.getMatchedVendorCreditsService,
+      },
+      {
+        type: 'CreditNote',
+        service: this.getMatchedCreditNotesService,
       },
     ];
   }

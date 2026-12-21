@@ -30,7 +30,7 @@ export class GetBillsService {
       page: 1,
       pageSize: 12,
       sortOrder: 'desc',
-      columnSortBy: 'created_at',
+      columnSortBy: 'bill_date',
       ...filterDTO,
     };
     // Parses bills list filter DTO.

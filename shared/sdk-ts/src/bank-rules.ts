@@ -17,6 +17,7 @@ export const BANK_RULES_ROUTES = {
   MATCHING_UNMATCH: '/api/banking/matching/unmatch/{uncategorizedTransactionId}',
   EXCLUDE: '/api/banking/exclude/{id}',
   EXCLUDE_BULK: '/api/banking/exclude/bulk',
+  EXCLUDE_DUPLICATES: '/api/banking/exclude/duplicates',
   EXCLUDED_LIST: '/api/banking/exclude',
   RECOGNIZED: '/api/banking/recognized/{recognizedTransactionId}',
   RECOGNIZED_LIST: '/api/banking/recognized',
@@ -53,6 +54,9 @@ export type MatchTransactionBody = OpRequestBody<OpForPath<typeof BANK_RULES_ROU
 
 /** Body for PUT/DELETE /api/banking/exclude/bulk (from server ExcludeBankTransactionsBulkDto). */
 export type ExcludeBankTransactionsBulkBody = OpRequestBody<OpForPath<typeof BANK_RULES_ROUTES.EXCLUDE_BULK, 'put'>>;
+
+/** Response for PUT /api/banking/exclude/duplicates. */
+export type ExcludeDuplicateBankTransactionsResponse = OpResponseBody<OpForPath<typeof BANK_RULES_ROUTES.EXCLUDE_DUPLICATES, 'put'>>;
 
 /** Query params for GET /api/banking/exclude. */
 export type GetExcludedBankTransactionsQuery = OpQueryParams<OpForPath<typeof BANK_RULES_ROUTES.EXCLUDED_LIST, 'get'>>;
@@ -239,6 +243,18 @@ export async function excludeBankTransactionsBulk(
 ): Promise<void> {
   const put = fetcher.path(BANK_RULES_ROUTES.EXCLUDE_BULK).method('put').create();
   await (put as (params: ExcludeBankTransactionsBulkBody) => Promise<unknown>)(body);
+}
+
+/** Excludes the repeated copies of the account's bank transactions, keeping one of each. */
+export async function excludeDuplicateBankTransactions(
+  fetcher: ApiFetcher,
+  accountId: number
+): Promise<ExcludeDuplicateBankTransactionsResponse> {
+  const put = fetcher.path(BANK_RULES_ROUTES.EXCLUDE_DUPLICATES).method('put').create();
+  const { data } = await (
+    put as (params: { accountId: number }) => Promise<{ data: ExcludeDuplicateBankTransactionsResponse }>
+  )({ accountId });
+  return data;
 }
 
 export async function unexcludeBankTransactionsBulk(

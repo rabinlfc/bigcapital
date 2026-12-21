@@ -23,7 +23,10 @@ export class DeleteRefundCreditNoteService {
   ) {}
 
   /** Validates the locked refund before changing the credit note or its postings. */
-  public deleteCreditNoteRefund = async (refundCreditId: number) => {
+  public deleteCreditNoteRefund = async (
+    refundCreditId: number,
+    trx?: Knex.Transaction,
+  ) => {
     return this.uow.withTransaction(async (trx: Knex.Transaction) => {
       const oldRefundCredit = await this.refundCreditNoteModel()
         .query(trx)
@@ -60,6 +63,6 @@ export class DeleteRefundCreditNoteService {
         events.creditNote.onRefundDeleted,
         eventPayload,
       );
-    });
+    }, trx);
   };
 }
