@@ -5,6 +5,7 @@ import { CustomerMeta } from './Customer.meta';
 import { InjectModelDefaultViews } from '@/modules/Views/decorators/InjectModelDefaultViews.decorator';
 import { CustomerDefaultViews } from '../constants';
 import { BaseQueryBuilder } from '@/models/Model';
+import { customerTotalReceived } from '@/modules/Contacts/contactTotals';
 
 export class CustomerQueryBuilder<
   M extends Model,
@@ -67,6 +68,9 @@ export class Customer extends TenantBaseModel {
   shippingAddressState?: string;
 
   note: string;
+
+  /** Only loaded with the `withTotalReceived` modifier. */
+  totalReceived?: number;
   active: boolean;
 
   code?: string;
@@ -139,6 +143,13 @@ export class Customer extends TenantBaseModel {
    */
   static get modifiers() {
     return {
+      /**
+       * Selects the total amount received from the customer, net of refunds.
+       */
+      withTotalReceived(query) {
+        query.select('contacts.*', customerTotalReceived().as('totalReceived'));
+      },
+
       /**
        * Inactive/Active mode.
        */

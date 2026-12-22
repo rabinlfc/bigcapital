@@ -17,8 +17,9 @@ import {
   UseQueryOptions,
 } from '@tanstack/react-query';
 import { useApiFetcher } from '../../useRequest';
-import { paymentMadesKeys } from './query-keys';
 import { dashboardKeys } from '../dashboard/query-keys';
+import { vendorsKeys } from '../vendors/query-keys';
+import { paymentMadesKeys } from './query-keys';
 import type {
   BillPaymentsListResponse,
   BillPayment,
@@ -36,6 +37,8 @@ const commonInvalidateQueries = (client: ReturnType<typeof useQueryClient>) => {
   client.invalidateQueries({ queryKey: paymentMadesKeys.newEntries() });
   // Paying bills changes the unpaid bills total (payables summary).
   client.invalidateQueries({ queryKey: dashboardKeys.payables() });
+  // And the total spent of the vendors.
+  client.invalidateQueries({ queryKey: vendorsKeys.all() });
   client.invalidateQueries({
     queryKey: paymentMadesKeys.editPage(null).slice(0, 1),
   });

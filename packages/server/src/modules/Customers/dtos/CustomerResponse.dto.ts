@@ -118,4 +118,12 @@ export class CustomerResponseDto {
 
   @ApiProperty({ example: 1500.0 })
   closingBalance: number;
+
+  @ApiProperty({
+    required: false,
+    example: 1500.0,
+    description:
+      'Total amount received from the customer, net of refunds (lists only)',
+  })
+  totalReceived?: number;
 }

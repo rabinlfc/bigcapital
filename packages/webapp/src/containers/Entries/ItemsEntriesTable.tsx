@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { useEditableItemsEntriesColumns } from './components';
 import {
   type BatchAvailabilityAdjustment,
@@ -14,13 +14,14 @@ import {
   useComposeRowsOnUpdateTableRow,
 } from './utils';
 import type { ItemEntry } from '@/interfaces/ItemEntries';
-import type { Item, TaxRate } from '@bigcapital/sdk-ts';
+import type { AccountsList, Item, TaxRate } from '@bigcapital/sdk-ts';
 import { DataTableEditable } from '@/components';
 import { Features } from '@/constants';
 import { CLASSES } from '@/constants/classes';
 import { useAccounts } from '@/hooks/query';
 import { useFeatureCan } from '@/hooks/state';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
+import { nestedArrayToflatten } from '@/utils';
 
 interface ItemsEntriesTableProps {
   initialValue?: ItemEntry[];
@@ -38,6 +39,7 @@ interface ItemsEntriesTableProps {
   landedCost?: boolean;
   defaultEntry?: ItemEntry;
   accountField?: 'sellAccountId' | 'costAccountId';
+  allowedAccountsIds?: number[];
   batchMode?: 'purchase' | 'sale' | 'return';
   warehouseId?: number | string;
   batchAvailabilityAdjustment?: BatchAvailabilityAdjustment;
@@ -92,12 +94,22 @@ function ItemEntriesTableRoot() {
     itemType,
     batchMode,
     accountField = 'sellAccountId',
+    allowedAccountsIds,
     warehouseId,
     batchAvailabilityAdjustment,
   } = useItemEntriesTableContext();
 
   // Fetches the accounts list.
   const { data: accounts } = useAccounts();
+  const selectableAccounts = useMemo(
+    () =>
+      allowedAccountsIds
+        ? (nestedArrayToflatten(accounts ?? []) as AccountsList).filter(
+            ({ id }) => allowedAccountsIds.includes(id as number),
+          )
+        : accounts,
+    [accounts, allowedAccountsIds],
+  );
 
   // Editiable items entries columns.
   const columns = useEditableItemsEntriesColumns();
@@ -171,7 +183,7 @@ function ItemEntriesTableRoot() {
       cellsLoadingCoords={cellsLoading ?? undefined}
       payload={{
         items,
-        accounts: accounts ?? [],
+        accounts: selectableAccounts ?? [],
         taxRates,
         errors: errors || [],
         updateData: handleUpdateData,

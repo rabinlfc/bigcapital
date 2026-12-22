@@ -29,6 +29,7 @@ import {
 } from './utils';
 import { AppToaster } from '@/components';
 import { PageForm } from '@/components/PageForm';
+import { usePrefilledAttachments } from '@/containers/Attachments/usePrefilledAttachments';
 import { isItemOrDescriptionEntry } from '@/containers/Entries/utils';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { orderingLinesIndexes, transactionNumber, safeSumBy } from '@/utils';
@@ -72,6 +73,9 @@ function CreditNoteFormInner({}: CreditNoteFormInnerProps) {
   // Credit number.
   const creditNumber = transactionNumber(creditNumberPrefix, creditNextNumber);
 
+  // Attachments of the document that the transaction is created from.
+  const prefilledAttachments = usePrefilledAttachments();
+
   // Initial values.
   const initialValues: CreditNoteFormValues = !isEmpty(creditNote)
     ? transformToEditForm(creditNote)
@@ -82,6 +86,7 @@ function CreditNoteFormInner({}: CreditNoteFormInnerProps) {
         }),
         entries: orderingLinesIndexes(defaultCreditNote.entries),
         currencyCode: baseCurrency ?? '',
+        attachments: prefilledAttachments,
         termsConditions: defaultTo(creditTermsConditions, ''),
         note: defaultTo(creditCustomerNotes, ''),
         pdfTemplateId: creditNoteState?.defaultTemplateId ?? '',
@@ -127,7 +132,12 @@ function CreditNoteFormInner({}: CreditNoteFormInnerProps) {
         history.push('/credit-notes');
       }
       if (submitPayload?.resetForm) {
-        resetForm();
+        // The prefilled document belongs to the saved transaction only.
+        resetForm(
+          isNewMode
+            ? { values: { ...initialValues, attachments: [] } }
+            : undefined,
+        );
       }
     };
     // Handle the request error.

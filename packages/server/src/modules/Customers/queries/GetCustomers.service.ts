@@ -54,6 +54,7 @@ export class GetCustomers {
       .onBuild((builder) => {
         dynamicList.buildQuery()(builder);
         builder.modify('inactiveMode', filter.inactiveMode);
+        builder.modify('withTotalReceived');
       })
       .pagination(filter.page - 1, filter.pageSize);
 

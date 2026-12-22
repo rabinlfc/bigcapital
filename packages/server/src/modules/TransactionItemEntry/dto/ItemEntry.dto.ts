@@ -255,4 +255,11 @@ export class ItemEntryDto {
     required: false,
   })
   totalFormatted?: string;
+
+  @ApiProperty({
+    description: 'The name of the account the item entry is posted to',
+    example: 'Office expenses',
+    required: false,
+  })
+  accountName?: string;
 }

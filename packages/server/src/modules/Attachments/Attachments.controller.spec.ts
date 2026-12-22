@@ -21,6 +21,7 @@ describe('AttachmentsController authorization', () => {
     ['uploadAttachment', AttachmentAction.Create],
     ['linkDocument', AttachmentAction.Create],
     ['unlinkDocument', AttachmentAction.Delete],
+    ['getDocuments', AttachmentAction.View],
     ['getAttachment', AttachmentAction.View],
     ['deleteAttachment', AttachmentAction.Delete],
     ['getAttachmentPresignedUrl', AttachmentAction.View],

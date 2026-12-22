@@ -17,7 +17,7 @@ import { useUncontrolled } from '@/hooks/useUncontrolled';
 import { formatBytes } from '@/utils/format-bytes';
 
 // Used when the server's file storage doesn't set a limit.
-const DEFAULT_MAX_FILE_SIZE = 5 * 1024 ** 2;
+export const DEFAULT_MAX_FILE_SIZE = 5 * 1024 ** 2;
 
 export interface AttachmentFile {
   originName: string;

@@ -28,6 +28,7 @@ import { usePdfDocument } from '../../useRequestPdf';
 import { accountsKeys } from '../accounts/query-keys';
 import { mailDraftQueryOptions } from '../base';
 import { cashflowAccountsKeys } from '../cashflow-accounts/query-keys';
+import { customersKeys } from '../customers/query-keys';
 import { financialReportsKeys } from '../FinancialReports/query-keys';
 import { itemsKeys } from '../items/query-keys';
 import { organizationKeys } from '../organization/query-keys';
@@ -52,6 +53,8 @@ function commonInvalidateQueries(
   queryClient: ReturnType<typeof useQueryClient>,
 ) {
   queryClient.invalidateQueries({ queryKey: receiptsKeys.all() });
+  // The total received of the customers.
+  queryClient.invalidateQueries({ queryKey: customersKeys.all() });
   queryClient.invalidateQueries({ queryKey: itemsKeys.all() });
   queryClient.invalidateQueries({ queryKey: accountsKeys.all() });
   queryClient.invalidateQueries({ queryKey: financialReportsKeys.all() });

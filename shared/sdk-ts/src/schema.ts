@@ -1782,7 +1782,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Get the uploaded documents */
+        get: operations["AttachmentsController_getDocuments"];
         put?: never;
         /** Upload attachment to S3 */
         post: operations["AttachmentsController_uploadAttachment"];
@@ -9184,6 +9185,11 @@ export interface components {
              * @example $118.00
              */
             totalFormatted?: string;
+            /**
+             * @description The name of the account the item entry is posted to
+             * @example Office expenses
+             */
+            accountName?: string;
         };
         SaleInvoiceTaxEntryDto: {
             /**
@@ -9374,6 +9380,11 @@ export interface components {
             localOpeningBalance: number;
             /** @example 1500 */
             closingBalance: number;
+            /**
+             * @description Total amount received from the customer, net of refunds (lists only)
+             * @example 1500
+             */
+            totalReceived?: number;
         };
         SaleInvoiceResponseDto: {
             /**
@@ -10078,6 +10089,38 @@ export interface components {
         };
         CreatePdfTemplateDto: Record<string, never>;
         EditPdfTemplateDto: Record<string, never>;
+        DocumentLinkResponseDto: {
+            /**
+             * @description The type of the transaction the document is attached to.
+             * @example Bill
+             */
+            modelRef: string;
+            /** @example 1 */
+            modelId: number;
+        };
+        DocumentResponseDto: {
+            /** @example 1 */
+            id: number;
+            /** @description The file storage key of the document. */
+            key: string;
+            /** @example receipt.pdf */
+            originName: string;
+            /** @example application/pdf */
+            mimeType: string;
+            /**
+             * @description The file size in bytes.
+             * @example 52431
+             */
+            size: number;
+            /** Format: date-time */
+            createdAt: string;
+            links: components["schemas"]["DocumentLinkResponseDto"][];
+        };
+        DocumentsListResponseDto: {
+            /** @description Pagination metadata */
+            pagination: components["schemas"]["Pagination"];
+            data: components["schemas"]["DocumentResponseDto"][];
+        };
         AttachmentUploadLimitsDto: {
             /**
              * @description The largest file accepted in bytes, null when unlimited.
@@ -12327,6 +12370,11 @@ export interface components {
             localOpeningBalance: number;
             /** @example 1500 */
             closingBalance: number;
+            /**
+             * @description Total amount paid to the vendor, net of refunds (lists only)
+             * @example 1500
+             */
+            totalPaid?: number;
         };
         VendorsPaginationDto: {
             /** @example 1 */
@@ -25924,6 +25972,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AttachmentsController_getDocuments: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Returns the paginated uploaded documents, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentsListResponseDto"];
+                };
             };
         };
     };

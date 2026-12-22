@@ -118,4 +118,11 @@ export class VendorResponseDto {
 
   @ApiProperty({ example: 1500.0 })
   closingBalance: number;
+
+  @ApiProperty({
+    required: false,
+    example: 1500.0,
+    description: 'Total amount paid to the vendor, net of refunds (lists only)',
+  })
+  totalPaid?: number;
 }

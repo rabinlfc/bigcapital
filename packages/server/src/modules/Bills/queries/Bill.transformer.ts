@@ -1,6 +1,6 @@
 import { Transformer } from '@/modules/Transformer/Transformer';
 import { Bill } from '../models/Bill';
-import { ItemEntryTransformer } from '@/modules/TransactionItemEntry/ItemEntry.transformer';
+import { BillEntryTransformer } from './BillEntry.transformer';
 import { AttachmentTransformer } from '@/modules/Attachments/Attachment.transformer';
 import { SaleInvoiceTaxEntryTransformer } from '@/modules/SaleInvoices/queries/SaleInvoiceTaxEntry.transformer';
 import { transformEntriesToDocumentBatches } from '@/modules/TransactionItemEntry/utils';
@@ -243,7 +243,7 @@ export class BillTransformer extends Transformer {
    * @param {Bill} credit
    */
   protected entries = (bill: Bill) => {
-    return this.item(bill.entries, new ItemEntryTransformer(), {
+    return this.item(bill.entries, new BillEntryTransformer(), {
       currencyCode: bill.currencyCode,
     });
   };

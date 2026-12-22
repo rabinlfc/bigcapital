@@ -3,7 +3,11 @@ import { Model } from 'objection';
 import { DocumentModel } from './Document.model';
 
 export class DocumentLinkModel extends TenantBaseModel {
+  modelRef!: string;
+  modelId!: string | number;
+  documentId!: number;
   document!: DocumentModel;
+
   /**
    * Table name
    */

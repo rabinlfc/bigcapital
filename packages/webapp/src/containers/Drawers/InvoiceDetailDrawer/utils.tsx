@@ -57,8 +57,8 @@ export const useInvoiceReadonlyEntriesColumns = () => {
   return React.useMemo(
     () => [
       {
-        Header: intl.get('product_and_service'),
-        accessor: 'item.name',
+        Header: intl.get('account'),
+        accessor: 'accountName',
         Cell: TextOverviewTooltipCell,
         disableSortBy: true,
         textOverview: true,

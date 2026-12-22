@@ -1,6 +1,6 @@
 import { Transformer } from '@/modules/Transformer/Transformer';
 import { SaleInvoice } from '../models/SaleInvoice';
-import { ItemEntryTransformer } from '../../TransactionItemEntry/ItemEntry.transformer';
+import { SaleInvoiceEntryTransformer } from './SaleInvoiceEntry.transformer';
 import { AttachmentTransformer } from '../../Attachments/Attachment.transformer';
 import { SaleInvoiceTaxEntryTransformer } from './SaleInvoiceTaxEntry.transformer';
 import { DiscountType } from '@/common/types/Discount';
@@ -244,7 +244,7 @@ export class SaleInvoiceTransformer extends Transformer {
    * @returns {}
    */
   protected entries = (invoice: SaleInvoice) => {
-    return this.item(invoice.entries, new ItemEntryTransformer(), {
+    return this.item(invoice.entries, new SaleInvoiceEntryTransformer(), {
       currencyCode: invoice.currencyCode,
     });
   };

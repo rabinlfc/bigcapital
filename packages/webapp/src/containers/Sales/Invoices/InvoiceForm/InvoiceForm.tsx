@@ -32,6 +32,7 @@ import {
 import type { InvoiceFormValues } from './utils';
 import { AppToaster, Box } from '@/components';
 import { PageForm } from '@/components/PageForm';
+import { usePrefilledAttachments } from '@/containers/Attachments/usePrefilledAttachments';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { isItemOrDescriptionEntry } from '@/containers/Entries/utils';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
@@ -79,6 +80,9 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
     invoiceNumberPrefix,
     invoiceNextNumber,
   );
+  // Attachments of the document that the transaction is created from.
+  const prefilledAttachments = usePrefilledAttachments();
+
   // Form initial values.
   const isEditMode = !isEmpty(invoice) && !!invoice;
   const initialValues: InvoiceFormValues = isEditMode
@@ -92,6 +96,7 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
         }),
         entries: orderingLinesIndexes(defaultInvoice.entries),
         currencyCode: baseCurrency ?? '',
+        attachments: prefilledAttachments,
         invoiceMessage: defaultTo(invoiceCustomerNotes, ''),
         termsConditions: defaultTo(invoiceTermsConditions, ''),
         pdfTemplateId: saleInvoiceState?.defaultTemplateId ?? '',
@@ -141,7 +146,14 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
         history.push('/invoices');
       }
       if (submitPayload?.resetForm) {
-        resetFormState({ resetForm, initialValues, values });
+        resetFormState({
+          resetForm,
+          // The prefilled document belongs to the saved invoice only.
+          initialValues: isNewMode
+            ? { ...initialValues, attachments: [] }
+            : initialValues,
+          values,
+        });
       }
     };
     // Handle the request error.

@@ -17,6 +17,7 @@ import {
   CustomerAction,
   VendorAction,
   AccountAction,
+  AttachmentAction,
   ManualJournalAction,
   RecurringJournalAction,
   ExpenseAction,
@@ -74,6 +75,20 @@ export const SidebarMenu: SidebarMenuItem[] = [
     href: '/ai',
     matchExact: true,
     aiAssistant: true,
+  },
+  // ---------------
+  // # Documents
+  // ---------------
+  {
+    text: <T id={'sidebar.documents'} />,
+    icon: IconNames.DOCUMENT,
+    type: ISidebarMenuItemType.Link,
+    disabled: false,
+    href: '/documents',
+    permission: {
+      subject: AbilitySubject.Attachment,
+      ability: AttachmentAction.View,
+    },
   },
   // ---------------
   // # Sales & Inventory

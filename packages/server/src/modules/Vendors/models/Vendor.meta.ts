@@ -57,6 +57,16 @@ export const VendorMeta = {
       column: 'balance',
       fieldType: 'number',
     },
+    // Computed column, selected by the `withTotalPaid` modifier.
+    total_paid: {
+      name: 'vendor.field.total_paid',
+      column: 'total_paid',
+      fieldType: 'number',
+      filterable: false,
+      sortCustomQuery: (query, role) => {
+        query.orderBy('totalPaid', role.order);
+      },
+    },
     opening_balance: {
       name: 'vendor.field.opening_balance',
       column: 'opening_balance',

@@ -134,6 +134,13 @@ export function BalanceAccessor(row: Vendor) {
 }
 
 /**
+ * Total amount paid to the vendor, net of refunds.
+ */
+export function TotalPaidAccessor(row: Vendor) {
+  return <Money amount={row.totalPaid ?? 0} currency={row.currencyCode} />;
+}
+
+/**
  * Note column accessor.
  */
 export function NoteAccessor(row: Vendor) {
@@ -190,6 +197,13 @@ export function useVendorsTableColumns(size: string) {
           cell: ({ row }) => NoteAccessor(row.original),
           enableSorting: false,
           meta: { bodyCellClassName: Classes.TEXT_MUTED },
+        }),
+        column.accessor('totalPaid', {
+          id: 'total_paid',
+          header: intl.get('vendor.column.total_spent'),
+          size: 160,
+          cell: ({ row }) => TotalPaidAccessor(row.original),
+          meta: { textAlign: 'right', bodyCellClassName: 'numeric-cell' },
         }),
         column.accessor('closingBalance', {
           id: 'balance',

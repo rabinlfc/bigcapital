@@ -31,7 +31,9 @@ import {
 } from '@/components';
 import { BillAction, AbilitySubject } from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
+import { omitStatusFilterRole } from '@/constants/statusFilter';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { StatusFilterPills } from '@/containers/UnpaidSummary/StatusFilterPills';
 import { useSaveSettings } from '@/hooks/query';
 import { useRefreshBills } from '@/hooks/query/bills';
 import { useDownloadExportPdf } from '@/hooks/query/FinancialReports/use-export-pdf';
@@ -72,6 +74,8 @@ function BillActionsBar({
   const handleTabChange = (view: { slug?: string } | null) => {
     setBillsTableState({
       viewSlug: view ? view.slug : null,
+      // The views filter by the status too, so they replace the status pill.
+      filterRoles: omitStatusFilterRole(billsConditionsRoles),
     });
   };
   const handleRefreshBtnClick = () => {
@@ -184,6 +188,10 @@ function BillActionsBar({
         <NavbarDivider />
       </NavbarGroup>
       <NavbarGroup align={Alignment.RIGHT}>
+        <StatusFilterPills
+          filterRoles={billsConditionsRoles}
+          onChange={(filterRoles) => setBillsTableState({ filterRoles })}
+        />
         <BillsUnpaidTotal />
         <DashboardSearchButton
           value={searchKeyword}

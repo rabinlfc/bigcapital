@@ -6,6 +6,8 @@ import { GetAttachment } from './GetAttachment';
 import { LinkAttachment } from './LinkAttachment';
 import { UnlinkAttachment } from './UnlinkAttachment';
 import { GetAttachmentPresignedUrl } from './GetAttachmentPresignedUrl';
+import { GetDocuments } from './GetDocuments';
+import { GetDocumentsQueryDto } from './dtos/GetDocuments.dto';
 
 @Injectable()
 export class AttachmentsApplication {
@@ -17,6 +19,7 @@ export class AttachmentsApplication {
     private readonly unlinkDocumentService: UnlinkAttachment,
     private readonly getPresignedUrlService: GetAttachmentPresignedUrl,
     private readonly fileStorage: FileStorage,
+    private readonly getDocumentsService: GetDocuments,
   ) {}
 
   /**
@@ -25,6 +28,14 @@ export class AttachmentsApplication {
    */
   public getUploadLimits(): { maxFileSize: number | null } {
     return { maxFileSize: this.fileStorage.maxFileSize ?? null };
+  }
+
+  /**
+   * Retrieves the paginated uploaded documents.
+   * @param {GetDocumentsQueryDto} query
+   */
+  public getDocuments(query: GetDocumentsQueryDto) {
+    return this.getDocumentsService.getDocuments(query);
   }
 
   /**

@@ -9,6 +9,7 @@ import { AccountsAlerts } from '@/containers/Accounts/AccountsAlerts';
 import { AccountTransactionsAlerts } from '@/containers/CashFlow/AccountTransactions/AccountTransactionsAlerts';
 import { BankAccountAlerts } from '@/containers/CashFlow/AccountTransactions/alerts';
 import { CustomersAlerts } from '@/containers/Customers/CustomersAlerts';
+import { DocumentsAlerts } from '@/containers/Documents/DocumentsAlerts';
 import { ExpensesAlerts } from '@/containers/Expenses/ExpensesAlerts';
 import { InventoryAdjustmentsAlerts } from '@/containers/InventoryAdjustments/InventoryAdjustmentsAlerts';
 import { ItemsAlerts } from '@/containers/Items/ItemsAlerts';
@@ -74,6 +75,7 @@ export const registered: RegisteredEntry[] = [
   ...WarehousesTransfersAlerts,
   ...BranchesAlerts,
   ...TrackingCategoriesAlerts,
+  ...DocumentsAlerts,
   ...TaxRatesAlerts,
   ...BudgetsAlerts,
   ...CashflowAlerts,

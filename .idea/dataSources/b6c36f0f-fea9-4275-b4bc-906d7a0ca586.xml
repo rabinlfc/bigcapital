@@ -1125,7 +1125,7 @@ bigcapital\\_system|schema||bigcapital||UPDATE|G</Grants>
       <AutoIntrospectionLevel>3</AutoIntrospectionLevel>
       <Current>1</Current>
       <LastIntrospectionLevel>3</LastIntrospectionLevel>
-      <LastIntrospectionLocalTimestamp>2026-12-14.04:44:44</LastIntrospectionLocalTimestamp>
+      <LastIntrospectionLocalTimestamp>2026-12-22.03:11:11</LastIntrospectionLocalTimestamp>
       <CollationName>utf8_general_ci</CollationName>
     </schema>
     <schema id="326" parent="1" name="bigcapital_tenant_96rherk34gmxmpg1aj">
@@ -1621,7 +1621,7 @@ bigcapital\\_system|schema||bigcapital||UPDATE|G</Grants>
       <CollationName>utf8_general_ci</CollationName>
     </table>
     <column id="428" parent="333" name="ID">
-      <AutoIncrement>1034</AutoIncrement>
+      <AutoIncrement>1122</AutoIncrement>
       <Comment>Auto-generated id</Comment>
       <NotNull>1</NotNull>
       <Position>1</Position>
@@ -1769,7 +1769,7 @@ bigcapital\\_system|schema||bigcapital||UPDATE|G</Grants>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="462" parent="334" name="ID">
-      <AutoIncrement>1000</AutoIncrement>
+      <AutoIncrement>9113</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -2172,7 +2172,7 @@ ID</ColNames>
       <UnderlyingIndexName>AI_MESSAGES_CONVERSATION_ID_MESSAGE_ID_UNIQUE</UnderlyingIndexName>
     </key>
     <column id="552" parent="338" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>5303</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -2234,7 +2234,7 @@ SUBJECT_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="565" parent="339" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>4</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -2759,7 +2759,7 @@ WAREHOUSE_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="675" parent="347" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>414</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -2954,7 +2954,7 @@ WAREHOUSE_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="720" parent="348" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>330</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -3066,7 +3066,7 @@ WAREHOUSE_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="746" parent="349" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>330</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -3397,7 +3397,7 @@ DATE</ColNames>
       <UnderlyingIndexName>BUDGET_ENTRIES_BUDGET_ID_ACCOUNT_ID_DATE_UNIQUE</UnderlyingIndexName>
     </key>
     <column id="821" parent="355" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>7</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -3603,7 +3603,7 @@ DATE</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="869" parent="357" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>99</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -3791,7 +3791,7 @@ DATE</ColNames>
       <UnderlyingIndexName>CONTACTS_CODE_UNIQUE</UnderlyingIndexName>
     </key>
     <column id="914" parent="358" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>4</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -4044,7 +4044,7 @@ DATE</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="972" parent="361" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>46</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -4094,7 +4094,7 @@ DATE</ColNames>
       <UnderlyingIndexName>DOCUMENTS_KEY_UNIQUE</UnderlyingIndexName>
     </key>
     <column id="983" parent="362" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>44</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -5206,7 +5206,7 @@ DATE</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1237" parent="375" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>2254</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -5490,7 +5490,7 @@ BATCH_ID</ColNames>
       <Type>btree</Type>
     </index>
     <column id="1300" parent="378" name="ID">
-      <AutoIncrement>1000</AutoIncrement>
+      <AutoIncrement>1027</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -5630,7 +5630,7 @@ RECURRING_JOURNAL_DATE</ColNames>
       <UnderlyingIndexName>MANUAL_JOURNALS_RECURRING_OCCURRENCE_UNIQUE</UnderlyingIndexName>
     </key>
     <column id="1333" parent="379" name="ID">
-      <AutoIncrement>1000</AutoIncrement>
+      <AutoIncrement>1075</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -5891,7 +5891,7 @@ CATEGORY_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1388" parent="383" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>1770</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -6135,7 +6135,7 @@ READ_AT</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1441" parent="388" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>552</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -6260,7 +6260,7 @@ READ_AT</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1470" parent="389" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>557</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -6357,7 +6357,7 @@ READ_AT</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1491" parent="391" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>6</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -7049,7 +7049,7 @@ CATEGORY_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1641" parent="398" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>6</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -7136,7 +7136,7 @@ CATEGORY_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1661" parent="399" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>6</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -7477,7 +7477,7 @@ CATEGORY_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1740" parent="403" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>1617</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -7869,7 +7869,7 @@ RECURRING_INVOICE_DATE</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1832" parent="405" name="ID">
-      <AutoIncrement>2034</AutoIncrement>
+      <AutoIncrement>2036</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -8373,7 +8373,7 @@ NAME</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1942" parent="414" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>1518</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -8570,7 +8570,7 @@ NAME</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1988" parent="416" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>7</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>

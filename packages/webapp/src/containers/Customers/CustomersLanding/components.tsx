@@ -109,6 +109,13 @@ export function BalanceAccessor(row: Customer) {
 }
 
 /**
+ * Total amount received from the customer, net of refunds.
+ */
+export function TotalReceivedAccessor(row: Customer) {
+  return <Money amount={row.totalReceived ?? 0} currency={row.currencyCode} />;
+}
+
+/**
  * Note column accessor.
  */
 export function NoteAccessor(row: Customer) {
@@ -165,6 +172,13 @@ export function useCustomersTableColumns(size: string) {
           cell: ({ row }) => NoteAccessor(row.original),
           enableSorting: false,
           meta: { bodyCellClassName: CLASSES.TEXT_MUTED },
+        }),
+        column.accessor('totalReceived', {
+          id: 'total_received',
+          header: intl.get('customer.column.total_received'),
+          size: 160,
+          cell: ({ row }) => TotalReceivedAccessor(row.original),
+          meta: { textAlign: 'right', bodyCellClassName: 'numeric-cell' },
         }),
         column.accessor('closingBalance', {
           id: 'balance',

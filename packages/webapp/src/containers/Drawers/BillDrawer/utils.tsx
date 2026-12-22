@@ -53,8 +53,8 @@ export const useBillReadonlyEntriesTableColumns = () => {
   return React.useMemo(
     () => [
       {
-        Header: intl.get('product_and_service'),
-        accessor: 'item.name',
+        Header: intl.get('account'),
+        accessor: 'accountName',
         Cell: TextOverviewTooltipCell,
         width: 150,
         className: 'item',

@@ -55,6 +55,7 @@ export class GetVendorsService {
 
         // Switches between active/inactive modes.
         builder.modify('inactiveMode', filter.inactiveMode);
+        builder.modify('withTotalPaid');
       })
       .pagination(filter.page - 1, filter.pageSize);
 

@@ -25,6 +25,7 @@ import { VendorCreditNoteFormTopBar } from './VendorCreditNoteFormTopBar';
 import { VendorCreditNoteItemsEntriesEditor } from './VendorCreditNoteItemsEntriesEditor';
 import { AppToaster, Box } from '@/components';
 import { PageForm } from '@/components/PageForm';
+import { usePrefilledAttachments } from '@/containers/Attachments/usePrefilledAttachments';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { safeSumBy, transactionNumber } from '@/utils';
 
@@ -65,6 +66,9 @@ function VendorCreditNoteFormInner({}: VendorCreditNoteFormInnerProps) {
     vendorcreditNextNumber,
   );
 
+  // Attachments of the document that the transaction is created from.
+  const prefilledAttachments = usePrefilledAttachments();
+
   // Initial values.
   const initialValues: VendorCreditFormValues = React.useMemo(() => {
     if (!isEmpty(vendorCredit)) {
@@ -76,9 +80,10 @@ function VendorCreditNoteFormInner({}: VendorCreditNoteFormInnerProps) {
         vendorCreditNumber,
       }),
       currencyCode: baseCurrency ?? '',
+      attachments: prefilledAttachments,
       ...(Array.isArray(newVendorCredit) ? {} : newVendorCredit),
     };
-  }, [vendorCredit, baseCurrency]);
+  }, [vendorCredit, baseCurrency, prefilledAttachments]);
 
   // Handles form submit.
   const handleFormSubmit = (
@@ -116,7 +121,12 @@ function VendorCreditNoteFormInner({}: VendorCreditNoteFormInnerProps) {
         history.push('/vendor-credits');
       }
       if (submitPayload?.resetForm) {
-        resetForm();
+        // The prefilled document belongs to the saved transaction only.
+        resetForm(
+          isNewMode
+            ? { values: { ...initialValues, attachments: [] } }
+            : undefined,
+        );
       }
     };
     // Handle the request error.

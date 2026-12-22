@@ -2,16 +2,22 @@ import {
   deleteAttachment,
   fetchAttachmentPresignedUrl,
   fetchAttachmentUploadLimits,
+  fetchDocuments,
   uploadAttachment,
 } from '@bigcapital/sdk-ts';
 import {
+  keepPreviousData,
   useMutation,
   UseMutationOptions,
   useQuery,
+  useQueryClient,
 } from '@tanstack/react-query';
 import { useApiFetcher } from '../../useRequest';
 import { attachmentsKeys } from './query-keys';
-import type { AttachmentPresignedUrlResponse } from '@bigcapital/sdk-ts';
+import type {
+  AttachmentPresignedUrlResponse,
+  GetDocumentsQuery,
+} from '@bigcapital/sdk-ts';
 
 type UploadAttachmentResponse = Awaited<ReturnType<typeof uploadAttachment>>;
 
@@ -35,9 +41,29 @@ export function useUploadAttachments(
   >,
 ) {
   const fetcher = useApiFetcher();
+  const queryClient = useQueryClient();
   return useMutation({
     ...props,
     mutationFn: (values) => uploadAttachment(fetcher, toFormData(values)),
+    onSuccess: (...args) => {
+      queryClient.invalidateQueries({ queryKey: attachmentsKeys.documents() });
+      return props?.onSuccess?.(...args);
+    },
+  });
+}
+
+/**
+ * Retrieves the uploaded documents list with the pagination meta.
+ */
+export function useDocuments(query?: GetDocumentsQuery) {
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+
+  return useQuery({
+    queryKey: attachmentsKeys.documentsList(query),
+    queryFn: () => fetchDocuments(fetcher, query),
+    placeholderData: keepPreviousData,
+    // The attached transactions change from the other pages.
+    staleTime: 0,
   });
 }
 
@@ -59,9 +85,14 @@ export function useDeleteAttachment(
   props?: UseMutationOptions<void, Error, string>,
 ) {
   const fetcher = useApiFetcher();
+  const queryClient = useQueryClient();
   return useMutation({
     ...props,
     mutationFn: (key: string) => deleteAttachment(fetcher, key),
+    onSuccess: (...args) => {
+      queryClient.invalidateQueries({ queryKey: attachmentsKeys.documents() });
+      return props?.onSuccess?.(...args);
+    },
   });
 }
 

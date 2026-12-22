@@ -7,6 +7,7 @@
   "field.personal_phone": "Personal Phone",
   "field.company_name": "Company Name",
   "field.website": "Website",
+  "field.total_paid": "Total Spent",
   "field.opening_balance": "Opening balance",
   "field.opening_balance_at": "Opening balance at",
   "field.currency": "Currency",

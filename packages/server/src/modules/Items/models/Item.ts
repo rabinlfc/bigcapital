@@ -1,3 +1,4 @@
+import type { Account } from '@/modules/Accounts/models/Account.model';
 import { Warehouse } from '@/modules/Warehouses/models/Warehouse.model';
 import { TenantBaseModel } from '@/modules/System/models/TenantBaseModel';
 import { Model } from 'objection';
@@ -43,6 +44,8 @@ export class Item extends TenantBaseModel {
   public readonly purchaseTaxRateId: number;
 
   public readonly warehouse!: Warehouse;
+  public readonly costAccount?: Account;
+  public readonly inventoryAccount?: Account;
 
   static get tableName() {
     return 'items';

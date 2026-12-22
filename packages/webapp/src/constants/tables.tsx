@@ -1,4 +1,5 @@
 export const TABLES = {
+  DOCUMENTS: 'documents',
   ITEMS: 'items',
   INVENTORY_ADJUSTMENTS: 'inventory_adjustment',
   ESTIMATES: 'estimates',

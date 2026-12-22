@@ -1,5 +1,6 @@
 import { withFormData, type ApiFetcher } from './fetch-utils';
 import { paths } from './schema';
+import { OpForPath, OpQueryParams, OpResponseBody } from './utils';
 
 export const ATTACHMENTS_ROUTES = {
   LIST: '/api/attachments',
@@ -7,6 +8,22 @@ export const ATTACHMENTS_ROUTES = {
   UPLOAD_LIMITS: '/api/attachments/upload-limits',
   PRESIGNED_URL: '/api/attachments/{id}/presigned-url',
 } as const satisfies Record<string, keyof paths>;
+
+export type DocumentsListResponse = OpResponseBody<OpForPath<typeof ATTACHMENTS_ROUTES.LIST, 'get'>>;
+export type UploadedDocument = DocumentsListResponse['data'][number];
+export type GetDocumentsQuery = OpQueryParams<OpForPath<typeof ATTACHMENTS_ROUTES.LIST, 'get'>>;
+
+/** Retrieves the uploaded documents, the newest first. */
+export async function fetchDocuments(
+  fetcher: ApiFetcher,
+  query?: GetDocumentsQuery
+): Promise<DocumentsListResponse> {
+  const get = fetcher.path(ATTACHMENTS_ROUTES.LIST).method('get').create();
+  const { data } = await (get as (params: GetDocumentsQuery) => Promise<{ data: DocumentsListResponse }>)(
+    query ?? {}
+  );
+  return data;
+}
 
 /** Response shape from POST /api/attachments (upload). Schema may not define it; server returns { data }. */
 export interface UploadAttachmentResponse {

@@ -13,6 +13,7 @@ import { BillFormHeader } from './BillFormHeader';
 import { useBillFormContext } from './BillFormProvider';
 import { BillFormTopBar } from './BillFormTopBar';
 import { BillFormBody as BillItemsEntriesEditor } from './BillItemsEntriesEditor';
+import { getLabAccountsIds, validateLabAccounts } from './labVendorRule';
 import {
   defaultBill,
   filterNonZeroEntries,
@@ -24,6 +25,7 @@ import {
 } from './utils';
 import { AppToaster, Box } from '@/components';
 import { PageForm } from '@/components/PageForm';
+import { usePrefilledAttachments } from '@/containers/Attachments/usePrefilledAttachments';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { safeSumBy } from '@/utils';
 
@@ -42,12 +44,17 @@ function BillFormInner() {
   // Bill form context.
   const {
     bill,
+    vendors,
+    accounts,
     duplicateSourceBill,
     isNewMode,
     submitPayload,
     createBillMutate,
     editBillMutate,
   } = useBillFormContext();
+
+  // Attachments of the document that the transaction is created from.
+  const prefilledAttachments = usePrefilledAttachments();
 
   // Initial values in create and edit mode.
   const initialValues = useMemo<BillFormValues>(
@@ -59,10 +66,20 @@ function BillFormInner() {
           : {
               ...defaultBill,
               currencyCode: baseCurrency ?? '',
+              attachments: prefilledAttachments,
             }),
     }),
-    [bill, duplicateSourceBill, baseCurrency],
+    [bill, duplicateSourceBill, baseCurrency, prefilledAttachments],
   );
+
+  // The new bills of the lab vendors are posted to the lab accounts only.
+  const handleValidate = (values: BillFormValues) =>
+    isNewMode
+      ? validateLabAccounts(
+          values,
+          getLabAccountsIds(values.vendorId, vendors, accounts),
+        )
+      : {};
 
   // Handles form submit.
   const handleFormSubmit = (
@@ -100,7 +117,12 @@ function BillFormInner() {
         history.push('/bills');
       }
       if (submitPayload.resetForm) {
-        resetForm();
+        // The prefilled document belongs to the saved transaction only.
+        resetForm(
+          isNewMode
+            ? { values: { ...initialValues, attachments: [] } }
+            : undefined,
+        );
       }
     };
     // Handle the request error.
@@ -118,6 +140,7 @@ function BillFormInner() {
   return (
     <Formik
       validationSchema={isNewMode ? CreateBillFormSchema : EditBillFormSchema}
+      validate={handleValidate}
       initialValues={initialValues}
       onSubmit={handleFormSubmit}
     >

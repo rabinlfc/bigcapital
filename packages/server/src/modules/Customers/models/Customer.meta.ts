@@ -60,6 +60,16 @@ export const CustomerMeta = {
       column: 'balance',
       fieldType: 'number',
     },
+    // Computed column, selected by the `withTotalReceived` modifier.
+    total_received: {
+      name: 'customer.field.total_received',
+      column: 'total_received',
+      fieldType: 'number',
+      filterable: false,
+      sortCustomQuery: (query, role) => {
+        query.orderBy('totalReceived', role.order);
+      },
+    },
     opening_balance: {
       name: 'vendor.field.opening_balance',
       column: 'opening_balance',

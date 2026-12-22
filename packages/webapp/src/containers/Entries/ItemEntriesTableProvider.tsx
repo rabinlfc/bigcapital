@@ -36,6 +36,8 @@ export interface ItemEntriesTableContextValue {
   itemType?: string;
   /* The account field used on the entry line (sell/cost). */
   accountField?: 'sellAccountId' | 'costAccountId';
+  /* Limits the accounts that can be selected on the lines, all by default. */
+  allowedAccountsIds?: number[];
   /* The form errors of the table. */
   errors?: unknown;
   /* The number of the lines displayed once the table is empty. */

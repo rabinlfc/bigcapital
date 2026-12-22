@@ -17,6 +17,7 @@ import React from 'react';
 import { useHistory } from 'react-router-dom';
 import { useBulkDeleteInvoicesDialog } from '../hooks/use-bulk-delete-accounts-dialog';
 import { useInvoicesListContext } from './InvoicesListProvider';
+import { InvoicesUnpaidTotal } from './InvoicesUnpaidTotal';
 import { withInvoiceActions } from './withInvoiceActions';
 import { withInvoices } from './withInvoices';
 import type { WithInvoiceActionsProps } from './withInvoiceActions';
@@ -37,8 +38,10 @@ import {
 import { SaleInvoiceAction, AbilitySubject } from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
+import { omitStatusFilterRole } from '@/constants/statusFilter';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
+import { StatusFilterPills } from '@/containers/UnpaidSummary/StatusFilterPills';
 import { useSaveSettings } from '@/hooks/query';
 import { useDownloadExportPdf } from '@/hooks/query/FinancialReports/use-export-pdf';
 import { useRefreshInvoices } from '@/hooks/query/invoices';
@@ -79,7 +82,11 @@ function InvoiceActionsBar({
   const { refresh } = useRefreshInvoices();
 
   const handleTabChange = (view: { slug?: string } | null) => {
-    setInvoicesTableState({ viewSlug: view ? view.slug : null });
+    setInvoicesTableState({
+      viewSlug: view ? view.slug : null,
+      // The views filter by the status too, so they replace the status pill.
+      filterRoles: omitStatusFilterRole(invoicesFilterRoles),
+    });
   };
 
   const handleRefreshBtnClick = () => {
@@ -186,6 +193,11 @@ function InvoiceActionsBar({
         <NavbarDivider />
       </NavbarGroup>
       <NavbarGroup align={Alignment.RIGHT}>
+        <StatusFilterPills
+          filterRoles={invoicesFilterRoles}
+          onChange={(filterRoles) => setInvoicesTableState({ filterRoles })}
+        />
+        <InvoicesUnpaidTotal />
         <DashboardSearchButton
           value={searchKeyword}
           onChange={(searchKeyword) => setInvoicesTableState({ searchKeyword })}

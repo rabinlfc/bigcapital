@@ -3,6 +3,7 @@ import { lazy } from 'react';
 import intl from 'react-intl-universal';
 import {
   AbilitySubject,
+  AttachmentAction,
   AuditLogAction,
   BudgetAction,
   BUDGET_VIEW_PERMISSION,
@@ -21,6 +22,20 @@ let cachedDashboardRoutes: ReturnType<typeof buildDashboardRoutes> | null =
   null;
 
 const buildDashboardRoutes = () => [
+  // Documents.
+  {
+    path: '/documents',
+    component: lazy(() =>
+      import('@/containers/Documents/DocumentsPage').then((m) => ({
+        default: m.DocumentsPage,
+      })),
+    ),
+    breadcrumb: intl.get('sidebar.documents'),
+    pageTitle: intl.get('sidebar.documents'),
+    permissions: [
+      { ability: AttachmentAction.View, subject: AbilitySubject.Attachment },
+    ],
+  },
   // Accounts.
   {
     path: '/accounts/import',

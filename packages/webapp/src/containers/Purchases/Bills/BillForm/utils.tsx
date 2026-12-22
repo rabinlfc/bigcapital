@@ -1,7 +1,7 @@
 import { Intent } from '@blueprintjs/core';
 import { useFormikContext, type FormikErrors } from 'formik';
 import * as FF from 'fp-ts/function';
-import { first, chain } from 'lodash';
+import { first, chain, isEqual } from 'lodash';
 import moment from 'moment';
 import React from 'react';
 import intl from 'react-intl-universal';
@@ -316,6 +316,7 @@ export const entriesFieldShouldUpdate = (
 ): boolean => {
   return (
     newProps.items !== oldProps.items ||
+    !isEqual(newProps.allowedAccountsIds, oldProps.allowedAccountsIds) ||
     (defaultFastFieldShouldUpdate(newProps, oldProps) as boolean)
   );
 };

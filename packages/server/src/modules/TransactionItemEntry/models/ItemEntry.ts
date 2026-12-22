@@ -1,5 +1,6 @@
 import { DiscountType } from '@/common/types/Discount';
 import { BaseModel } from '@/models/Model';
+import { Account } from '@/modules/Accounts/models/Account.model';
 import { Item } from '@/modules/Items/models/Item';
 import {
   getExlusiveTaxAmount,
@@ -38,6 +39,8 @@ export class ItemEntry extends BaseModel {
   public batchId: number | null;
 
   item: Item;
+  sellAccount?: Account;
+  costAccount?: Account;
 
   /**
    * Table name.
@@ -184,6 +187,7 @@ export class ItemEntry extends BaseModel {
    * Item entry relations.
    */
   static get relationMappings() {
+    const { Account } = require('../../Accounts/models/Account.model');
     const { Item } = require('../../Items/models/Item');
     const { SaleInvoice } = require('../../SaleInvoices/models/SaleInvoice');
     const { Bill } = require('../../Bills/models/Bill');
@@ -202,6 +206,30 @@ export class ItemEntry extends BaseModel {
         join: {
           from: 'items_entries.itemId',
           to: 'items.id',
+        },
+      },
+
+      /**
+       * The sell account of the item entry.
+       */
+      sellAccount: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: Account,
+        join: {
+          from: 'items_entries.sellAccountId',
+          to: 'accounts.id',
+        },
+      },
+
+      /**
+       * The cost account of the item entry.
+       */
+      costAccount: {
+        relation: Model.BelongsToOneRelation,
+        modelClass: Account,
+        join: {
+          from: 'items_entries.costAccountId',
+          to: 'accounts.id',
         },
       },
 

@@ -2,6 +2,7 @@ import { createReducer } from '@reduxjs/toolkit';
 import { persistReducer, purgeStoredState } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import type { TableQuery } from '@/store/store.types';
+import { createStatusFilterRole } from '@/constants/statusFilter';
 import { createTableStateReducers } from '@/store/table-state.reducer';
 import {
   RESET,
@@ -22,8 +23,14 @@ export const defaultTableQuery: Partial<TableQuery> = {
   viewSlug: null,
 };
 
+/** The table opens with the overdue filter selected. */
+const initialTableQuery: Partial<TableQuery> = {
+  ...defaultTableQuery,
+  filterRoles: [createStatusFilterRole('overdue')],
+};
+
 const initialState: InvoicesState = {
-  tableState: defaultTableQuery,
+  tableState: initialTableQuery,
   selectedRows: [],
 };
 
@@ -36,7 +43,7 @@ const CONFIG = {
 };
 
 const reducerInstance = createReducer(initialState, {
-  ...createTableStateReducers('INVOICES', defaultTableQuery),
+  ...createTableStateReducers('INVOICES', initialTableQuery),
 
   [INVOICES_SET_SELECTED_ROWS]: (
     state: InvoicesState,

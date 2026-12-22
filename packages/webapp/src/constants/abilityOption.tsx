@@ -25,6 +25,13 @@ export const AbilitySubject = {
   BankRule: 'BankRule',
   AuditLog: 'AuditLog',
   Budget: 'Budget',
+  Attachment: 'Attachment',
+} as const;
+
+export const AttachmentAction = {
+  View: 'View',
+  Create: 'Create',
+  Delete: 'Delete',
 } as const;
 
 export const ItemAction = {

@@ -1,5 +1,6 @@
 import { Model } from 'objection';
 import { BaseQueryBuilder } from '@/models/Model';
+import { vendorTotalPaid } from '@/modules/Contacts/contactTotals';
 import { TenantBaseModel } from '@/modules/System/models/TenantBaseModel';
 import { ExportableModel } from '@/modules/Export/decorators/ExportableModel.decorator';
 import { InjectModelMeta } from '@/modules/Tenancy/TenancyModels/decorators/InjectModelMeta.decorator';
@@ -69,6 +70,9 @@ export class Vendor extends TenantBaseModel {
   shippingAddressState: string;
 
   note: string;
+
+  /** Only loaded with the `withTotalPaid` modifier. */
+  totalPaid?: number;
   active: boolean;
 
   code?: string;
@@ -128,6 +132,13 @@ export class Vendor extends TenantBaseModel {
    */
   static get modifiers() {
     return {
+      /**
+       * Selects the total amount paid to the vendor, net of refunds.
+       */
+      withTotalPaid(query) {
+        query.select('contacts.*', vendorTotalPaid().as('totalPaid'));
+      },
+
       /**
        * Inactive/Active mode.
        */

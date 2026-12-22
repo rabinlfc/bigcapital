@@ -30,6 +30,10 @@ import {
   UnlinkAttachmentDto,
   UploadAttachmentDto,
 } from './dtos/Attachment.dto';
+import {
+  DocumentsListResponseDto,
+  GetDocumentsQueryDto,
+} from './dtos/GetDocuments.dto';
 import { AttachmentsApplication } from './AttachmentsApplication';
 import { FileInterceptor } from '@/common/interceptors/file.interceptor';
 import { ApiCommonHeaders } from '@/common/decorators/ApiCommonHeaders';
@@ -87,6 +91,23 @@ export class AttachmentsController {
       message: 'The document has uploaded successfully.',
       data,
     };
+  }
+
+  /**
+   * Retrieves the uploaded documents.
+   */
+  @Get()
+  @ApiOperation({ summary: 'Get the uploaded documents' })
+  @ApiResponse({
+    status: 200,
+    description: 'Returns the paginated uploaded documents, newest first',
+    type: DocumentsListResponseDto,
+  })
+  @RequirePermission(AttachmentAction.View, AbilitySubject.Attachment)
+  getDocuments(
+    @Query() query: GetDocumentsQueryDto,
+  ): Promise<DocumentsListResponseDto> {
+    return this.attachmentsApplication.getDocuments(query);
   }
 
   /**
