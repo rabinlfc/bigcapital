@@ -1,0 +1,82 @@
+/* The library only sorts from a menu, which the clickable headers replace. */
+.table :global(.bp6-table-th-menu-container) {
+  display: none;
+}
+
+.header {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Makes the whole header cell clickable, not only its label. */
+.header::after {
+  position: absolute;
+  inset: -12px 0;
+  content: '';
+}
+
+/* Keeps right-aligned labels flush with the amounts below them. */
+.alignEnd {
+  flex-direction: row-reverse;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  flex: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.header:hover .icon,
+.header:focus-visible .icon {
+  opacity: 0.5;
+}
+
+.header:focus {
+  outline: none;
+}
+
+.header:focus-visible .label {
+  border-radius: 2px;
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.sorted {
+  color: var(--color-label);
+}
+
+.header.sorted .icon {
+  color: var(--color-primary);
+  opacity: 1;
+}
+
+.status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: none;
+  }
+}

@@ -11,6 +11,7 @@ import { useState } from 'react';
 import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useBudgetsListContext } from './BudgetsListProvider';
+import type { BudgetTableRow } from './components';
 import {
   AppToaster,
   Can,
@@ -19,6 +20,7 @@ import {
   DashboardRowsHeightButton,
   FormattedMessage as T,
   Icon,
+  SelectedRowsTotal,
 } from '@/components';
 import {
   AbilitySubject,
@@ -27,6 +29,7 @@ import {
 } from '@/constants/abilityOption';
 import { TABLES } from '@/constants/tables';
 import { useBulkDeleteBudgets } from '@/ee/budgets/hooks/query';
+import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { useSaveSettings } from '@/hooks/query/settings';
 
 interface BudgetsActionsBarProps {
@@ -48,7 +51,9 @@ export function BudgetsActionsBar({
   const history = useHistory();
   const [budgetIdsToDelete, setBudgetIdsToDelete] = useState<number[]>([]);
   const { mutate: bulkDeleteBudgets, isPending } = useBulkDeleteBudgets();
-  const { budgetsTableSize, isBudgetsFetching } = useBudgetsListContext();
+  const { budgets, budgetsTableSize, isBudgetsFetching } =
+    useBudgetsListContext();
+  const baseCurrency = useCurrentOrganizationBaseCurrency();
   const { mutate: saveSettings } = useSaveSettings();
 
   // Handle the new budget button click.
@@ -90,32 +95,40 @@ export function BudgetsActionsBar({
     <DashboardActionsBar>
       <NavbarGroup>
         {selectedIds.length > 0 ? (
-          <Can I={BudgetAction.Delete} a={AbilitySubject.Budget}>
-            <Button
-              className={Classes.MINIMAL}
-              icon={<Icon icon="trash-16" iconSize={16} />}
-              text={<T id="delete" />}
-              intent={Intent.DANGER}
-              onClick={() => setBudgetIdsToDelete(selectedIds)}
+          <>
+            <Can I={BudgetAction.Delete} a={AbilitySubject.Budget}>
+              <Button
+                className={Classes.MINIMAL}
+                icon={<Icon icon="trash-16" iconSize={16} />}
+                text={<T id="delete" />}
+                intent={Intent.DANGER}
+                onClick={() => setBudgetIdsToDelete(selectedIds)}
+              />
+              <Alert
+                cancelButtonText={intl.get('cancel')}
+                confirmButtonText={intl.get('delete')}
+                icon="trash"
+                intent={Intent.DANGER}
+                isOpen={budgetIdsToDelete.length > 0}
+                loading={isPending}
+                onCancel={closeBulkDeleteAlert}
+                onConfirm={handleConfirmBulkDelete}
+              >
+                <p>
+                  <T
+                    id="budget.bulk_delete_confirm"
+                    values={{ count: budgetIdsToDelete.length }}
+                  />
+                </p>
+              </Alert>
+            </Can>
+            <SelectedRowsTotal
+              selectedIds={selectedIds}
+              rows={budgets}
+              getAmount={(row: BudgetTableRow) => row.totalBudgetAmount}
+              currencyCode={baseCurrency}
             />
-            <Alert
-              cancelButtonText={intl.get('cancel')}
-              confirmButtonText={intl.get('delete')}
-              icon="trash"
-              intent={Intent.DANGER}
-              isOpen={budgetIdsToDelete.length > 0}
-              loading={isPending}
-              onCancel={closeBulkDeleteAlert}
-              onConfirm={handleConfirmBulkDelete}
-            >
-              <p>
-                <T
-                  id="budget.bulk_delete_confirm"
-                  values={{ count: budgetIdsToDelete.length }}
-                />
-              </p>
-            </Alert>
-          </Can>
+          </>
         ) : (
           <>
             <Can I={BudgetAction.Create} a={AbilitySubject.Budget}>

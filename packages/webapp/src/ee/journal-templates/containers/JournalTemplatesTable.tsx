@@ -1,4 +1,3 @@
-import { BP_Table as BlueprintTable } from '@bigcapitalhq/blueprintjs-react-table';
 import '@bigcapitalhq/blueprintjs-react-table/styles.css';
 import {
   Button,
@@ -34,6 +33,7 @@ import {
   TABLE_LOADING_OPTIONS,
   useTableRowSelection,
 } from '@/components/Datatable/blueprintTable';
+import { SortableTable } from '@/components/Datatable/SortableTable';
 import { DRAWERS } from '@/constants/drawers';
 import { isSmallTableSize } from '@/constants/tables';
 import { useMemorizedColumnsWidths } from '@/hooks';
@@ -168,13 +168,12 @@ export function JournalTemplatesTable({
   return (
     <DashboardContentTable>
       {fetching && !loading && <MaterialProgressBar />}
-      <BlueprintTable
+      <SortableTable
         columns={columns}
         data={data}
         getRowId={getRowId}
         enableRowHeader={false}
         {...getDashboardTableProps(isSmallTableSize())}
-        enableSorting
         enableGhostCells
         state={{ columnSizing }}
         onColumnSizingChange={setColumnSizing}

@@ -5,6 +5,7 @@ import { isEmpty } from 'lodash';
 import { useMemo } from 'react';
 import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
+import { BillDocumentAutofill } from './BillDocumentAutofill';
 import { BillFloatingActions } from './BillFloatingActions';
 import { EditBillFormSchema, CreateBillFormSchema } from './BillForm.schema';
 import { BillFormEntriesActions } from './BillFormEntriesActions';
@@ -155,6 +156,7 @@ function BillFormInner() {
         <PageForm flex={1}>
           <PageForm.Body>
             <BillFormTopBar />
+            <BillDocumentAutofill />
             <BillFormHeader />
 
             <Box p="18px 32px 0">

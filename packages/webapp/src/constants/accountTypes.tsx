@@ -234,3 +234,7 @@ export const ACCOUNT_TYPES: AccountTypeOption[] = [
 ];
 
 export const FOREIGN_CURRENCY_ACCOUNTS: string[] = ['cash', 'bank'];
+
+/** Account types whose statements can be reconciled. */
+export const isReconcilableAccountType = (accountType?: string): boolean =>
+  accountType === ACCOUNT_TYPE.BANK || accountType === ACCOUNT_TYPE.CREDIT_CARD;

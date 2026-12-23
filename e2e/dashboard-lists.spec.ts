@@ -213,9 +213,7 @@ test('tax rates sort by numeric rate and keep the status action with the record'
   );
   await page.goto('/tax-rates');
   const header = page.getByTitle('Rate', { exact: true });
-  await header.hover();
-  await header.locator('[data-icon="chevron-down"]').click();
-  await page.getByRole('menuitem', { name: 'Sort Asc' }).click();
+  await header.click();
   const first = page.getByTestId('tax-rate-row').first();
   await expect(first).toHaveText('Reduced');
   await first.click({ button: 'right' });
@@ -244,9 +242,7 @@ test('item category selection follows its ID after sorting', async ({
     .getByRole('checkbox', { name: 'Select row 1', exact: true })
     .press('Space');
   const header = page.getByTitle('Count', { exact: true });
-  await header.hover();
-  await header.locator('[data-icon="chevron-down"]').click();
-  await page.getByRole('menuitem', { name: 'Sort Asc' }).click();
+  await header.click();
   await expect(first).toHaveText('Parts');
   await expect(
     page.getByRole('checkbox', { name: 'Select row 2', exact: true }),

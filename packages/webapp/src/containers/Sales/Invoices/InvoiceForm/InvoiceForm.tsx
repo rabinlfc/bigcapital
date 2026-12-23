@@ -10,6 +10,7 @@ import {
   InvoiceExchangeRateSync,
   InvoiceNoSyncSettingsToForm,
 } from './components';
+import { InvoiceDocumentAutofill } from './InvoiceDocumentAutofill';
 import { InvoiceFloatingActions } from './InvoiceFloatingActions';
 import {
   getCreateInvoiceFormSchema,
@@ -197,6 +198,7 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
         <PageForm flex={1}>
           <PageForm.Body>
             <InvoiceFormTopBar />
+            <InvoiceDocumentAutofill />
             <InvoiceFormHeader />
 
             <Box p="18px 32px 0">

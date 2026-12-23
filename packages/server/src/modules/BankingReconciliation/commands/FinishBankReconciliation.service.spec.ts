@@ -16,6 +16,7 @@ const buildQuery = () => {
 describe('FinishBankReconciliationService', () => {
   const setup = (
     draftTransactions: IBankReconciliationTransactionKey[] | null = null,
+    accountNormal = 'debit',
   ) => {
     const trx = {} as any;
     const query = buildQuery();
@@ -29,6 +30,7 @@ describe('FinishBankReconciliationService', () => {
     const reconciliation = {
       id: 1,
       accountId: 5,
+      account: { accountNormal },
       startDate: '2026-11-01',
       endDate: '2026-11-30',
       beginningBalance: 100,
@@ -151,6 +153,19 @@ describe('FinishBankReconciliationService', () => {
       expect(query.patchAndFetchById).not.toHaveBeenCalled();
     },
   );
+
+  it('reduces the amount owed when a payment clears on a credit card', async () => {
+    const { service, query } = setup(null, 'credit');
+    await service.finishBankReconciliation(1, {
+      endingBalance: 80,
+      transactions: [deposit],
+    });
+
+    expect(query.patchAndFetchById).toHaveBeenCalledWith(
+      1,
+      expect.objectContaining({ clearedBalance: 80, difference: 0 }),
+    );
+  });
 
   it('finishes with one link when the repeated selection balances the statement', async () => {
     const { service, query } = setup();

@@ -1,4 +1,3 @@
-import { BP_Table as BlueprintTable } from '@bigcapitalhq/blueprintjs-react-table';
 import '@bigcapitalhq/blueprintjs-react-table/styles.css';
 import { useAccountTransactionsContext } from '../AccountTransactionsProvider';
 import { AccountTransactionsCard } from '../UncategorizedTransactions/AccountTransactionsCard';
@@ -14,6 +13,7 @@ import {
   onCellDetailClick,
   TABLE_LOADING_OPTIONS,
 } from '@/components/Datatable/blueprintTable';
+import { SortableTable } from '@/components/Datatable/SortableTable';
 import { isSmallTableSize, TABLES } from '@/constants/tables';
 import { useMemorizedColumnsWidths } from '@/hooks';
 
@@ -26,7 +26,12 @@ const feedTables = {
   pending: TABLES.PENDING_BANK_TRANSACTIONS,
 };
 
-type BankFeedTableProps<T extends BP_RowData> = Pick<
+type BankFeedRowData = BP_RowData & {
+  deposit?: number | string | null;
+  withdrawal?: number | string | null;
+};
+
+type BankFeedTableProps<T extends BankFeedRowData> = Pick<
   BP_TableProps<T>,
   | 'columns'
   | 'data'
@@ -46,7 +51,7 @@ type BankFeedTableProps<T extends BP_RowData> = Pick<
 };
 
 /** Displays a bank feed in a full-height finance card with page-based virtual scrolling. */
-export function BankFeedTable<T extends BP_RowData>({
+export function BankFeedTable<T extends BankFeedRowData>({
   feed,
   loading,
   fetching,
@@ -56,7 +61,8 @@ export function BankFeedTable<T extends BP_RowData>({
   renderMenu,
   ...tableProps
 }: BankFeedTableProps<T>) {
-  const { cashflowTransactionsSettings } = useAccountTransactionsContext();
+  const { cashflowTransactionsSettings, currentAccount } =
+    useAccountTransactionsContext();
   const compact = isSmallTableSize(cashflowTransactionsSettings?.tableSize);
   const rowLabelColumn = feed === 'all' ? 'transaction_number' : 'description';
 
@@ -64,6 +70,20 @@ export function BankFeedTable<T extends BP_RowData>({
   const [columnSizing, setColumnSizing] = useMemorizedColumnsWidths(
     feedTables[feed],
   );
+
+  /** Nets the checked rows; every row belongs to the open account's currency. */
+  const getSelectedAmounts = () =>
+    tableProps.data
+      .filter(
+        (row, index) =>
+          tableProps.rowSelection?.[
+            tableProps.getRowId?.(row, index) ?? String(index)
+          ],
+      )
+      .map((row) => ({
+        amount: (Number(row.deposit) || 0) - (Number(row.withdrawal) || 0),
+        currencyCode: currentAccount?.currencyCode ?? '',
+      }));
 
   /** Keeps the categorization checkbox independent of ordinary cell clicks. */
   const getCellProps: BP_TableProps<T>['getCellProps'] = ({ column, row }) => {
@@ -97,15 +117,18 @@ export function BankFeedTable<T extends BP_RowData>({
       {!!selectedTransactionIds?.length &&
         feed !== 'recognized' &&
         feed !== 'pending' && (
-          <BankFeedBulkAction feed={feed} ids={selectedTransactionIds} />
+          <BankFeedBulkAction
+            feed={feed}
+            ids={selectedTransactionIds}
+            amounts={getSelectedAmounts()}
+          />
         )}
       {fetching && !loading && <MaterialProgressBar />}
-      <BlueprintTable<T>
+      <SortableTable<T>
         {...tableProps}
         htmlProps={{ className: 'table--finance' }}
         state={{ columnSizing }}
         onColumnSizingChange={setColumnSizing}
-        enableSorting
         enableRowHeader={false}
         showRowSelectionCheckboxes={!!tableProps.onRowSelectionChange}
         rowSelectionColumnWidth={45}

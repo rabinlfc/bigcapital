@@ -17,6 +17,7 @@ import { ReconciliationSummary } from './ReconciliationSummary';
 import { ReconciliationTransactionsTable } from './ReconciliationTransactionsTable';
 import {
   getReconciliationDifference,
+  getReconciliationMovement,
   isReconciliationBalanced,
   formatReconciliationPeriod,
   formatReconciliationDate,
@@ -107,11 +108,7 @@ export function ReconciliationWorkspace({
   const clearedBalance = readOnly
     ? Number(reconciliation.clearedBalance)
     : Number(reconciliation.beginningBalance) +
-      selectedTransactions.reduce(
-        (total, transaction) =>
-          total + (transaction.debit - transaction.credit),
-        0,
-      );
+      getReconciliationMovement(selectedTransactions, detail.meta.accountType);
 
   const hasEndingBalance = endingBalanceValue !== null;
   const difference = readOnly
@@ -423,6 +420,7 @@ export function ReconciliationWorkspace({
 
       <ReconciliationTransactionsTable
         transactions={detail.transactions}
+        accountType={detail.meta.accountType}
         selectedKeys={
           readOnly ? detail.transactions.map((t) => t.key) : selectedKeys
         }

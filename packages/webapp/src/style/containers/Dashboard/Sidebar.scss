@@ -250,7 +250,7 @@
   &--mini-sidebar {
     position: fixed;
     white-space: nowrap;
-    width: 50px;
+    width: $sidebar-mini-width;
 
     .sidebar__head {
       .sidebar__head-logo {
@@ -290,13 +290,15 @@
     .sidebar__scroll-wrapper {
       background: $sidebar-background;
       transition: min-width 0.15s ease-in-out;
-      min-width: 50px;
+      min-width: $sidebar-mini-width;
 
       .ScrollbarsCustom-Scroller {
         overflow: hidden !important;
       }
-      &:hover {
-        min-width: 200px;
+      // Stays expanded next to an opened submenu, as the pointer moves into it.
+      &:hover,
+      &.is-submenu-open {
+        min-width: $sidebar-mini-expanded-width;
 
         .sidebar__head-logo {
           opacity: 0;

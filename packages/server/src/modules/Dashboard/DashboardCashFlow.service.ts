@@ -1,6 +1,5 @@
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { bignumber } from 'mathjs';
-import * as moment from 'moment';
 import { raw } from 'objection';
 import { AccountingBasis } from '@/common/types/AccountingBasis';
 import { ACCOUNT_TYPE } from '@/constants/accounts';
@@ -63,13 +62,7 @@ export class DashboardCashFlowService {
     query: DashboardDateRangeQueryDto,
   ): Promise<CashFlowTotals> {
     const { fromDate, toDate } = query;
-    const start = moment.utc(fromDate);
-    const end = moment.utc(toDate);
-    const periodFormat = end.diff(start, 'days') < 31 ? '%Y-%m-%d' : '%Y-%m';
-    const { openingBalance, movements } = await this.getLedgerTotals(
-      query,
-      periodFormat,
-    );
+    const { openingBalance, movements } = await this.getLedgerTotals(query);
 
     const opening = bignumber(openingBalance);
     let cashIn = bignumber(0);
@@ -80,6 +73,8 @@ export class DashboardCashFlowService {
       return {
         date: movement.date,
         balance: opening.plus(cashIn).minus(cashOut).toNumber(),
+        cashIn: Number(movement.cashIn),
+        cashOut: Number(movement.cashOut),
       };
     });
     const netChange = cashIn.minus(cashOut);
@@ -87,6 +82,8 @@ export class DashboardCashFlowService {
       history.push({
         date: toDate,
         balance: opening.plus(netChange).toNumber(),
+        cashIn: 0,
+        cashOut: 0,
       });
     }
 
@@ -101,10 +98,7 @@ export class DashboardCashFlowService {
     };
   }
 
-  private getLedgerTotals(
-    { fromDate, toDate }: DashboardDateRangeQueryDto,
-    periodFormat: string,
-  ) {
+  private getLedgerTotals({ fromDate, toDate }: DashboardDateRangeQueryDto) {
     return this.unitOfWork.withTransaction(
       async (trx) => {
         const cashAccounts = this.accountModel()
@@ -151,7 +145,7 @@ export class DashboardCashFlowService {
             trx.raw('SUM(GREATEST(??, 0)) AS ??', ['netAmount', 'cashIn']),
             trx.raw('SUM(GREATEST(-??, 0)) AS ??', ['netAmount', 'cashOut']),
           )
-          .groupByRaw('DATE_FORMAT(??, ?)', ['date', periodFormat])
+          .groupByRaw('DATE_FORMAT(??, ?)', ['date', '%Y-%m-%d'])
           .orderBy('date');
 
         return { openingBalance: opening?.openingBalance ?? 0, movements };

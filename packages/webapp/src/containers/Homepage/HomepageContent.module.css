@@ -6,13 +6,11 @@
   --homepage-caption: var(--color-label-secondary);
   --homepage-border: var(--color-separator);
   --homepage-divider: var(--color-separator);
-  --homepage-chart-grid: var(--color-separator);
   --homepage-accent: var(--color-primary);
   --homepage-warning: var(--color-orange-400);
   --homepage-warning-marker: var(--color-red-300);
-  --homepage-connected: var(--color-green-300);
-  --homepage-chart-line: var(--color-accent);
-  --homepage-cash-fill: var(--color-accent-soft);
+  --homepage-profit: var(--color-green-300);
+  --homepage-loss: var(--color-red-300);
   --homepage-previous-period: var(--color-gray2);
   --homepage-current-bar: var(--color-accent);
   --homepage-overdue-bar: var(--color-orange-200);
@@ -28,24 +26,13 @@
 }
 
 :global(.bp6-dark) .root {
-  --homepage-chart-line: var(--color-primary);
   --homepage-current-bar: var(--color-primary);
 }
 
 .toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
+  justify-content: flex-end;
   margin-block-end: 18px;
-}
-
-.period {
-  display: flex;
-  flex: 1 1 auto;
-  flex-wrap: wrap;
-  gap: 5px;
 }
 
 .toolbarStatus {

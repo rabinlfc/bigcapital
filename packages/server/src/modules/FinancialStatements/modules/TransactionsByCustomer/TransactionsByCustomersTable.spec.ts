@@ -20,6 +20,8 @@ const customer = (name: string, credit: number, debit: number) => ({
       accountName: 'Accounts Receivable',
       transactionType: 'Invoice',
       transactionNumber: 'INV-1',
+      referenceType: 'SaleInvoice',
+      referenceId: 1,
       credit: amount(credit),
       debit: amount(debit),
       runningBalance: amount(debit - credit),

@@ -1,15 +1,20 @@
 import {
+  CumulativeChart,
+  cumulativeChartHeight,
+} from '../CumulativeChart/CumulativeChart';
+import { useCumulativeSeries } from '../CumulativeChart/useCumulativeSeries';
+import {
   DashboardMoney,
   HiddenDashboardChart,
 } from '../DashboardSensitiveData';
 import { DashboardWidgetCard } from '../DashboardWidgetCard/DashboardWidgetCard';
-import {
-  IncomeExpensesChart,
-  incomeExpensesChartHeight,
-} from './IncomeExpensesChart';
+import cardStyles from '../DashboardWidgetCard/DashboardWidgetCard.module.css';
 import styles from './IncomeExpensesWidgetCard.module.css';
 import type { DashboardAmountFormatter } from '../dashboardFormat';
+import type { DashboardDateRange } from '../dashboardTypes';
 import type { DashboardIncomeAndExpensesResponse } from '@bigcapital/sdk-ts';
+
+const seriesKeys = ['income', 'expenses'] as const;
 
 export interface IncomeExpensesWidgetSeriesItem {
   key: 'income' | 'expenses';
@@ -25,10 +30,9 @@ export interface IncomeExpensesWidgetCardViewProps {
   series: readonly IncomeExpensesWidgetSeriesItem[];
   showSensitiveData: boolean;
   chartLabel: string;
-  formatMonth: (date: number) => string;
-  formatTooltipMonth: (date: number) => string;
+  dateRange: DashboardDateRange;
+  formatDate: (date: number) => string;
   formatAmount: DashboardAmountFormatter;
-  formatCompactAmount: DashboardAmountFormatter;
 }
 
 /**
@@ -43,23 +47,28 @@ export function IncomeExpensesWidgetCardView({
   series,
   showSensitiveData,
   chartLabel,
-  formatMonth,
-  formatTooltipMonth,
+  dateRange,
+  formatDate,
   formatAmount,
-  formatCompactAmount,
 }: IncomeExpensesWidgetCardViewProps) {
+  // The totals follow the scrubbed day, and rest on the whole period.
+  const {
+    series: points,
+    activePoint,
+    setActiveDate,
+  } = useCumulativeSeries(activity?.history, seriesKeys, dateRange);
+
   return (
     <DashboardWidgetCard
-      className={styles.card}
       title={title}
-      subtitle={subtitle}
+      subtitle={activePoint ? formatDate(activePoint.date) : subtitle}
     >
       {activity ? (
         <>
           <dl className={styles.totals}>
             {series.map(({ key, label, color }) => (
-              <div key={key} className={styles.total}>
-                <dt className={styles.seriesLabel}>
+              <div key={key} className={cardStyles.metric}>
+                <dt>
                   <span
                     aria-hidden="true"
                     className={styles.swatch}
@@ -67,9 +76,9 @@ export function IncomeExpensesWidgetCardView({
                   />
                   {label}
                 </dt>
-                <dd>
+                <dd className={cardStyles.amount}>
                   <DashboardMoney
-                    amount={activity[key]}
+                    amount={(activePoint ?? activity)[key]}
                     format={formatAmount}
                     visible={showSensitiveData}
                   />
@@ -78,17 +87,16 @@ export function IncomeExpensesWidgetCardView({
             ))}
           </dl>
           {showSensitiveData ? (
-            <IncomeExpensesChart
+            <CumulativeChart
               ariaLabel={chartLabel}
-              history={activity.history}
-              series={series}
-              formatMonth={formatMonth}
-              formatTooltipMonth={formatTooltipMonth}
-              formatAmount={formatAmount}
-              formatCompactAmount={formatCompactAmount}
+              series={points}
+              lines={series}
+              dateRange={dateRange}
+              formatDate={formatDate}
+              onActiveDateChange={setActiveDate}
             />
           ) : (
-            <HiddenDashboardChart height={incomeExpensesChartHeight} />
+            <HiddenDashboardChart height={cumulativeChartHeight} />
           )}
         </>
       ) : (

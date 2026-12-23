@@ -1,6 +1,5 @@
 import * as FF from 'fp-ts/function';
 import React from 'react';
-import { InventoryAdjustmentListDrawers } from './InventoryAdjustmentListDrawers';
 import { InventoryAdjustmentsActionsBar } from './InventoryAdjustmentsActionsBar';
 import { InventoryAdjustmentsProvider } from './InventoryAdjustmentsProvider';
 import { InventoryAdjustmentTable } from './InventoryAdjustmentTable';
@@ -36,7 +35,6 @@ function InventoryAdjustmentListInner({
           setInventoryAdjustmentTableState({ searchKeyword })
         }
       />
-      <InventoryAdjustmentListDrawers />
 
       <DashboardPageContent>
         <InventoryAdjustmentTable />

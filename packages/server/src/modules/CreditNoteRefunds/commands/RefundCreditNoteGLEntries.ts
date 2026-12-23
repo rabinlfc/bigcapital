@@ -91,7 +91,11 @@ export class RefundCreditNoteGLEntries {
       credit: refundCreditNote.amount,
       accountId: refundCreditNote.fromAccountId,
       index: 2,
-      accountNormal: AccountNormal.DEBIT,
+      // Credit card accounts are credit-normal, unlike cash and bank accounts.
+      accountNormal:
+        refundCreditNote.fromAccount?.accountNormal === 'credit'
+          ? AccountNormal.CREDIT
+          : AccountNormal.DEBIT,
     };
   };
 
@@ -167,7 +171,7 @@ export class RefundCreditNoteGLEntries {
     const refundCreditNote = await this.refundCreditNoteModel()
       .query(trx)
       .findById(refundCreditNoteId)
-      .withGraphFetched('creditNote.entries.item');
+      .withGraphFetched('[fromAccount, creditNote.entries.item]');
 
     // Receivable account A/R, matching the one the credit note was posted to.
     const receivableAccount =

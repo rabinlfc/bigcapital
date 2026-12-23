@@ -16,6 +16,7 @@ import type {
   BankReconciliationsListResponse,
 } from '@bigcapital/sdk-ts';
 import { Alert, InputPrependText, MoneyInputGroup } from '@/components';
+import { ACCOUNT_TYPE } from '@/constants/accountTypes';
 import { NS } from '@/constants/classes';
 import { formatReconciliationDate } from '@/containers/CashFlow/AccountTransactions/Reconciliation/utils';
 
@@ -75,7 +76,7 @@ export function ReconcileStatementStep({
       </StepHeader>
 
       <BankAccountFormGroup
-        label={intl.get('banking.reconciliation.bank_account')}
+        label={intl.get('banking.reconciliation.account_label')}
         labelFor="reconcile-bank-account"
       >
         <BankAccountSelect
@@ -173,7 +174,9 @@ export function ReconcileStatementStep({
               label={intl.get('banking.reconciliation.ending_balance')}
               labelFor="reconcile-ending-balance"
               helperText={intl.get(
-                'banking.reconciliation.ending_balance_hint',
+                meta.accountType === ACCOUNT_TYPE.CREDIT_CARD
+                  ? 'banking.reconciliation.card_ending_balance_hint'
+                  : 'banking.reconciliation.ending_balance_hint',
               )}
             >
               <ControlGroup>

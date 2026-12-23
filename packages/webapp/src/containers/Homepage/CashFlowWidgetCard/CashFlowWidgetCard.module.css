@@ -1,6 +1,9 @@
+.slot {
+  grid-column: 1 / -1;
+}
+
 .card {
   display: grid;
-  grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1fr) max-content;
   gap: 18px 24px;
 }
@@ -8,6 +11,14 @@
 .chartColumn {
   grid-column: 1;
   min-inline-size: 0;
+}
+
+.swatch {
+  display: inline-block;
+  inline-size: 16px;
+  margin-inline-end: 6px;
+  border-block-start: 2px solid;
+  vertical-align: middle;
 }
 
 .status {
@@ -51,7 +62,7 @@
   align-content: space-between;
   gap: 8px;
   margin: 0;
-  padding-block-start: 24px;
+  padding-block-start: 36px;
   padding-inline-end: 24px;
 }
 

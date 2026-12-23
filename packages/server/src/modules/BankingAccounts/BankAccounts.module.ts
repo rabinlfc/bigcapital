@@ -12,6 +12,7 @@ import { PlaidModule } from '../Plaid/Plaid.module';
 import { BankRulesModule } from '../BankRules/BankRules.module';
 import { BankingTransactionsRegonizeModule } from '../BankingTranasctionsRegonize/BankingTransactionsRegonize.module';
 import { BankingTransactionsModule } from '../BankingTransactions/BankingTransactions.module';
+import { BankingReconciliationModule } from '../BankingReconciliation/BankingReconciliation.module';
 import { GetBankAccountsService } from './queries/GetBankAccounts';
 import { DynamicListModule } from '../DynamicListing/DynamicList.module';
 import { GetBankAccountSummary } from './queries/GetBankAccountSummary';
@@ -26,6 +27,7 @@ import { MutateBaseCurrencyAccounts } from '../Accounts/MutateBaseCurrencyAccoun
     BankingTransactionsRegonizeModule,
     BankingTransactionsModule,
     DynamicListModule,
+    BankingReconciliationModule,
   ],
   providers: [
     DisconnectBankAccountService,

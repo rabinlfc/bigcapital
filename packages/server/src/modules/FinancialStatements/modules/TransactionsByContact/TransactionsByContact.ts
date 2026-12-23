@@ -33,6 +33,8 @@ export class TransactionsByContact extends FinancialSheet {
       accountName: account.name,
       currencyCode: this.baseCurrency,
       transactionNumber: entry.transactionNumber,
+      referenceType: entry.transactionType,
+      referenceId: entry.transactionId,
 
       transactionType: entry.referenceTypeFormatted
         ? (this.i18n.t(entry.referenceTypeFormatted) as string)

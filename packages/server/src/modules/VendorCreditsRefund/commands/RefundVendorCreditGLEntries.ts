@@ -98,7 +98,11 @@ export class RefundVendorCreditGLEntries {
       debit: refundVendorCredit.amount,
       accountId: refundVendorCredit.depositAccountId,
       index: 2,
-      accountNormal: AccountNormal.DEBIT,
+      // Credit card accounts are credit-normal, unlike cash and bank accounts.
+      accountNormal:
+        refundVendorCredit.depositAccount?.accountNormal === 'credit'
+          ? AccountNormal.CREDIT
+          : AccountNormal.DEBIT,
     };
   };
 
@@ -176,7 +180,7 @@ export class RefundVendorCreditGLEntries {
     const refundVendorCredit = await this.refundVendorCreditModel()
       .query(trx)
       .findById(refundVendorCreditId)
-      .withGraphFetched('vendorCredit.entries.item');
+      .withGraphFetched('[depositAccount, vendorCredit.entries.item]');
 
     // Retrieve the payable account (A/P) account based on the given currency.
     const APAccount = await this.accountRepository.findOrCreateAccountsPayable(

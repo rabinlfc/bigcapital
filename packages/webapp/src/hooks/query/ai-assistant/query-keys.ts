@@ -5,4 +5,6 @@ export const aiAssistantKeys = {
   status: () => [AI_ASSISTANT, 'status'] as const,
   conversations: () => [AI_ASSISTANT, 'conversations'] as const,
   conversation: (id: number) => [AI_ASSISTANT, 'conversations', id] as const,
+  documentExtraction: (type: string, documentKey: string) =>
+    [AI_ASSISTANT, 'document-extractions', type, documentKey] as const,
 };

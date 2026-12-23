@@ -4,7 +4,6 @@ import { VendorsCreditNoteActionsBar } from './VendorsCreditNoteActionsBar';
 import { VendorsCreditNoteDataTable } from './VendorsCreditNoteDataTable';
 import { VendorsCreditNoteListProvider } from './VendorsCreditNoteListProvider';
 import { VendorsCreditNotesListDialogs } from './VendorsCreditNotesListDialogs';
-import { VendorsCreditNotesListDrawers } from './VendorsCreditNotesListDrawers';
 import { withVendorsCreditNotes } from './withVendorsCreditNotes';
 import { withVendorsCreditNotesActions } from './withVendorsCreditNotesActions';
 import type { WithVendorsCreditNotesProps } from './withVendorsCreditNotes';
@@ -43,7 +42,6 @@ function VendorsCreditNotesListInner({
       tableStateChanged={vendorsCreditNoteTableStateChanged}
     >
       <VendorsCreditNoteActionsBar />
-      <VendorsCreditNotesListDrawers />
       <VendorsCreditNotesListDialogs />
 
       <DashboardPageContent>

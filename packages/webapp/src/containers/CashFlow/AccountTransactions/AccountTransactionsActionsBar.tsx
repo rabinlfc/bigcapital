@@ -39,6 +39,7 @@ import {
 } from '@/components';
 import { useAppShellContext } from '@/components/AppShell/AppContentShell/AppContentShellProvider';
 import { AbilitySubject, CashflowAction } from '@/constants/abilityOption';
+import { isReconcilableAccountType } from '@/constants/accountTypes';
 import {
   getAddMoneyOutOptions,
   getAddMoneyInOptions,
@@ -379,7 +380,7 @@ function AccountTransactionsActionsBarInner({
                 <MenuDivider />
               </If>
 
-              {currentAccount?.accountType === 'bank' && (
+              {isReconcilableAccountType(currentAccount?.accountType) && (
                 <Can I={CashflowAction.Reconcile} a={AbilitySubject.Cashflow}>
                   <MenuItem
                     icon={<Icon icon="form" iconSize={16} />}

@@ -9,6 +9,7 @@ import {
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useCustomersListContext } from './CustomersListProvider';
 import { useBulkDeleteCustomersDialog } from './hooks/use-bulk-delete-customers-dialog';
@@ -26,6 +27,7 @@ import {
   DashboardFilterButton,
   DashboardRowsHeightButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { CustomerAction, AbilitySubject } from '@/constants/abilityOption';
@@ -74,8 +76,13 @@ function CustomerActionsBar({
   const history = useHistory();
 
   // Customers list context.
-  const { customersViews, fields, customersSettings, isCustomersFetching } =
-    useCustomersListContext();
+  const {
+    customers,
+    customersViews,
+    fields,
+    customersSettings,
+    isCustomersFetching,
+  } = useCustomersListContext();
   const customersTableSize = customersSettings?.tableSize as string | undefined;
 
   // Customers refresh action.
@@ -143,6 +150,12 @@ function CustomerActionsBar({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteCustomers}
+          />
+          <SelectedRowsTotal
+            selectedIds={customersSelectedRows}
+            rows={customers}
+            getAmount={(row) => row.closingBalance}
+            label={intl.get('balance')}
           />
         </NavbarGroup>
       </DashboardActionsBar>

@@ -3,15 +3,19 @@ import { Transformer } from '@/modules/Transformer/Transformer';
 import { Currencies } from '@/utils/currencies';
 import type {
   DashboardCashBalancePointDto,
+  DashboardCashFlowPointDto,
   DashboardCashFlowResponseDto,
 } from './dtos/DashboardCashFlowResponse.dto';
 
 type CashBalance = Pick<DashboardCashBalancePointDto, 'date' | 'balance'>;
 
+type CashFlowPoint = CashBalance &
+  Pick<DashboardCashFlowPointDto, 'cashIn' | 'cashOut'>;
+
 export type CashFlowTotals = Pick<
   DashboardCashFlowResponseDto,
   'fromDate' | 'toDate' | 'openingBalance' | 'cashIn' | 'cashOut' | 'netChange'
-> & { history: CashBalance[] };
+> & { history: CashFlowPoint[] };
 
 class DashboardCashBalancePointTransformer extends Transformer<CashBalance> {
   private readonly locale =
@@ -71,7 +75,7 @@ export class DashboardCashFlowTransformer extends Transformer<CashFlowTotals> {
     );
   }
 
-  protected history(totals: CashFlowTotals): DashboardCashBalancePointDto[] {
+  protected history(totals: CashFlowTotals): DashboardCashFlowPointDto[] {
     return this.item(
       totals.history,
       new DashboardCashBalancePointTransformer(),

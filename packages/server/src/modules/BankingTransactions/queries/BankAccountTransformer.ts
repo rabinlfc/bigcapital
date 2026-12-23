@@ -16,6 +16,7 @@ export class CashflowAccountTransformer extends Transformer {
       'lastFeedsUpdatedAtFormatted',
       'lastFeedsUpdatedFromNow',
       'uncategorizedTransactionsCount',
+      'unreconciledTransactionsCount',
       'plaidInstitutionName',
       'plaidInstitutionLogo',
     ];
@@ -47,6 +48,7 @@ export class CashflowAccountTransformer extends Transformer {
       'isPlSheet',
       // Never expose the Plaid item (it holds the access token).
       'plaidItem',
+      'unreconciledTransactions',
     ];
   };
 
@@ -114,5 +116,14 @@ export class CashflowAccountTransformer extends Transformer {
    */
   protected uncategorizedTransactionsCount(account: Account): number {
     return account['uncategorizedTransactions'] || 0;
+  }
+
+  /**
+   * Retrieves the count of ledger lines not yet cleared by a reconciliation.
+   * @param {Account} account
+   * @returns {number}
+   */
+  protected unreconciledTransactionsCount(account: Account): number {
+    return account['unreconciledTransactions'] || 0;
   }
 }

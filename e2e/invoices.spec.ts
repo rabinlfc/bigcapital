@@ -205,9 +205,8 @@ test.describe('invoices', () => {
     ).toBeDisabled();
 
     const invoiceNumberHeader = page.getByTitle('Invoice No', { exact: true });
-    await invoiceNumberHeader.hover();
-    await invoiceNumberHeader.locator('[data-icon="chevron-down"]').click();
-    await page.getByRole('menuitem', { name: 'Sort Desc' }).click();
+    await invoiceNumberHeader.click();
+    await invoiceNumberHeader.click();
     await expect(firstInvoice).toHaveText('PAGE-21');
     await expect(firstCheckbox).toBeChecked();
   });

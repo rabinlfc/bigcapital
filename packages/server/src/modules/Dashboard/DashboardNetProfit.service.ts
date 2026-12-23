@@ -28,8 +28,8 @@ const comparisonUnits = {
   [DashboardComparison.PreviousYear]: 'year',
 } as const;
 
-interface MonthlyProfitRow {
-  month: string;
+interface DailyProfitRow {
+  day: string;
   currentAmount: string | number;
   previousAmount: string | number;
 }
@@ -87,18 +87,17 @@ export class DashboardNetProfitService {
     const [rows, metadata] = await Promise.all([
       this.accountingBasisService
         .getOrganizationBasis()
-        .then((basis) => this.getMonthlyTotals(query, previousRange, basis)),
+        .then((basis) => this.getDailyTotals(query, previousRange, basis)),
       this.tenancyContext.getTenantMetadata(),
     ]);
-    const firstMonth = start.startOf('month').format('YYYY-MM-DD');
     let current = bignumber(0);
     let previous = bignumber(0);
     const history: DashboardNetProfitResponseDto['history'] = [];
     for (const row of rows) {
       current = current.plus(row.currentAmount);
       previous = previous.plus(row.previousAmount);
-      if (row.month >= firstMonth && row.month <= query.toDate) {
-        history.push({ date: row.month, amount: Number(row.currentAmount) });
+      if (row.day >= query.fromDate && row.day <= query.toDate) {
+        history.push({ date: row.day, amount: Number(row.currentAmount) });
       }
     }
 
@@ -112,7 +111,7 @@ export class DashboardNetProfitService {
     };
   }
 
-  private getMonthlyTotals(
+  private getDailyTotals(
     current: DashboardDateRangeQueryDto,
     previous: DashboardDateRangeQueryDto,
     basis: AccountingBasis,
@@ -133,7 +132,7 @@ export class DashboardNetProfitService {
           .orWhereBetween('date', [previous.fromDate, previous.toDate]),
       )
       .select(
-        raw('DATE_FORMAT(??, ?)', 'date', '%Y-%m-01').as('month'),
+        raw('DATE_FORMAT(??, ?)', 'date', '%Y-%m-%d').as('day'),
         raw(
           'SUM(CASE WHEN ?? BETWEEN ? AND ? THEN ? ELSE 0 END)',
           'date',
@@ -149,8 +148,8 @@ export class DashboardNetProfitService {
           profit,
         ).as('previousAmount'),
       )
-      .groupBy('month')
-      .orderBy('month')
-      .toKnexQuery<MonthlyProfitRow>();
+      .groupBy('day')
+      .orderBy('day')
+      .toKnexQuery<DailyProfitRow>();
   }
 }

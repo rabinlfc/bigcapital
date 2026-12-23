@@ -18,6 +18,8 @@ import { safeCallback } from '@/utils';
 export type VendorCreditTableRow = VendorCreditsListResponse & {
   id: number;
   vendorCreditNumber?: string;
+  amount?: number;
+  currencyCode?: string;
   formattedVendorCreditDate?: string;
   formattedAmount?: string;
   formattedCreditsRemaining?: string;

@@ -37,6 +37,6 @@ const models = [
     DeleteBankReconciliationService,
     BankingReconciliationApplication,
   ],
-  exports: [...models],
+  exports: [...models, BankingReconciliationRepository],
 })
 export class BankingReconciliationModule {}

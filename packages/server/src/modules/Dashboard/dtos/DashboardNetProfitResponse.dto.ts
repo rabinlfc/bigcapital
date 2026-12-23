@@ -1,11 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
 
 export class DashboardNetProfitPointDto {
-  @ApiProperty({ format: 'date', description: 'First day of the month' })
+  @ApiProperty({ format: 'date', description: 'Ledger date' })
   date: string;
 
   @ApiProperty({
-    description: 'Net profit for the month within the selected dates',
+    description: 'Net profit or loss of the day',
   })
   amount: number;
 }
@@ -26,6 +26,9 @@ export class DashboardNetProfitResponseDto {
   @ApiProperty({ format: 'date' })
   comparisonToDate: string;
 
-  @ApiProperty({ type: [DashboardNetProfitPointDto] })
+  @ApiProperty({
+    type: [DashboardNetProfitPointDto],
+    description: 'Days with ledger activity, in date order',
+  })
   history: DashboardNetProfitPointDto[];
 }

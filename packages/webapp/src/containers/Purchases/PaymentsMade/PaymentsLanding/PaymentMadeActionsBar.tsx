@@ -24,6 +24,7 @@ import {
   AdvancedFilterPopover,
   DashboardRowsHeightButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { PaymentMadeAction, AbilitySubject } from '@/constants/abilityOption';
@@ -58,8 +59,13 @@ function PaymentMadeActionsBarInner({
 
   const { downloadAsync: downloadExportPdf } = useDownloadExportPdf();
 
-  const { paymentMadesViews, fields, billPaymentSettings, isPaymentsFetching } =
-    usePaymentMadesListContext();
+  const {
+    paymentMades,
+    paymentMadesViews,
+    fields,
+    billPaymentSettings,
+    isPaymentsFetching,
+  } = usePaymentMadesListContext();
   const paymentMadesTableSize = billPaymentSettings?.tableSize as
     | string
     | undefined;
@@ -107,6 +113,11 @@ function PaymentMadeActionsBarInner({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeletePaymentMades}
+          />
+          <SelectedRowsTotal
+            selectedIds={paymentMadesSelectedRows}
+            rows={paymentMades}
+            getAmount={(row) => row.amount}
           />
         </NavbarGroup>
       </DashboardActionsBar>

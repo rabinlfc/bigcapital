@@ -3,7 +3,6 @@ import React from 'react';
 import { WarehouseTransfersActionsBar } from './WarehouseTransfersActionsBar';
 import { WarehouseTransfersDataTable } from './WarehouseTransfersDataTable';
 import { WarehouseTransfersListDialogs } from './WarehouseTransfersListDialogs';
-import { WarehouseTransfersListDrawers } from './WarehouseTransfersListDrawers';
 import { WarehouseTransfersListProvider } from './WarehouseTransfersListProvider';
 import { withWarehouseTransfers } from './withWarehouseTransfers';
 import { withWarehouseTransfersActions } from './withWarehouseTransfersActions';
@@ -46,7 +45,6 @@ function WarehouseTransfersListInner({
       tableStateChanged={!!warehouseTransferTableStateChanged}
     >
       <WarehouseTransfersActionsBar />
-      <WarehouseTransfersListDrawers />
       <WarehouseTransfersListDialogs />
 
       <DashboardPageContent>

@@ -46851,6 +46851,17 @@
             "description": "The uncategorized transactions count of the account",
             "example": 0
           },
+          "unreconciledTransactionsCount": {
+            "type": "number",
+            "description": "The count of ledger lines not yet cleared by a bank reconciliation",
+            "example": 0
+          },
+          "accountMask": {
+            "type": "string",
+            "description": "The last digits of the account number given by the bank",
+            "example": "1234",
+            "nullable": true
+          },
           "plaidItemId": {
             "type": "string",
             "description": "The Plaid item ID",
@@ -46939,6 +46950,7 @@
           "amount",
           "formattedAmount",
           "uncategorizedTransactionsCount",
+          "unreconciledTransactionsCount",
           "plaidItemId",
           "plaidAccountId",
           "isFeedsActive",
@@ -48621,6 +48633,11 @@
           "accountName": {
             "type": "string"
           },
+          "accountType": {
+            "type": "string",
+            "description": "Account type",
+            "example": "credit-card"
+          },
           "currencyCode": {
             "type": "string"
           },
@@ -48678,6 +48695,7 @@
         "required": [
           "accountId",
           "accountName",
+          "accountType",
           "currencyCode",
           "accountAmount",
           "formattedAccountAmount",
@@ -48947,6 +48965,11 @@
           "accountName": {
             "type": "string"
           },
+          "accountType": {
+            "type": "string",
+            "description": "Account type",
+            "example": "credit-card"
+          },
           "isLatest": {
             "type": "boolean"
           },
@@ -48968,6 +48991,7 @@
         },
         "required": [
           "accountName",
+          "accountType",
           "isLatest",
           "canUndo",
           "canDelete",
@@ -55989,6 +56013,49 @@
           "formattedBalance"
         ]
       },
+      "DashboardCashFlowPointDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Cash balance date"
+          },
+          "balance": {
+            "type": "number",
+            "description": "Cash balance in base currency"
+          },
+          "formattedAxisDate": {
+            "type": "string",
+            "description": "Localized date label for the chart axis"
+          },
+          "formattedDate": {
+            "type": "string",
+            "description": "Localized date label including the year"
+          },
+          "formattedBalance": {
+            "type": "string",
+            "description": "Formatted cash balance in base currency"
+          },
+          "cashIn": {
+            "type": "number",
+            "description": "Cash received on the day"
+          },
+          "cashOut": {
+            "type": "number",
+            "description": "Cash paid on the day"
+          }
+        },
+        "required": [
+          "date",
+          "balance",
+          "formattedAxisDate",
+          "formattedDate",
+          "formattedBalance",
+          "cashIn",
+          "cashOut"
+        ]
+      },
       "DashboardCashFlowResponseDto": {
         "type": "object",
         "properties": {
@@ -56037,9 +56104,10 @@
             "description": "Cash received minus cash paid"
           },
           "history": {
+            "description": "Days with cash movements, then the last selected day",
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/DashboardCashBalancePointDto"
+              "$ref": "#/components/schemas/DashboardCashFlowPointDto"
             }
           }
         },
@@ -56063,11 +56131,11 @@
           "date": {
             "type": "string",
             "format": "date",
-            "description": "First day of the month"
+            "description": "Ledger date"
           },
           "amount": {
             "type": "number",
-            "description": "Net profit for the month within the selected dates"
+            "description": "Net profit or loss of the day"
           }
         },
         "required": [
@@ -56099,6 +56167,7 @@
             "format": "date"
           },
           "history": {
+            "description": "Days with ledger activity, in date order",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DashboardNetProfitPointDto"
@@ -56120,15 +56189,15 @@
           "date": {
             "type": "string",
             "format": "date",
-            "description": "First day of the month"
+            "description": "Ledger date"
           },
           "income": {
             "type": "number",
-            "description": "Income for the month within the selected dates"
+            "description": "Income of the day"
           },
           "expenses": {
             "type": "number",
-            "description": "Expenses for the month within the selected dates"
+            "description": "Expenses of the day"
           }
         },
         "required": [
@@ -56153,6 +56222,7 @@
             "description": "Total expenses for the selected dates"
           },
           "history": {
+            "description": "Days with ledger activity, in date order",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/DashboardIncomeAndExpensesPointDto"

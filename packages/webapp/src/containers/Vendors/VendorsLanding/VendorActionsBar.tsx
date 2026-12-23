@@ -9,6 +9,7 @@ import {
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useBulkDeleteVendorsDialog } from './hooks/use-bulk-delete-vendors-dialog';
 import { useVendorsListContext } from './VendorsListProvider';
@@ -24,6 +25,7 @@ import {
   DashboardActionViewsList,
   DashboardFilterButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
   DashboardRowsHeightButton,
   AdvancedFilterPopover,
@@ -72,7 +74,7 @@ function VendorActionsBarInner({
   ).isValidatingBulkDeleteVendors;
 
   // Vendors list context.
-  const { vendorsViews, fields, vendorsSettings, isVendorsFetching } =
+  const { vendors, vendorsViews, fields, vendorsSettings, isVendorsFetching } =
     useVendorsListContext();
   const vendorsTableSize = vendorsSettings?.tableSize as string | undefined;
 
@@ -134,6 +136,12 @@ function VendorActionsBarInner({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteVendors}
+          />
+          <SelectedRowsTotal
+            selectedIds={vendorsSelectedRows}
+            rows={vendors}
+            getAmount={(row) => row.closingBalance}
+            label={intl.get('balance')}
           />
         </NavbarGroup>
       </DashboardActionsBar>

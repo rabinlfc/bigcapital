@@ -10,6 +10,7 @@ import { BankReconciliationBeginningBalanceService } from './BankReconciliationB
 import { BankReconciliationValidator } from './BankReconciliationValidator.service';
 import { CreateBankReconciliationDto } from '../dtos/CreateBankReconciliation.dto';
 import { BankReconciliationStatus } from '../types/BankingReconciliation.types';
+import { getReconciliationMovement } from '../getReconciliationMovement';
 import { events } from '@/common/events/events';
 
 @Injectable()
@@ -72,10 +73,7 @@ export class CreateBankReconciliationService {
 
       const clearedBalance =
         beginningBalance +
-        defaultCheckedRows.reduce(
-          (total, row) => total + (row.debit - row.credit),
-          0,
-        );
+        getReconciliationMovement(account, defaultCheckedRows);
 
       const reconciliation = await this.reconciliationModel()
         .query(trx)

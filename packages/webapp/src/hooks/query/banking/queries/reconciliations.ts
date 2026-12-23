@@ -17,7 +17,10 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import { useApiFetcher } from '../../../useRequest';
-import { CASHFLOW_ACCOUNT_TRANSACTIONS_INFINITY } from '../../cashflow-accounts/query-keys';
+import {
+  CASHFLOW_ACCOUNT_TRANSACTIONS_INFINITY,
+  cashflowAccountsKeys,
+} from '../../cashflow-accounts/query-keys';
 import { financialReportsKeys } from '../../FinancialReports/query-keys';
 import { bankingKeys } from '../query-keys';
 import type {
@@ -69,6 +72,7 @@ function invalidateReconciliationStatus(
   { accountId, id }: BankReconciliationResponse,
 ) {
   invalidateReconciliation(queryClient, accountId, id);
+  queryClient.invalidateQueries({ queryKey: cashflowAccountsKeys.all() });
   queryClient.invalidateQueries({
     queryKey: [CASHFLOW_ACCOUNT_TRANSACTIONS_INFINITY, accountId],
   });

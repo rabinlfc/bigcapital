@@ -1,8 +1,9 @@
 import { Button, Intent } from '@blueprintjs/core';
 import { createContext, useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
+import type { CurrencyAmount } from '@/utils/sumAmountsByCurrency';
 import type { ReactNode } from 'react';
-import { AppToaster, Icon } from '@/components';
+import { AppToaster, Icon, SelectedAmountsTotal } from '@/components';
 import {
   useExcludeUncategorizedTransactions,
   useUnexcludeUncategorizedTransactions,
@@ -37,10 +38,16 @@ export function BankFeedBulkActionSlot() {
 interface BankFeedBulkActionProps {
   feed: 'all' | 'uncategorized' | 'excluded';
   ids: number[];
+  /** Money in is positive and money out is negative. */
+  amounts: CurrencyAmount[];
 }
 
 /** Renders the active table's selection in the account toolbar. */
-export function BankFeedBulkAction({ feed, ids }: BankFeedBulkActionProps) {
+export function BankFeedBulkAction({
+  feed,
+  ids,
+  amounts,
+}: BankFeedBulkActionProps) {
   const container = useContext(BulkActionsContext)?.container;
   const { openAlert } = useAlertActions();
 
@@ -54,16 +61,19 @@ export function BankFeedBulkAction({ feed, ids }: BankFeedBulkActionProps) {
   }
 
   return createPortal(
-    feed === 'all' ? (
-      <Button
-        text="Uncategorize"
-        onClick={handleUncategorize}
-        intent={Intent.DANGER}
-        minimal
-      />
-    ) : (
-      <BankFeedExclusionButton restoring={feed === 'excluded'} ids={ids} />
-    ),
+    <>
+      {feed === 'all' ? (
+        <Button
+          text="Uncategorize"
+          onClick={handleUncategorize}
+          intent={Intent.DANGER}
+          minimal
+        />
+      ) : (
+        <BankFeedExclusionButton restoring={feed === 'excluded'} ids={ids} />
+      )}
+      <SelectedAmountsTotal amounts={amounts} />
+    </>,
     container,
   );
 }

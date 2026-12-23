@@ -34,6 +34,7 @@ import {
   Can,
   If,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
   DashboardActionViewsList,
 } from '@/components';
@@ -78,8 +79,13 @@ function ReceiptActionsBarInner({
   const history = useHistory();
 
   // Sale receipts list context.
-  const { receiptsViews, fields, receiptSettings, isReceiptsFetching } =
-    useReceiptsListContext();
+  const {
+    receipts,
+    receiptsViews,
+    fields,
+    receiptSettings,
+    isReceiptsFetching,
+  } = useReceiptsListContext();
   const receiptsTableSize = receiptSettings?.tableSize as string | undefined;
 
   // Exports pdf document.
@@ -146,6 +152,11 @@ function ReceiptActionsBarInner({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteReceipts}
+          />
+          <SelectedRowsTotal
+            selectedIds={receiptSelectedRows}
+            rows={receipts}
+            getAmount={(row) => row.total}
           />
         </NavbarGroup>
       </DashboardActionsBar>

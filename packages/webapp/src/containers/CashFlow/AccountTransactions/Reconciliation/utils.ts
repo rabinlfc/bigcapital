@@ -6,6 +6,7 @@ import type {
   BankReconciliationTransactionResponse,
 } from '@bigcapital/sdk-ts';
 import type { ApiError } from 'openapi-typescript-fetch';
+import { ACCOUNT_TYPE } from '@/constants/accountTypes';
 
 export const RECONCILIATION_TOLERANCE = 0.005;
 
@@ -100,6 +101,25 @@ export const getReconciliationTransactionStatusLabel = (
 ): string =>
   intl.get(`banking.reconciliation.transaction_status.${status}`) ||
   intl.get('banking.reconciliation.unknown_status');
+
+/**
+ * Net change the transactions make to the statement balance. A credit card
+ * statement shows the amount owed, so charges increase it and payments reduce it.
+ */
+export const getReconciliationMovement = (
+  transactions: Pick<
+    BankReconciliationTransactionResponse,
+    'debit' | 'credit'
+  >[],
+  accountType: string,
+): number => {
+  const sign = accountType === ACCOUNT_TYPE.CREDIT_CARD ? -1 : 1;
+
+  return transactions.reduce(
+    (total, { debit, credit }) => total + sign * (debit - credit),
+    0,
+  );
+};
 
 export const getReconciliationDifference = (
   endingBalance: number | null | undefined,

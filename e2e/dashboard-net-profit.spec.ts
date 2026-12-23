@@ -1,40 +1,40 @@
-import { expect, test } from '@playwright/test';
-import { createManualJournalViaApi, fetchAccounts, readApiAuth } from './_api';
+import { expect, test } from "@playwright/test";
+import { createManualJournalViaApi, fetchAccounts, readApiAuth } from "./_api";
 
-const API_BASE = process.env.PLAYWRIGHT_TEST_API_URL || 'http://localhost:3000';
+const API_BASE = process.env.PLAYWRIGHT_TEST_API_URL || "http://localhost:3000";
 
-test('reports monthly net profit and the selected comparison period', async ({
+test("reports daily net profit and the selected comparison period", async ({
   request,
 }) => {
   const auth = readApiAuth();
   const headers = {
     Authorization: `Bearer ${auth.accessToken}`,
-    'organization-id': auth.organizationId,
+    "organization-id": auth.organizationId,
   };
-  const dates = { from_date: '2026-05-01', to_date: '2026-06-30' };
+  const dates = { from_date: "2026-05-01", to_date: "2026-06-30" };
   const comparisons = [
     {
-      comparison: 'previous_period',
-      from: '2026-03-01',
-      to: '2026-04-30',
+      comparison: "previous_period",
+      from: "2026-03-01",
+      to: "2026-04-30",
       change: -40,
     },
     {
-      comparison: 'previous_week',
-      from: '2026-04-24',
-      to: '2026-06-23',
+      comparison: "previous_week",
+      from: "2026-04-24",
+      to: "2026-06-23",
       change: 210,
     },
     {
-      comparison: 'previous_month',
-      from: '2026-04-01',
-      to: '2026-05-30',
+      comparison: "previous_month",
+      from: "2026-04-01",
+      to: "2026-05-30",
       change: 170,
     },
     {
-      comparison: 'previous_year',
-      from: '2025-05-01',
-      to: '2025-06-30',
+      comparison: "previous_year",
+      from: "2025-05-01",
+      to: "2025-06-30",
       change: 80,
     },
   ];
@@ -58,21 +58,21 @@ test('reports monthly net profit and the selected comparison period', async ({
     }
     return account.id;
   };
-  const bank = accountId('Bank Account');
-  const income = accountId('Sales of Product Income');
-  const cost = accountId('Cost of Goods Sold');
-  const rent = accountId('Rent');
-  const equity = accountId('Opening Balance Equity');
+  const bank = accountId("Bank Account");
+  const income = accountId("Sales of Product Income");
+  const cost = accountId("Cost of Goods Sold");
+  const rent = accountId("Rent");
+  const equity = accountId("Opening Balance Equity");
   const journals = [
     {
-      date: '2026-04-10',
+      date: "2026-04-10",
       entries: [
         { accountId: rent, debit: 40 },
         { accountId: bank, credit: 40 },
       ],
     },
     {
-      date: '2026-05-15',
+      date: "2026-05-15",
       entries: [
         { accountId: bank, debit: 810 },
         { accountId: cost, debit: 40 },
@@ -81,21 +81,21 @@ test('reports monthly net profit and the selected comparison period', async ({
       ],
     },
     {
-      date: '2026-06-29',
+      date: "2026-06-29",
       entries: [
         { accountId: rent, debit: 260 },
         { accountId: bank, credit: 260 },
       ],
     },
     {
-      date: '2026-07-01',
+      date: "2026-07-01",
       entries: [
         { accountId: bank, debit: 999 },
         { accountId: income, credit: 999 },
       ],
     },
     {
-      date: '2025-05-11',
+      date: "2025-05-11",
       entries: [
         { accountId: bank, debit: 80 },
         { accountId: income, credit: 80 },
@@ -119,11 +119,11 @@ test('reports monthly net profit and the selected comparison period', async ({
     expect(profit.comparison_to_date).toBe(to);
     expect(profit.current - baseline[index].current).toBeCloseTo(-50);
     expect(profit.previous - baseline[index].previous).toBeCloseTo(change);
-    expect(profit.currency_code).toBe('AED');
+    expect(profit.currency_code).toBe("AED");
   });
   for (const [date, change] of [
-    ['2026-05-01', 210],
-    ['2026-06-01', -260],
+    ["2026-05-15", 210],
+    ["2026-06-29", -260],
   ] as const) {
     const history = (result: (typeof results)[number]) =>
       result.history.find((point: { date: string }) => point.date === date)
@@ -136,6 +136,6 @@ test('reports monthly net profit and the selected comparison period', async ({
   );
   expect(report.ok(), await report.text()).toBeTruthy();
   const { data } = await report.json();
-  const netIncome = data.find((row: { id: string }) => row.id === 'NET_INCOME');
+  const netIncome = data.find((row: { id: string }) => row.id === "NET_INCOME");
   expect(results[0].current).toBeCloseTo(netIncome.total.amount);
 });

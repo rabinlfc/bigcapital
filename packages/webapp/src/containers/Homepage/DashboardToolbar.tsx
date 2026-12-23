@@ -2,36 +2,18 @@ import { Button, Tooltip } from '@blueprintjs/core';
 import { EyeOffIcon, EyeOpenIcon, RefreshIcon } from '@blueprintjs/icons';
 import { useIsFetching } from '@tanstack/react-query';
 import intl from 'react-intl-universal';
-import { DashboardComparisonSelect } from './DashboardComparisonSelect';
-import { DashboardDateRangeButton } from './DashboardDateRangeButton';
 import styles from './HomepageContent.module.css';
-import {
-  useHomepageComparison,
-  useHomepageDateRange,
-  useHomepageVisibility,
-} from './HomepageProvider';
+import { useHomepageVisibility } from './HomepageProvider';
 import { useRefreshDashboard } from '@/hooks/query/dashboard/queries';
 import { dashboardKeys } from '@/hooks/query/dashboard/query-keys';
 
 export function DashboardToolbar() {
-  const { dateRange, setDateRange } = useHomepageDateRange();
-  const { comparison, setComparison } = useHomepageComparison();
   const { showSensitiveData, setShowSensitiveData } = useHomepageVisibility();
   const { refresh } = useRefreshDashboard();
   const isRefreshing = useIsFetching({ queryKey: dashboardKeys.all() }) > 0;
 
   return (
     <header className={styles.toolbar}>
-      <div className={styles.period}>
-        <DashboardDateRangeButton
-          range={dateRange}
-          onRangeChange={setDateRange}
-        />
-        <DashboardComparisonSelect
-          comparison={comparison}
-          onComparisonChange={setComparison}
-        />
-      </div>
       <div className={styles.toolbarStatus}>
         <Tooltip
           content={intl.get(

@@ -6,6 +6,7 @@ import { index as QuickCreateCustomerDrawer } from '@/containers/Drawers/QuickCr
 import { index as QuickCreateItemDrawer } from '@/containers/Drawers/QuickCreateItemDrawer';
 import { index as QuickWriteVendorDrawer } from '@/containers/Drawers/QuickWriteVendorDrawer';
 import { index as VendorDetailsDrawer } from '@/containers/Drawers/VendorDetailsDrawer';
+import { TransactionDetailDrawers } from '@/containers/FinancialStatements/TransactionDetailDrawers';
 import { CreditNoteCustomizeDrawer } from '@/containers/Sales/CreditNotes/CreditNoteCustomize/CreditNoteCustomizeDrawer';
 import { EstimateCustomizeDrawer } from '@/containers/Sales/Estimates/EstimateCustomize/EstimateCustomizeDrawer';
 import { EstimateSendMailDrawer } from '@/containers/Sales/Estimates/EstimateSendMailDrawer';
@@ -22,7 +23,8 @@ import { OrganizationsListDrawer } from '@/ee/workspaces/containers/Organization
  * Global drawers container.
  *
  * Hosts drawers that are cross-cutting: opened from shared form components
- * (quick-create selectors, customer/vendor links), sales document actions
+ * (quick-create selectors, customer/vendor links), transaction links (bill,
+ * invoice and other transaction details), sales document actions
  * bars (branding/customize), or app-level UI (workspace switcher). Each
  * feature page mounts its own page-scoped drawers in a co-located
  * `<Page>Drawers` component.
@@ -32,6 +34,7 @@ export default function DrawersContainer() {
     <div>
       <CustomerDetailsDrawer name={DRAWERS.CUSTOMER_DETAILS} />
       <VendorDetailsDrawer name={DRAWERS.VENDOR_DETAILS} />
+      <TransactionDetailDrawers />
       <QuickCreateCustomerDrawer name={DRAWERS.QUICK_CREATE_CUSTOMER} />
       <QuickCreateItemDrawer name={DRAWERS.QUICK_CREATE_ITEM} />
       <QuickWriteVendorDrawer name={DRAWERS.QUICK_WRITE_VENDOR} />

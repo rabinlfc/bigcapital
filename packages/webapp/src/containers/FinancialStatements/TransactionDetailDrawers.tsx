@@ -17,9 +17,9 @@ import { index as VendorCreditDetailDrawer } from '@/containers/Drawers/VendorCr
 import { index as WarehouseTransferDetailDrawer } from '@/containers/Drawers/WarehouseTransferDetailDrawer';
 
 /**
- * Mounts the transaction detail drawers used to preview the transaction
- * referenced by a report row (e.g. general ledger, journal sheet) in a drawer
- * without leaving the current page.
+ * Mounts the transaction detail drawers once for the whole app, as any page can
+ * open them from a transaction link (e.g. report rows, contact transactions).
+ * Mounting one again in a page would open it twice.
  */
 export function TransactionDetailDrawers() {
   return (

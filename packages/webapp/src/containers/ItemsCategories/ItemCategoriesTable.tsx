@@ -1,4 +1,3 @@
-import { BP_Table as BlueprintTable } from '@bigcapitalhq/blueprintjs-react-table';
 import '@bigcapitalhq/blueprintjs-react-table/styles.css';
 import * as FF from 'fp-ts/function';
 import intl from 'react-intl-universal';
@@ -22,6 +21,7 @@ import {
   TABLE_LOADING_OPTIONS,
   useTableRowSelection,
 } from '@/components/Datatable/blueprintTable';
+import { SortableTable } from '@/components/Datatable/SortableTable';
 import { isSmallTableSize } from '@/constants/tables';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
@@ -89,7 +89,7 @@ function ItemsCategoryTable({
   return (
     <DashboardContentTable>
       {isCategoriesFetching && !isCategoriesLoading && <MaterialProgressBar />}
-      <BlueprintTable
+      <SortableTable
         columns={columns}
         data={itemsCategories ?? EMPTY_ROWS}
         getRowId={getRowId}
@@ -97,7 +97,6 @@ function ItemsCategoryTable({
         {...getDashboardTableProps(
           isSmallTableSize(itemsCategoriesSettings?.tableSize),
         )}
-        enableSorting
         getCellProps={({ row, column }) => ({
           'data-testId': column.id === 'name' ? 'category-row' : undefined,
           'data-category-id': row.original.id,

@@ -12,6 +12,8 @@ import {
   withDrawerActions,
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
+import { drawerRaiseKeySelector } from '@/store/dashboard/dashboard.selectors';
+import { useAppSelector } from '@/store/hooks';
 
 export interface DrawerProps extends Omit<BlueprintDrawerProps, 'isOpen'> {
   name: string;
@@ -50,6 +52,11 @@ function DrawerComponent(props: DrawerInnerProps) {
     ...restProps
   } = props;
 
+  // Drawers stack in mount order, so mounting again brings this one to the top.
+  const raiseKey = useAppSelector((state) =>
+    drawerRaiseKeySelector(state, name),
+  );
+
   const handleClose = (event: React.SyntheticEvent<HTMLElement>) => {
     closeDrawer(name);
     onClose && onClose(event);
@@ -57,6 +64,7 @@ function DrawerComponent(props: DrawerInnerProps) {
 
   return (
     <BlueprintDrawer
+      key={raiseKey}
       isOpen={isOpen as boolean}
       size={'700px'}
       canOutsideClickClose={true}

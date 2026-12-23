@@ -15,7 +15,7 @@
 
 .header {
   min-inline-size: 0;
-  padding-inline-end: 24px;
+  padding-inline-end: var(--homepage-card-header-end, 24px);
 }
 
 .title {

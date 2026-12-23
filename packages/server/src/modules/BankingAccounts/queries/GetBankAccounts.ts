@@ -1,6 +1,7 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { ACCOUNT_TYPE } from '@/constants/accounts';
 import { Account } from '@/modules/Accounts/models/Account.model';
+import { BankingReconciliationRepository } from '@/modules/BankingReconciliation/queries/BankingReconciliationRepository';
 import { CashflowAccountTransformer } from '@/modules/BankingTransactions/queries/BankAccountTransformer';
 import { TenantModelProxy } from '@/modules/System/models/TenantBaseModel';
 import { TransformerInjectable } from '@/modules/Transformer/TransformerInjectable.service';
@@ -19,6 +20,7 @@ export class GetBankAccountsService {
   constructor(
     private readonly dynamicListService: DynamicListService,
     private readonly transformer: TransformerInjectable,
+    private readonly reconciliationRepository: BankingReconciliationRepository,
 
     @Inject(Account.name)
     private readonly accountModel: TenantModelProxy<typeof Account>,
@@ -57,6 +59,8 @@ export class GetBankAccountsService {
         builder.whereIn('account_type', cashflowAccountTypes);
         builder.modify('inactiveMode', filter.inactiveMode);
       });
+    await this.loadUnreconciledCounts(accounts);
+
     // Retrieves the transformed accounts.
     const transformed = await this.transformer.transform(
       accounts,
@@ -77,9 +81,22 @@ export class GetBankAccountsService {
       throw new NotFoundException('Bank account not found.');
     }
 
+    await this.loadUnreconciledCounts([account]);
+
     return this.transformer.transform(
       account,
       new CashflowAccountTransformer(),
     );
+  }
+
+  /** Sets the unreconciled ledger lines count on each of the given accounts. */
+  private async loadUnreconciledCounts(accounts: Account[]) {
+    const counts =
+      await this.reconciliationRepository.getUnreconciledTransactionsCounts(
+        accounts.map(({ id }) => id),
+      );
+    accounts.forEach((account) => {
+      account['unreconciledTransactions'] = counts.get(account.id) ?? 0;
+    });
   }
 }

@@ -2,15 +2,23 @@ import React from 'react';
 import intl from 'react-intl-universal';
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
-import { Card, DataTable, If } from '@/components';
+import { ButtonLink, Card, DataTable, If } from '@/components';
 import { useAppIntlContext } from '@/components/AppIntlProvider';
 import { Align, TableStyle } from '@/constants';
 import { NS } from '@/constants/classes';
+import {
+  handleViewTransactionDetail,
+  hasTransactionDrawer,
+  type TransactionReference,
+} from '@/containers/FinancialStatements/utils/transactionDrawer';
+import { useDrawerActions } from '@/hooks/state';
 import { tableRowTypesToClassnames } from '@/utils';
 
 export interface ContactTransactionsRow {
   cells: { value: string; key?: string }[];
   rowTypes?: string[];
+  /** The transaction behind the row, absent from the balance rows. */
+  meta?: Partial<TransactionReference>;
   children?: ContactTransactionsRow[];
 }
 
@@ -51,6 +59,33 @@ export const getTransactionLabel = (row: ContactTransactionsRow): string => {
   return [type, number && `#${number}`].filter(Boolean).join(' ');
 };
 
+/** Transaction label that opens the transaction's details over the drawer. */
+function TransactionCell({
+  value,
+  row: { original },
+}: {
+  value: string;
+  row: { original: ContactTransactionsRow };
+}) {
+  const { openDrawer } = useDrawerActions();
+  const { referenceType, referenceId } = original.meta ?? {};
+
+  if (!referenceType || !referenceId || !hasTransactionDrawer(referenceType)) {
+    return <>{value}</>;
+  }
+  return (
+    <TransactionLink
+      type="button"
+      title={value}
+      onClick={() =>
+        handleViewTransactionDetail({ referenceType, referenceId }, openDrawer)
+      }
+    >
+      {value}
+    </TransactionLink>
+  );
+}
+
 const useContactTransactionsColumns = () =>
   React.useMemo(
     () => [
@@ -65,6 +100,7 @@ const useContactTransactionsColumns = () =>
         id: 'transaction',
         Header: intl.get('transaction_type'),
         accessor: getTransactionLabel,
+        Cell: TransactionCell,
         width: 130,
         textOverview: true,
       },
@@ -157,6 +193,16 @@ const TransactionsDataTable = styled(DataTable)`
       }
     }
   }
+`;
+
+const TransactionLink = styled(ButtonLink)`
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+  vertical-align: bottom;
 `;
 
 const TableFooter = styled.div`

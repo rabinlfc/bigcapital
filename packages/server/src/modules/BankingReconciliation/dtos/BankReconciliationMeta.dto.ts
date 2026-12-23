@@ -38,6 +38,9 @@ export class BankReconciliationListMetaDto {
   @ApiProperty()
   accountName: string;
 
+  @ApiProperty({ description: 'Account type', example: 'credit-card' })
+  accountType: string;
+
   @ApiProperty()
   currencyCode: string;
 
@@ -90,6 +93,9 @@ export class BankReconciliationListMetaDto {
 export class BankReconciliationDetailMetaDto {
   @ApiProperty()
   accountName: string;
+
+  @ApiProperty({ description: 'Account type', example: 'credit-card' })
+  accountType: string;
 
   @ApiProperty()
   isLatest: boolean;

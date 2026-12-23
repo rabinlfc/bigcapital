@@ -1,0 +1,7 @@
+.range {
+  display: flex;
+  justify-content: space-between;
+  color: var(--homepage-muted);
+  font-size: 12px;
+  line-height: 16px;
+}

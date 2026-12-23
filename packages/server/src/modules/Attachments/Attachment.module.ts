@@ -36,7 +36,7 @@ const models = [
 
 @Module({
   imports: [TenancyModule, FileStorageModule, ...models],
-  exports: [...models, GetAttachmentPresignedUrl],
+  exports: [...models, GetAttachment, GetAttachmentPresignedUrl],
   controllers: [AttachmentsController],
   providers: [
     DeleteAttachment,

@@ -105,7 +105,11 @@ export class RefundCreditNoteCashGL {
       credit: this.refundCreditNote.amount,
       accountId: this.refundCreditNote.fromAccountId,
       index: 1,
-      accountNormal: AccountNormal.DEBIT,
+      // Credit card accounts are credit-normal, unlike cash and bank accounts.
+      accountNormal:
+        this.refundCreditNote.fromAccount?.accountNormal === 'credit'
+          ? AccountNormal.CREDIT
+          : AccountNormal.DEBIT,
     };
   }
 

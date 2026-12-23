@@ -1,4 +1,4 @@
-import { Button, Classes, MenuItem } from '@blueprintjs/core';
+import { Button, MenuItem } from '@blueprintjs/core';
 import { Select } from '@blueprintjs/select';
 import intl from 'react-intl-universal';
 import {
@@ -55,21 +55,13 @@ export function DashboardComparisonSelect({
       )}
       menuProps={{ 'aria-label': intl.get('homepage.comparison.period') }}
       onItemSelect={onComparisonChange}
-      popoverProps={{ minimal: true, matchTargetWidth: true }}
+      popoverProps={{ minimal: true }}
       popoverTargetProps={{
         'aria-label': intl.get('homepage.comparison.label'),
         onKeyDown: handleComparisonKeyDown,
       }}
     >
-      <Button
-        type="button"
-        variant="minimal"
-        icon="greater-than"
-        endIcon="caret-down"
-      >
-        <span className={Classes.TEXT_MUTED}>
-          {intl.get('homepage.comparison.prefix')}{' '}
-        </span>
+      <Button type="button" variant="minimal" size="small" endIcon="caret-down">
         {intl.get(dashboardComparisonLabels[comparison])}
       </Button>
     </Select>

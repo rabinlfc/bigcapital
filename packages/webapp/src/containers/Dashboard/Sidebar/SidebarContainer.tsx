@@ -7,6 +7,7 @@ import {
   withDashboard,
   WithDashboardProps,
 } from '@/containers/Dashboard/withDashboard';
+import { useSidebarSubmenu } from '@/hooks/state';
 
 interface SidebarContainerProps {
   children: React.ReactNode;
@@ -24,6 +25,8 @@ function SidebarContainerJSX({
   // #withDashboard
   sidebarExpended,
 }: SidebarContainerProps) {
+  const { submenuId } = useSidebarSubmenu();
+  const isSubmenuOpen = Boolean(submenuId);
   const sidebarScrollerRef = React.useRef<HTMLDivElement | null>(null);
 
   // Toggles classname to body once sidebar expend/shrink.
@@ -39,7 +42,7 @@ function SidebarContainerJSX({
   }, [sidebarExpended]);
 
   const handleSidebarMouseLeave = () => {
-    if (!sidebarExpended && sidebarScrollerRef.current) {
+    if (!sidebarExpended && !isSubmenuOpen && sidebarScrollerRef.current) {
       sidebarScrollerRef.current.scrollTo({ top: 0, left: 0 });
     }
   };
@@ -56,7 +59,11 @@ function SidebarContainerJSX({
       id="sidebar"
       onMouseLeave={handleSidebarMouseLeave}
     >
-      <div className={'sidebar__scroll-wrapper'}>
+      <div
+        className={classNames('sidebar__scroll-wrapper', {
+          'is-submenu-open': isSubmenuOpen,
+        })}
+      >
         <Scrollbar
           noDefaultStyles={true}
           scrollerProps={{ elementRef: scrollerElementRef }}

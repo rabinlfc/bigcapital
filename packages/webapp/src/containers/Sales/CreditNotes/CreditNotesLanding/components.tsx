@@ -11,7 +11,10 @@ import { safeCallback } from '@/utils';
 
 export type CreditNoteTableRow = NonNullable<
   CreditNotesListResponse['data']
->[number];
+>[number] & {
+  // Sent by the API but not declared on the SDK DTO.
+  amount?: number;
+};
 
 interface CreditNoteActionsPayload {
   onEdit: (creditNote: CreditNoteTableRow) => void;

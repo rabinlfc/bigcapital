@@ -17,6 +17,14 @@ export class DashboardCashBalancePointDto {
   formattedBalance: string;
 }
 
+export class DashboardCashFlowPointDto extends DashboardCashBalancePointDto {
+  @ApiProperty({ description: 'Cash received on the day' })
+  cashIn: number;
+
+  @ApiProperty({ description: 'Cash paid on the day' })
+  cashOut: number;
+}
+
 export class DashboardCashFlowResponseDto {
   @ApiProperty({ format: 'date' })
   fromDate: string;
@@ -51,6 +59,9 @@ export class DashboardCashFlowResponseDto {
   @ApiProperty({ description: 'Cash received minus cash paid' })
   netChange: number;
 
-  @ApiProperty({ type: [DashboardCashBalancePointDto] })
-  history: DashboardCashBalancePointDto[];
+  @ApiProperty({
+    type: [DashboardCashFlowPointDto],
+    description: 'Days with cash movements, then the last selected day',
+  })
+  history: DashboardCashFlowPointDto[];
 }

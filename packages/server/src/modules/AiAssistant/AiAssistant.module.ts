@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AttachmentsModule } from '@/modules/Attachments/Attachment.module';
 import { TenancyModule } from '@/modules/Tenancy/Tenancy.module';
 import { RolesModule } from '@/modules/Roles/Roles.module';
 import { FinancialSheetCommonModule } from '@/modules/FinancialStatements/common/FinancialSheetCommon.module';
@@ -7,15 +8,27 @@ import { AiConversationsController } from './AiConversations.controller';
 import { AiAssistantService } from './AiAssistant.service';
 import { AiConversationService } from './AiConversation.service';
 import { AiAccessGuard } from './AiAccess.guard';
+import { DocumentExtractionController } from './documents/DocumentExtraction.controller';
+import { DocumentExtractionService } from './documents/DocumentExtraction.service';
 import { aiModelProvider } from './providers/ai-model.provider';
 
 @Module({
-  imports: [TenancyModule, RolesModule, FinancialSheetCommonModule],
-  controllers: [AiAssistantController, AiConversationsController],
+  imports: [
+    TenancyModule,
+    RolesModule,
+    FinancialSheetCommonModule,
+    AttachmentsModule,
+  ],
+  controllers: [
+    AiAssistantController,
+    AiConversationsController,
+    DocumentExtractionController,
+  ],
   providers: [
     AiAssistantService,
     AiConversationService,
     AiAccessGuard,
+    DocumentExtractionService,
     aiModelProvider,
   ],
 })

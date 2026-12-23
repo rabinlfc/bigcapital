@@ -1,6 +1,24 @@
 import { DatePickerUtils, type DateRangeShortcut } from '@blueprintjs/datetime';
-import { max, startOfToday, subDays, subYears } from 'date-fns';
+import { isSameDay, max, startOfToday, subDays, subYears } from 'date-fns';
+import type { DashboardDateRange } from './dashboardTypes';
 import { getFiscalYearPeriod } from '@/utils/fiscal-year';
+
+// Match Blueprint's inclusive shortcuts, including month-end rollover.
+const getPastMonths = (today: Date, months: number): DashboardDateRange => [
+  new Date(today.getFullYear(), today.getMonth() - months, today.getDate() + 1),
+  today,
+];
+
+/** Label key of the preset covering exactly the given days, if any. */
+export function findDateRangeLabel(
+  shortcuts: DateRangeShortcut[],
+  [start, end]: DashboardDateRange,
+): string | undefined {
+  return shortcuts.find(
+    ({ dateRange: [from, to] }) =>
+      from && to && isSameDay(from, start) && isSameDay(to, end),
+  )?.label;
+}
 
 export function getDateRangePickerOptions(fiscalYear?: string): {
   maxDate: Date;
@@ -10,16 +28,6 @@ export function getDateRangePickerOptions(fiscalYear?: string): {
   const yesterday = subDays(today, 1);
   const currentYear = getFiscalYearPeriod(fiscalYear, today);
   const previousYear = getFiscalYearPeriod(fiscalYear, subYears(today, 1));
-
-  // Match Blueprint's inclusive shortcuts, including month-end rollover.
-  const pastMonths = (months: number): [Date, Date] => [
-    new Date(
-      today.getFullYear(),
-      today.getMonth() - months,
-      today.getDate() + 1,
-    ),
-    today,
-  ];
 
   return {
     maxDate: max([DatePickerUtils.getDefaultMaxDate(), currentYear.toDate]),
@@ -41,19 +49,25 @@ export function getDateRangePickerOptions(fiscalYear?: string): {
         label: 'homepage.date_range.past_week',
         dateRange: [subDays(today, 6), today],
       },
-      { label: 'homepage.date_range.past_month', dateRange: pastMonths(1) },
+      {
+        label: 'homepage.date_range.past_month',
+        dateRange: getPastMonths(today, 1),
+      },
       {
         label: 'homepage.date_range.past_three_months',
-        dateRange: pastMonths(3),
+        dateRange: getPastMonths(today, 3),
       },
       {
         label: 'homepage.date_range.past_six_months',
-        dateRange: pastMonths(6),
+        dateRange: getPastMonths(today, 6),
       },
-      { label: 'homepage.date_range.past_year', dateRange: pastMonths(12) },
+      {
+        label: 'homepage.date_range.past_year',
+        dateRange: getPastMonths(today, 12),
+      },
       {
         label: 'homepage.date_range.past_two_years',
-        dateRange: pastMonths(24),
+        dateRange: getPastMonths(today, 24),
       },
     ],
   };

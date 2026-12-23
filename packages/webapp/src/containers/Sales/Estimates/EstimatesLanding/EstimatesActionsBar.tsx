@@ -32,6 +32,7 @@ import {
   DashboardFilterButton,
   DashboardRowsHeightButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { SaleEstimateAction, AbilitySubject } from '@/constants/abilityOption';
@@ -63,8 +64,13 @@ function EstimateActionsBar({
   const { mutateAsync: saveSettings } = useSaveSettings();
 
   const history = useHistory();
-  const { estimatesViews, fields, estimatesSettings, isEstimatesFetching } =
-    useEstimatesListContext();
+  const {
+    estimates,
+    estimatesViews,
+    fields,
+    estimatesSettings,
+    isEstimatesFetching,
+  } = useEstimatesListContext();
   const estimatesTableSize = estimatesSettings?.tableSize as string | undefined;
   const { downloadAsync: downloadExportPdf } = useDownloadExportPdf();
 
@@ -117,6 +123,11 @@ function EstimateActionsBar({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteEstimates}
+          />
+          <SelectedRowsTotal
+            selectedIds={estimatesSelectedRows}
+            rows={estimates}
+            getAmount={(row) => row.amount}
           />
         </NavbarGroup>
       </DashboardActionsBar>

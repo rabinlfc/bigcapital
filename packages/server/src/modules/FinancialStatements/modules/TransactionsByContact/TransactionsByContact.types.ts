@@ -15,6 +15,8 @@ export interface ITransactionsByContactsTransaction {
   currencyCode: string;
   transactionType: string;
   transactionNumber: string;
+  referenceType: string;
+  referenceId: number;
   createdAt: string | Date;
 }
 

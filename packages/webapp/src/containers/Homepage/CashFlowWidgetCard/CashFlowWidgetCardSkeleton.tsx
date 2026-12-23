@@ -8,9 +8,9 @@ import {
 } from '@blueprintjs/core';
 import classNames from 'classnames';
 import { Link, useHistory } from 'react-router-dom';
+import { cumulativeChartHeight } from '../CumulativeChart/CumulativeChart';
 import { DashboardWidgetCard } from '../DashboardWidgetCard/DashboardWidgetCard';
 import cardStyles from '../DashboardWidgetCard/DashboardWidgetCard.module.css';
-import { cashFlowChartHeight } from './CashFlowChart';
 import styles from './CashFlowWidgetCard.module.css';
 import type { CashFlowWidgetAction } from './CashFlowWidgetCardView';
 import { Icon } from '@/components/Icon';
@@ -96,7 +96,7 @@ export function CashFlowWidgetCardSkeleton({
         <div role="status" aria-label={label}>
           <span
             className={classNames('skeleton', styles.skeletonChart)}
-            style={{ blockSize: cashFlowChartHeight }}
+            style={{ blockSize: cumulativeChartHeight }}
             aria-hidden="true"
           />
         </div>

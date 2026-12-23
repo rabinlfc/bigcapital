@@ -91,7 +91,8 @@ export function updateItemsEntriesTotal<T extends ItemsEntryRow>(
 export function getEntriesTotal<T extends { amount?: string | number }>(
   entries: T[],
 ): number {
-  return sumBy(entries, 'amount');
+  // The amount of the empty lines is a blank string.
+  return sumBy(entries, ({ amount }) => toSafeNumber(amount));
 }
 
 /**

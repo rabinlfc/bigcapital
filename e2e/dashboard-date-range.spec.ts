@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("selects fiscal year ranges from the dashboard date presets", async ({
+test("selects a card's date range from the presets", async ({
   page,
 }) => {
   // Global setup creates the organization with a June fiscal year start.
@@ -32,10 +32,10 @@ test("selects fiscal year ranges from the dashboard date presets", async ({
 
   await page.goto("/");
   const dashboard = page.getByRole("main", { name: "Accounting dashboard" });
-  const dateRangeButton = dashboard.getByRole("button", {
-    name: /^Date Range:/,
-  });
-  const dates = dateRangeButton.locator("time");
+  const rangeButton = (card: string) =>
+    dashboard.getByRole("button", { name: `${card}, Date Range:` });
+  const dateRangeButton = rangeButton("Net Profit or Loss");
+  await expect(dateRangeButton).toHaveText("Fiscal year");
   const picker = page.getByRole("dialog", { name: "Date range picker" });
   const shortcuts = picker.getByRole("menu", { name: "Date picker shortcuts" });
 
@@ -53,20 +53,30 @@ test("selects fiscal year ranges from the dashboard date presets", async ({
     "Past 2 years",
   ]);
 
+  await shortcuts.getByRole("menuitem", { name: "Past week" }).click();
+  await expect(dateRangeButton).toHaveText("Past week");
+  await dateRangeButton.click();
   await shortcuts
     .getByRole("menuitem", { name: "Fiscal year", exact: true })
     .click();
   await expect(picker).toBeHidden();
-  await expect(dates).toHaveText(["06/01/2026", "05/31/2027"]);
-  await expect(dates.nth(0)).toHaveAttribute("datetime", "2026-06-01");
-  await expect(dates.nth(1)).toHaveAttribute("datetime", "2027-05-31");
+  await expect(dateRangeButton).toHaveAttribute(
+    "title",
+    "06/01/2026 – 05/31/2027",
+  );
 
   await dateRangeButton.click();
   await shortcuts
     .getByRole("menuitem", { name: "Previous Fiscal year" })
     .click();
   await expect(picker).toBeHidden();
-  await expect(dates).toHaveText(["06/01/2025", "05/31/2026"]);
-  await expect(dates.nth(0)).toHaveAttribute("datetime", "2025-06-01");
-  await expect(dates.nth(1)).toHaveAttribute("datetime", "2026-05-31");
+  await expect(dateRangeButton).toHaveAttribute(
+    "title",
+    "06/01/2025 – 05/31/2026",
+  );
+
+  // The other cards keep their own range.
+  await expect(dateRangeButton).toHaveText("Previous Fiscal year");
+  await expect(rangeButton("Income and Expenses")).toHaveText("Fiscal year");
+  await expect(rangeButton("Cash In and Cash Out")).toHaveText("Fiscal year");
 });

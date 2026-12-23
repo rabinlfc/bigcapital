@@ -281,6 +281,7 @@ export function ReconciliationDetailPage() {
             {visibleTransactions.length > 0 ? (
               <ReconciliationTransactionsTable
                 transactions={visibleTransactions}
+                accountType={detail.meta.accountType}
                 selectedKeys={visibleTransactions.map(
                   (transaction) => transaction.key,
                 )}

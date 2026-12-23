@@ -32,6 +32,7 @@ import {
   DashboardFilterButton,
   DashboardRowsHeightButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { VendorCreditAction, AbilitySubject } from '@/constants/abilityOption';
@@ -74,6 +75,7 @@ function VendorsCreditNoteActionsBarInner({
   const history = useHistory();
 
   const {
+    vendorCredits,
     VendorCreditsViews,
     fields,
     refresh,
@@ -131,6 +133,11 @@ function VendorsCreditNoteActionsBarInner({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteVendorCredits}
+          />
+          <SelectedRowsTotal
+            selectedIds={vendorsCreditNoteSelectedRows}
+            rows={vendorCredits}
+            getAmount={(row) => row.amount}
           />
         </NavbarGroup>
       </DashboardActionsBar>

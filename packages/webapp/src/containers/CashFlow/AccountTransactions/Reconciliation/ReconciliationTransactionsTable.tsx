@@ -11,9 +11,11 @@ import type { DataTableColumn } from '@/components/Datatable/types';
 import type { BankReconciliationTransactionResponse } from '@bigcapital/sdk-ts';
 import { DataTable } from '@/components';
 import { TableStyle } from '@/constants';
+import { ACCOUNT_TYPE } from '@/constants/accountTypes';
 
 interface ReconciliationTransactionsTableProps {
   transactions: BankReconciliationTransactionResponse[];
+  accountType: string;
   selectedKeys: string[];
   filter: ReconciliationTransactionFilter;
   readOnly?: boolean;
@@ -34,6 +36,7 @@ const statusIntent: Record<string, 'none' | 'primary' | 'success' | 'warning'> =
 
 export function ReconciliationTransactionsTable({
   transactions,
+  accountType,
   selectedKeys,
   filter,
   readOnly,
@@ -65,6 +68,7 @@ export function ReconciliationTransactionsTable({
   const columns = React.useMemo<
     DataTableColumn<BankReconciliationTransactionResponse>[]
   >(() => {
+    const isCreditCard = accountType === ACCOUNT_TYPE.CREDIT_CARD;
     const cols: DataTableColumn<BankReconciliationTransactionResponse>[] = [
       {
         id: 'date',
@@ -107,7 +111,11 @@ export function ReconciliationTransactionsTable({
       },
       {
         id: 'payment',
-        Header: intl.get('banking.reconciliation.payment'),
+        Header: intl.get(
+          isCreditCard
+            ? 'banking.reconciliation.charge'
+            : 'banking.reconciliation.payment',
+        ),
         accessor: (transaction) =>
           transaction.credit ? transaction.formattedCredit : '—',
         width: 120,
@@ -117,7 +125,11 @@ export function ReconciliationTransactionsTable({
       },
       {
         id: 'deposit',
-        Header: intl.get('banking.label.deposit'),
+        Header: intl.get(
+          isCreditCard
+            ? 'banking.reconciliation.payment'
+            : 'banking.label.deposit',
+        ),
         accessor: (transaction) =>
           transaction.debit ? transaction.formattedDebit : '—',
         width: 120,
@@ -179,6 +191,7 @@ export function ReconciliationTransactionsTable({
 
     return cols;
   }, [
+    accountType,
     allChecked,
     onToggle,
     onToggleAll,

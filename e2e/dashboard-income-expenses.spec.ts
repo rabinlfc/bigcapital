@@ -13,7 +13,7 @@ interface IncomeExpensesResponse extends IncomeAndExpenses {
   history: (IncomeAndExpenses & { date: string })[];
 }
 
-test("reports monthly income and expenses for the selected dates", async ({
+test("reports daily income and expenses for the selected dates", async ({
   request,
 }) => {
   const auth = readApiAuth();
@@ -101,20 +101,20 @@ test("reports monthly income and expenses for the selected dates", async ({
   expect(totals.income - baseline.income).toBeCloseTo(1460.25);
   expect(totals.expenses - baseline.expenses).toBeCloseTo(345.25);
 
-  const monthlyChanges = [
-    { date: "2026-01-01", income: 1530.25, expenses: 370.25 },
-    { date: "2026-02-01", income: 0, expenses: 0 },
-    { date: "2026-03-01", income: -70, expenses: -25 },
-  ];
-  const months = monthlyChanges.map(({ date }) => date);
-  expect(baseline.history.map(({ date }) => date)).toEqual(months);
-  expect(totals.history.map(({ date }) => date)).toEqual(months);
-  monthlyChanges.forEach(({ income, expenses }, index) => {
-    const month = totals.history[index];
-    const baselineMonth = baseline.history[index];
-    expect(month.income - baselineMonth.income).toBeCloseTo(income);
-    expect(month.expenses - baselineMonth.expenses).toBeCloseTo(expenses);
-  });
+  const amountsOn = (response: IncomeExpensesResponse, date: string) =>
+    response.history.find((day) => day.date === date) ?? {
+      income: 0,
+      expenses: 0,
+    };
+  for (const { date, income, expenses } of [
+    { date: params.from_date, income: 1530.25, expenses: 370.25 },
+    { date: params.to_date, income: -70, expenses: -25 },
+  ]) {
+    const day = amountsOn(totals, date);
+    const baselineDay = amountsOn(baseline, date);
+    expect(day.income - baselineDay.income).toBeCloseTo(income);
+    expect(day.expenses - baselineDay.expenses).toBeCloseTo(expenses);
+  }
 
   expect(report.ok(), await report.text()).toBeTruthy();
   const { data } = await report.json();

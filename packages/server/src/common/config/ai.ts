@@ -24,6 +24,8 @@ export default registerAs('ai', () => {
 
   return {
     enabled: process.env.AI_ASSISTANT_ENABLED !== 'false' && Boolean(apiKey),
+    documentExtractionEnabled:
+      process.env.AI_DOCUMENT_EXTRACTION_ENABLED !== 'false',
     apiKey: apiKey || undefined,
     baseUrl: process.env.OPENAI_BASE_URL?.trim() || undefined,
     model: process.env.OPENAI_MODEL?.trim() || 'gpt-6-luna',

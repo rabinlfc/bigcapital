@@ -19,7 +19,19 @@ export function useDashboardNetProfit(
     toDate: formatISO(end, { representation: 'date' }),
     comparison,
   };
-  const profit = useDashboardNetProfitQuery(query, { enabled: canRead });
+  const profit = useDashboardNetProfitQuery(query, {
+    enabled: canRead,
+    // A new comparison leaves the period itself as it was, so keep it shown.
+    placeholderData: (previousData, previousQuery) => {
+      const previous = previousQuery?.queryKey[2] as
+        | DashboardNetProfitQuery
+        | undefined;
+      return previous?.fromDate === query.fromDate &&
+        previous?.toDate === query.toDate
+        ? previousData
+        : undefined;
+    },
+  });
 
   return canRead ? profit : undefined;
 }

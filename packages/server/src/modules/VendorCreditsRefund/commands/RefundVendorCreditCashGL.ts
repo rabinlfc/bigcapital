@@ -124,7 +124,11 @@ export class RefundVendorCreditCashGL {
       debit: this.refundLocalAmount,
       accountId: this.refundVendorCredit.depositAccountId,
       index: 1,
-      accountNormal: AccountNormal.DEBIT,
+      // Credit card accounts are credit-normal, unlike cash and bank accounts.
+      accountNormal:
+        this.refundVendorCredit.depositAccount?.accountNormal === 'credit'
+          ? AccountNormal.CREDIT
+          : AccountNormal.DEBIT,
     };
   }
 

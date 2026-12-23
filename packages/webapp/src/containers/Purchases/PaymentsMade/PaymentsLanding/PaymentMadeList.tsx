@@ -2,7 +2,6 @@ import * as FF from 'fp-ts/function';
 import React from 'react';
 import { PaymentMadeActionsBar } from './PaymentMadeActionsBar';
 import { PaymentMadeListDialogs } from './PaymentMadeListDialogs';
-import { PaymentMadeListDrawers } from './PaymentMadeListDrawers';
 import { PaymentMadesListProvider } from './PaymentMadesListProvider';
 import { PaymentMadesTable } from './PaymentMadesTable';
 import { withPaymentMade } from './withPaymentMade';
@@ -44,7 +43,6 @@ function PaymentMadeListInner({
     >
       <PaymentMadeActionsBar />
       <PaymentMadeListDialogs />
-      <PaymentMadeListDrawers />
 
       <DashboardPageContent>
         <PaymentMadesTable />

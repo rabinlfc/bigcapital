@@ -15,9 +15,10 @@ import {
 import { safeCallback } from '@/utils';
 
 /**
- * The budget transformer supplies the formatted total outside the SDK schema.
+ * The budget transformer supplies the totals outside the SDK schema.
  */
 export type BudgetTableRow = Budget & {
+  totalBudgetAmount?: number;
   formattedTotalBudgetAmount?: string;
 };
 

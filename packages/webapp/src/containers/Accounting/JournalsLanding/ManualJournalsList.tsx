@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { ManualJournalActionsBar as ManualJournalsActionsBar } from './ManualJournalActionsBar';
 import { ManualJournalsDataTable } from './ManualJournalsDataTable';
 import { ManualJournalsListDialogs } from './ManualJournalsListDialogs';
-import { ManualJournalsListDrawers } from './ManualJournalsListDrawers';
 import { ManualJournalsListProvider } from './ManualJournalsListProvider';
 import { withManualJournals } from './withManualJournals';
 import { withManualJournalsActions } from './withManualJournalsActions';
@@ -46,7 +45,6 @@ function ManualJournalsTable({
       tableStateChanged={journalsTableStateChanged}
     >
       <ManualJournalsActionsBar />
-      <ManualJournalsListDrawers />
       <ManualJournalsListDialogs />
 
       <DashboardPageContent>

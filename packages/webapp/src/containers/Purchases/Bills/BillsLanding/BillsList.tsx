@@ -2,7 +2,6 @@ import * as FF from 'fp-ts/function';
 import React, { useEffect } from 'react';
 import { BillsActionsBar } from './BillsActionsBar';
 import { BillsListDialogs } from './BillsListDialogs';
-import { BillsListDrawers } from './BillsListDrawers';
 import { BillsListProvider } from './BillsListProvider';
 import { BillsTable } from './BillsTable';
 import { withBills } from './withBills';
@@ -40,7 +39,6 @@ function BillsListInner({
       tableStateChanged={billsTableStateChanged}
     >
       <BillsActionsBar />
-      <BillsListDrawers />
       <BillsListDialogs />
 
       <DashboardPageContent>

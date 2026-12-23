@@ -25,6 +25,7 @@ import {
   DashboardRowsHeightButton,
   DashboardActionViewsList,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
   DashboardFilterButton,
   AdvancedFilterPopover,
@@ -66,8 +67,13 @@ function ExpensesActionsBar({
   const history = useHistory();
 
   // Expenses list context.
-  const { expensesViews, fields, expenseSettings, isExpensesFetching } =
-    useExpensesListContext();
+  const {
+    expenses,
+    expensesViews,
+    fields,
+    expenseSettings,
+    isExpensesFetching,
+  } = useExpensesListContext();
   const expensesTableSize = expenseSettings?.tableSize as string | undefined;
 
   // Exports pdf document.
@@ -128,6 +134,11 @@ function ExpensesActionsBar({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteExpenses}
+          />
+          <SelectedRowsTotal
+            selectedIds={expensesSelectedRows}
+            rows={expenses}
+            getAmount={(row) => row.totalAmount}
           />
         </NavbarGroup>
       </DashboardActionsBar>

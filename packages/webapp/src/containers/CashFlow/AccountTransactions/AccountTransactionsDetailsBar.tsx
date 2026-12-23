@@ -15,9 +15,7 @@ import { SignedAmount } from './components/SignedAmount';
 import type { BankingAccountsListResponse } from '@bigcapital/sdk-ts';
 import { Icon } from '@/components';
 import { useAppShellContext } from '@/components/AppShell/AppContentShell/AppContentShellProvider';
-import { ACCOUNT_TYPE } from '@/constants/accountTypes';
 import { NS } from '@/constants/classes';
-import { formattedAmount as formatMoney } from '@/utils';
 
 interface AccountDetailsBarProps {
   accounts: BankingAccountsListResponse;
@@ -121,25 +119,13 @@ export function AccountTransactionsDetailsBar() {
     isCurrentAccountLoading,
   } = useAccountTransactionsContext();
 
-  // Credit card balances are liabilities, so the API returns them with the
-  // opposite sign to what the user expects; negate them for display only.
-  const isCreditCard = currentAccount?.accountType === ACCOUNT_TYPE.CREDIT_CARD;
-  const currencyCode = currentAccount?.currencyCode;
-
-  const displayAmount = isCreditCard
-    ? formatMoney(-(currentAccount?.amount ?? 0), currencyCode)
-    : currentAccount?.formattedAmount;
-  const displayBankBalance = isCreditCard
-    ? formatMoney(-(currentAccount?.bankBalance ?? 0), currencyCode)
-    : currentAccount?.bankBalanceFormatted;
-
   return (
     <AccountDetailsBar
       accounts={cashflowAccounts}
       accountId={accountId}
       accountName={currentAccount?.name}
-      formattedAmount={displayAmount}
-      bankBalanceFormatted={displayBankBalance}
+      formattedAmount={currentAccount?.formattedAmount}
+      bankBalanceFormatted={currentAccount?.bankBalanceFormatted}
       isLoading={isCurrentAccountLoading}
       showBalances={hideAside}
       onAccountSelect={(id) => push(`/bank-accounts/${id}/transactions`)}

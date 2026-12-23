@@ -17,6 +17,7 @@ import {
   IBankReconciliationTransactionKey,
   IBankReconciliationTransactionRow,
 } from '../types/BankingReconciliation.types';
+import { getReconciliationMovement } from '../getReconciliationMovement';
 import { events } from '@/common/events/events';
 
 /**
@@ -66,7 +67,7 @@ export class FinishBankReconciliationService {
         trx,
       );
       const balances = this.calculateValidatedBalances(
-        reconciliation.beginningBalance,
+        reconciliation,
         endingBalance,
         selectedRows,
       );
@@ -197,19 +198,16 @@ export class FinishBankReconciliationService {
   }
 
   /**
-   * Adds the selected entries’ net debits to the beginning balance and rejects
+   * Adds the selected entries’ net movement to the beginning balance and rejects
    * a difference from the statement ending balance that exceeds the tolerance.
    */
   private calculateValidatedBalances(
-    beginningBalance: number,
+    { account, beginningBalance }: BankReconciliation,
     endingBalance: number,
     rows: IBankReconciliationTransactionRow[],
   ) {
-    const netMovement = rows.reduce(
-      (total, row) => total + ((row.debit ?? 0) - (row.credit ?? 0)),
-      0,
-    );
-    const clearedBalance = Number(beginningBalance) + netMovement;
+    const clearedBalance =
+      Number(beginningBalance) + getReconciliationMovement(account, rows);
     const difference = Number(endingBalance) - clearedBalance;
     const balances = { endingBalance, clearedBalance, difference };
 

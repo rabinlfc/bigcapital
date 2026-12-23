@@ -10,6 +10,7 @@ import {
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useAccountsChartContext } from './AccountsChartProvider';
 import { useBulkDeleteAccountsDialog } from './hooks/use-bulk-delete-accounts-dialog';
@@ -29,6 +30,7 @@ import {
   DashboardFilterButton,
   DashboardRowsHeightButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { AccountAction, AbilitySubject } from '@/constants/abilityOption';
@@ -63,6 +65,7 @@ function AccountsActionsBarInner({
 
   const history = useHistory();
   const {
+    accounts,
     resourceViews,
     fields,
     accountsSettings,
@@ -157,6 +160,12 @@ function AccountsActionsBarInner({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteAccounts}
+          />
+          <SelectedRowsTotal
+            selectedIds={accountsSelectedRows}
+            rows={accounts}
+            getAmount={(row) => row.amount}
+            label={intl.get('balance')}
           />
         </NavbarGroup>
       </DashboardActionsBar>

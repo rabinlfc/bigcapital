@@ -1,4 +1,3 @@
-import { BP_Table as BlueprintTable } from '@bigcapitalhq/blueprintjs-react-table';
 import * as FF from 'fp-ts/function';
 import React from 'react';
 import intl from 'react-intl-universal';
@@ -23,6 +22,7 @@ import {
   TABLE_LOADING_OPTIONS,
   useTableRowSelection,
 } from '@/components/Datatable/blueprintTable';
+import { SortableTable } from '@/components/Datatable/SortableTable';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import { isSmallTableSize, TABLES } from '@/constants/tables';
@@ -155,7 +155,7 @@ function AccountsDataTableInner({
   return (
     <>
       {isAccountsFetching && !isAccountsLoading && <MaterialProgressBar />}
-      <BlueprintTable<AccountTableRow>
+      <SortableTable<AccountTableRow>
         data={data}
         columns={columns}
         getRowId={getRowId}
@@ -167,7 +167,6 @@ function AccountsDataTableInner({
         enableRowVirtualization
         htmlProps={{ className: isSmall ? 'table-size--small' : undefined }}
         {...getDashboardTableProps(isSmall)}
-        enableSorting
         state={tableState}
         onColumnSizingChange={setColumnSizing}
         showRowSelectionCheckboxes

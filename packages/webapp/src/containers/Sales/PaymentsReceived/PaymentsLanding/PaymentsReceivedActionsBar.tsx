@@ -32,6 +32,7 @@ import {
   DashboardRowsHeightButton,
   DashboardActionViewsList,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import {
@@ -68,6 +69,7 @@ function PaymentsReceivedActionsBarInner({
   const history = useHistory();
 
   const {
+    paymentReceives,
     paymentReceivesViews,
     fields,
     paymentReceiveSettings,
@@ -126,6 +128,11 @@ function PaymentsReceivedActionsBarInner({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeletePaymentReceives}
+          />
+          <SelectedRowsTotal
+            selectedIds={paymentReceivesSelectedRows}
+            rows={paymentReceives}
+            getAmount={(row) => row.amount}
           />
         </NavbarGroup>
       </DashboardActionsBar>

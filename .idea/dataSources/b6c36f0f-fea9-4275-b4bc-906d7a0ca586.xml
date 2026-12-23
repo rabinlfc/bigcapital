@@ -3,113 +3,7 @@
   <database-model serializer="dbm" dbms="MARIADB" family-id="MARIADB" format-version="4.54">
     <root id="1">
       <DefaultAuthPlugin>mysql_native_password</DefaultAuthPlugin>
-      <DefaultCasing>exact</DefaultCasing>
       <DefaultEngine>InnoDB</DefaultEngine>
-      <Grants>|root||bigcapital||ALTER|G
-|root||root||ALTER|G
-|root||root|localhost|ALTER|G
-|root||bigcapital||ALTER ROUTINE|G
-|root||root||ALTER ROUTINE|G
-|root||root|localhost|ALTER ROUTINE|G
-|root||bigcapital||CREATE|G
-|root||root||CREATE|G
-|root||root|localhost|CREATE|G
-|root||bigcapital||CREATE ROUTINE|G
-|root||root||CREATE ROUTINE|G
-|root||root|localhost|CREATE ROUTINE|G
-|root||bigcapital||CREATE TABLESPACE|G
-|root||root||CREATE TABLESPACE|G
-|root||root|localhost|CREATE TABLESPACE|G
-|root||bigcapital||CREATE TEMPORARY TABLES|G
-|root||root||CREATE TEMPORARY TABLES|G
-|root||root|localhost|CREATE TEMPORARY TABLES|G
-|root||bigcapital||CREATE USER|G
-|root||root||CREATE USER|G
-|root||root|localhost|CREATE USER|G
-|root||bigcapital||CREATE VIEW|G
-|root||root||CREATE VIEW|G
-|root||root|localhost|CREATE VIEW|G
-|root||bigcapital||DELETE|G
-|root||root||DELETE|G
-|root||root|localhost|DELETE|G
-|root||bigcapital||DROP|G
-|root||root||DROP|G
-|root||root|localhost|DROP|G
-|root||bigcapital||EVENT|G
-|root||root||EVENT|G
-|root||root|localhost|EVENT|G
-|root||bigcapital||EXECUTE|G
-|root||root||EXECUTE|G
-|root||root|localhost|EXECUTE|G
-|root||bigcapital||FILE|G
-|root||root||FILE|G
-|root||root|localhost|FILE|G
-|root||bigcapital||INDEX|G
-|root||root||INDEX|G
-|root||root|localhost|INDEX|G
-|root||bigcapital||INSERT|G
-|root||root||INSERT|G
-|root||root|localhost|INSERT|G
-|root||bigcapital||LOCK TABLES|G
-|root||root||LOCK TABLES|G
-|root||root|localhost|LOCK TABLES|G
-|root||bigcapital||PROCESS|G
-|root||root||PROCESS|G
-|root||root|localhost|PROCESS|G
-|root||bigcapital||REFERENCES|G
-|root||root||REFERENCES|G
-|root||root|localhost|REFERENCES|G
-|root||bigcapital||RELOAD|G
-|root||root||RELOAD|G
-|root||root|localhost|RELOAD|G
-|root||bigcapital||REPLICATION CLIENT|G
-|root||root||REPLICATION CLIENT|G
-|root||root|localhost|REPLICATION CLIENT|G
-|root||bigcapital||REPLICATION SLAVE|G
-|root||root||REPLICATION SLAVE|G
-|root||root|localhost|REPLICATION SLAVE|G
-|root||bigcapital||SELECT|G
-|root||root||SELECT|G
-|root||root|localhost|SELECT|G
-|root||bigcapital||SHOW DATABASES|G
-|root||root||SHOW DATABASES|G
-|root||root|localhost|SHOW DATABASES|G
-|root||bigcapital||SHOW VIEW|G
-|root||root||SHOW VIEW|G
-|root||root|localhost|SHOW VIEW|G
-|root||bigcapital||SHUTDOWN|G
-|root||root||SHUTDOWN|G
-|root||root|localhost|SHUTDOWN|G
-|root||bigcapital||SUPER|G
-|root||root||SUPER|G
-|root||root|localhost|SUPER|G
-|root||bigcapital||TRIGGER|G
-|root||root||TRIGGER|G
-|root||root|localhost|TRIGGER|G
-|root||bigcapital||UPDATE|G
-|root||root||UPDATE|G
-|root||root|localhost|UPDATE|G
-|root||bigcapital||grant option|G
-|root||root||grant option|G
-|root||root|localhost|grant option|G
-bigcapital\\_system|schema||bigcapital||ALTER|G
-bigcapital\\_system|schema||bigcapital||ALTER ROUTINE|G
-bigcapital\\_system|schema||bigcapital||CREATE|G
-bigcapital\\_system|schema||bigcapital||CREATE ROUTINE|G
-bigcapital\\_system|schema||bigcapital||CREATE TEMPORARY TABLES|G
-bigcapital\\_system|schema||bigcapital||CREATE VIEW|G
-bigcapital\\_system|schema||bigcapital||DELETE|G
-bigcapital\\_system|schema||bigcapital||DROP|G
-bigcapital\\_system|schema||bigcapital||EVENT|G
-bigcapital\\_system|schema||bigcapital||EXECUTE|G
-bigcapital\\_system|schema||bigcapital||INDEX|G
-bigcapital\\_system|schema||bigcapital||INSERT|G
-bigcapital\\_system|schema||bigcapital||LOCK TABLES|G
-bigcapital\\_system|schema||bigcapital||REFERENCES|G
-bigcapital\\_system|schema||bigcapital||SELECT|G
-bigcapital\\_system|schema||bigcapital||SHOW VIEW|G
-bigcapital\\_system|schema||bigcapital||TRIGGER|G
-bigcapital\\_system|schema||bigcapital||UPDATE|G</Grants>
       <ServerVersion>10.2.44</ServerVersion>
     </root>
     <collation id="2" parent="1" name="armscii8_bin">
@@ -1125,7 +1019,7 @@ bigcapital\\_system|schema||bigcapital||UPDATE|G</Grants>
       <AutoIntrospectionLevel>3</AutoIntrospectionLevel>
       <Current>1</Current>
       <LastIntrospectionLevel>3</LastIntrospectionLevel>
-      <LastIntrospectionLocalTimestamp>2026-12-22.03:11:11</LastIntrospectionLocalTimestamp>
+      <LastIntrospectionLocalTimestamp>2026-12-22.22:11:44</LastIntrospectionLocalTimestamp>
       <CollationName>utf8_general_ci</CollationName>
     </schema>
     <schema id="326" parent="1" name="bigcapital_tenant_96rherk34gmxmpg1aj">
@@ -1621,7 +1515,7 @@ bigcapital\\_system|schema||bigcapital||UPDATE|G</Grants>
       <CollationName>utf8_general_ci</CollationName>
     </table>
     <column id="428" parent="333" name="ID">
-      <AutoIncrement>1122</AutoIncrement>
+      <AutoIncrement>1123</AutoIncrement>
       <Comment>Auto-generated id</Comment>
       <NotNull>1</NotNull>
       <Position>1</Position>
@@ -1769,7 +1663,7 @@ bigcapital\\_system|schema||bigcapital||UPDATE|G</Grants>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="462" parent="334" name="ID">
-      <AutoIncrement>9113</AutoIncrement>
+      <AutoIncrement>10809</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -2234,7 +2128,7 @@ SUBJECT_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="565" parent="339" name="ID">
-      <AutoIncrement>4</AutoIncrement>
+      <AutoIncrement>5</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -2341,7 +2235,7 @@ STATUS</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="587" parent="340" name="ID">
-      <AutoIncrement>1</AutoIncrement>
+      <AutoIncrement>13</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -2759,7 +2653,7 @@ WAREHOUSE_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="675" parent="347" name="ID">
-      <AutoIncrement>414</AutoIncrement>
+      <AutoIncrement>580</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -2954,7 +2848,7 @@ WAREHOUSE_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="720" parent="348" name="ID">
-      <AutoIncrement>330</AutoIncrement>
+      <AutoIncrement>553</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -3066,7 +2960,7 @@ WAREHOUSE_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="746" parent="349" name="ID">
-      <AutoIncrement>330</AutoIncrement>
+      <AutoIncrement>553</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -3397,7 +3291,7 @@ DATE</ColNames>
       <UnderlyingIndexName>BUDGET_ENTRIES_BUDGET_ID_ACCOUNT_ID_DATE_UNIQUE</UnderlyingIndexName>
     </key>
     <column id="821" parent="355" name="ID">
-      <AutoIncrement>7</AutoIncrement>
+      <AutoIncrement>19</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -3603,7 +3497,7 @@ DATE</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="869" parent="357" name="ID">
-      <AutoIncrement>99</AutoIncrement>
+      <AutoIncrement>111</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -4044,7 +3938,7 @@ DATE</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="972" parent="361" name="ID">
-      <AutoIncrement>46</AutoIncrement>
+      <AutoIncrement>75</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -4094,7 +3988,7 @@ DATE</ColNames>
       <UnderlyingIndexName>DOCUMENTS_KEY_UNIQUE</UnderlyingIndexName>
     </key>
     <column id="983" parent="362" name="ID">
-      <AutoIncrement>44</AutoIncrement>
+      <AutoIncrement>69</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -5206,7 +5100,7 @@ DATE</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1237" parent="375" name="ID">
-      <AutoIncrement>2254</AutoIncrement>
+      <AutoIncrement>2527</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -5891,7 +5785,7 @@ CATEGORY_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1388" parent="383" name="ID">
-      <AutoIncrement>1770</AutoIncrement>
+      <AutoIncrement>2339</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -6135,7 +6029,7 @@ READ_AT</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1441" parent="388" name="ID">
-      <AutoIncrement>552</AutoIncrement>
+      <AutoIncrement>607</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -6260,7 +6154,7 @@ READ_AT</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1470" parent="389" name="ID">
-      <AutoIncrement>557</AutoIncrement>
+      <AutoIncrement>612</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -7136,7 +7030,7 @@ CATEGORY_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1661" parent="399" name="ID">
-      <AutoIncrement>6</AutoIncrement>
+      <AutoIncrement>9</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -7477,7 +7371,7 @@ CATEGORY_ID</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1740" parent="403" name="ID">
-      <AutoIncrement>1617</AutoIncrement>
+      <AutoIncrement>1672</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -8373,7 +8267,7 @@ NAME</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1942" parent="414" name="ID">
-      <AutoIncrement>1518</AutoIncrement>
+      <AutoIncrement>1743</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>
@@ -8570,7 +8464,7 @@ NAME</ColNames>
       <UnderlyingIndexName>PRIMARY</UnderlyingIndexName>
     </key>
     <column id="1988" parent="416" name="ID">
-      <AutoIncrement>7</AutoIncrement>
+      <AutoIncrement>10</AutoIncrement>
       <NotNull>1</NotNull>
       <Position>1</Position>
       <StoredType>int(10) unsigned|0s</StoredType>

@@ -31,6 +31,7 @@ import {
   DashboardFilterButton,
   DashboardRowsHeightButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { CreditNoteAction, AbilitySubject } from '@/constants/abilityOption';
@@ -63,6 +64,7 @@ function CreditNotesActionsBarInner({
   const history = useHistory();
 
   const {
+    creditNotes,
     CreditNotesView,
     fields,
     refresh,
@@ -121,6 +123,11 @@ function CreditNotesActionsBarInner({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteCreditNotes}
+          />
+          <SelectedRowsTotal
+            selectedIds={creditNotesSelectedRows}
+            rows={creditNotes}
+            getAmount={(row) => row.amount}
           />
         </NavbarGroup>
       </DashboardActionsBar>

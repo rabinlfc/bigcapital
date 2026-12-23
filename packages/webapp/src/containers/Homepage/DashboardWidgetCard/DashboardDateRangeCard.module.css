@@ -1,0 +1,25 @@
+.root {
+  --homepage-card-header-end: 46%;
+
+  position: relative;
+  min-inline-size: 0;
+}
+
+.picker {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 15px;
+  inset-inline-end: 12px;
+  display: flex;
+  justify-content: flex-end;
+  max-inline-size: 44%;
+}
+
+.withActions .picker {
+  inset-inline-end: 40px;
+}
+
+.root .button {
+  max-inline-size: 100%;
+  color: var(--homepage-caption);
+}

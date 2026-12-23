@@ -12,7 +12,6 @@ import { withJournalActions } from './withJournalActions';
 import type { WithJournalActionsProps } from './withJournalActions';
 import { FinancialStatement, DashboardPageContent } from '@/components';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
-import { TransactionDetailDrawers } from '@/containers/FinancialStatements/TransactionDetailDrawers';
 
 type JournalProps = WithJournalActionsProps;
 
@@ -73,8 +72,6 @@ function JournalInner({
       </DashboardPageContent>
 
       <JournalDialogs />
-
-      <TransactionDetailDrawers />
     </JournalSheetProvider>
   );
 }

@@ -6,6 +6,7 @@ import { BalanceCell, NormalCell } from './components';
 import type { AccountTableRow } from './components';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { AppToaster } from '@/components';
+import { SortableHeader } from '@/components/Datatable/SortableTable';
 import { transformTableStateToQuery, isBlank } from '@/utils';
 
 export const DeleteAccountTypeError = {
@@ -49,7 +50,7 @@ export function useAccountsTableColumns() {
     () =>
       column.columns([
         column.accessor('name', {
-          header: ({ table }) => {
+          header: ({ table, column }) => {
             const expanded = table.getIsAllRowsExpanded();
             const onToggleAllRowsExpanded =
               table.getToggleAllRowsExpandedHandler();
@@ -68,7 +69,10 @@ export function useAccountsTableColumns() {
                   onMouseDown={stopExpanderPropagation}
                   onClick={onToggleAllRowsExpanded}
                 />
-                {intl.get('account_name')}
+                <SortableHeader
+                  column={column}
+                  label={intl.get('account_name')}
+                />
               </>
             );
           },
@@ -105,14 +109,18 @@ export function useAccountsTableColumns() {
             <span className={Classes.TEXT_MUTED}>{getValue()}</span>
           ),
         }),
-        column.accessor('bankBalanceFormatted', {
+        column.accessor('bankBalance', {
           id: 'bank_balance',
           header: 'Bank Balance',
           size: 180,
           meta: { textAlign: 'right' },
-          cell: ({ row, getValue }) => (
+          cell: ({ row }) => (
             <BalanceCell
-              value={row.original.amount === null ? null : getValue()}
+              value={
+                row.original.amount === null
+                  ? null
+                  : row.original.bankBalanceFormatted
+              }
             />
           ),
         }),

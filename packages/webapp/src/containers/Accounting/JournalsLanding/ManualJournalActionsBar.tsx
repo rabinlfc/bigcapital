@@ -29,6 +29,7 @@ import {
   If,
   DashboardActionViewsList,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { ManualJournalAction, AbilitySubject } from '@/constants/abilityOption';
@@ -69,6 +70,7 @@ function ManualJournalActionsBarInner({
 
   // Manual journals context.
   const {
+    manualJournals,
     journalsViews,
     fields,
     manualJournalsSettings,
@@ -136,6 +138,11 @@ function ManualJournalActionsBarInner({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteManualJournals}
+          />
+          <SelectedRowsTotal
+            selectedIds={manualJournalsSelectedRows}
+            rows={manualJournals}
+            getAmount={(row) => row.amount}
           />
         </NavbarGroup>
       </DashboardActionsBar>

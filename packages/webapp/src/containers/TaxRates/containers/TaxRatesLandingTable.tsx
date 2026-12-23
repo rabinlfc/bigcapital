@@ -1,4 +1,3 @@
-import { BP_Table as BlueprintTable } from '@bigcapitalhq/blueprintjs-react-table';
 import { Intent } from '@blueprintjs/core';
 import '@bigcapitalhq/blueprintjs-react-table/styles.css';
 import * as FF from 'fp-ts/function';
@@ -20,6 +19,7 @@ import {
   onCellDetailClick,
   TABLE_LOADING_OPTIONS,
 } from '@/components/Datatable/blueprintTable';
+import { SortableTable } from '@/components/Datatable/SortableTable';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import {
@@ -123,13 +123,12 @@ function TaxRatesDataTable({
   return (
     <DashboardContentTable>
       {isTaxRatesFetching && !isTaxRatesLoading && <MaterialProgressBar />}
-      <BlueprintTable
+      <SortableTable
         columns={columns}
         data={taxRates ?? EMPTY_ROWS}
         getRowId={getRowId}
         enableRowHeader={false}
         {...getDashboardTableProps(false)}
-        enableSorting
         getCellProps={({ row, column }) => ({
           'data-testId': column.id === 'name' ? 'tax-rate-row' : undefined,
           onClick: onCellDetailClick(() => handleViewDetails(row.original)),

@@ -173,12 +173,12 @@ export class BankingReconciliationRepository {
   };
 
   /**
-   * Retrieves the account balance before the given date.
+   * Retrieves the account's total debit and credit before the given date.
    */
-  public getLedgerBalanceBefore = async (
+  public getLedgerTotalsBefore = async (
     accountId: number,
     date: Date | string,
-  ): Promise<number> => {
+  ): Promise<{ debit: number; credit: number }> => {
     const result = await this.accountTransactionModel()
       .query()
       .where('accountId', accountId)
@@ -188,7 +188,10 @@ export class BankingReconciliationRepository {
       .sum('credit as credit')
       .first();
 
-    return Number(result?.debit ?? 0) - Number(result?.credit ?? 0);
+    return {
+      debit: Number(result?.debit ?? 0),
+      credit: Number(result?.credit ?? 0),
+    };
   };
 
   /**
@@ -465,6 +468,57 @@ export class BankingReconciliationRepository {
         moment(a.date).valueOf() - moment(b.date).valueOf();
       return dateDifference !== 0 ? dateDifference : a.index - b.index;
     });
+  };
+
+  /**
+   * Retrieves the number of unreconciled ledger lines of each given account.
+   * Lines before the first reconciliation belong to its beginning balance.
+   */
+  public getUnreconciledTransactionsCounts = async (
+    accountIds: number[],
+  ): Promise<Map<number, number>> => {
+    if (isEmpty(accountIds)) {
+      return new Map();
+    }
+    const firstPeriods = this.reconciliationModel()
+      .query()
+      .whereNot('status', BankReconciliationStatus.Voided)
+      .groupBy('accountId')
+      .select('accountId')
+      .min('startDate as firstStartDate')
+      .as('firstPeriod');
+
+    const rows = await this.accountTransactionModel()
+      .query()
+      .leftJoin(
+        'bank_reconciliation_transactions as cleared',
+        'cleared.accountTransactionId',
+        'accounts_transactions.id',
+      )
+      .leftJoin(
+        firstPeriods,
+        'firstPeriod.accountId',
+        'accounts_transactions.accountId',
+      )
+      .whereIn('accounts_transactions.accountId', accountIds)
+      .whereNull('cleared.id')
+      .where((builder) => {
+        builder
+          .whereNull('firstPeriod.firstStartDate')
+          .orWhereColumn(
+            'accounts_transactions.date',
+            '>=',
+            'firstPeriod.firstStartDate',
+          );
+      })
+      .where(isCashBasis)
+      .groupBy('accounts_transactions.accountId')
+      .select('accounts_transactions.accountId')
+      .count('accounts_transactions.id as total');
+
+    return new Map(
+      rows.map((row) => [row.accountId, Number((row as any).total)]),
+    );
   };
 
   /**

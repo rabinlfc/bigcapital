@@ -1,6 +1,5 @@
 import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { bignumber, type BigNumber } from 'mathjs';
-import * as moment from 'moment';
 import { raw } from 'objection';
 import type { AccountingBasis } from '@/common/types/AccountingBasis';
 import { ACCOUNT_ROOT_TYPE, ACCOUNT_TYPES } from '@/constants/accounts';
@@ -23,13 +22,13 @@ const profitAndLossAccountTypes = ACCOUNT_TYPES.filter(
     rootType === ACCOUNT_ROOT_TYPE.EXPENSE,
 ).map(({ key }) => key);
 
-interface MonthlyLedgerRow {
-  month: string;
+interface DailyLedgerRow {
+  day: string;
   accountType: string;
   balance: string | number;
 }
 
-interface MonthlyAmounts {
+interface DailyAmounts {
   income: BigNumber;
   expenses: BigNumber;
 }
@@ -68,41 +67,33 @@ export class DashboardIncomeAndExpensesService {
     const [rows, metadata] = await Promise.all([
       this.accountingBasisService
         .getOrganizationBasis()
-        .then((basis) => this.getMonthlyLedger(query, basis)),
+        .then((basis) => this.getDailyLedger(query, basis)),
       this.tenancyContext.getTenantMetadata(),
     ]);
 
     const zero = bignumber(0);
-    const monthly = new Map<string, MonthlyAmounts>();
-    for (const { month, accountType, balance } of rows) {
-      const amounts = monthly.get(month) ?? { income: zero, expenses: zero };
+    const daily = new Map<string, DailyAmounts>();
+    for (const { day, accountType, balance } of rows) {
+      const amounts = daily.get(day) ?? { income: zero, expenses: zero };
       if (incomeAccountTypes.has(accountType)) {
         amounts.income = amounts.income.plus(balance);
       } else {
         amounts.expenses = amounts.expenses.minus(balance);
       }
-      monthly.set(month, amounts);
+      daily.set(day, amounts);
     }
 
-    const end = moment.utc(query.toDate).startOf('month');
     let income = zero;
     let expenses = zero;
     const history: DashboardIncomeAndExpensesResponseDto['history'] = [];
-    for (
-      const month = moment.utc(query.fromDate).startOf('month');
-      !month.isAfter(end);
-      month.add(1, 'month')
-    ) {
-      const date = month.format('YYYY-MM-DD');
-      const amounts = monthly.get(date);
-      if (amounts) {
-        income = income.plus(amounts.income);
-        expenses = expenses.plus(amounts.expenses);
-      }
+    // Rows are ordered by day, so the map iterates in date order.
+    for (const [date, amounts] of daily) {
+      income = income.plus(amounts.income);
+      expenses = expenses.plus(amounts.expenses);
       history.push({
         date,
-        income: amounts?.income.toNumber() ?? 0,
-        expenses: amounts?.expenses.toNumber() ?? 0,
+        income: amounts.income.toNumber(),
+        expenses: amounts.expenses.toNumber(),
       });
     }
 
@@ -114,7 +105,7 @@ export class DashboardIncomeAndExpensesService {
     };
   }
 
-  private getMonthlyLedger(
+  private getDailyLedger(
     { fromDate, toDate }: DashboardDateRangeQueryDto,
     basis: AccountingBasis,
   ) {
@@ -125,15 +116,16 @@ export class DashboardIncomeAndExpensesService {
       .modify('filterByBasis', basis)
       .whereBetween('accounts_transactions.date', [fromDate, toDate])
       .select(
-        raw('DATE_FORMAT(??, ?)', 'accounts_transactions.date', '%Y-%m-01').as(
-          'month',
+        raw('DATE_FORMAT(??, ?)', 'accounts_transactions.date', '%Y-%m-%d').as(
+          'day',
         ),
         'account.accountType',
         raw('SUM(COALESCE(??, 0) - COALESCE(??, 0))', 'credit', 'debit').as(
           'balance',
         ),
       )
-      .groupBy('month', 'account.accountType')
-      .toKnexQuery<MonthlyLedgerRow>();
+      .groupBy('day', 'account.accountType')
+      .orderBy('day')
+      .toKnexQuery<DailyLedgerRow>();
   }
 }

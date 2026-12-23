@@ -1,11 +1,12 @@
 import { Button, Menu, MenuItem, Popover, PopupKind } from '@blueprintjs/core';
 import classNames from 'classnames';
 import { useHistory } from 'react-router-dom';
+import { cumulativeChartHeight } from '../CumulativeChart/CumulativeChart';
 import { DashboardWidgetCard } from '../DashboardWidgetCard/DashboardWidgetCard';
 import cardStyles from '../DashboardWidgetCard/DashboardWidgetCard.module.css';
-import { netProfitChartHeight } from './NetProfitChart';
 import styles from './NetProfitWidgetCard.module.css';
 import type { NetProfitWidgetAction } from './NetProfitWidgetCardView';
+import type { ReactNode } from 'react';
 import { Icon } from '@/components/Icon';
 import '@/style/components/Skeleton.scss';
 
@@ -14,7 +15,7 @@ interface NetProfitWidgetCardSkeletonProps {
   title: string;
   actionsLabel: string;
   actions: readonly NetProfitWidgetAction[];
-  comparisonLabel: string;
+  comparisonSelect: ReactNode;
 }
 
 /**
@@ -26,7 +27,7 @@ export function NetProfitWidgetCardSkeleton({
   title,
   actionsLabel,
   actions,
-  comparisonLabel,
+  comparisonSelect,
 }: NetProfitWidgetCardSkeletonProps) {
   const history = useHistory();
 
@@ -74,13 +75,13 @@ export function NetProfitWidgetCardSkeleton({
             className={classNames('skeleton', styles.skeletonPreviousAmount)}
             aria-hidden="true"
           />
-          {` ${comparisonLabel}`}
+          {comparisonSelect}
         </span>
       </div>
       <div className={styles.chart} role="status" aria-label={label}>
         <span
           className={classNames('skeleton', styles.skeletonChart)}
-          style={{ blockSize: netProfitChartHeight }}
+          style={{ blockSize: cumulativeChartHeight }}
           aria-hidden="true"
         />
       </div>

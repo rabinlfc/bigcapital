@@ -1,7 +1,7 @@
 import * as moment from 'moment';
 import { ITransactionsByContactsContact } from './TransactionsByContact.types';
 import { ITableRow } from '../../types/Table.types';
-import { tableMapper, tableRowMapper } from '../../utils/Table.utils';
+import { tableRowMapper } from '../../utils/Table.utils';
 import { I18nService } from 'nestjs-i18n';
 
 enum ROW_TYPE {
@@ -36,9 +36,15 @@ export class TransactionsByContactsTableRows {
       { key: 'debit', accessor: 'debit.formattedAmount' },
       { key: 'running_balance', accessor: 'runningBalance.formattedAmount' },
     ];
-    return tableMapper(contact.transactions, columns, {
-      rowTypes: [ROW_TYPE.TRANSACTION],
-    });
+    return contact.transactions.map((transaction) =>
+      tableRowMapper(transaction, columns, {
+        rowTypes: [ROW_TYPE.TRANSACTION],
+        meta: {
+          referenceType: transaction.referenceType,
+          referenceId: transaction.referenceId,
+        },
+      }),
+    );
   };
 
   /**

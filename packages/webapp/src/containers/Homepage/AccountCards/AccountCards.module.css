@@ -1,0 +1,254 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr));
+  gap: 20px;
+  max-inline-size: 1180px;
+  margin-block-end: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: 6px;
+  border: 1px solid var(--homepage-border);
+  border-radius: 18px;
+  background-color: var(--homepage-card);
+}
+
+/* The face keeps the proportions of a physical bank card. */
+/* Outweighs the global dark theme link colors. */
+.card a.face,
+.card a.face:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.face {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  aspect-ratio: 1.586;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--face-from), var(--face-to));
+}
+
+.face:focus-visible,
+.pending:focus-visible {
+  outline: 2px solid var(--homepage-accent);
+  outline-offset: 2px;
+}
+
+.faceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.issuer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.logo {
+  flex: none;
+  inline-size: 26px;
+  block-size: 26px;
+  border-radius: 6px;
+  background-color: #fff;
+  object-fit: contain;
+}
+
+.issuerName {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kind {
+  flex: none;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.balance {
+  display: flex;
+  flex-direction: column;
+}
+
+.amount {
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 30px;
+}
+
+.caption {
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.85;
+}
+
+.name {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.mask {
+  flex: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px 10px 6px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.bankBalance,
+.statusRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bankBalance {
+  color: var(--homepage-muted);
+}
+
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--homepage-muted);
+  font-weight: 500;
+}
+
+.status.balanced {
+  color: var(--color-green-400);
+}
+
+.different,
+.card a.pending,
+.card a.pending:hover {
+  color: var(--color-orange-400);
+}
+
+.skeleton {
+  display: block;
+  aspect-ratio: 1.3;
+  border-radius: 18px;
+}
+
+.error {
+  color: var(--homepage-muted);
+  font-size: 13px;
+}
+
+/* Card faces, after each issuer's own cards. */
+.ventureX {
+  --face-from: #39444f;
+  --face-to: #0d1319;
+}
+
+.capitalOne {
+  --face-from: #0a5a8a;
+  --face-to: #00304d;
+}
+
+.huntington {
+  --face-from: #2f7a36;
+  --face-to: #12431c;
+}
+
+.huntingtonVoice {
+  --face-from: #3b4a3f;
+  --face-to: #131b16;
+}
+
+.chase {
+  --face-from: #1467b3;
+  --face-to: #0a2f5c;
+}
+
+.usBank {
+  --face-from: #23409c;
+  --face-to: #0b1c52;
+}
+
+.tradeFirst {
+  --face-from: #a5441f;
+  --face-to: #5a1f0c;
+}
+
+.metroTrading {
+  --face-from: #6a3d99;
+  --face-to: #331a52;
+}
+
+.amex {
+  --face-from: #1f6db5;
+  --face-to: #0b3a6e;
+}
+
+.bankOfAmerica {
+  --face-from: #b3122b;
+  --face-to: #5a0a1c;
+}
+
+.wellsFargo {
+  --face-from: #b8261c;
+  --face-to: #6a100c;
+}
+
+.citi {
+  --face-from: #0f5fa8;
+  --face-to: #06305c;
+}
+
+.slate {
+  --face-from: #4b5a6b;
+  --face-to: #222c38;
+}
+
+.plum {
+  --face-from: #7a3560;
+  --face-to: #3b152e;
+}
+
+.teal {
+  --face-from: #17697a;
+  --face-to: #09333d;
+}
+
+.umber {
+  --face-from: #7a5230;
+  --face-to: #3b2614;
+}

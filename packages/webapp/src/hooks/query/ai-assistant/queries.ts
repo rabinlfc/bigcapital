@@ -8,6 +8,8 @@ export interface AiAssistantStatus {
   enabled: boolean;
   authorized: boolean;
   model?: string;
+  /** Whether the server can read the uploaded documents. */
+  documentExtraction?: boolean;
 }
 
 export interface AiConversationSummary {

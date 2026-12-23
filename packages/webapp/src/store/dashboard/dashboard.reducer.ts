@@ -32,6 +32,11 @@ interface OverlayEntry {
   payload: Record<string, unknown>;
 }
 
+interface DrawerEntry extends OverlayEntry {
+  /** Changes when an open drawer has to be raised above the others. */
+  raiseKey?: number;
+}
+
 export interface DashboardState {
   pageTitle: string;
   pageSubtitle: string;
@@ -40,7 +45,7 @@ export interface DashboardState {
   sidebarExpended: boolean;
   dialogs: Record<string, OverlayEntry>;
   alerts: Record<string, OverlayEntry>;
-  drawers: Record<string, OverlayEntry>;
+  drawers: Record<string, DrawerEntry>;
   topbarEditViewId: unknown;
   requestsLoading: number;
   backLink: boolean;
@@ -129,9 +134,18 @@ const reducerInstance = createReducer(initialState, {
     };
   },
   [OPEN_DRAWER]: (state: DashboardState, action: DashboardAction) => {
-    state.drawers[action.name as string] = {
+    const name = action.name as string;
+    const { isOpen = false, raiseKey = 0 } = state.drawers[name] ?? {};
+    // Opened again from a drawer on top of it, e.g. bill > vendor > other bill.
+    const isCovered =
+      isOpen &&
+      Object.entries(state.drawers).some(
+        ([key, drawer]) => key !== name && drawer.isOpen,
+      );
+    state.drawers[name] = {
       isOpen: true,
       payload: (action.payload || {}) as Record<string, unknown>,
+      raiseKey: isCovered ? raiseKey + 1 : raiseKey,
     };
   },
   [CLOSE_DRAWER]: (state: DashboardState, action: DashboardAction) => {

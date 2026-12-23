@@ -33,6 +33,7 @@ import {
   DashboardFilterButton,
   DashboardRowsHeightButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { SaleInvoiceAction, AbilitySubject } from '@/constants/abilityOption';
@@ -69,8 +70,13 @@ function InvoiceActionsBar({
   const { openBulkDeleteDialog, isValidatingBulkDeleteInvoices } =
     useBulkDeleteInvoicesDialog();
 
-  const { invoicesViews, invoicesFields, invoiceSettings, isInvoicesFetching } =
-    useInvoicesListContext();
+  const {
+    invoices,
+    invoicesViews,
+    invoicesFields,
+    invoiceSettings,
+    isInvoicesFetching,
+  } = useInvoicesListContext();
   const invoicesTableSize = invoiceSettings?.tableSize as string | undefined;
 
   const { downloadAsync: downloadExportPdf } = useDownloadExportPdf();
@@ -129,6 +135,11 @@ function InvoiceActionsBar({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteInvoices}
+          />
+          <SelectedRowsTotal
+            selectedIds={invoicesSelectedRows}
+            rows={invoices}
+            getAmount={(row) => row.total}
           />
         </NavbarGroup>
       </DashboardActionsBar>

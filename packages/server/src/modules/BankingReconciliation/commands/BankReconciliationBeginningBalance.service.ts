@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Knex } from 'knex';
 import { BankingReconciliationRepository } from '../queries/BankingReconciliationRepository';
+import { getReconciliationMovement } from '../getReconciliationMovement';
 import { BankReconciliationValidator } from './BankReconciliationValidator.service';
 
 interface ResolveBeginningBalanceParams {
@@ -48,6 +49,10 @@ export class BankReconciliationBeginningBalanceService {
       return Number(latestReconciled.endingBalance ?? 0);
     }
 
-    return this.repository.getLedgerBalanceBefore(accountId, startDate);
+    const [account, ledgerTotals] = await Promise.all([
+      this.repository.getAccount(accountId),
+      this.repository.getLedgerTotalsBefore(accountId, startDate),
+    ]);
+    return getReconciliationMovement(account, [ledgerTotals]);
   }
 }

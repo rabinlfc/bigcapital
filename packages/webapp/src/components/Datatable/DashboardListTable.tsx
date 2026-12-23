@@ -1,7 +1,4 @@
-import {
-  BP_Table,
-  withPagination,
-} from '@bigcapitalhq/blueprintjs-react-table';
+import { withPagination } from '@bigcapitalhq/blueprintjs-react-table';
 import { functionalUpdate } from '@tanstack/react-table';
 import { noop } from 'lodash';
 import React from 'react';
@@ -24,6 +21,7 @@ import {
   TABLE_LOADING_OPTIONS,
   useTableRowSelection,
 } from '@/components/Datatable/blueprintTable';
+import { SortableTable } from '@/components/Datatable/SortableTable';
 import { useMemorizedColumnsWidths } from '@/hooks';
 
 const PAGE_SIZE_OPTIONS = [20, 30, 50, 75, 100, 150];
@@ -69,7 +67,7 @@ export function createDashboardListTable<
   ActionsMenu,
 }: DashboardListTableConfig<TRecord, TActions>) {
   type TableProps = BP_PaginatedTableProps<TRecord>;
-  const PaginatedTable = withPagination<TRecord>(BP_Table);
+  const PaginatedTable = withPagination<TRecord>(SortableTable);
   const rowIdAttribute = `data-${rowName}-id` as const;
   const emptyRows: TRecord[] = [];
 
@@ -134,7 +132,6 @@ export function createDashboardListTable<
           getRowId={getRowId}
           enableRowHeader={false}
           {...getDashboardTableProps(compact)}
-          enableSorting
           manualSorting
           onSortingChange={onSortingChange}
           manualPagination

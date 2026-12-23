@@ -27,6 +27,7 @@ import {
   AdvancedFilterPopover,
   DashboardRowsHeightButton,
   DashboardActionsBar,
+  SelectedRowsTotal,
   DashboardSearchButton,
 } from '@/components';
 import { BillAction, AbilitySubject } from '@/constants/abilityOption';
@@ -62,7 +63,7 @@ function BillActionsBar({
   const history = useHistory();
   const { refresh } = useRefreshBills();
 
-  const { billsViews, fields, billSettings, isBillsFetching } =
+  const { bills, billsViews, fields, billSettings, isBillsFetching } =
     useBillsListContext();
   const billsTableSize = billSettings?.tableSize as string | undefined;
 
@@ -113,6 +114,11 @@ function BillActionsBar({
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
             disabled={isValidatingBulkDeleteBills}
+          />
+          <SelectedRowsTotal
+            selectedIds={billsSelectedRows}
+            rows={bills}
+            getAmount={(row) => row.total}
           />
         </NavbarGroup>
       </DashboardActionsBar>

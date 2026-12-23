@@ -14,6 +14,7 @@ import { SkipSerialize } from '@/common/decorators/SkipSerialize.decorator';
 import { AuthorizationGuard } from '@/modules/Roles/Authorization.guard';
 import { AiAccessGuard } from './AiAccess.guard';
 import { AiAssistantService } from './AiAssistant.service';
+import { DocumentExtractionService } from './documents/DocumentExtraction.service';
 import { ChatRequestDto } from './dtos/chat.dto';
 
 @Controller('ai')
@@ -21,14 +22,20 @@ import { ChatRequestDto } from './dtos/chat.dto';
 @SkipSerialize()
 @UseGuards(AuthorizationGuard)
 export class AiAssistantController {
-  constructor(private readonly aiAssistantService: AiAssistantService) {}
+  constructor(
+    private readonly aiAssistantService: AiAssistantService,
+    private readonly documentExtraction: DocumentExtractionService,
+  ) {}
 
   /**
    * Returns whether the assistant is configured and the user has access.
    */
   @Get('status')
   public getStatus(@Req() req: Request) {
-    return this.aiAssistantService.getStatus((req as any).ability);
+    return {
+      ...this.aiAssistantService.getStatus((req as any).ability),
+      documentExtraction: this.documentExtraction.isEnabled(),
+    };
   }
 
   /**

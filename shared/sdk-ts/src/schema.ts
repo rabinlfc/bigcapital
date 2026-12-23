@@ -16430,6 +16430,16 @@ export interface components {
              */
             uncategorizedTransactionsCount: number;
             /**
+             * @description The count of ledger lines not yet cleared by a bank reconciliation
+             * @example 0
+             */
+            unreconciledTransactionsCount: number;
+            /**
+             * @description The last digits of the account number given by the bank
+             * @example 1234
+             */
+            accountMask?: string | null;
+            /**
              * @description The Plaid item ID
              * @example plaid-item-123
              */
@@ -17585,6 +17595,11 @@ export interface components {
         BankReconciliationListMetaDto: {
             accountId: number;
             accountName: string;
+            /**
+             * @description Account type
+             * @example credit-card
+             */
+            accountType: string;
             currencyCode: string;
             accountAmount: number;
             formattedAccountAmount: string;
@@ -17703,6 +17718,11 @@ export interface components {
         };
         BankReconciliationDetailMetaDto: {
             accountName: string;
+            /**
+             * @description Account type
+             * @example credit-card
+             */
+            accountType: string;
             isLatest: boolean;
             canUndo: boolean;
             canDelete: boolean;
@@ -20121,6 +20141,25 @@ export interface components {
             /** @description Formatted cash balance in base currency */
             formattedBalance: string;
         };
+        DashboardCashFlowPointDto: {
+            /**
+             * Format: date
+             * @description Cash balance date
+             */
+            date: string;
+            /** @description Cash balance in base currency */
+            balance: number;
+            /** @description Localized date label for the chart axis */
+            formattedAxisDate: string;
+            /** @description Localized date label including the year */
+            formattedDate: string;
+            /** @description Formatted cash balance in base currency */
+            formattedBalance: string;
+            /** @description Cash received on the day */
+            cashIn: number;
+            /** @description Cash paid on the day */
+            cashOut: number;
+        };
         DashboardCashFlowResponseDto: {
             /** Format: date */
             fromDate: string;
@@ -20142,15 +20181,16 @@ export interface components {
             cashOut: number;
             /** @description Cash received minus cash paid */
             netChange: number;
-            history: components["schemas"]["DashboardCashBalancePointDto"][];
+            /** @description Days with cash movements, then the last selected day */
+            history: components["schemas"]["DashboardCashFlowPointDto"][];
         };
         DashboardNetProfitPointDto: {
             /**
              * Format: date
-             * @description First day of the month
+             * @description Ledger date
              */
             date: string;
-            /** @description Net profit for the month within the selected dates */
+            /** @description Net profit or loss of the day */
             amount: number;
         };
         DashboardNetProfitResponseDto: {
@@ -20164,17 +20204,18 @@ export interface components {
             comparisonFromDate: string;
             /** Format: date */
             comparisonToDate: string;
+            /** @description Days with ledger activity, in date order */
             history: components["schemas"]["DashboardNetProfitPointDto"][];
         };
         DashboardIncomeAndExpensesPointDto: {
             /**
              * Format: date
-             * @description First day of the month
+             * @description Ledger date
              */
             date: string;
-            /** @description Income for the month within the selected dates */
+            /** @description Income of the day */
             income: number;
-            /** @description Expenses for the month within the selected dates */
+            /** @description Expenses of the day */
             expenses: number;
         };
         DashboardIncomeAndExpensesResponseDto: {
@@ -20184,6 +20225,7 @@ export interface components {
             income: number;
             /** @description Total expenses for the selected dates */
             expenses: number;
+            /** @description Days with ledger activity, in date order */
             history: components["schemas"]["DashboardIncomeAndExpensesPointDto"][];
         };
         RolePermissionResponseDto: {

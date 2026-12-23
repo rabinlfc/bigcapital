@@ -70,6 +70,7 @@ export interface IBankReconciliationTransactionsResult {
 export interface IBankReconciliationMeta {
   accountId: number;
   accountName: string;
+  accountType: string;
   currencyCode: string;
   accountAmount: number;
   bankBalance: number | null;
@@ -85,6 +86,8 @@ export interface IBankReconciliationMeta {
 }
 
 export interface IBankReconciliationDetailMeta {
+  accountName: string;
+  accountType: string;
   isLatest: boolean;
   canUndo: boolean;
   canDelete: boolean;

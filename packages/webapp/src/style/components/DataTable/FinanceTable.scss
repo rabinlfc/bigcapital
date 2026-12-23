@@ -53,13 +53,6 @@
       inset 0 -1px var(--color-datatable-constrant-head-border);
   }
 
-  // Keep the sort menu clear of right-aligned amount labels.
-  .#{$ns}-table-header:is(:hover, .#{$ns}-table-header-active)
-    .#{$ns}-table-th-menu-container
-    + .#{$ns}-table-column-name-text {
-    padding-right: var(--bp6-table-column-header-min-height);
-  }
-
   .#{$ns}-table-cell {
     align-content: center;
   }

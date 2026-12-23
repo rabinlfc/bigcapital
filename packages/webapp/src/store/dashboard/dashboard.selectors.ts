@@ -24,6 +24,9 @@ export const getAlertPayloadFactory = () =>
 const drawerByNameSelector = (state: RootState, props: { name: string }) =>
   state.dashboard.drawers?.[props.name];
 
+export const drawerRaiseKeySelector = (state: RootState, name: string) =>
+  state.dashboard.drawers?.[name]?.raiseKey ?? 0;
+
 export const isDrawerOpenFactory = () =>
   createSelector(drawerByNameSelector, (drawer) => drawer && drawer.isOpen);
 

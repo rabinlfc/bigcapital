@@ -111,6 +111,21 @@ export class BankAccountResponseDto {
   uncategorizedTransactionsCount: number;
 
   @ApiProperty({
+    description:
+      'The count of ledger lines not yet cleared by a bank reconciliation',
+    example: 0,
+  })
+  unreconciledTransactionsCount: number;
+
+  @ApiProperty({
+    description: 'The last digits of the account number given by the bank',
+    example: '1234',
+    required: false,
+    nullable: true,
+  })
+  accountMask?: string | null;
+
+  @ApiProperty({
     description: 'The Plaid item ID',
     example: 'plaid-item-123',
   })

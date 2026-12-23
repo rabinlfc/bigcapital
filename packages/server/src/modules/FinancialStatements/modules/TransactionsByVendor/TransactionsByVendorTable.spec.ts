@@ -11,6 +11,8 @@ describe('TransactionsByVendorsTable', () => {
           accountName: 'Accounts Payable',
           transactionType: 'bill',
           transactionNumber: '1',
+          referenceType: 'Bill',
+          referenceId: 7,
           credit: { formattedAmount: '' },
           debit: { formattedAmount: '' },
           runningBalance: { formattedAmount: '100.00' },
@@ -19,6 +21,7 @@ describe('TransactionsByVendorsTable', () => {
     } as any);
 
     expect(rows[0].cells.map((cell) => cell.key)).toContain('running_balance');
+    expect(rows[0].meta).toEqual({ referenceType: 'Bill', referenceId: 7 });
     expect(HtmlTableCustomCss).toContain('table .cell--running_balance');
   });
 });

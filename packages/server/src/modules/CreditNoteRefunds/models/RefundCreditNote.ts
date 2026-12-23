@@ -4,6 +4,7 @@ import { Model } from 'objection';
 // import CustomViewBaseModel from './CustomViewBaseModel';
 // import ModelSearchable from './ModelSearchable';
 import { BaseModel } from '@/models/Model';
+import { Account } from '@/modules/Accounts/models/Account.model';
 import { CreditNote } from '@/modules/CreditNotes/models/CreditNote';
 
 export class RefundCreditNote extends BaseModel {
@@ -22,6 +23,7 @@ export class RefundCreditNote extends BaseModel {
   createdAt?: Date | null;
 
   creditNote!: CreditNote;
+  fromAccount?: Account;
 
   /**
    * Table name.

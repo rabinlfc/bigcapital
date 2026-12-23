@@ -5,6 +5,7 @@ import { TransformerInjectable } from '@/modules/Transformer/TransformerInjectab
 import { BankingReconciliationRepository } from './BankingReconciliationRepository';
 import { BankReconciliationTransformer } from './BankReconciliation.transformer';
 import { BankReconciliationTransactionTransformer } from './BankReconciliationTransaction.transformer';
+import { getReconciliationMovement } from '../getReconciliationMovement';
 import {
   BankReconciliationStatus,
   IBankReconciliationTransactionRow,
@@ -52,9 +53,10 @@ export class GetBankReconciliationService {
 
       const clearedBalance =
         Number(reconciliation.beginningBalance) +
-        rows
-          .filter((row) => row.isChecked)
-          .reduce((total, row) => total + (row.debit - row.credit), 0);
+        getReconciliationMovement(
+          reconciliation.account,
+          rows.filter((row) => row.isChecked),
+        );
 
       reconciliation.clearedBalance = clearedBalance;
       reconciliation.difference =
@@ -87,6 +89,7 @@ export class GetBankReconciliationService {
 
     const meta = {
       accountName: reconciliation.account?.name ?? '',
+      accountType: reconciliation.account?.accountType ?? '',
       isLatest,
       canUndo: reconciliation.isReconciled,
       canDelete: reconciliation.isInProgress || reconciliation.isVoided,

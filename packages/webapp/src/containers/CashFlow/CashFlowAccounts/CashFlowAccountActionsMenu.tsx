@@ -8,7 +8,7 @@ import {
   AccountAction,
   CashflowAction,
 } from '@/constants/abilityOption';
-import { ACCOUNT_TYPE } from '@/constants/accountTypes';
+import { isReconcilableAccountType } from '@/constants/accountTypes';
 import {
   getAddMoneyInOptions,
   getAddMoneyOutOptions,
@@ -73,7 +73,7 @@ export function CashFlowAccountActionsMenu({
           />
         </Can>
       )}
-      {account.accountType === ACCOUNT_TYPE.BANK && (
+      {isReconcilableAccountType(account.accountType) && (
         <Can I={CashflowAction.Reconcile} a={AbilitySubject.Cashflow}>
           <MenuItem
             icon={<Icon icon="tick-circle" />}

@@ -10,6 +10,7 @@ import {
   useQueryClient,
   type UseQueryOptions,
 } from '@tanstack/react-query';
+import { cashflowAccountsKeys } from '../cashflow-accounts/query-keys';
 import { dashboardKeys } from './query-keys';
 import type {
   DashboardBalanceSummaryResponse,
@@ -95,7 +96,9 @@ export function useDashboardNetProfitQuery(
 export function useRefreshDashboard() {
   const queryClient = useQueryClient();
   return {
-    refresh: () =>
-      queryClient.invalidateQueries({ queryKey: dashboardKeys.all() }),
+    refresh: () => {
+      queryClient.invalidateQueries({ queryKey: dashboardKeys.all() });
+      queryClient.invalidateQueries({ queryKey: cashflowAccountsKeys.all() });
+    },
   };
 }

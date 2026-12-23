@@ -7,6 +7,11 @@
   box-shadow: var(--shadow-popover);
   z-index: 15;
 
+  // The collapsed sidebar expands over the page, so start where it ends.
+  .has-mini-sidebar & {
+    left: $sidebar-mini-expanded-width;
+  }
+
   &__scroll-wrapper {
     height: 100%
   }

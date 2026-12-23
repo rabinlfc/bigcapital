@@ -1,44 +1,40 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import intl from 'react-intl-universal';
-import { dashboardComparisonLabels } from '../dashboardData';
-import {
-  useHomepageComparison,
-  useHomepageDateRange,
-  useHomepageVisibility,
-} from '../HomepageProvider';
+import { DashboardComparisonSelect } from '../DashboardComparisonSelect';
+import { dashboardPeriod } from '../dashboardData';
+import { formatDashboardAmount } from '../dashboardFormat';
+import { DashboardDateRangeCard } from '../DashboardWidgetCard/DashboardDateRangeCard';
+import { useHomepageVisibility } from '../HomepageProvider';
 import { useDashboardNetProfit } from '../queries/useDashboardNetProfit';
-import { useDashboardChartCurrencyFormatters } from '../useDashboardChartCurrencyFormatters';
+import { useCardDateRange } from '../useCardDateRange';
 import { NetProfitWidgetCardSkeleton } from './NetProfitWidgetCardSkeleton';
 import { NetProfitWidgetCardView } from './NetProfitWidgetCardView';
 import type { NetProfitWidgetAction } from './NetProfitWidgetCardView';
+import type { DashboardComparison } from '../dashboardData';
 import { useAppIntlContext } from '@/components/AppIntlProvider';
 
 const reportRoute = '/financial-reports/profit-loss-sheet';
 
 export function NetProfitWidgetCard() {
-  const { dateRange } = useHomepageDateRange();
-  const { comparison } = useHomepageComparison();
+  const [dateRange, setDateRange] = useCardDateRange();
+  const [comparison, setComparison] = useState<DashboardComparison>(
+    dashboardPeriod.comparison,
+  );
   const { showSensitiveData } = useHomepageVisibility();
   const [start, end] = dateRange;
   const result = useDashboardNetProfit(start, end, comparison);
   const profit = result?.isSuccess ? result.data : undefined;
   const { currentLocale } = useAppIntlContext();
-  const { formatMonth, formatTooltipMonth } = useMemo(
-    () => ({
-      formatMonth: new Intl.DateTimeFormat(currentLocale, {
-        month: 'short',
+  const formatDate = useMemo(
+    () =>
+      new Intl.DateTimeFormat(currentLocale, {
+        dateStyle: 'medium',
         timeZone: 'UTC',
       }).format,
-      formatTooltipMonth: new Intl.DateTimeFormat(currentLocale, {
-        month: 'short',
-        year: 'numeric',
-        timeZone: 'UTC',
-      }).format,
-    }),
     [currentLocale],
   );
-  const { formatAmount, formatCompactAmount } =
-    useDashboardChartCurrencyFormatters(profit?.currencyCode, currentLocale);
+  const formatAmount = (amount: number) =>
+    formatDashboardAmount(amount, profit?.currencyCode);
 
   const title = intl.get('homepage.net_profit.title');
   const actionsLabel = intl.get('homepage.widget_actions', { title });
@@ -48,46 +44,52 @@ export function NetProfitWidgetCard() {
       to: reportRoute,
     },
   ];
-  const comparisonLabel = intl
-    .get(dashboardComparisonLabels[comparison])
-    .toLocaleLowerCase(currentLocale);
-
-  if (!profit && result?.isPending) {
-    return (
-      <NetProfitWidgetCardSkeleton
-        label={intl.get('homepage.net_profit.loading')}
-        title={title}
-        actionsLabel={actionsLabel}
-        actions={actions}
-        comparisonLabel={comparisonLabel}
-      />
-    );
-  }
+  const comparisonSelect = (
+    <DashboardComparisonSelect
+      comparison={comparison}
+      onComparisonChange={setComparison}
+    />
+  );
 
   return (
-    <NetProfitWidgetCardView
+    <DashboardDateRangeCard
       title={title}
-      actionsLabel={actionsLabel}
-      actions={actions}
-      profit={profit}
-      statusLabel={
-        profit
-          ? undefined
-          : intl.get(
-              result?.isPending
-                ? 'homepage.net_profit.loading'
-                : 'homepage.net_profit.unavailable',
-            )
-      }
-      showSensitiveData={showSensitiveData}
       dateRange={dateRange}
-      comparisonLabel={comparisonLabel}
-      chartLabel={intl.get('homepage.net_profit.chart_label')}
-      seriesLabel={intl.get('homepage.net_profit.series_label')}
-      formatMonth={formatMonth}
-      formatTooltipMonth={formatTooltipMonth}
-      formatAmount={formatAmount}
-      formatCompactAmount={formatCompactAmount}
-    />
+      onDateRangeChange={setDateRange}
+      hasActions
+    >
+      {!profit && result?.isPending ? (
+        <NetProfitWidgetCardSkeleton
+          label={intl.get('homepage.net_profit.loading')}
+          title={title}
+          actionsLabel={actionsLabel}
+          actions={actions}
+          comparisonSelect={comparisonSelect}
+        />
+      ) : (
+        <NetProfitWidgetCardView
+          title={title}
+          actionsLabel={actionsLabel}
+          actions={actions}
+          profit={profit}
+          statusLabel={
+            profit
+              ? undefined
+              : intl.get(
+                  result?.isPending
+                    ? 'homepage.net_profit.loading'
+                    : 'homepage.net_profit.unavailable',
+                )
+          }
+          isComparisonLoading={result?.isPlaceholderData}
+          showSensitiveData={showSensitiveData}
+          dateRange={dateRange}
+          comparisonSelect={comparisonSelect}
+          chartLabel={intl.get('homepage.net_profit.chart_label')}
+          formatDate={formatDate}
+          formatAmount={formatAmount}
+        />
+      )}
+    </DashboardDateRangeCard>
   );
 }

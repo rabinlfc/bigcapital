@@ -9,7 +9,6 @@ import {
   FinancialReportPage,
 } from '../FinancialReportPage';
 import { ReportActions } from '../ReportActions';
-import { TransactionDetailDrawers } from '../TransactionDetailDrawers';
 import { ExpenseDetailsFilters } from './ExpenseDetailsFilters';
 import { ExpenseDetailsTable } from './ExpenseDetailsTable';
 import type { ExpenseDetailsReportQuery } from '@bigcapital/sdk-ts';
@@ -124,7 +123,6 @@ function ExpenseDetailsReport() {
           </FinancialReportBody>
         </FinancialStatement>
       </DashboardPageContent>
-      <TransactionDetailDrawers />
     </FinancialReportPage>
   );
 }

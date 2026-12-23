@@ -8,15 +8,23 @@ import {
 } from '@blueprintjs/core';
 import classNames from 'classnames';
 import { Link, useHistory } from 'react-router-dom';
+import {
+  CumulativeChart,
+  cumulativeChartHeight,
+} from '../CumulativeChart/CumulativeChart';
+import { useCumulativeSeries } from '../CumulativeChart/useCumulativeSeries';
 import { HiddenDashboardChart } from '../DashboardSensitiveData';
 import { DashboardWidgetCard } from '../DashboardWidgetCard/DashboardWidgetCard';
 import cardStyles from '../DashboardWidgetCard/DashboardWidgetCard.module.css';
-import { CashFlowChart, cashFlowChartHeight } from './CashFlowChart';
+import { cashFlowLines } from './cashFlowLines';
 import { CashFlowMetrics } from './CashFlowMetrics';
 import styles from './CashFlowWidgetCard.module.css';
 import type { DashboardAmountFormatter } from '../dashboardFormat';
+import type { DashboardDateRange } from '../dashboardTypes';
 import type { DashboardCashFlowResponse } from '@bigcapital/sdk-ts';
 import { Icon } from '@/components/Icon';
+
+const seriesKeys = cashFlowLines.map(({ key }) => key);
 
 export interface CashFlowWidgetAction {
   label: string;
@@ -25,16 +33,16 @@ export interface CashFlowWidgetAction {
 
 export interface CashFlowWidgetCardViewProps {
   title: string;
-  subtitle?: string;
+  formatSubtitle: (date: string) => string;
   actionsLabel: string;
   actions: readonly CashFlowWidgetAction[];
   cashFlow?: DashboardCashFlowResponse;
   statusLabel?: string;
   showSensitiveData: boolean;
   chartLabel: string;
-  chartSeriesLabel: string;
+  dateRange: DashboardDateRange;
+  formatDate: (date: number) => string;
   formatAmount: DashboardAmountFormatter;
-  formatCompactAmount: DashboardAmountFormatter;
   openingBalanceLabel: string;
   cashInLabel: string;
   cashOutLabel: string;
@@ -49,16 +57,16 @@ export interface CashFlowWidgetCardViewProps {
  */
 export function CashFlowWidgetCardView({
   title,
-  subtitle,
+  formatSubtitle,
   actionsLabel,
   actions,
   cashFlow,
   statusLabel,
   showSensitiveData,
   chartLabel,
-  chartSeriesLabel,
+  dateRange,
+  formatDate,
   formatAmount,
-  formatCompactAmount,
   openingBalanceLabel,
   cashInLabel,
   cashOutLabel,
@@ -67,12 +75,23 @@ export function CashFlowWidgetCardView({
   reportTo,
 }: CashFlowWidgetCardViewProps) {
   const history = useHistory();
+  // The metrics follow the scrubbed day, and rest on the whole period.
+  const { series, activePoint, setActiveDate } = useCumulativeSeries(
+    cashFlow?.history,
+    seriesKeys,
+    dateRange,
+  );
 
   return (
     <DashboardWidgetCard
       className={styles.card}
       title={title}
-      subtitle={subtitle}
+      subtitle={
+        cashFlow &&
+        formatSubtitle(
+          activePoint ? formatDate(activePoint.date) : cashFlow.formattedToDate,
+        )
+      }
       actions={
         <Popover
           minimal
@@ -105,14 +124,16 @@ export function CashFlowWidgetCardView({
       <div className={styles.chartColumn}>
         {cashFlow ? (
           showSensitiveData ? (
-            <CashFlowChart
-              cashFlow={cashFlow}
-              label={chartLabel}
-              seriesLabel={chartSeriesLabel}
-              formatCompactAmount={formatCompactAmount}
+            <CumulativeChart
+              ariaLabel={chartLabel}
+              series={series}
+              lines={cashFlowLines}
+              dateRange={dateRange}
+              formatDate={formatDate}
+              onActiveDateChange={setActiveDate}
             />
           ) : (
-            <HiddenDashboardChart height={cashFlowChartHeight} />
+            <HiddenDashboardChart height={cumulativeChartHeight} />
           )
         ) : (
           <p className={styles.status} role="status">
@@ -134,7 +155,16 @@ export function CashFlowWidgetCardView({
 
       {cashFlow ? (
         <CashFlowMetrics
-          cashFlow={cashFlow}
+          totals={
+            activePoint
+              ? {
+                  openingBalance: cashFlow.openingBalance,
+                  cashIn: activePoint.cashIn,
+                  cashOut: activePoint.cashOut,
+                  netChange: activePoint.cashIn - activePoint.cashOut,
+                }
+              : cashFlow
+          }
           openingBalanceLabel={openingBalanceLabel}
           cashInLabel={cashInLabel}
           cashOutLabel={cashOutLabel}
