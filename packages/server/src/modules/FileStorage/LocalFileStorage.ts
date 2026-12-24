@@ -1,10 +1,11 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 import { mkdir, readFile, rm } from 'node:fs/promises';
-import { dirname, resolve, sep } from 'node:path';
+import { dirname, extname, resolve, sep } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { NotFoundException } from '@nestjs/common';
 import { fromBuffer } from 'file-type';
+import * as mime from 'mime-types';
 import { StorageEngine } from 'multer';
 import {
   FileStorage,
@@ -44,7 +45,7 @@ export class LocalFileStorage extends FileStorage {
   createUploadEngine(generateKey: () => string): StorageEngine {
     return {
       _handleFile: (req, file, cb) => {
-        this.write(generateKey, file.stream).then(
+        this.write(() => generateKey() + fileExtension(file), file.stream).then(
           (stored) => cb(null, stored as Partial<Express.Multer.File>),
           (error) => cb(error),
         );
@@ -166,6 +167,21 @@ export class LocalFileStorage extends FileStorage {
     }
     return path;
   }
+}
+
+/**
+ * The extension the file is stored with, so it opens from the folder as is. Taken
+ * from the original name, or the type the client sent when the name has none.
+ */
+function fileExtension(file: Express.Multer.File): string {
+  const extension = extname(file.originalname ?? '').toLowerCase();
+
+  if (/^\.[a-z0-9]{1,10}$/.test(extension)) {
+    return extension;
+  }
+  const fallback = mime.extension(file.mimetype ?? '');
+
+  return fallback ? `.${fallback}` : '';
 }
 
 /**

@@ -16,11 +16,12 @@ describe('LocalFileStorage', () => {
   const upload = (
     key: string,
     stream: Readable,
+    file: { originalname?: string; mimetype?: string } = {},
   ): Promise<{ key: string; size: number }> =>
     new Promise((resolve, reject) =>
       storage
         .createUploadEngine(() => key)
-        ._handleFile({} as any, { stream } as any, (error, info) =>
+        ._handleFile({} as any, { ...file, stream } as any, (error, info) =>
           error ? reject(error) : resolve(info as any),
         ),
     );
@@ -62,6 +63,28 @@ describe('LocalFileStorage', () => {
     await expect(storage.get('org/file')).rejects.toThrow('not found');
     await expect(storage.delete('org/file')).resolves.toBeUndefined();
   });
+
+  it.each([
+    ['Bill.PDF', 'application/pdf', '.pdf'],
+    ['bank.statement.csv', 'application/vnd.ms-excel', '.csv'],
+    ['scan', 'image/png', '.png'],
+    ['bill.p/../../df', 'application/pdf', '.pdf'],
+    ['unknown', '', ''],
+  ])(
+    'stores "%s" of type "%s" with the extension "%s"',
+    async (originalname, mimetype, extension) => {
+      const stored = await upload('org/file', Readable.from([PNG]), {
+        originalname,
+        mimetype,
+      });
+
+      expect(stored.key).toBe(`org/file${extension}`);
+      expect(await readdir(join(rootPath, 'org'))).toEqual([
+        `file${extension}`,
+      ]);
+      expect((await storage.get(stored.key)).body).toEqual(PNG);
+    },
+  );
 
   it('leaves no partial file when the upload fails', async () => {
     const broken = Readable.from(

@@ -26,8 +26,10 @@ import {
 } from './utils';
 import { AppToaster, Box } from '@/components';
 import { PageForm } from '@/components/PageForm';
+import { DRAWERS } from '@/constants/drawers';
 import { usePrefilledAttachments } from '@/containers/Attachments/usePrefilledAttachments';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
+import { useDrawerActions } from '@/hooks/state';
 import { safeSumBy } from '@/utils';
 
 type BillSubmitError = {
@@ -41,6 +43,7 @@ function BillFormInner() {
   const baseCurrency = useCurrentOrganizationBaseCurrency();
 
   const history = useHistory();
+  const { openDrawer } = useDrawerActions();
 
   // Bill form context.
   const {
@@ -103,7 +106,7 @@ function BillFormInner() {
       open: submitPayload.status,
     };
     // Handle the request success.
-    const onSuccess = () => {
+    const onSuccess = (created?: { id: number }) => {
       AppToaster.show({
         message: intl.get(
           isNewMode
@@ -111,6 +114,14 @@ function BillFormInner() {
             : 'the_bill_has_been_edited_successfully',
         ),
         intent: Intent.SUCCESS,
+        ...(created?.id && {
+          timeout: 10000,
+          action: {
+            text: intl.get('view_details'),
+            onClick: () =>
+              openDrawer(DRAWERS.BILL_DETAILS, { billId: created.id }),
+          },
+        }),
       });
       setSubmitting(false);
 
@@ -134,7 +145,9 @@ function BillFormInner() {
     if (isNewMode) {
       createBillMutate(form).then(onSuccess).catch(onError);
     } else {
-      editBillMutate([bill!.id, form]).then(onSuccess).catch(onError);
+      editBillMutate([bill!.id, form])
+        .then(() => onSuccess())
+        .catch(onError);
     }
   };
 

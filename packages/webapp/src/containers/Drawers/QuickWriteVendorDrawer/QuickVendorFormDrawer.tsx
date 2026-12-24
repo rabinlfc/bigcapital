@@ -21,6 +21,8 @@ interface QuickVendorFormDrawerProps
   extends WithDrawerActionsProps,
     WithDashboardActionsProps {
   displayName?: string;
+  /** The name of a new company, wins over the `displayName`. */
+  companyName?: string;
   vendorId?: number;
   autofillRef?: number;
   // Latent bug preserved: action is not actually injected by
@@ -42,6 +44,7 @@ function DrawerVendorFormLoading({ children }: { children: React.ReactNode }) {
  */
 function QuickVendorFormDrawerInner({
   displayName,
+  companyName,
   closeDrawer,
   vendorId,
   autofillRef,
@@ -81,7 +84,11 @@ function QuickVendorFormDrawerInner({
     <VendorFormProvider vendorId={vendorId}>
       <DrawerVendorFormLoading>
         <VendorFormFormik
-          initialValues={{ firstName: displayName }}
+          initialValues={
+            companyName
+              ? { companyName, displayName: companyName }
+              : { firstName: displayName }
+          }
           onSubmitSuccess={handleSubmitSuccess}
           onCancel={handleCancelForm}
         />

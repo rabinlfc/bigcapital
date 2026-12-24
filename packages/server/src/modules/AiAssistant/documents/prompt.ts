@@ -41,7 +41,7 @@ Rules:
 - Resolve ambiguous day/month orders from the country, language and other dates of the document.
 - Return one line per charge, including shipping and fees. Leave out taxes, discounts, payments, subtotals and previous balances.
 - Amounts are plain numbers without currency symbols.
-- Pick the account of each line from the list below by what is charged. Return null if none fits.
+- Pick the account of each line from the list below by what is charged and by the business of the other party. Return its id, not its code. Return null if none fits.
 
 Accounts (id: code name):
 ${accountsList || '(none)'}`;

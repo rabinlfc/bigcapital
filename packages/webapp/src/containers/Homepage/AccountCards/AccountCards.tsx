@@ -58,6 +58,7 @@ export function AccountCards() {
     CashflowAction.Reconcile,
     AbilitySubject.Cashflow,
   );
+  const canFetch = ability.can(CashflowAction.Create, AbilitySubject.Cashflow);
 
   return (
     <div className={styles.cards}>
@@ -67,6 +68,7 @@ export function AccountCards() {
           account={account}
           showSensitiveData={showSensitiveData}
           canReconcile={canReconcile}
+          canFetch={canFetch}
         />
       ))}
     </div>

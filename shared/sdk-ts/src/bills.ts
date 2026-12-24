@@ -44,9 +44,10 @@ export async function fetchBill(fetcher: ApiFetcher, id: number): Promise<Bill> 
 export async function createBill(
   fetcher: ApiFetcher,
   values: CreateBillBody
-): Promise<void> {
+): Promise<{ id: number }> {
   const post = fetcher.path(BILLS_ROUTES.LIST).method('post').create();
-  await post(values);
+  const { data } = await post(values);
+  return data as unknown as { id: number };
 }
 
 export async function editBill(

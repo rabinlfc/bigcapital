@@ -33,10 +33,12 @@ import {
 import type { InvoiceFormValues } from './utils';
 import { AppToaster, Box } from '@/components';
 import { PageForm } from '@/components/PageForm';
+import { DRAWERS } from '@/constants/drawers';
 import { usePrefilledAttachments } from '@/containers/Attachments/usePrefilledAttachments';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { isItemOrDescriptionEntry } from '@/containers/Entries/utils';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
+import { useDrawerActions } from '@/hooks/state';
 import { orderingLinesIndexes, safeSumBy, transactionNumber } from '@/utils';
 
 type InvoiceFormRootProps = Record<string, never>;
@@ -48,6 +50,7 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
   const baseCurrency = useCurrentOrganizationBaseCurrency();
 
   const history = useHistory();
+  const { openDrawer } = useDrawerActions();
 
   // Invoice form context.
   const {
@@ -131,7 +134,7 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
       fromEstimateId: estimateId ? Number(estimateId) : undefined,
     };
     // Handle the request success.
-    const onSuccess = () => {
+    const onSuccess = (created?: { id: number }) => {
       AppToaster.show({
         message: intl.get(
           isNewMode
@@ -140,6 +143,14 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
           { number: values.invoiceNo },
         ),
         intent: Intent.SUCCESS,
+        ...(created?.id && {
+          timeout: 10000,
+          action: {
+            text: intl.get('view_details'),
+            onClick: () =>
+              openDrawer(DRAWERS.INVOICE_DETAILS, { invoiceId: created.id }),
+          },
+        }),
       });
       setSubmitting(false);
 
@@ -168,7 +179,9 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
       }
     };
     if (isEditMode && invoice) {
-      editInvoiceMutate([invoice.id, form]).then(onSuccess).catch(onError);
+      editInvoiceMutate([invoice.id, form])
+        .then(() => onSuccess())
+        .catch(onError);
     } else {
       createInvoiceMutate(form).then(onSuccess).catch(onError);
     }

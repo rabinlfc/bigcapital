@@ -1,3 +1,4 @@
+import { extname } from 'node:path';
 import * as mime from 'mime-types';
 import { Response } from 'express';
 import {
@@ -141,7 +142,12 @@ export class AttachmentsController {
     const contentType = data.contentType || 'application/octet-stream';
     const extension = mime.extension(contentType) || 'bin';
 
-    res.set('Content-Disposition', `filename="${documentId}.${extension}"`);
+    // The keys of the locally stored files already have the extension.
+    const filename = extname(documentId)
+      ? documentId
+      : `${documentId}.${extension}`;
+
+    res.set('Content-Disposition', `filename="${filename}"`);
     res.set('Content-Type', contentType);
     res.send(data.body);
   }

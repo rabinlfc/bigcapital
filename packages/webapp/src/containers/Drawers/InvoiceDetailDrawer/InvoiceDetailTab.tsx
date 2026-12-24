@@ -5,6 +5,7 @@ import { InvoiceDetailHeader } from './InvoiceDetailHeader';
 import { InvoiceDetailTable } from './InvoiceDetailTable';
 import { InvoiceDetailTableFooter } from './InvoiceDetailTableFooter';
 import { CommercialDocBox } from '@/components';
+import { AttachmentsDetails } from '@/containers/Attachments/AttachmentsList';
 import { BatchMovementsSection } from '@/ee/batches/components';
 
 /**
@@ -23,6 +24,7 @@ export function InvoiceDetailTab() {
         direction={'out'}
       />
       <InvoiceDetailFooter />
+      <AttachmentsDetails transaction={invoice} />
     </CommercialDocBox>
   );
 }

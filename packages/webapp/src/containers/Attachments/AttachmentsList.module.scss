@@ -1,0 +1,23 @@
+.documents {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.document {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.documentName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  margin-bottom: 10px;
+  font-weight: 500;
+}

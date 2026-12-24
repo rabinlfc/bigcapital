@@ -12,7 +12,7 @@ const QuickCreateCustomerDrawerContent = lazy(() =>
 interface QuickCreateCustomerDrawerProps {
   name: string;
   isOpen: boolean;
-  payload: { autofillRef?: number; displayName?: string };
+  payload: { autofillRef?: number; displayName?: string; companyName?: string };
 }
 
 /**
@@ -23,7 +23,7 @@ function QuickCreateCustomerDrawer({
 
   // #withDrawer
   isOpen,
-  payload: { autofillRef, displayName },
+  payload: { autofillRef, displayName, companyName },
 }: QuickCreateCustomerDrawerProps) {
   return (
     <Drawer
@@ -35,6 +35,7 @@ function QuickCreateCustomerDrawer({
       <DrawerSuspense>
         <QuickCreateCustomerDrawerContent
           displayName={displayName}
+          companyName={companyName}
           autofillRef={autofillRef}
         />
       </DrawerSuspense>

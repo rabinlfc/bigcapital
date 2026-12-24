@@ -60,13 +60,22 @@ The assistant is hidden on the homepage unless `GET /api/ai/status` returns
 | Variable | Default | Description |
 |---|---|---|
 | `AI_ASSISTANT_ENABLED` | `true` | Set to `false` to force-disable the assistant. |
-| `OPENAI_API_KEY` | — | Required. Without it the assistant is disabled. |
+| `OPENAI_API_KEY` | — | Required unless `LOCAL_API_KEY` is set. Without either the assistant is disabled. |
 | `OPENAI_BASE_URL` | — | Optional OpenAI-compatible base URL (gateway/proxy). |
 | `OPENAI_MODEL` | `gpt-6-luna` | OpenAI model id. |
+| `LOCAL_API_KEY` | — | API key of a local OpenAI-compatible server such as LM Studio. When set, it is used instead of OpenAI and the `OPENAI_*` variables are ignored. |
+| `LOCAL_API_BASE_URL` | `http://localhost:1234/v1` | Base URL of the local server. From inside Docker, use `http://host.docker.internal:1234/v1`. |
+| `LOCAL_API_MODEL` | — | Model id on the local server. Required with `LOCAL_API_KEY`. |
 | `AI_MAX_STEPS` | `6` | Maximum model/tool steps per request. |
 | `AI_MAX_OUTPUT_TOKENS` | `1500` | Maximum output tokens per response. |
 | `AI_REQUEST_TIMEOUT_MS` | `60000` | Total request timeout. |
 | `AI_REASONING_EFFORT` | `low` | OpenAI reasoning effort (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`). |
+
+Local servers reject PDF input, so the API server converts the PDFs for them: the
+pages with text are sent as text, the scanned ones (5 at most) as images, which
+need a vision model. Small models can misread or invent values, so review the
+extracted data, or set `AI_DOCUMENT_EXTRACTION_ENABLED=false`. Load the model with
+a context length of at least 16384 tokens, a long bill doesn't fit in less.
 
 `gpt-6-luna` is the default: the most cost-efficient GPT-6 model for
 high-volume assistant workloads. Set `OPENAI_MODEL=gpt-6.1-terra` or

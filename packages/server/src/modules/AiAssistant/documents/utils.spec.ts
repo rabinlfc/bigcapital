@@ -57,6 +57,31 @@ describe('predictAccountId', () => {
     expect(predictAccountId('Veneer', 30, history, allowed)).toBe(10);
   });
 
+  it('recognizes a line whose wording or numbers are different', () => {
+    const supplies = [
+      { description: 'Nitrile gloves, box of 100', accountId: 10 },
+      { description: 'Shipping', accountId: 20 },
+      { description: 'Rent for 11/2026', accountId: 30 },
+    ];
+    const predict = (description: string) =>
+      predictAccountId(description, null, supplies, allowed);
+
+    expect(predict('Nitrile gloves medium, 200 pcs')).toBe(10);
+    expect(predict('Rent for 12/2026')).toBe(30);
+  });
+
+  it('uses the similar lines of the others for a new contact only', () => {
+    const others = [{ description: 'Nitrile gloves', accountId: 30 }];
+
+    expect(predictAccountId('Nitrile gloves', 20, [], allowed, others)).toBe(
+      30,
+    );
+    expect(predictAccountId('Crown', 20, [], allowed, others)).toBe(20);
+    expect(
+      predictAccountId('Nitrile gloves', null, history, allowed, others),
+    ).toBe(10);
+  });
+
   it('uses the suggestion without a history, if it is allowed', () => {
     expect(predictAccountId('Veneer', 30, [], allowed)).toBe(30);
     expect(predictAccountId('Veneer', 99, [], allowed)).toBeNull();

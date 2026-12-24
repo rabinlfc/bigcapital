@@ -2,7 +2,8 @@ import { Callout, Intent, Spinner } from '@blueprintjs/core';
 import { useFormikContext } from 'formik';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import intl from 'react-intl-universal';
-import { getReadableAttachments, isTotalDifferent } from './utils';
+import { CreateContactButton } from './CreateContactButton';
+import { getReadableAttachments, getTotalDifference } from './utils';
 import type {
   DocumentExtractionType,
   DocumentPrefill,
@@ -18,6 +19,11 @@ interface DocumentAutofillValues {
   currencyCode: string;
 }
 
+export interface DocumentAutofillContact {
+  id: number;
+  currencyCode?: string | null;
+}
+
 interface DocumentAutofillProps<T extends DocumentAutofillValues> {
   type: DocumentExtractionType;
   /** Retrieves the form values to change once the document is read. */
@@ -28,6 +34,14 @@ interface DocumentAutofillProps<T extends DocumentAutofillValues> {
   ) => Partial<T>;
   /** Whether a vendor or customer is selected. */
   hasContact: (values: T) => boolean;
+  /** The vendors or customers to select from. */
+  contacts: DocumentAutofillContact[];
+  /** Retrieves the form values that select the contact. */
+  getContactValues: (contact: DocumentAutofillContact) => Partial<T>;
+  /** The current total of the form. */
+  total: number;
+  /** Receives the total of the read document, null once it's removed. */
+  onTotalChange?: (total: number | null) => void;
 }
 
 /**
@@ -38,6 +52,10 @@ export function DocumentAutofill<T extends DocumentAutofillValues>({
   type,
   getValues,
   hasContact,
+  contacts,
+  getContactValues,
+  total,
+  onTotalChange,
 }: DocumentAutofillProps<T>) {
   const { values, initialValues, setValues } = useFormikContext<T>();
   const { data: status } = useAiAssistantStatus();
@@ -77,6 +95,29 @@ export function DocumentAutofill<T extends DocumentAutofillValues>({
     setValues({ ...values, ...getValues(prefill, values, initialValues) });
   }, [document, prefill, values, initialValues, getValues, setValues]);
 
+  const documentTotal = (document && prefill?.total) ?? null;
+  useEffect(() => {
+    onTotalChange?.(documentTotal);
+  }, [documentTotal, onTotalChange]);
+
+  // The contacts there were before creating the missing one. The form of the new
+  // contact doesn't return its id, so it's found by not being one of them.
+  const previousContactsIds = useRef<Set<number> | null>(null);
+  const handleCreateContact = () => {
+    previousContactsIds.current = new Set(contacts.map(({ id }) => id));
+  };
+  useEffect(() => {
+    const previousIds = previousContactsIds.current;
+    const created =
+      previousIds && contacts.find(({ id }) => !previousIds.has(id));
+    if (!created) return;
+
+    previousContactsIds.current = null;
+    if (!hasContact(values)) {
+      setValues({ ...values, ...getContactValues(created) });
+    }
+  }, [contacts, values, hasContact, getContactValues, setValues]);
+
   if (!document) return null;
 
   const name = document.originName;
@@ -109,7 +150,8 @@ export function DocumentAutofill<T extends DocumentAutofillValues>({
         : intl.get(`document_autofill.${type}.contact_not_read`)),
     prefill.lines.length === 0 && intl.get('document_autofill.no_lines'),
     prefill.lines.length > 0 &&
-      isTotalDifferent(prefill) &&
+      prefill.total !== null &&
+      getTotalDifference(total, prefill.total) !== 0 &&
       intl.get('document_autofill.total_different', { total: prefill.total }),
     prefill.currencyCode &&
       prefill.currencyCode !== values.currencyCode &&
@@ -128,6 +170,13 @@ export function DocumentAutofill<T extends DocumentAutofillValues>({
       {warnings.map((warning) => (
         <div key={String(warning)}>{warning}</div>
       ))}
+      {!hasContact(values) && prefill.contactName && (
+        <CreateContactButton
+          type={type}
+          companyName={prefill.contactName}
+          onClick={handleCreateContact}
+        />
+      )}
     </Callout>
   );
 }

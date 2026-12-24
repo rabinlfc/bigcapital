@@ -8,23 +8,29 @@ export const AI_MODEL = Symbol('AI_MODEL');
 export type AiLanguageModel = LanguageModel;
 
 /**
- * Creates the OpenAI language model from the AI config.
+ * Creates the language model of OpenAI, or of the local OpenAI-compatible
+ * server, from the AI config.
  *
- * Returns null when no API key is configured; the controller/status endpoint
- * treats that as "disabled".
+ * Returns null when no API key or model is configured; the controller/status
+ * endpoint treats that as "disabled".
  */
 export const aiModelProvider: Provider = {
   provide: AI_MODEL,
   inject: [ConfigService],
   useFactory: (configService: ConfigService): AiLanguageModel | null => {
     const apiKey = configService.get<string>('ai.apiKey');
-    if (!apiKey) {
+    const model = configService.get<string>('ai.model');
+    if (!apiKey || !model) {
       return null;
     }
     const provider = createOpenAI({
       apiKey,
       baseURL: configService.get<string>('ai.baseUrl') || undefined,
     });
-    return provider(configService.get<string>('ai.model'));
+    // The Responses API of LM Studio ignores the JSON schema of structured
+    // outputs, its Chat Completions API enforces it.
+    return configService.get<boolean>('ai.isLocal')
+      ? provider.chat(model)
+      : provider(model);
   },
 };

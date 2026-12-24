@@ -6,6 +6,10 @@ import {
 import { MockLanguageModelV3 } from 'ai/test';
 import { DocumentExtractionService } from './DocumentExtraction.service';
 
+jest.mock('./pdf', () => ({
+  convertPdfToParts: async () => [{ type: 'text', text: 'Page 1 of 1: Crown' }],
+}));
+
 /** A query builder that resolves to the given result whatever is chained. */
 const queryOf = (result: unknown) => {
   const builder: any = new Proxy(
@@ -41,6 +45,7 @@ const setup = ({
   text = JSON.stringify(OUTPUT),
   mimeType = 'application/pdf',
   enabled = true,
+  isLocal = false,
 } = {}) => {
   const model = new MockLanguageModelV3({
     doGenerate: async () =>
@@ -53,6 +58,7 @@ const setup = ({
   });
   const config = {
     'ai.enabled': true,
+    'ai.isLocal': isLocal,
     'ai.documentExtractionEnabled': enabled,
     'ai.requestTimeoutMs': 1000,
     'ai.reasoningEffort': 'low',
@@ -92,6 +98,19 @@ describe('DocumentExtractionService', () => {
     const { prompt } = model.doGenerateCalls[0];
     expect(JSON.stringify(prompt)).toContain('application/pdf');
     expect(JSON.stringify(prompt)).toContain('10: 5101 Lab fees');
+  });
+
+  it('sends the converted PDF and the schema to a local model', async () => {
+    const { service, model } = setup({ isLocal: true });
+    await service.extract('key', 'Bill');
+
+    const prompt = JSON.stringify(model.doGenerateCalls[0].prompt);
+    expect(prompt).toContain('Page 1 of 1: Crown');
+    expect(prompt).toContain('paymentTermsDays');
+    expect(prompt).not.toContain('application/pdf');
+    expect(
+      model.doGenerateCalls[0].providerOptions.openai.reasoningEffort,
+    ).toBe('none');
   });
 
   it('does not call the model if it is disabled or the file is unreadable', async () => {

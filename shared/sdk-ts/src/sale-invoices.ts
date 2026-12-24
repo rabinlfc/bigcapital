@@ -92,9 +92,10 @@ export async function createSaleInvoice(
   fetcher: ApiFetcher,
   values: CreateSaleInvoiceBody,
   idempotencyKey?: string,
-): Promise<void> {
+): Promise<{ id: number }> {
   const post = fetcher.path(SALE_INVOICES_ROUTES.LIST).method("post").create();
-  await post(values, withIdempotencyKey(idempotencyKey));
+  const { data } = await post(values, withIdempotencyKey(idempotencyKey));
+  return data as unknown as { id: number };
 }
 
 export async function editSaleInvoice(

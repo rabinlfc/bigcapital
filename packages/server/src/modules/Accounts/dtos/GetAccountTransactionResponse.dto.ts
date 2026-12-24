@@ -47,6 +47,17 @@ export class GetAccountTransactionResponseDto {
   transactionTypeFormatted: string;
 
   /**
+   * The name of the customer or vendor of the transaction.
+   */
+  @ApiProperty({
+    description: 'The name of the customer or vendor of the transaction',
+    example: 'Acme Supplies',
+    type: String,
+    nullable: true,
+  })
+  contactName: string | null;
+
+  /**
    * The credit amount (number).
    */
   @ApiProperty({ description: 'The credit amount', example: 100 })

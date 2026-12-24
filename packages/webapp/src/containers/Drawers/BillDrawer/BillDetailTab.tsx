@@ -5,6 +5,7 @@ import { BillDetailTable } from './BillDetailTable';
 import { BillDetailTableFooter } from './BillDetailTableFooter';
 import { useBillDrawerContext } from './BillDrawerProvider';
 import { CommercialDocBox } from '@/components';
+import { AttachmentsDetails } from '@/containers/Attachments/AttachmentsList';
 import { BatchMovementsSection } from '@/ee/batches/components';
 
 /**
@@ -20,6 +21,7 @@ export function BillDetailTab() {
       <BillDetailTableFooter />
       <BatchMovementsSection batches={bill?.batches ?? []} direction={'in'} />
       <BillDetailFooter />
+      <AttachmentsDetails transaction={bill} />
     </CommercialDocBox>
   );
 }

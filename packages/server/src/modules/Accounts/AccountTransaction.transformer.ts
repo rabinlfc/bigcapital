@@ -1,6 +1,10 @@
 import { Transformer } from '../Transformer/Transformer';
 import { AccountTransaction } from './models/AccountTransaction.model';
 
+/** Identifies the transaction, e.g. the bill, the entry belongs to. */
+export const getReferenceKey = (entry: AccountTransaction): string =>
+  `${entry.referenceType}-${entry.referenceId}`;
+
 export class AccountTransactionTransformer extends Transformer {
   /**
    * Include these attributes to sale invoice object.
@@ -13,6 +17,7 @@ export class AccountTransactionTransformer extends Transformer {
       'transactionType',
       'transactionId',
       'transactionTypeFormatted',
+      'contactName',
       'credit',
       'debit',
       'formattedCredit',
@@ -46,6 +51,18 @@ export class AccountTransactionTransformer extends Transformer {
    */
   public transactionTypeFormatted(transaction: AccountTransaction) {
     return this.context.i18n.t(transaction.referenceTypeFormatted);
+  }
+
+  /**
+   * Retrieves the name of the customer or vendor of the transaction.
+   * @returns {string | null}
+   */
+  public contactName(transaction: AccountTransaction): string | null {
+    return (
+      transaction.contact?.displayName ??
+      this.options?.contactsNames?.get(getReferenceKey(transaction)) ??
+      null
+    );
   }
 
   /**

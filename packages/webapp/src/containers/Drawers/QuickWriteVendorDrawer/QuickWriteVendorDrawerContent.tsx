@@ -9,6 +9,7 @@ import { DRAWERS } from '@/constants/drawers';
 
 interface QuickWriteVendorDrawerContentProps {
   displayName?: string;
+  companyName?: string;
   autofillRef?: number;
 }
 
@@ -17,6 +18,7 @@ interface QuickWriteVendorDrawerContentProps {
  */
 export function QuickWriteVendorDrawerContent({
   displayName,
+  companyName,
   autofillRef,
 }: QuickWriteVendorDrawerContentProps) {
   return (
@@ -28,6 +30,7 @@ export function QuickWriteVendorDrawerContent({
       <DrawerBody>
         <QuickVendorFormDrawer
           displayName={displayName}
+          companyName={companyName}
           autofillRef={autofillRef}
         />
       </DrawerBody>

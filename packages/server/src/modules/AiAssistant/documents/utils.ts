@@ -1,5 +1,5 @@
 import * as moment from 'moment';
-import { countBy, maxBy, round, uniqBy } from 'lodash';
+import { countBy, intersection, maxBy, round, uniq, uniqBy } from 'lodash';
 import {
   AccountHistoryEntry,
   ContactCandidate,
@@ -89,27 +89,65 @@ export function matchContact(
   return null;
 }
 
+/** The words that tell what a line is, without its numbers, dates and sizes. */
+const getDescriptionWords = (description?: string | null): string[] =>
+  uniq(normalizeText(description).split(' ')).filter(
+    (word) => word.length > 2 && !/\p{N}/u.test(word),
+  );
+
+/**
+ * Finds the entry of the same description, or else the one that shares most of
+ * its words. The newest one wins between equal entries.
+ */
+function findSimilarEntry(
+  description: string,
+  history: AccountHistoryEntry[],
+): AccountHistoryEntry | undefined {
+  const text = normalizeText(description);
+  const sameEntry = history.find(
+    (entry) => !!text && normalizeText(entry.description) === text,
+  );
+  if (sameEntry) return sameEntry;
+
+  const words = getDescriptionWords(description);
+  const getSimilarity = (entry: AccountHistoryEntry) => {
+    const entryWords = getDescriptionWords(entry.description);
+    const shared = intersection(words, entryWords).length;
+
+    return shared > 0 ? (2 * shared) / (words.length + entryWords.length) : 0;
+  };
+  const closest = maxBy(history, getSimilarity);
+
+  return closest && getSimilarity(closest) > 0.5 ? closest : undefined;
+}
+
 /**
  * Predicts the account of a line. The past transactions of the contact win over
- * the suggestion of the model.
+ * the suggestion of the model. The similar lines of the other contacts are used
+ * if the contact has no past transactions.
  */
 export function predictAccountId(
   description: string,
   suggestedId: number | null,
   history: AccountHistoryEntry[],
   allowedIds: Set<number>,
+  othersHistory: AccountHistoryEntry[] = [],
 ): number | null {
   const suggestion =
     suggestedId !== null && allowedIds.has(suggestedId) ? suggestedId : null;
-  const usable = history.filter(({ accountId }) => allowedIds.has(accountId));
+  const isUsable = ({ accountId }: AccountHistoryEntry) =>
+    allowedIds.has(accountId);
+  const usable = history.filter(isUsable);
 
-  if (usable.length === 0) return suggestion;
-
-  const text = normalizeText(description);
-  const sameLine = usable.find(
-    (entry) => !!text && normalizeText(entry.description) === text,
-  );
-  if (sameLine) return sameLine.accountId;
+  if (usable.length === 0) {
+    const similar = findSimilarEntry(
+      description,
+      othersHistory.filter(isUsable),
+    );
+    return similar?.accountId ?? suggestion;
+  }
+  const similar = findSimilarEntry(description, usable);
+  if (similar) return similar.accountId;
 
   // The suggestion picks among the accounts the contact is already posted to.
   if (usable.some(({ accountId }) => accountId === suggestion)) {

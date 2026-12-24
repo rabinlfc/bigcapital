@@ -58,38 +58,44 @@ function getFileIcon(kind: PreviewKind) {
   return 'paperclip';
 }
 
+interface AttachmentsViewerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title?: string;
+  attachments: ViewerAttachment[];
+  /** The attachment to open first, defaults to the first one. */
+  initialKey?: string | null;
+}
+
 /**
  * Previews the given attachments, images inline and PDFs embedded.
  * Other file types can be opened in a new tab.
  */
-function AttachmentsViewerDialogInner({
-  dialogName,
+export function AttachmentsViewer({
   isOpen,
-  payload,
-  closeDialog,
-}: AttachmentsViewerDialogProps) {
-  const { title, attachments = [] } = (payload ??
-    {}) as Partial<AttachmentsViewerDialogPayload>;
+  onClose,
+  title,
+  attachments,
+  initialKey,
+}: AttachmentsViewerProps) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
-  // Selects the first attachment whenever the dialog opens with new files.
+  // Selects the initial attachment whenever the dialog opens with new files.
   useEffect(() => {
     if (isOpen) {
-      setSelectedKey(attachments[0]?.key ?? null);
+      setSelectedKey(initialKey ?? attachments[0]?.key ?? null);
     }
-  }, [isOpen, attachments]);
+  }, [isOpen, attachments, initialKey]);
 
   const selected =
     attachments.find((attachment) => attachment.key === selectedKey) ?? null;
   const hasMultiple = attachments.length > 1;
 
-  const handleClose = () => closeDialog(dialogName);
-
   return (
     <Dialog
       title={title ?? intl.get('attachment')}
       isOpen={isOpen}
-      onClose={handleClose}
+      onClose={onClose}
       className={styles.dialog}
     >
       <div className={clsx(Classes.DIALOG_BODY, styles.body)}>
@@ -128,7 +134,11 @@ function AttachmentsViewerDialogInner({
         )}
         <div className={styles.preview}>
           {selected ? (
-            <AttachmentPreview attachment={selected} enabled={!!isOpen} />
+            <AttachmentPreview
+              key={selected.key}
+              attachment={selected}
+              enabled={isOpen}
+            />
           ) : (
             <NonIdealState icon="paperclip" title="No attachments" />
           )}
@@ -138,10 +148,94 @@ function AttachmentsViewerDialogInner({
       <div className={Classes.DIALOG_FOOTER}>
         <div className={Classes.DIALOG_FOOTER_ACTIONS}>
           {selected && <OpenInNewTabButton attachment={selected} />}
-          <Button onClick={handleClose}>{intl.get('close')}</Button>
+          <Button onClick={onClose}>{intl.get('close')}</Button>
         </div>
       </div>
     </Dialog>
+  );
+}
+
+/**
+ * The attachments viewer opened through the dialogs store.
+ */
+function AttachmentsViewerDialogInner({
+  dialogName,
+  isOpen,
+  payload,
+  closeDialog,
+}: AttachmentsViewerDialogProps) {
+  const { title, attachments = [] } = (payload ??
+    {}) as Partial<AttachmentsViewerDialogPayload>;
+
+  return (
+    <AttachmentsViewer
+      isOpen={!!isOpen}
+      onClose={() => closeDialog(dialogName)}
+      title={title}
+      attachments={attachments}
+    />
+  );
+}
+
+/**
+ * Retrieves the url the attachment is rendered from.
+ */
+function useAttachmentPreviewUrl(attachment: ViewerAttachment, enabled = true) {
+  // PDFs and images are rendered in place, other files are only downloaded.
+  const { data, isStale, isError } = useAttachmentPresignedUrl(attachment.key, {
+    enabled,
+    inline: getPreviewKind(attachment) !== 'other',
+  });
+  // Keeps the first fresh url, the later ones would reload the document and lose
+  // the reading position. A stale cached url may have expired, so it's skipped.
+  const [url, setUrl] = useState<string>();
+  const freshUrl = isStale ? undefined : data?.presignedUrl;
+
+  useEffect(() => {
+    if (freshUrl) setUrl((current) => current ?? freshUrl);
+  }, [freshUrl]);
+
+  return { url, latestUrl: data?.presignedUrl ?? url, isError };
+}
+
+/**
+ * Small preview of the attachment's first page, opens the attachment on click.
+ */
+export function AttachmentThumbnail({
+  attachment,
+  onClick,
+}: {
+  attachment: ViewerAttachment;
+  onClick: () => void;
+}) {
+  const kind = getPreviewKind(attachment);
+  const { url } = useAttachmentPreviewUrl(attachment, kind !== 'other');
+  const name = attachment.originName || attachment.key;
+
+  return (
+    <div className={styles.thumbnail}>
+      {url && kind === 'image' ? (
+        <img className={styles.thumbnailImage} src={url} alt="" />
+      ) : url && kind === 'pdf' ? (
+        <iframe
+          className={styles.thumbnailFrame}
+          src={`${url}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
+          title={name}
+          tabIndex={-1}
+          aria-hidden
+        />
+      ) : (
+        <BlueprintIcon icon={getFileIcon(kind)} size={16} />
+      )}
+      {/* Covers the PDF's frame, which would take the clicks otherwise. */}
+      <button
+        type="button"
+        className={styles.thumbnailButton}
+        title={name}
+        aria-label={`Preview ${name}`}
+        onClick={onClick}
+      />
+    </div>
   );
 }
 
@@ -153,17 +247,15 @@ function AttachmentPreview({
   enabled: boolean;
 }) {
   const kind = getPreviewKind(attachment);
-  // PDFs and images are rendered in place, other files are only downloaded.
-  const { data, isLoading, isError } = useAttachmentPresignedUrl(
-    attachment.key,
-    { enabled, inline: kind !== 'other' },
+  const { url, latestUrl, isError } = useAttachmentPreviewUrl(
+    attachment,
+    enabled,
   );
-  const url = data?.presignedUrl;
 
-  if (isLoading) {
+  if (!url && !isError) {
     return <Spinner size={30} />;
   }
-  if (isError || !url) {
+  if (!url) {
     return (
       <NonIdealState
         icon="error"
@@ -196,7 +288,11 @@ function AttachmentPreview({
       title={attachment.originName ?? attachment.key}
       description="This file type can't be previewed here."
       action={
-        <AnchorButton href={url} target="_blank" rel="noopener noreferrer">
+        <AnchorButton
+          href={latestUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Open file
         </AnchorButton>
       }

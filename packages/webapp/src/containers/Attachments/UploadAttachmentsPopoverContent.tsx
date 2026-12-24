@@ -1,6 +1,5 @@
 import { Button, Intent, Text, Spinner } from '@blueprintjs/core';
 import { isEmpty } from 'lodash';
-import { useState } from 'react';
 import styles from './UploadAttachmentPopoverContent.module.scss';
 import { Box, Group, Icon, Stack } from '@/components';
 import { MIME_TYPES } from '@/components/Dropzone/mine-types';
@@ -10,7 +9,6 @@ import {
 } from '@/containers/Import/ImportDropzoneFile';
 import {
   useAttachmentUploadLimits,
-  useGetPresignedUrlAttachment,
   useUploadAttachments,
 } from '@/hooks/query/attachments';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
@@ -35,6 +33,8 @@ interface UploadAttachmentsPopoverContentProps {
   value?: AttachmentFile[];
   onChange?: (value: AttachmentFile[]) => void;
   onUploadedChange?: (value: AttachmentFile[]) => void;
+  /** Previews the attachment of the given key. */
+  onView: (key: string) => void;
   dropzoneFieldProps?: ImportDropzoneFieldProps;
 }
 
@@ -47,6 +47,7 @@ export function UploadAttachmentsPopoverContent({
   value,
   onChange,
   onUploadedChange,
+  onView,
   dropzoneFieldProps,
 }: UploadAttachmentsPopoverContentProps) {
   const { data: uploadLimits } = useAttachmentUploadLimits();
@@ -191,7 +192,14 @@ export function UploadAttachmentsPopoverContent({
 
                 {!localFile.loading && (
                   <Group spacing={2}>
-                    <ViewButton fileKey={localFile.key} />
+                    <Button
+                      small
+                      minimal
+                      intent={Intent.PRIMARY}
+                      onClick={() => onView(localFile.key)}
+                    >
+                      View
+                    </Button>
                     <Button
                       small
                       minimal
@@ -210,30 +218,3 @@ export function UploadAttachmentsPopoverContent({
     </div>
   );
 }
-
-const ViewButton = ({ fileKey }: { fileKey: string }) => {
-  const [isLoading, setLoading] = useState<boolean>(false);
-  const { mutateAsync: getAttachmentPresignedUrl } =
-    useGetPresignedUrlAttachment();
-
-  const handleViewBtnClick = (key: string) => () => {
-    setLoading(true);
-
-    getAttachmentPresignedUrl(key).then((data) => {
-      window.open(data.presignedUrl);
-      setLoading(false);
-    });
-  };
-
-  return (
-    <Button
-      small
-      minimal
-      onClick={handleViewBtnClick(fileKey)}
-      disabled={isLoading}
-      intent={Intent.PRIMARY}
-    >
-      View
-    </Button>
-  );
-};

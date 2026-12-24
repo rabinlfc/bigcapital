@@ -7,7 +7,7 @@ import {
   UnprocessableEntityException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { generateText, Output } from 'ai';
+import { asSchema, generateText, NoObjectGeneratedError, Output } from 'ai';
 import { ACCOUNT_TYPE } from '@/constants/accounts';
 import { Account } from '@/modules/Accounts/models/Account.model';
 import { GetAttachment } from '@/modules/Attachments/GetAttachment';
@@ -26,6 +26,7 @@ import {
   ExtractedDocument,
   extractedDocumentSchema,
 } from './DocumentExtraction.types';
+import { convertPdfToParts } from './pdf';
 import { buildExtractionPrompt, ExtractionAccount } from './prompt';
 import {
   matchContact,
@@ -47,7 +48,10 @@ const MAX_DOCUMENT_SIZE = 20 * 1024 ** 2;
 // A long bill has many lines, the limit of the chat answers would cut them.
 const MAX_OUTPUT_TOKENS = 8000;
 
-// The past entries of the contact the accounts are predicted from.
+// A local model takes minutes to read a bill of a few pages.
+const LOCAL_TIMEOUT_MS = 3 * 60 * 1000;
+
+// The past entries the accounts are predicted from.
 const HISTORY_LIMIT = 200;
 
 /** The accounts the entries of each transaction type can be posted to. */
@@ -120,6 +124,8 @@ export class DocumentExtractionService {
 
     const contact = matchContact(extracted, await this.getContacts(type));
     const history = contact ? await this.getHistory(type, contact.id) : [];
+    const othersHistory =
+      history.length === 0 ? await this.getHistory(type) : [];
     const allowedIds = new Set(accounts.map(({ id }) => id));
 
     const documentNumber = normalizeNumber(extracted.documentNumber);
@@ -135,7 +141,13 @@ export class DocumentExtractionService {
       currencyCode: extracted.currencyCode?.trim().toUpperCase() || null,
       total: extracted.total,
       lines: normalizeLines(extracted, (description, suggestedId) =>
-        predictAccountId(description, suggestedId, history, allowedIds),
+        predictAccountId(
+          description,
+          suggestedId,
+          history,
+          allowedIds,
+          othersHistory,
+        ),
       ),
     };
   }
@@ -165,41 +177,73 @@ export class DocumentExtractionService {
     const { body } = await this.getAttachment.getAttachment(documentKey);
     const metadata = await this.tenancyContext.getTenantMetadata();
 
+    const isLocal = this.configService.get<boolean>('ai.isLocal') === true;
+    const instructions = buildExtractionPrompt({
+      type,
+      organizationName: metadata?.name ?? '',
+      baseCurrency: metadata?.baseCurrency ?? 'USD',
+      accounts,
+    });
+
     try {
+      // The local servers accept images only, OpenAI reads the PDFs itself.
+      const parts =
+        isLocal && document.mimeType === 'application/pdf'
+          ? await convertPdfToParts(body)
+          : [
+              {
+                type: 'file' as const,
+                data: body,
+                mediaType: document.mimeType,
+              },
+            ];
       const { output } = await generateText({
         model: this.model!,
         output: Output.object({ schema: extractedDocumentSchema }),
-        system: buildExtractionPrompt({
-          type,
-          organizationName: metadata?.name ?? '',
-          baseCurrency: metadata?.baseCurrency ?? 'USD',
-          accounts,
-        }),
+        // The local servers force the output into the schema without showing it
+        // to the model, which then fills the fields without knowing them.
+        system: isLocal
+          ? `${instructions}\n\nReturn JSON of this schema:\n${JSON.stringify(
+              await asSchema(extractedDocumentSchema).jsonSchema,
+            )}`
+          : instructions,
+        ...(isLocal && { temperature: 0, frequencyPenalty: 0 }),
         messages: [
           {
             role: 'user',
-            content: [
-              { type: 'text', text: 'Read this document.' },
-              { type: 'file', data: body, mediaType: document.mimeType },
-            ],
+            content: [{ type: 'text', text: 'Read this document.' }, ...parts],
           },
         ],
         maxOutputTokens: MAX_OUTPUT_TOKENS,
         maxRetries: 1,
-        timeout: this.configService.get<number>('ai.requestTimeoutMs'),
+        timeout: Math.max(
+          this.configService.get<number>('ai.requestTimeoutMs'),
+          isLocal ? LOCAL_TIMEOUT_MS : 0,
+        ),
         providerOptions: {
           openai: {
             store: false,
-            reasoningEffort:
-              this.configService.get<string>('ai.reasoningEffort'),
+            // The reasoning of a local model fills its context before it gets to
+            // the output.
+            reasoningEffort: isLocal
+              ? 'none'
+              : this.configService.get<string>('ai.reasoningEffort'),
           },
         },
       });
       return output;
     } catch (error) {
       // The error may hold the content of the document, logs its message only.
+      const isCut =
+        NoObjectGeneratedError.isInstance(error) &&
+        error.finishReason === 'length';
+
       this.logger.error(
-        `Failed to read the document: ${(error as Error)?.message ?? error}`,
+        `Failed to read the document: ${(error as Error)?.message ?? error}${
+          isCut
+            ? ' The output was cut, the context length of the model may be too small.'
+            : ''
+        }`,
       );
       throw new BadGatewayException({
         errorType: 'DOCUMENT_READ_FAILED',
@@ -243,11 +287,12 @@ export class DocumentExtractionService {
   }
 
   /**
-   * Retrieves the accounts of the last entries of the contact.
+   * Retrieves the accounts of the last entries of the contact, or of all the
+   * contacts if none is given.
    */
   private async getHistory(
     type: DocumentTransactionType,
-    contactId: number,
+    contactId?: number,
   ): Promise<AccountHistoryEntry[]> {
     const { relation, contactColumn, accountColumn } =
       type === 'Bill'
@@ -266,7 +311,9 @@ export class DocumentExtractionService {
       .query()
       .joinRelated(relation)
       .where('items_entries.referenceType', type)
-      .where(contactColumn, contactId)
+      .modify((query) => {
+        if (contactId) query.where(contactColumn, contactId);
+      })
       .whereNotNull(`items_entries.${accountColumn}`)
       .orderBy('items_entries.id', 'desc')
       .limit(HISTORY_LIMIT)

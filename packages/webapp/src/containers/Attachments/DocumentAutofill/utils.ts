@@ -1,4 +1,4 @@
-import { isEqual, pickBy, sumBy } from 'lodash';
+import { isEqual, pickBy, round } from 'lodash';
 import type { AttachmentFormValue } from '../utils';
 import type { DocumentPrefill } from '@/hooks/query/ai-assistant';
 import {
@@ -98,11 +98,10 @@ export function transformLinesToEntries<T extends AutofillEntry>(
 }
 
 /**
- * Whether the lines don't add up to the total of the document, e.g. because of
- * taxes or discounts.
+ * Retrieves how much the total of the form is over the total of the document,
+ * zero if they are the same to the cent.
  */
-export function isTotalDifferent({ total, lines }: DocumentPrefill): boolean {
-  const linesTotal = sumBy(lines, ({ quantity, rate }) => quantity * rate);
-
-  return total !== null && Math.abs(linesTotal - total) >= 0.01;
-}
+export const getTotalDifference = (
+  total: number,
+  documentTotal: number,
+): number => round(total - documentTotal, 2);

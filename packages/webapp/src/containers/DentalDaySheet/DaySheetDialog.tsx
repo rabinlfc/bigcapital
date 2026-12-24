@@ -7,7 +7,7 @@ import {
   Tag,
 } from '@blueprintjs/core';
 import moment from 'moment';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import intl from 'react-intl-universal';
 import styles from './DentalDaySheet.module.scss';
 import { DEPOSIT_CHANNELS } from './depositChannels';
@@ -20,10 +20,14 @@ import {
   DATE_FORMAT,
   cleanDayAmounts,
   findDuplicateInvoice,
+  getInvoiceAmount,
+  isFilledAmount,
   sumDayAmounts,
 } from './utils';
 import type { DayAmounts } from './utils';
 import { AppToaster, MoneyInputGroup } from '@/components';
+import { DRAWERS } from '@/constants/drawers';
+import { useDrawerActions } from '@/hooks/state';
 
 interface DaySheetDialogProps {
   date: string;
@@ -55,6 +59,7 @@ export function DaySheetDialog({
 }: DaySheetDialogProps) {
   const [amounts, setAmounts] = useState(() => getInitialAmounts(savedAmounts));
   const [isCreating, setIsCreating] = useState(false);
+  const { openDrawer } = useDrawerActions();
 
   const { invoices, isLoading, isError } = useDepositInvoices(date, date);
   const {
@@ -99,12 +104,29 @@ export function DaySheetDialog({
         setAmounts(getInitialAmounts(remaining));
         save(remaining);
       });
-      showToast(
-        intl.get('dental_day_sheet.invoices_created', {
-          numbers: created.join(', '),
-        }),
-        Intent.SUCCESS,
-      );
+      AppToaster.show({
+        message: (
+          <>
+            {intl.get('dental_day_sheet.invoices_created', { numbers: '' })}{' '}
+            {created.map(({ id, invoiceNo }, index) => (
+              <Fragment key={id}>
+                {index > 0 && ', '}
+                <button
+                  type="button"
+                  className={styles.toastLink}
+                  onClick={() =>
+                    openDrawer(DRAWERS.INVOICE_DETAILS, { invoiceId: id })
+                  }
+                >
+                  {invoiceNo}
+                </button>
+              </Fragment>
+            ))}
+          </>
+        ),
+        intent: Intent.SUCCESS,
+        timeout: 10000,
+      });
       onClose();
     } catch (error) {
       showToast(
@@ -143,79 +165,93 @@ export function DaySheetDialog({
           </Callout>
         )}
 
-        {DEPOSIT_CHANNELS.map(({ key, label }, channelIndex) => (
-          <fieldset key={key} className={styles.channel} disabled={isCreating}>
-            <legend className={styles.srOnly}>{intl.get(label)}</legend>
-            <div className={styles.channelLabel}>
-              <span aria-hidden>{intl.get(label)}</span>
-              {invoices
-                .filter(({ channelKey }) => channelKey === key)
-                .map((invoice) => (
-                  <Tag key={invoice.id} minimal round intent={Intent.SUCCESS}>
-                    {invoice.invoiceNo} · {formatAmount(invoice.total)}
-                  </Tag>
-                ))}
-            </div>
+        {DEPOSIT_CHANNELS.map(
+          ({ key, label, feeBasisPoints }, channelIndex) => (
+            <fieldset
+              key={key}
+              className={styles.channel}
+              disabled={isCreating}
+            >
+              <legend className={styles.srOnly}>{intl.get(label)}</legend>
+              <div className={styles.channelLabel}>
+                <span aria-hidden>{intl.get(label)}</span>
+                {invoices
+                  .filter(({ channelKey }) => channelKey === key)
+                  .map((invoice) => (
+                    <Tag key={invoice.id} minimal round intent={Intent.SUCCESS}>
+                      {invoice.invoiceNo} · {formatAmount(invoice.total)}
+                    </Tag>
+                  ))}
+              </div>
 
-            <div className={styles.amounts}>
-              {amounts[key].map((amount, index) => {
-                const duplicate = findDuplicateInvoice(invoices, key, amount);
-                return (
-                  <div key={index}>
-                    <div className={styles.amount}>
-                      <MoneyInputGroup
-                        value={amount}
-                        onChange={(value?: string) =>
-                          setChannelAmounts(key, (current) =>
-                            current.map((previous, position) =>
-                              position === index ? (value ?? '') : previous,
-                            ),
-                          )
-                        }
-                        allowNegativeValue={false}
-                        disabled={isCreating}
-                        placeholder="0.00"
-                        aria-label={`${intl.get(label)} ${index + 1}`}
-                        autoFocus={channelIndex === 0 && index === 0}
-                      />
-                      {amounts[key].length > 1 && (
-                        <Button
-                          variant="minimal"
-                          icon="cross"
-                          aria-label={intl.get('dental_day_sheet.remove')}
-                          onClick={() =>
+              <div className={styles.amounts}>
+                {amounts[key].map((amount, index) => {
+                  const duplicate = findDuplicateInvoice(invoices, key, amount);
+                  return (
+                    <div key={index}>
+                      <div className={styles.amount}>
+                        <MoneyInputGroup
+                          value={amount}
+                          onChange={(value?: string) =>
                             setChannelAmounts(key, (current) =>
-                              current.filter(
-                                (_, position) => position !== index,
+                              current.map((previous, position) =>
+                                position === index ? (value ?? '') : previous,
                               ),
                             )
                           }
+                          allowNegativeValue={false}
+                          disabled={isCreating}
+                          placeholder="0.00"
+                          aria-label={`${intl.get(label)} ${index + 1}`}
+                          autoFocus={channelIndex === 0 && index === 0}
                         />
+                        {amounts[key].length > 1 && (
+                          <Button
+                            variant="minimal"
+                            icon="cross"
+                            aria-label={intl.get('dental_day_sheet.remove')}
+                            onClick={() =>
+                              setChannelAmounts(key, (current) =>
+                                current.filter(
+                                  (_, position) => position !== index,
+                                ),
+                              )
+                            }
+                          />
+                        )}
+                      </div>
+                      {!!feeBasisPoints && isFilledAmount(amount) && (
+                        <p className={styles.fee}>
+                          {intl.get('dental_day_sheet.after_fee', {
+                            amount: formatAmount(getInvoiceAmount(key, amount)),
+                            fee: feeBasisPoints / 100,
+                          })}
+                        </p>
+                      )}
+                      {duplicate && (
+                        <p className={styles.error} role="alert">
+                          {intl.get('dental_day_sheet.duplicate', {
+                            number: duplicate.invoiceNo,
+                          })}
+                        </p>
                       )}
                     </div>
-                    {duplicate && (
-                      <p className={styles.error} role="alert">
-                        {intl.get('dental_day_sheet.duplicate', {
-                          number: duplicate.invoiceNo,
-                        })}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
-              <Button
-                variant="minimal"
-                size="small"
-                icon="plus"
-                text={intl.get('dental_day_sheet.add_deposit')}
-                aria-label={`${intl.get('dental_day_sheet.add_deposit')} · ${intl.get(label)}`}
-                onClick={() =>
-                  setChannelAmounts(key, (current) => [...current, ''])
-                }
-              />
-            </div>
-          </fieldset>
-        ))}
+                  );
+                })}
+                <Button
+                  variant="minimal"
+                  size="small"
+                  icon="plus"
+                  text={intl.get('dental_day_sheet.add_deposit')}
+                  aria-label={`${intl.get('dental_day_sheet.add_deposit')} · ${intl.get(label)}`}
+                  onClick={() =>
+                    setChannelAmounts(key, (current) => [...current, ''])
+                  }
+                />
+              </div>
+            </fieldset>
+          ),
+        )}
 
         <div className={styles.total}>
           <span>{intl.get('dental_day_sheet.to_invoice')}</span>

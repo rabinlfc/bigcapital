@@ -1,3 +1,4 @@
+import { Button, Menu, Popover } from '@blueprintjs/core';
 import classNames from 'classnames';
 import { useId, useState } from 'react';
 import intl from 'react-intl-universal';
@@ -12,11 +13,14 @@ import {
   getBalanceDifference,
 } from './accountCardUtils';
 import type { AccountCardStatus, BankingAccount } from './accountCardUtils';
+import { Icon } from '@/components';
+import { FetchFromPlaidMenuItem } from '@/containers/CashFlow/CashFlowAccounts/FetchFromPlaidMenuItem';
 
 interface AccountCardProps {
   account: BankingAccount;
   showSensitiveData: boolean;
   canReconcile: boolean;
+  canFetch: boolean;
 }
 
 function statusLabel(status: AccountCardStatus) {
@@ -76,6 +80,7 @@ export function AccountCard({
   account,
   showSensitiveData,
   canReconcile,
+  canFetch,
 }: AccountCardProps) {
   const titleId = useId();
   const status = getAccountCardStatus(account);
@@ -106,6 +111,7 @@ export function AccountCard({
         className={classNames(
           styles.face,
           styles[getAccountCardTheme(account)],
+          { [styles.withActions]: canFetch },
         )}
       >
         <span className={styles.faceRow}>
@@ -129,6 +135,30 @@ export function AccountCard({
           )}
         </span>
       </Link>
+      {/* Beside the face, as a button cannot be nested in its link. */}
+      {canFetch && (
+        <div className={styles.actions}>
+          <Popover
+            minimal
+            placement="bottom-end"
+            content={
+              <Menu>
+                <FetchFromPlaidMenuItem account={account} />
+              </Menu>
+            }
+          >
+            <Button
+              minimal
+              small
+              className={styles.actionsButton}
+              icon={<Icon icon="more-vert" iconSize={16} />}
+              aria-label={intl.get('cash_flow.accounts.actions', {
+                name: account.name.trim(),
+              })}
+            />
+          </Popover>
+        </div>
+      )}
       <div className={styles.footer}>
         {difference !== null && (
           <div className={styles.bankBalance}>

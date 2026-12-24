@@ -79,7 +79,7 @@ function commonInvalidateQueries(
 }
 
 export function useCreateInvoice(
-  props?: UseMutationOptions<void, Error, CreateSaleInvoiceBody>,
+  props?: UseMutationOptions<{ id: number }, Error, CreateSaleInvoiceBody>,
 ) {
   const queryClient = useQueryClient();
   const fetcher = useApiFetcher();

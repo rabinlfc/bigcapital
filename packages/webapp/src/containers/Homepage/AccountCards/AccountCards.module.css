@@ -7,6 +7,7 @@
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-inline-size: 0;
@@ -48,6 +49,37 @@
   justify-content: space-between;
   gap: 10px;
   min-inline-size: 0;
+}
+
+/* Leaves room for the actions button in the top corner. */
+.withActions .faceRow:first-child {
+  padding-inline-end: 22px;
+}
+
+.actions {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 12px;
+}
+
+.actions .actionsButton,
+.actions .actionsButton:hover,
+.actions .actionsButton:active {
+  color: #fff;
+}
+
+.actions .actionsButton:hover,
+.actions .actionsButton:active {
+  background-color: rgb(255 255 255 / 18%);
+}
+
+.actions .actionsButton svg {
+  fill: currentColor;
+}
+
+.actions .actionsButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 0;
 }
 
 .issuer {

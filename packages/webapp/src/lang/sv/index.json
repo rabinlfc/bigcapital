@@ -2755,5 +2755,12 @@
   "dental_day_sheet.create_failed": "Vissa fakturor kunde inte skapas. De återstående beloppen är fortfarande sparade.",
   "dental_day_sheet.duplicate": "Redan fakturerat: {number}",
   "dental_day_sheet.missing": "Fakturor kan inte skapas, dessa kunder eller konton hittades inte: {names}",
-  "dental_day_sheet.load_failed": "De befintliga fakturorna kunde inte läsas in."
+  "dental_day_sheet.load_failed": "De befintliga fakturorna kunde inte läsas in.",
+  "bill.merge_description.button": "Slå ihop beskrivning",
+  "bill.merge_description.placeholder": "Beskrivning för den sammanslagna raden, eller lämna tomt för att sammanfatta",
+  "bill.merge_description.unmerge": "Dela upp",
+  "bill.merge_description.failed": "Raderna kunde inte sammanfattas. Skriv en beskrivning och försök igen.",
+  "bill.document_difference": "Differens",
+  "dental_day_sheet.after_fee": "Faktureras som {amount} efter avgiften på {fee}%",
+  "attachments": "Bilagor"
 }

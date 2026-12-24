@@ -2897,5 +2897,12 @@
   "dental_day_sheet.create_failed": "تعذر إنشاء بعض الفواتير. المبالغ المتبقية ما زالت محفوظة.",
   "dental_day_sheet.duplicate": "مفوتر مسبقًا: {number}",
   "dental_day_sheet.missing": "لا يمكن إنشاء الفواتير، لم يتم العثور على هؤلاء العملاء أو الحسابات: {names}",
-  "dental_day_sheet.load_failed": "تعذر تحميل الفواتير الحالية."
+  "dental_day_sheet.load_failed": "تعذر تحميل الفواتير الحالية.",
+  "bill.merge_description.button": "دمج الوصف",
+  "bill.merge_description.placeholder": "وصف السطر المدمج، أو اتركه فارغًا للتلخيص",
+  "bill.merge_description.unmerge": "إلغاء الدمج",
+  "bill.merge_description.failed": "تعذر تلخيص الأسطر. اكتب وصفًا وحاول مرة أخرى.",
+  "bill.document_difference": "الفرق",
+  "dental_day_sheet.after_fee": "تتم الفوترة بمبلغ {amount} بعد خصم رسوم {fee}%",
+  "attachments": "المرفقات"
 }

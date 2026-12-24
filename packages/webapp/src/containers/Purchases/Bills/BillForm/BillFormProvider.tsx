@@ -43,6 +43,8 @@ type BillFormContextValue = {
   taxRates: TaxRatesListResponse | undefined;
   submitPayload: BillFormSubmitPayload;
   isNewMode: boolean;
+  /** The total printed on the document the bill is filled from. */
+  documentTotal: number | null;
 
   isSettingLoading: boolean;
   isBillLoading: boolean;
@@ -56,9 +58,10 @@ type BillFormContextValue = {
   isWarehousesSuccess: boolean;
   isTaxRatesLoading: boolean;
 
-  createBillMutate: (values: CreateBillBody) => Promise<void>;
+  createBillMutate: (values: CreateBillBody) => Promise<{ id: number }>;
   editBillMutate: (args: [number, EditBillBody]) => Promise<void>;
   setSubmitPayload: React.Dispatch<React.SetStateAction<BillFormSubmitPayload>>;
+  setDocumentTotal: (total: number | null) => void;
 };
 
 const BillFormContext = createContext<BillFormContextValue | undefined>(
@@ -148,6 +151,8 @@ function BillFormProvider({
   // Form submit payload.
   const [submitPayload, setSubmitPayload] = useState<BillFormSubmitPayload>({});
 
+  const [documentTotal, setDocumentTotal] = useState<number | null>(null);
+
   // Create and edit bills mutations.
   const { mutateAsync: createBillMutate } = useCreateBill();
   const { mutateAsync: editBillMutate } = useEditBill();
@@ -169,6 +174,7 @@ function BillFormProvider({
     taxRates: taxRates ?? [],
     submitPayload,
     isNewMode,
+    documentTotal,
 
     isSettingLoading,
     isBillLoading,
@@ -185,6 +191,7 @@ function BillFormProvider({
     createBillMutate,
     editBillMutate,
     setSubmitPayload,
+    setDocumentTotal,
   };
 
   return (

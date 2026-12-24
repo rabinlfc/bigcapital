@@ -12,7 +12,7 @@ const QuickWriteVendorDrawerContent = lazy(() =>
 interface QuickWriteVendorDrawerProps {
   name: string;
   isOpen: boolean;
-  payload: { displayName?: string; autofillRef?: number };
+  payload: { displayName?: string; companyName?: string; autofillRef?: number };
 }
 
 /**
@@ -23,7 +23,7 @@ function QuickWriteVendorDrawer({
 
   // #withDrawer
   isOpen,
-  payload: { displayName, autofillRef },
+  payload: { displayName, companyName, autofillRef },
 }: QuickWriteVendorDrawerProps) {
   return (
     <Drawer
@@ -35,6 +35,7 @@ function QuickWriteVendorDrawer({
       <DrawerSuspense>
         <QuickWriteVendorDrawerContent
           displayName={displayName}
+          companyName={companyName}
           autofillRef={autofillRef}
         />
       </DrawerSuspense>

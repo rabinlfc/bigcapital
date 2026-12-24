@@ -2786,5 +2786,12 @@
   "dental_day_sheet.create_failed": "No se pudieron crear algunas facturas. Los importes restantes siguen guardados.",
   "dental_day_sheet.duplicate": "Ya facturado: {number}",
   "dental_day_sheet.missing": "No se pueden crear facturas, no se encontraron estos clientes o cuentas: {names}",
-  "dental_day_sheet.load_failed": "No se pudieron cargar las facturas existentes."
+  "dental_day_sheet.load_failed": "No se pudieron cargar las facturas existentes.",
+  "bill.merge_description.button": "Combinar descripción",
+  "bill.merge_description.placeholder": "Descripción de la línea combinada, o déjelo vacío para resumir",
+  "bill.merge_description.unmerge": "Separar",
+  "bill.merge_description.failed": "No se pudieron resumir las líneas. Escriba una descripción e inténtelo de nuevo.",
+  "bill.document_difference": "Diferencia",
+  "dental_day_sheet.after_fee": "Se factura {amount} tras la comisión del {fee}%",
+  "attachments": "Adjuntos"
 }

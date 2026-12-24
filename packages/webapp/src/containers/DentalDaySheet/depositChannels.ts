@@ -9,6 +9,11 @@ export interface DepositChannel {
   invoicePrefix: string;
   /** Invoice line description, followed by the deposit reference. */
   description: string;
+  /**
+   * Fee deducted from the entered amounts before invoicing, in hundredths of a
+   * percent, e.g. 259 is 2.59%.
+   */
+  feeBasisPoints?: number;
 }
 
 /** Mirrors how the daily deposits are already invoiced in the books. */
@@ -33,6 +38,7 @@ export const DEPOSIT_CHANNELS: DepositChannel[] = [
     customerName: 'Vyne Dental',
     invoicePrefix: 'VYNE-',
     description: 'Vyne Dental',
+    feeBasisPoints: 259,
   },
   {
     key: 'rectangle_health',

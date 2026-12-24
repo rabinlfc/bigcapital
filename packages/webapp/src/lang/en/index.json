@@ -3420,5 +3420,12 @@
   "dental_day_sheet.create_failed": "Some invoices could not be created. The remaining amounts are still saved.",
   "dental_day_sheet.duplicate": "Already invoiced: {number}",
   "dental_day_sheet.missing": "Invoices cannot be created, these customers or accounts were not found: {names}",
-  "dental_day_sheet.load_failed": "The existing invoices could not be loaded."
+  "dental_day_sheet.load_failed": "The existing invoices could not be loaded.",
+  "bill.merge_description.button": "Merge description",
+  "bill.merge_description.placeholder": "Description for the merged line, or leave empty to summarize",
+  "bill.merge_description.unmerge": "Unmerge",
+  "bill.merge_description.failed": "The lines could not be summarized. Type a description and try again.",
+  "bill.document_difference": "Difference",
+  "dental_day_sheet.after_fee": "Invoiced as {amount} after the {fee}% fee",
+  "attachments": "Attachments"
 }

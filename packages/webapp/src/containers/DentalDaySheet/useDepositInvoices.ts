@@ -6,6 +6,7 @@ import {
   cleanDayAmounts,
   findDuplicateInvoice,
   getDepositReference,
+  getInvoiceAmount,
   getNextInvoiceNo,
   toDepositInvoices,
 } from './utils';
@@ -73,6 +74,11 @@ export function useDepositInvoices(fromDate: string, toDate: string) {
   return { invoices: toDepositInvoices(data?.data ?? []), isLoading, isError };
 }
 
+export interface CreatedInvoice {
+  id: number;
+  invoiceNo: string;
+}
+
 export class DuplicateDepositError extends Error {
   constructor(public invoiceNo: string) {
     super(`The deposit is already invoiced by ${invoiceNo}.`);
@@ -115,8 +121,8 @@ export function useCreateDepositInvoices() {
     date: string,
     dayAmounts: DayAmounts,
     onProgress: (remaining: DayAmounts) => void,
-  ): Promise<string[]> => {
-    const created: string[] = [];
+  ): Promise<CreatedInvoice[]> => {
+    const created: CreatedInvoice[] = [];
     let remaining = cleanDayAmounts(dayAmounts);
 
     // Always check the recent invoices, not the ones loaded with the page.
@@ -156,7 +162,7 @@ export function useCreateDepositInvoices() {
           existingCount + index,
           existingCount + amounts.length,
         );
-        await createInvoice({
+        const { id } = await createInvoice({
           customerId: getCustomerId(channel.customerName),
           invoiceDate: date,
           dueDate: date,
@@ -171,14 +177,14 @@ export function useCreateDepositInvoices() {
               index: 1,
               description: `${channel.description} ${referenceNo}`,
               quantity: 1,
-              rate: Number(amount),
+              rate: getInvoiceAmount(channel.key, amount),
               sellAccountId: accountId,
             },
           ],
         } as unknown as CreateSaleInvoiceBody);
 
         lastInvoiceNo = invoiceNo;
-        created.push(invoiceNo);
+        created.push({ id, invoiceNo });
         remaining = cleanDayAmounts({
           ...remaining,
           [channel.key]: amounts.slice(index + 1),

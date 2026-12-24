@@ -16,6 +16,8 @@ type CustomerFormSubmitPayload = { noRedirect?: boolean };
 
 interface QuickCustomerFormDrawerProps extends WithDrawerActionsProps {
   displayName?: string;
+  /** The name of a new company, wins over the `displayName`. */
+  companyName?: string;
   autofillRef?: number;
   customerId?: number;
 }
@@ -38,6 +40,7 @@ function DrawerCustomerFormLoading({
  */
 function QuickCustomerFormDrawerInner({
   displayName,
+  companyName,
   autofillRef,
   closeDrawer,
   customerId,
@@ -74,7 +77,11 @@ function QuickCustomerFormDrawerInner({
     <CustomerFormProvider customerId={customerId}>
       <DrawerCustomerFormLoading>
         <CustomerFormFormik
-          initialValues={{ firstName: displayName }}
+          initialValues={
+            companyName
+              ? { companyName, displayName: companyName }
+              : { firstName: displayName }
+          }
           onSubmitSuccess={handleSubmitSuccess}
           onCancel={handleCancelForm}
         />

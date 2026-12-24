@@ -10,6 +10,8 @@ import { AiConversationService } from './AiConversation.service';
 import { AiAccessGuard } from './AiAccess.guard';
 import { DocumentExtractionController } from './documents/DocumentExtraction.controller';
 import { DocumentExtractionService } from './documents/DocumentExtraction.service';
+import { LinesSummaryController } from './documents/LinesSummary.controller';
+import { LinesSummaryService } from './documents/LinesSummary.service';
 import { aiModelProvider } from './providers/ai-model.provider';
 
 @Module({
@@ -23,12 +25,14 @@ import { aiModelProvider } from './providers/ai-model.provider';
     AiAssistantController,
     AiConversationsController,
     DocumentExtractionController,
+    LinesSummaryController,
   ],
   providers: [
     AiAssistantService,
     AiConversationService,
     AiAccessGuard,
     DocumentExtractionService,
+    LinesSummaryService,
     aiModelProvider,
   ],
 })

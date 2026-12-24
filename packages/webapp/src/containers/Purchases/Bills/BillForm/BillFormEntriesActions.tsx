@@ -1,5 +1,6 @@
 import { useFormikContext } from 'formik';
 import styled from 'styled-components';
+import { BillMergeDescription } from './BillMergeDescription';
 import { composeEntriesOnEditInclusiveTax, type BillFormValues } from './utils';
 import { FFormGroup, FSelect } from '@/components';
 import { Features } from '@/constants';
@@ -10,12 +11,10 @@ import { useFeatureCan } from '@/hooks/state';
 export function BillFormEntriesActions() {
   const { featureCan } = useFeatureCan();
 
-  if (!featureCan(Features.SalesTax)) {
-    return null;
-  }
   return (
     <EntriesActionsBar>
-      <BillExclusiveInclusiveSelect />
+      <BillMergeDescription />
+      {featureCan(Features.SalesTax) && <BillExclusiveInclusiveSelect />}
     </EntriesActionsBar>
   );
 }

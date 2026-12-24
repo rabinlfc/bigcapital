@@ -30,3 +30,18 @@
   line-height: 1;
   font-size: 34px;
 }
+
+.success{
+  color: var(--color-green-400);
+}
+
+.danger{
+  color: var(--color-danger);
+}
+
+.details{
+  margin-top: 8px;
+  color: var(--x-color-label-text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,8 +1,12 @@
 import { Intent, Menu, MenuDivider, MenuItem } from '@blueprintjs/core';
 import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
+import {
+  FetchFromPlaidMenuItem,
+  canFetchFromPlaid,
+} from './FetchFromPlaidMenuItem';
 import type { BankingAccountsListResponse } from '@bigcapital/sdk-ts';
-import { AppToaster, Can, Icon } from '@/components';
+import { Can, Icon } from '@/components';
 import {
   AbilitySubject,
   AccountAction,
@@ -16,7 +20,6 @@ import {
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import { AccountDialogAction } from '@/containers/Dialogs/AccountDialog/utils';
-import { useUpdateBankAccount } from '@/hooks/query/banking';
 import {
   useAlertActions,
   useDialogActions,
@@ -33,29 +36,6 @@ export function CashFlowAccountActionsMenu({
   const { openDialog } = useDialogActions();
   const { openDrawer } = useDrawerActions();
   const accountId = account.id;
-  const { mutateAsync: fetchFromPlaid } = useUpdateBankAccount();
-
-  // Only Plaid-connected accounts with active, unpaused feeds can be fetched.
-  const canFetchFromPlaid =
-    account.isSyncingOwner && account.isFeedsActive && !account.isFeedsPaused;
-
-  // Queues a fetch of the account's latest transactions from Plaid; they
-  // arrive in the background and the page refreshes when they land.
-  const handleFetchFromPlaid = () => {
-    fetchFromPlaid({ bankAccountId: accountId })
-      .then(() => {
-        AppToaster.show({
-          message: intl.get('banking.fetch_from_plaid.queued'),
-          intent: Intent.SUCCESS,
-        });
-      })
-      .catch(() => {
-        AppToaster.show({
-          message: intl.get('banking.fetch_from_plaid.failed'),
-          intent: Intent.DANGER,
-        });
-      });
-  };
 
   return (
     <Menu>
@@ -64,13 +44,9 @@ export function CashFlowAccountActionsMenu({
         text={intl.get('view_details')}
         onClick={() => openDrawer(DRAWERS.ACCOUNT_DETAILS, { accountId })}
       />
-      {canFetchFromPlaid && (
+      {canFetchFromPlaid(account) && (
         <Can I={CashflowAction.Create} a={AbilitySubject.Cashflow}>
-          <MenuItem
-            icon={<Icon icon="refresh-16" />}
-            text={intl.get('banking.fetch_from_plaid')}
-            onClick={handleFetchFromPlaid}
-          />
+          <FetchFromPlaidMenuItem account={account} />
         </Can>
       )}
       {isReconcilableAccountType(account.accountType) && (

@@ -4,6 +4,7 @@ import { unitOfTime } from 'moment';
 import { isEmpty, castArray } from 'lodash';
 import { BaseModel } from '@/models/Model';
 import { Account } from './Account.model';
+import type { Contact } from '@/modules/Contacts/models/Contact';
 import { getTransactionTypeLabel } from '@/modules/BankingTransactions/utils';
 import { AccountingBasis } from '@/common/types/AccountingBasis';
 // import { getTransactionTypeLabel } from '@/utils/transactions-types';
@@ -36,6 +37,7 @@ export class AccountTransaction extends BaseModel {
   public readonly projectId!: number;
   public readonly costable!: boolean;
   public readonly account: Account;
+  public readonly contact?: Contact;
 
   /**
    * The accounting basis flag; NULL means general.

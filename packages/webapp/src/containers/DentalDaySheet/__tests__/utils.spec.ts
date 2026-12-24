@@ -2,7 +2,9 @@ import {
   cleanDayAmounts,
   findDuplicateInvoice,
   getCalendarWeeks,
+  getChannelTotals,
   getDepositReference,
+  getInvoiceAmount,
   getNextInvoiceNo,
   sumDayAmounts,
   toDepositInvoices,
@@ -16,6 +18,48 @@ describe('dental day sheet utils', () => {
     expect(sumDayAmounts(amounts)).toBe(0.3);
     expect(sumDayAmounts(undefined)).toBe(0);
   });
+
+  it('totals the day by the channel, without the empty channels', () => {
+    const invoice = { invoiceNo: '', date: '2026-12-21' };
+    const totals = getChannelTotals(
+      [
+        { ...invoice, id: 1, channelKey: 'delta_dental', total: 0.1 },
+        { ...invoice, id: 2, channelKey: 'delta_dental', total: 0.2 },
+      ],
+      { cash_check: ['5', '10'], carecredit: [''] },
+    );
+
+    expect(totals).toMatchObject([
+      { key: 'cash_check', invoiced: 0, pending: 15 },
+      { key: 'delta_dental', invoiced: 0.3, pending: 0 },
+    ]);
+    expect(getChannelTotals([])).toEqual([]);
+  });
+
+  it('deducts the fee of Vyne Dental only, to the cent', () => {
+    expect(getInvoiceAmount('vyne_dental', '1000')).toBe(974.1);
+    expect(getInvoiceAmount('vyne_dental', '123.45')).toBe(120.25);
+    expect(getInvoiceAmount('carecredit', '1000')).toBe(1000);
+    expect(sumDayAmounts({ vyne_dental: ['1000'], carecredit: ['10'] })).toBe(
+      984.1,
+    );
+  });
+
+  it.each([974.1, 1000])(
+    'finds the Vyne Dental duplicates with and without the fee',
+    (total) => {
+      const invoice = {
+        id: 1,
+        invoiceNo: 'VYNE-00001',
+        date: '2026-12-21',
+        channelKey: 'vyne_dental',
+        total,
+      };
+      expect(findDuplicateInvoice([invoice], 'vyne_dental', '1000')).toBe(
+        invoice,
+      );
+    },
+  );
 
   it.each([
     ['DD-', 'DD-00167', 'DD-00168'],

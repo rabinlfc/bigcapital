@@ -1,21 +1,32 @@
 import { useCallback } from 'react';
 import { useBillFormContext } from './BillFormProvider';
 import { getLabAccountsIds } from './labVendorRule';
-import { defaultBillEntry, type BillFormValues } from './utils';
+import { defaultBillEntry, useBillTotal, type BillFormValues } from './utils';
 import type { DocumentPrefill } from '@/hooks/query/ai-assistant';
 import {
   DocumentAutofill,
+  type DocumentAutofillContact,
   pickUntouchedFields,
   transformLinesToEntries,
 } from '@/containers/Attachments/DocumentAutofill';
 
 const hasVendor = (values: BillFormValues) => !!values.vendorId;
 
+const getVendorValues = ({
+  id,
+  currencyCode,
+}: DocumentAutofillContact): Partial<BillFormValues> => ({
+  vendorId: id,
+  ...(currencyCode && { currencyCode }),
+});
+
 /**
  * Fills the new bill from its attached document.
  */
 export function BillDocumentAutofill() {
-  const { vendors, accounts, isNewMode } = useBillFormContext();
+  const { vendors, accounts, isNewMode, setDocumentTotal } =
+    useBillFormContext();
+  const total = useBillTotal();
 
   const getValues = useCallback(
     (
@@ -28,7 +39,10 @@ export function BillDocumentAutofill() {
         {
           vendorId: vendor?.id,
           billNumber: prefill.documentNumber ?? undefined,
-          referenceNo: prefill.referenceNumber ?? undefined,
+          // The number of the document is the reference, other numbers such as
+          // the purchase order are used only without it.
+          referenceNo:
+            prefill.documentNumber ?? prefill.referenceNumber ?? undefined,
           billDate: prefill.issueDate ?? undefined,
           dueDate: prefill.dueDate ?? undefined,
         },
@@ -63,6 +77,10 @@ export function BillDocumentAutofill() {
       type={'bill'}
       getValues={getValues}
       hasContact={hasVendor}
+      contacts={vendors}
+      getContactValues={getVendorValues}
+      total={total}
+      onTotalChange={setDocumentTotal}
     />
   );
 }
