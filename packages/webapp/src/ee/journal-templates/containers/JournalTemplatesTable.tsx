@@ -34,6 +34,7 @@ import {
   useTableRowSelection,
 } from '@/components/Datatable/blueprintTable';
 import { SortableTable } from '@/components/Datatable/SortableTable';
+import { OutlineIcon } from '@/components/OutlineIcon';
 import { DRAWERS } from '@/constants/drawers';
 import { isSmallTableSize } from '@/constants/tables';
 import { useMemorizedColumnsWidths } from '@/hooks';
@@ -155,7 +156,7 @@ export function JournalTemplatesTable({
               <Button
                 small
                 minimal
-                icon={<Icon icon="more-h-16" iconSize={16} />}
+                icon={<OutlineIcon icon="ellipsis" size={18} />}
                 aria-label={intl.get('journal_template.actions')}
               />
             </Popover>

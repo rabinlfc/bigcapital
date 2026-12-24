@@ -27,6 +27,13 @@ export const BillMeta = {
       relationEntityLabel: 'display_name',
       relationEntityKey: 'id',
     },
+    account: {
+      name: 'bill.field.account',
+      fieldType: 'relation',
+      // Takes an account id, so it's not offered in the advanced filter.
+      filterable: false,
+      filterCustomQuery: AccountFieldFilterQuery,
+    },
     bill_number: {
       name: 'bill.field.bill_number',
       column: 'bill_number',
@@ -277,6 +284,31 @@ export const BillMeta = {
     },
   },
 };
+
+/**
+ * Account field filter custom query, by the account that the bill lines are
+ * posted to (see `BillGL.getBillItemEntry`).
+ */
+function AccountFieldFilterQuery(query, role) {
+  query.whereIn('bills.id', (entries) => {
+    entries
+      .select('items_entries.reference_id')
+      .from('items_entries')
+      .leftJoin('items', 'items.id', 'items_entries.item_id')
+      .where('items_entries.reference_type', 'Bill')
+      // The names are bound since the connection maps their case.
+      .whereRaw(
+        `CASE WHEN ?? = 'inventory' THEN ?? ELSE COALESCE(??, ??) END = ?`,
+        [
+          'items.type',
+          'items.inventory_account_id',
+          'items_entries.cost_account_id',
+          'items.cost_account_id',
+          role.value,
+        ],
+      );
+  });
+}
 
 /**
  * Status field filter custom query.

@@ -174,6 +174,9 @@ function AccountsDataTableInner({
         rowSelection={rowSelection}
         onRowSelectionChange={onRowSelectionChange}
         getCellProps={getCellProps}
+        renderRowMenu={(row) => (
+          <ActionsMenu account={row.original} payload={payload} />
+        )}
         enableBodyContextMenu={!isAccountsFetching}
         bodyContextMenuRenderer={bodyContextMenuRenderer}
         enableGhostCells

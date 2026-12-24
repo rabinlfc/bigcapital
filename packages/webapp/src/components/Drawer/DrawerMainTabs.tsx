@@ -51,7 +51,7 @@ const DrawerMainTabsRoot = styled.div`
 
         &[aria-selected='true'],
         &:not([aria-disabled='true']):hover {
-          color: var(--color-primary);
+          color: var(--color-label);
         }
       }
       .${NS}-tab-indicator-wrapper .${NS}-tab-indicator {

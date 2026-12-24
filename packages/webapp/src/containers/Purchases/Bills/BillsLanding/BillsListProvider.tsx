@@ -4,12 +4,7 @@ import type { BillTableRow } from './components';
 import type { IResourceField } from '@/components/AdvancedFilter/interfaces';
 import type { SettingsGroup } from '@bigcapital/sdk-ts';
 import { DashboardInsider } from '@/components/Dashboard';
-import {
-  useResourceViews,
-  useResourceMeta,
-  useBills,
-  useSettingsBills,
-} from '@/hooks/query';
+import { useResourceMeta, useBills, useSettingsBills } from '@/hooks/query';
 import { getFieldsFromResourceMeta } from '@/utils';
 
 interface BillsListProviderProps {
@@ -21,7 +16,6 @@ interface BillsListProviderProps {
 export interface BillsListContextValue {
   bills: BillTableRow[] | undefined;
   pagination: { total?: number; [key: string]: any } | undefined;
-  billsViews: any;
   resourceMeta: any;
   fields: IResourceField[];
   billSettings: SettingsGroup | undefined;
@@ -29,7 +23,6 @@ export interface BillsListContextValue {
   isResourceFetching: boolean;
   isBillsLoading: boolean;
   isBillsFetching: boolean;
-  isViewsLoading: boolean;
   isEmptyStatus: boolean;
 }
 
@@ -42,9 +35,6 @@ function BillsListProvider({
   tableStateChanged,
   ...props
 }: BillsListProviderProps) {
-  const { data: billsViews, isLoading: isViewsLoading } =
-    useResourceViews('bills');
-
   const {
     data: resourceMeta,
     isLoading: isResourceLoading,
@@ -65,7 +55,6 @@ function BillsListProvider({
   const provider: BillsListContextValue = {
     bills: billsData?.data,
     pagination: billsData?.pagination,
-    billsViews,
 
     resourceMeta,
     fields: resourceMeta?.fields
@@ -77,15 +66,11 @@ function BillsListProvider({
 
     isBillsLoading,
     isBillsFetching,
-    isViewsLoading,
     isEmptyStatus,
   };
 
   return (
-    <DashboardInsider
-      loading={isViewsLoading || isResourceLoading}
-      name={'bills'}
-    >
+    <DashboardInsider loading={isResourceLoading} name={'bills'}>
       <BillsListContext.Provider value={provider} {...props} />
     </DashboardInsider>
   );

@@ -5,6 +5,7 @@ import intl from 'react-intl-universal';
 import type { CreditNotesListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { If, Icon, Can } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { CreditNoteAction, AbilitySubject } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
 import { safeCallback } from '@/utils';
@@ -134,11 +135,13 @@ export function useCreditNoteTableColumns() {
           id: 'credit_date',
           header: intl.get('credit_note.column.credit_date'),
           size: 135,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((row) => row.customer?.displayName, {
           id: 'customer',
           header: intl.get('customer_name'),
-          size: 250,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.customer} />,
         }),
         column.accessor('creditNoteNumber', {
           id: 'credit_number',

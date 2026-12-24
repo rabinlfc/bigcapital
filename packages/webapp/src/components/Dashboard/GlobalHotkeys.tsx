@@ -10,6 +10,7 @@ import { withDashboardActions } from '@/containers/Dashboard/withDashboardAction
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { getDashboardRoutes } from '@/routes/dashboard';
+import { setDarkTheme } from '@/utils/themeMode';
 
 interface GlobalHotkeyRoute {
   path: string;
@@ -17,9 +18,7 @@ interface GlobalHotkeyRoute {
 }
 
 const handleToggleDarkMode = () => {
-  const dark = !document.body.classList.contains(`${NS}-dark`);
-  document.documentElement.classList.toggle(`${NS}-dark`, dark);
-  document.body.classList.toggle(`${NS}-dark`, dark);
+  setDarkTheme(!document.body.classList.contains(`${NS}-dark`));
 };
 
 type GlobalHotkeysProps = Pick<

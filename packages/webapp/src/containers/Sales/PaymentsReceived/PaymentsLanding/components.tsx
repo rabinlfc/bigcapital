@@ -13,6 +13,7 @@ import intl from 'react-intl-universal';
 import type { PaymentsReceivedListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { Icon, Can } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import {
   PaymentReceiveAction,
@@ -101,11 +102,13 @@ export function usePaymentReceivesColumns() {
           id: 'payment_date',
           header: intl.get('payment_date'),
           size: 200,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((row) => row.customer?.displayName, {
           id: 'customer',
           header: intl.get('customer_name'),
-          size: 200,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.customer} />,
         }),
         column.accessor('formattedAmount', {
           id: 'amount',

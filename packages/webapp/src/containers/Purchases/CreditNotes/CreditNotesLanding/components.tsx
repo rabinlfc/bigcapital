@@ -6,6 +6,7 @@ import intl from 'react-intl-universal';
 import type { VendorCreditsListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { If, Icon, Can } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { VendorCreditAction, AbilitySubject } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
 import { safeCallback } from '@/utils';
@@ -147,11 +148,13 @@ export function useVendorsCreditNoteTableColumns() {
           id: 'credit_date',
           header: intl.get('date'),
           size: 150,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((row) => row.vendor?.displayName, {
           id: 'vendor',
           header: intl.get('vendor_name'),
-          size: 200,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.vendor} />,
         }),
         column.accessor('vendorCreditNumber', {
           id: 'credit_number',

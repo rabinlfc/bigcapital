@@ -131,17 +131,19 @@ export function BankFeedTable<T extends BankFeedRowData>({
         onColumnSizingChange={setColumnSizing}
         enableRowHeader={false}
         showRowSelectionCheckboxes={!!tableProps.onRowSelectionChange}
-        rowSelectionColumnWidth={45}
+        rowSelectionColumnWidth={48}
         selectionModes={[]}
         enableRowHover
         getCellProps={getCellProps}
         bodyContextMenuRenderer={bodyContextMenuRenderer}
+        renderRowMenu={renderMenu}
         enableBodyContextMenu={!!renderMenu && !fetching}
         loadingOptions={loading ? TABLE_LOADING_OPTIONS : undefined}
         // Virtualize against the page so the next-page observer stays below the list.
         autoHeight
         enableRowVirtualization
-        rowHeight={compact ? 34 : 40}
+        rowHeight={compact ? 40 : 54}
+        columnHeaderHeight={46}
         enableGhostCells
       />
       {!loading && tableProps.data.length === 0 && (

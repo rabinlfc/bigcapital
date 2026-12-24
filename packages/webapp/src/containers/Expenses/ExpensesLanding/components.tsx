@@ -175,6 +175,7 @@ export function useExpensesTableColumns() {
           id: 'payment_date',
           header: intl.get('payment_date'),
           size: 200,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor('formattedAmount', {
           id: 'amount',

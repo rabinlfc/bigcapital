@@ -207,14 +207,10 @@ for (const list of apiLists) {
       await page.getByRole("button", { name: "Next page" }).click();
       await expect(alpha).toBeHidden();
     }
-    const button = page
+    const input = page
       .locator(".dashboard__actions-bar")
-      .getByRole("button", { name: "Search...", exact: true });
-    await button.click();
-    const input = page.getByRole("searchbox", {
-      name: "Search...",
-      exact: true,
-    });
+      .getByRole("searchbox", { name: "Search...", exact: true });
+    await input.click();
     const clear = page.getByRole("button", { name: "Clear", exact: true });
     const spinner = page.locator(".bp6-input-action .bp6-spinner");
     await expect(input).toBeFocused();
@@ -254,9 +250,6 @@ for (const list of apiLists) {
     await expect(alpha).toBeVisible();
     await expect(spinner).toHaveCount(0);
     if (list.row) await expect(page.getByTestId(list.row)).toHaveCount(1);
-    await page.keyboard.press("Escape");
-    await button.click();
-    await expect(input).toBeFocused();
     await expect(input).toHaveValue("Alpha");
     await clear.click();
     await expect(input).toHaveValue("");
@@ -306,11 +299,10 @@ for (const list of [
     await expect(rows).toHaveCount(3, { timeout: 30000 });
     const handles = page.getByRole("button", { name: /^Reorder row / });
     if (list.rules) await expect(handles).toHaveCount(3);
-    await page
+    const input = page
       .locator(".dashboard__actions-bar")
-      .getByRole("button", { name: "Search...", exact: true })
-      .click();
-    const input = page.getByRole("searchbox");
+      .getByRole("searchbox");
+    await input.click();
     await expect(input).toBeFocused();
     await input.fill("alpha");
     await expect(rows).toHaveCount(2);

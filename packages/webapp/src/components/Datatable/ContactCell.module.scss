@@ -1,0 +1,67 @@
+.root {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatar {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-separator);
+  border-radius: 50%;
+  background-color: var(--color-datatable-head-background);
+  color: var(--color-label);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+
+  &::before {
+    content: attr(data-initials);
+  }
+}
+
+// Covers the initials once it's loaded. The logos are made for a light surface.
+.logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease-standard);
+
+  &[data-loaded='true'] {
+    opacity: 1;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 17px;
+}
+
+.name,
+.email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  color: var(--color-label);
+  font-weight: 500;
+}
+
+.email {
+  color: var(--color-label-secondary);
+  font-size: 12px;
+}

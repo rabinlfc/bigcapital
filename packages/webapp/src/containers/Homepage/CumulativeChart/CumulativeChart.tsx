@@ -111,7 +111,8 @@ export function CumulativeChart<TKey extends string>({
                   fill: color,
                   stroke: 'var(--homepage-card)',
                 }}
-                isAnimationActive={false}
+                animationDuration={1200}
+                animationEasing="ease-out"
               />
               {last && (
                 <ReferenceDot

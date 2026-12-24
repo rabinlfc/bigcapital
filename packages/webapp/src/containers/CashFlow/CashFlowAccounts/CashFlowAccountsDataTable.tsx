@@ -1,4 +1,3 @@
-import { BP_Table as BlueprintTable } from '@bigcapitalhq/blueprintjs-react-table';
 import '@bigcapitalhq/blueprintjs-react-table/styles.css';
 import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
@@ -13,6 +12,7 @@ import {
   onCellDetailClick,
   TABLE_LOADING_OPTIONS,
 } from '@/components/Datatable/blueprintTable';
+import { SortableTable } from '@/components/Datatable/SortableTable';
 import { TABLES } from '@/constants/tables';
 import { useMemorizedColumnsWidths } from '@/hooks';
 
@@ -29,7 +29,7 @@ export function CashFlowAccountsDataTable() {
 
   return (
     <DashboardContentTable>
-      <BlueprintTable<CashflowAccountRow>
+      <SortableTable<CashflowAccountRow>
         htmlProps={{ className: 'cashflow-accounts-table' }}
         data={cashflowAccounts}
         columns={columns}

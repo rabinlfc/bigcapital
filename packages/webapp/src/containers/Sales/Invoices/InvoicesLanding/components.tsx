@@ -12,6 +12,7 @@ import intl from 'react-intl-universal';
 import type { SaleInvoicesListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { FormatDate, AppToaster, If, Icon, Can } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import {
   SaleInvoiceAction,
@@ -213,11 +214,13 @@ export function useInvoicesTableColumns() {
           id: 'invoice_date',
           header: intl.get('invoice_date'),
           size: 140,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((invoice) => invoice.customer?.displayName, {
           id: 'customer',
           header: intl.get('customer_name'),
-          size: 225,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.customer} />,
         }),
         column.accessor('invoiceNo', {
           id: 'invoice_no',
@@ -246,6 +249,7 @@ export function useInvoicesTableColumns() {
           header: intl.get('due_date'),
           size: 145,
           cell: ({ getValue }) => <FormatDate value={getValue()} />,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor('referenceNo', {
           id: 'reference_no',

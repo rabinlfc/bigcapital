@@ -106,6 +106,7 @@ function ItemsCategoryTable({
         onRowSelectionChange={onRowSelectionChange}
         enableGhostCells
         loadingOptions={isCategoriesLoading ? TABLE_LOADING_OPTIONS : undefined}
+        renderRowMenu={(row) => <ActionMenuList row={row} payload={payload} />}
         enableBodyContextMenu={!isCategoriesFetching}
         bodyContextMenuRenderer={(context) => {
           const row = context.getTargetRow();

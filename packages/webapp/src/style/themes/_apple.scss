@@ -5,13 +5,13 @@
 // expressed through tokens. Keep it last in `App.scss`.
 
 $font-system:
-  -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans', 'Segoe UI',
+  'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans', 'Segoe UI',
   'Helvetica Neue', blueprint-icons-16, sans-serif;
 
 // Light / shared tokens.
 // -----------------------------------------------------------------------------
 :root {
-  --bp-palette-black: #1d1d1f;
+  --bp-palette-black: #101010;
   --bp-palette-white: #fff;
 
   --bp-palette-dark-gray-1: var(--color-dark-gray1);
@@ -19,41 +19,41 @@ $font-system:
   --bp-palette-dark-gray-3: var(--color-dark-gray3);
   --bp-palette-dark-gray-4: var(--color-dark-gray4);
   --bp-palette-dark-gray-5: var(--color-dark-gray5);
-  --bp-palette-gray-1: #6e6e73;
-  --bp-palette-gray-2: #86868b;
-  --bp-palette-gray-3: #98989d;
-  --bp-palette-gray-4: #aeaeb2;
-  --bp-palette-gray-5: #c7c7cc;
-  --bp-palette-light-gray-1: #d2d2d7;
-  --bp-palette-light-gray-2: #dcdce0;
-  --bp-palette-light-gray-3: #e8e8ed;
-  --bp-palette-light-gray-4: #f0f0f3;
-  --bp-palette-light-gray-5: #f5f5f7;
+  --bp-palette-gray-1: #737373;
+  --bp-palette-gray-2: #8c8c8c;
+  --bp-palette-gray-3: #a3a3a3;
+  --bp-palette-gray-4: #b8b8b8;
+  --bp-palette-gray-5: #d4d4d4;
+  --bp-palette-light-gray-1: #d4d4d4;
+  --bp-palette-light-gray-2: #e5e5e5;
+  --bp-palette-light-gray-3: #ededed;
+  --bp-palette-light-gray-4: #f2f2f2;
+  --bp-palette-light-gray-5: #fafafa;
 
-  --bp-palette-blue-1: #005bb8;
-  --bp-palette-blue-2: #0066cc;
-  --bp-palette-blue-3: #0071e3;
-  --bp-palette-blue-4: #2997ff;
-  --bp-palette-blue-5: #6cb8ff;
-  --bp-palette-blue-6: #9ccfff;
-  --bp-palette-green-1: #0a5c22;
-  --bp-palette-green-2: #12702c;
-  --bp-palette-green-3: #1a8a39;
-  --bp-palette-green-4: #30d158;
-  --bp-palette-green-5: #7ee29a;
-  --bp-palette-green-6: #a5edb8;
+  --bp-palette-blue-1: #3f25c7;
+  --bp-palette-blue-2: #4a2ee0;
+  --bp-palette-blue-3: #573af8;
+  --bp-palette-blue-4: #7d66ff;
+  --bp-palette-blue-5: #a797ff;
+  --bp-palette-blue-6: #cfc7ff;
+  --bp-palette-green-1: #035c42;
+  --bp-palette-green-2: #047a58;
+  --bp-palette-green-3: #047a58;
+  --bp-palette-green-4: #2fbf8b;
+  --bp-palette-green-5: #7fdcb8;
+  --bp-palette-green-6: #b5e3cd;
   --bp-palette-orange-1: #7a3e00;
   --bp-palette-orange-2: #a04f00;
   --bp-palette-orange-3: #e07b00;
   --bp-palette-orange-4: #ff9f0a;
   --bp-palette-orange-5: #ffc46b;
   --bp-palette-orange-6: #ffd89a;
-  --bp-palette-red-1: #a3000f;
-  --bp-palette-red-2: #c8102e;
-  --bp-palette-red-3: #d9272e;
-  --bp-palette-red-4: #ff6961;
-  --bp-palette-red-5: #ff9d97;
-  --bp-palette-red-6: #ffbcb8;
+  --bp-palette-red-1: #a82300;
+  --bp-palette-red-2: #d92d00;
+  --bp-palette-red-3: #d92d00;
+  --bp-palette-red-4: #ff6a40;
+  --bp-palette-red-5: #ffa68c;
+  --bp-palette-red-6: #ffc4b3;
 
   --bp-intent-primary-rest: var(--color-accent);
   --bp-intent-primary-hover: var(--color-accent-hover);

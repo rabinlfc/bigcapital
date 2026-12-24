@@ -1,4 +1,3 @@
-import { BP_Table as BlueprintTable } from '@bigcapitalhq/blueprintjs-react-table';
 import '@bigcapitalhq/blueprintjs-react-table/styles.css';
 import * as FF from 'fp-ts/function';
 import intl from 'react-intl-universal';
@@ -20,6 +19,7 @@ import {
   getRowId,
   TABLE_LOADING_OPTIONS,
 } from '@/components/Datatable/blueprintTable';
+import { SortableTable } from '@/components/Datatable/SortableTable';
 import { DialogsName } from '@/constants/dialogs';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
@@ -80,7 +80,7 @@ function RulesTable({
   return (
     <DashboardContentTable>
       {isBankRulesFetching && !isBankRulesLoading && <MaterialProgressBar />}
-      <BlueprintTable
+      <SortableTable
         htmlProps={{ className: styles.table }}
         columns={columns}
         data={bankRules ?? EMPTY_ROWS}
@@ -93,6 +93,9 @@ function RulesTable({
         enableSorting={false}
         enableGhostCells
         loadingOptions={isBankRulesLoading ? TABLE_LOADING_OPTIONS : undefined}
+        renderRowMenu={(row) => (
+          <BankRulesTableActionsMenu row={row} payload={payload} />
+        )}
         enableBodyContextMenu={!isBankRulesFetching && !hasOrderChanges}
         getCellProps={({ column }) => ({
           'data-testId': column.id === 'name' ? 'bank-rule-row' : undefined,

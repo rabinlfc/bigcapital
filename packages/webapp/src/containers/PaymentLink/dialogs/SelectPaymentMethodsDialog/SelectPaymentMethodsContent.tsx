@@ -95,7 +95,7 @@ function PaymentMethodSelect({
 }
 
 const PaymentMethodSelectRoot = styled(Group)`
-  border: 1px solid #d3d8de;
+  border: 1px solid var(--color-separator);
   border-radius: 5px;
   padding: 10px;
   gap: 0;
@@ -106,10 +106,10 @@ const PaymentMethodCheckbox = styled(Checkbox)`
   margin: 0;
 
   &.${NS}-control .${NS}-control-indicator {
-    box-shadow: 0 0 0 1px #c5cbd3;
+    box-shadow: 0 0 0 1px var(--color-separator-strong);
   }
 `;
 
 const PaymentMethodText = styled(Text)`
-  color: #404854;
+  color: var(--color-label);
 `;

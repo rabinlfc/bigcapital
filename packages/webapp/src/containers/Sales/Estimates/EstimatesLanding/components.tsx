@@ -12,6 +12,7 @@ import intl from 'react-intl-universal';
 import type { SaleEstimatesListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { FormatDate, Money, Choose, Icon, If, Can } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import { SaleEstimateAction, AbilitySubject } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
@@ -173,11 +174,13 @@ export function useEstimatesTableColumns() {
           id: 'estimate_date',
           header: intl.get('estimate_date'),
           size: 140,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((row) => row.customer?.displayName, {
           id: 'customer',
           header: intl.get('customer_name'),
-          size: 200,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.customer} />,
         }),
         column.accessor('expirationDate', {
           id: 'expiration_date',

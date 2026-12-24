@@ -14,6 +14,7 @@ import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import type { ComponentType } from 'react';
 import { Icon, IconProps, FormattedMessage as T } from '@/components';
+import { OutlineIcon } from '@/components/OutlineIcon';
 import { AbilitySubject, PreferencesAbility } from '@/constants/abilityOption';
 import { NS } from '@/constants/classes';
 import { DRAWERS } from '@/constants/drawers';
@@ -151,6 +152,7 @@ function SidebarHeadJSX({
   const switchOrganization = useSwitchOrganization();
   const { setLogout } = useAuthActions();
   const [searchQuery, setSearchQuery] = useState('');
+  const [failedLogoUri, setFailedLogoUri] = useState<string | null>();
 
   const filteredWorkspaces = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -377,20 +379,24 @@ function SidebarHeadJSX({
         >
           <Button
             className="title"
-            rightIcon={<SidebarIcon icon={'caret-down-16'} size={16} />}
+            icon={
+              <span className="sidebar__brand" aria-hidden="true">
+                {metadata?.logoUri && failedLogoUri !== metadata.logoUri ? (
+                  <img
+                    src={metadata.logoUri}
+                    alt=""
+                    onError={() => setFailedLogoUri(metadata.logoUri)}
+                  />
+                ) : (
+                  <Icon icon={'mini-bigcapital'} width={18} height={18} />
+                )}
+              </span>
+            }
+            rightIcon={<OutlineIcon icon="chevrons-up-down" />}
           >
             {metadata?.name}
           </Button>
         </Popover>
-      </div>
-
-      <div className="sidebar__head-logo">
-        <Icon
-          icon={'mini-bigcapital'}
-          width={28}
-          height={28}
-          className="bigcapital--alt"
-        />
       </div>
     </div>
   );

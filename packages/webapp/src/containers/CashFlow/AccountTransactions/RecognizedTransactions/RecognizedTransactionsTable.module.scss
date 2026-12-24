@@ -16,7 +16,7 @@
       margin-bottom: 12px;
   
       &::marker{
-        color: #C5CBD3;
+        color: var(--color-separator-strong);
         font-size: 12px;
       }
     }

@@ -5,7 +5,6 @@ import type { SettingsGroup } from '@bigcapital/sdk-ts';
 import { IResourceField } from '@/components/AdvancedFilter/interfaces';
 import { DashboardInsider } from '@/components/Dashboard';
 import {
-  useResourceViews,
   useResourceMeta,
   useInvoices,
   useSettingsInvoices,
@@ -22,12 +21,10 @@ export interface InvoicesListContextValue {
   invoices: InvoiceTableRow[] | undefined;
   pagination: { total?: number; [key: string]: any } | undefined;
   invoicesFields: IResourceField[];
-  invoicesViews: any;
   isInvoicesLoading: boolean;
   isInvoicesFetching: boolean;
   isResourceFetching: boolean;
   isResourceLoading: boolean;
-  isViewsLoading: boolean;
   isEmptyStatus: boolean;
   invoiceSettings: SettingsGroup | undefined;
 }
@@ -44,9 +41,6 @@ function InvoicesListProvider({
   tableStateChanged,
   ...props
 }: InvoicesListProviderProps) {
-  const { data: invoicesViews, isLoading: isViewsLoading } =
-    useResourceViews('sale_invoices');
-
   const {
     data: resourceMeta,
     isLoading: isResourceLoading,
@@ -71,13 +65,11 @@ function InvoicesListProvider({
     invoicesFields: resourceMeta?.fields
       ? getFieldsFromResourceMeta(resourceMeta.fields)
       : [],
-    invoicesViews,
 
     isInvoicesLoading,
     isInvoicesFetching,
     isResourceFetching,
     isResourceLoading,
-    isViewsLoading,
 
     isEmptyStatus,
 
@@ -85,10 +77,7 @@ function InvoicesListProvider({
   };
 
   return (
-    <DashboardInsider
-      loading={isViewsLoading || isResourceLoading}
-      name={'sales-invoices-list'}
-    >
+    <DashboardInsider loading={isResourceLoading} name={'sales-invoices-list'}>
       <InvoicesListContext.Provider value={provider} {...props} />
     </DashboardInsider>
   );

@@ -6,7 +6,7 @@ import { useHistory } from 'react-router-dom';
 import type { QuickNewActionOption } from '@/constants/types';
 import type { ItemRendererProps } from '@blueprintjs/select';
 import { FormattedMessage as T } from '@/components';
-import { Icon } from '@/components';
+import { OutlineIcon } from '@/components/OutlineIcon';
 import { useGetQuickNewMenu } from '@/constants/quickNewOptions';
 
 /**
@@ -51,7 +51,8 @@ export function QuickNewDropdown() {
     >
       <Button
         text={<T id={'quick_new'} />}
-        icon={<Icon icon={'plus-24'} iconSize={20} />}
+        className="dashboard__quick-new"
+        icon={<OutlineIcon icon="plus" />}
         minimal={true}
       />
     </Select>

@@ -23,20 +23,24 @@ import {
   useTableRowSelection,
 } from '@/components/Datatable/blueprintTable';
 import { getGroupDividers } from '@/components/Datatable/groupDividers';
+import { Pagination } from '@/components/Datatable/Pagination';
 import { SortableTable } from '@/components/Datatable/SortableTable';
+import { OutlineIcon } from '@/components/OutlineIcon';
 import { useMemorizedColumnsWidths } from '@/hooks';
 
 const PAGE_SIZE_OPTIONS = [20, 30, 50, 75, 100, 150];
-const PAGINATION_BUTTON_PROPS = { small: true };
 const GROUP_DIVIDER_HEIGHT = 36;
 const HIDDEN_EXPANDER_PROPS = { style: { display: 'none' } };
 const EMPTY_SELECTED_IDS: number[] = [];
+// Rows below the fold appear at once.
+const ANIMATED_ROWS = 20;
+const ROW_STAGGER_MS = 25;
 
 interface DashboardListTableConfig<TRecord, TActions> {
   tableName: string;
   rowName: string;
   identifierColumn: string;
-  /** Optional row context menu; the list stays click-through without it. */
+  /** Optional row menu, opened from the last column or with a right click. */
   ActionsMenu?: React.ComponentType<{
     row: { original: TRecord };
     payload: TActions;
@@ -77,7 +81,11 @@ export function createDashboardListTable<
   getGroupLabel,
 }: DashboardListTableConfig<TRecord, TActions>) {
   type TableProps = BP_PaginatedTableProps<TRecord>;
-  const PaginatedTable = withPagination<TRecord>(SortableTable);
+  const PaginatedTable = withPagination<TRecord>(
+    SortableTable,
+  ) as React.ComponentType<
+    TableProps & React.ComponentProps<typeof SortableTable<TRecord>>
+  >;
   const rowIdAttribute = `data-${rowName}-id` as const;
   const emptyRows: TRecord[] = [];
 
@@ -110,6 +118,29 @@ export function createDashboardListTable<
     const loadingOptions = loading ? TABLE_LOADING_OPTIONS : undefined;
     const hasRows = data.length > 0;
 
+    // The total is unknown while a page loads, so keep showing the last one.
+    const lastTotal = React.useRef(total);
+    React.useEffect(() => {
+      if (total !== undefined) lastTotal.current = total;
+    }, [total]);
+    const shownTotal = total ?? (loading ? lastTotal.current : undefined);
+
+    const tableColumns = React.useMemo(
+      () =>
+        columns.map((definition) =>
+          definition.id === identifierColumn
+            ? {
+                ...definition,
+                meta: {
+                  ...definition.meta,
+                  bodyCellInnerClassName: styles.identifier,
+                },
+              }
+            : definition,
+        ) as typeof columns,
+      [columns],
+    );
+
     const groupDividers = React.useMemo(
       () =>
         getGroupLabel && !loading ? getGroupDividers(data, getGroupLabel) : {},
@@ -134,10 +165,18 @@ export function createDashboardListTable<
     const onPaginationChange: TableProps['onPaginationChange'] = (update) => {
       setQuery(functionalUpdate(update, pagination));
     };
+    const onPageChange = (next: { page: number; pageSize: number }) => {
+      setQuery({ pageIndex: next.page - 1, pageSize: next.pageSize });
+    };
     const getCellProps: TableProps['getCellProps'] = ({ row, column }) => {
       const props: BP_BodyElementProps = {
         'data-testId':
           column.id === identifierColumn ? `${rowName}-row` : undefined,
+        className:
+          !loading && row.index < ANIMATED_ROWS
+            ? styles.enteringCell
+            : undefined,
+        style: { animationDelay: `${row.index * ROW_STAGGER_MS}ms` },
         onClick: onCellDetailClick(() => actions.onViewDetails(row.original)),
       };
       props[rowIdAttribute] = row.original.id;
@@ -154,8 +193,28 @@ export function createDashboardListTable<
     return (
       <DashboardContentTable>
         {fetching && !loading && <MaterialProgressBar />}
+        {selectedIds && selectedIds.length > 0 && (
+          <div className={styles.selection}>
+            <div className={styles.selectionBar}>
+              <span aria-live="polite">
+                {intl.get('table.selected_count', {
+                  count: selectedIds.length,
+                })}
+              </span>
+              <button
+                type="button"
+                className={styles.clearSelection}
+                aria-label={intl.get('table.clear_selection')}
+                onClick={() => setSelectedIds?.([])}
+              >
+                <OutlineIcon icon="x" size={14} />
+              </button>
+            </div>
+          </div>
+        )}
+
         <PaginatedTable
-          columns={columns}
+          columns={tableColumns}
           data={data}
           getRowId={getRowId}
           enableRowHeader={false}
@@ -165,14 +224,14 @@ export function createDashboardListTable<
           manualPagination
           autoResetPageIndex={false}
           rowCount={total}
-          pageSizeOptions={PAGE_SIZE_OPTIONS}
-          paginationWithEdges={false}
-          paginationButtonProps={PAGINATION_BUTTON_PROPS}
-          pageSizeButtonProps={PAGINATION_BUTTON_PROPS}
-          showPaginationBar={hasRows || pagination.pageIndex > 0}
+          showPaginationBar={false}
           onPaginationChange={onPaginationChange}
           state={state}
           onColumnSizingChange={setColumnSizing}
+          renderRowMenu={
+            ActionsMenu &&
+            ((row) => <ActionsMenu row={row} payload={actions} />)
+          }
           showRowSelectionCheckboxes={selectedIds !== undefined}
           rowSelection={rowSelection}
           onRowSelectionChange={onRowSelectionChange}
@@ -183,10 +242,23 @@ export function createDashboardListTable<
           {...dividerProps}
           loadingOptions={loadingOptions}
         />
+
         {!loading && !hasRows && (
           <EmptyStatus
             title={emptyMessage ?? intl.get('there_is_no_results_in_the_table')}
           />
+        )}
+        {(hasRows || pagination.pageIndex > 0) && (
+          <div className="dashboard__datatable-footer">
+            <Pagination
+              currentPage={pagination.pageIndex + 1}
+              total={shownTotal}
+              size={pagination.pageSize}
+              pageSizesOption={PAGE_SIZE_OPTIONS}
+              onPageChange={onPageChange}
+              onPageSizeChange={onPageChange}
+            />
+          </div>
         )}
       </DashboardContentTable>
     );

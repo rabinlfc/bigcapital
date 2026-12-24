@@ -135,6 +135,9 @@ function TaxRatesDataTable({
         })}
         enableGhostCells
         loadingOptions={isTaxRatesLoading ? TABLE_LOADING_OPTIONS : undefined}
+        renderRowMenu={(row) => (
+          <TaxRatesTableActionsMenu row={row} payload={payload} />
+        )}
         enableBodyContextMenu={!isTaxRatesFetching}
         bodyContextMenuRenderer={(context) => {
           const row = context.getTargetRow();

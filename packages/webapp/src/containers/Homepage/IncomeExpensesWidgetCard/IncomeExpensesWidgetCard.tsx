@@ -35,12 +35,12 @@ export function IncomeExpensesWidgetCard() {
       {
         key: 'income',
         label: intl.get('income'),
-        color: 'var(--homepage-profit)',
+        color: 'var(--homepage-series-1)',
       },
       {
         key: 'expenses',
         label: intl.get('expenses'),
-        color: 'var(--homepage-loss)',
+        color: 'var(--homepage-series-2)',
       },
     ],
     [],

@@ -64,7 +64,7 @@ function VendorsTableInner({
     vendorsSettings,
   } = useVendorsListContext();
   const compact = isSmallTableSize(vendorsSettings?.tableSize);
-  const columns = useVendorsTableColumns(compact ? 'small' : 'medium');
+  const columns = useVendorsTableColumns();
 
   // History context.
   const history = useHistory();

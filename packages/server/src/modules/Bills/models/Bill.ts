@@ -489,7 +489,8 @@ export class Bill extends TenantBaseModel {
             query.modify('opened');
             break;
           case 'unpaid':
-            query.modify('unpaid');
+            query.modify('opened');
+            query.whereRaw(`${BILL_DUE_AMOUNT_SQL} > 0`);
             break;
           case 'overdue':
           default:

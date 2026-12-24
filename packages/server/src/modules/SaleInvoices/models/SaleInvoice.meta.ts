@@ -30,6 +30,13 @@ export const SaleInvoiceMeta = {
       relationEntityLabel: 'display_name',
       relationEntityKey: 'id',
     },
+    account: {
+      name: 'invoice.field.account',
+      fieldType: 'relation',
+      // Takes an account id, so it's not offered in the advanced filter.
+      filterable: false,
+      filterCustomQuery: AccountFieldFilterQuery,
+    },
     invoice_date: {
       name: 'invoice.field.invoice_date',
       column: 'invoice_date',
@@ -309,6 +316,19 @@ export const SaleInvoiceMeta = {
     },
   },
 };
+
+/**
+ * Account field filter custom query, by the income account of the lines.
+ */
+function AccountFieldFilterQuery(query, role) {
+  query.whereIn('sales_invoices.id', (entries) => {
+    entries
+      .select('items_entries.reference_id')
+      .from('items_entries')
+      .where('items_entries.reference_type', 'SaleInvoice')
+      .where('items_entries.sell_account_id', role.value);
+  });
+}
 
 /**
  * Status field filter custom query.

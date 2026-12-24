@@ -19,8 +19,9 @@ export const DASHBOARD_ROW_EXPANDER_ICON_PROPS = {
 };
 
 export const getDashboardTableProps = (compact: boolean) => ({
-  rowHeight: compact ? 40 : 48,
-  rowSelectionColumnWidth: 42,
+  rowHeight: compact ? 40 : 54,
+  rowSelectionColumnWidth: 48,
+  columnHeaderHeight: 46,
   enableCopyOnSelect: true,
   enableRowHover: true,
   enableCellHover: true,

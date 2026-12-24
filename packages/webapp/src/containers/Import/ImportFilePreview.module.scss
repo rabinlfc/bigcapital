@@ -5,7 +5,7 @@
   margin-top: 14px;
 
   :global(li) {
-    border-top: 1px solid #d9d9da;
+    border-top: 1px solid var(--color-separator);
     padding: 6px 0;
 
     :global(.#{$ns}-dark) &{

@@ -5,6 +5,7 @@ import intl from 'react-intl-universal';
 import type { RecurringInvoicesListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { Can, Icon } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import { CLASSES } from '@/constants';
 import {
@@ -142,7 +143,8 @@ export function useRecurringInvoicesTableColumns() {
         column.accessor((row) => row.customer?.displayName, {
           id: 'customer',
           header: intl.get('recurring_invoice.field.customer'),
-          size: 170,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.customer} />,
         }),
         column.accessor(
           (row) =>
@@ -165,6 +167,7 @@ export function useRecurringInvoicesTableColumns() {
             id: 'next_invoice_date',
             header: intl.get('recurring_invoice.field.next_invoice_date'),
             size: 150,
+            meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
           },
         ),
         column.accessor(

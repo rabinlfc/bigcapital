@@ -5,11 +5,11 @@
   top: -1px;
 
   .#{$ns}-icon {
-    color: #a1b2c5;
+    color: var(--color-gray3);
   }
 
   .#{$ns}-popover-target:hover .#{$ns}-icon {
-    color: #90a1b5;
+    color: var(--color-label-secondary);
   }
   .#{$ns}-icon {
     vertical-align: middle;

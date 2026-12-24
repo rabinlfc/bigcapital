@@ -4,6 +4,7 @@ import { useMainSidebarMenu } from './hooks';
 import { SidebarContainer } from './SidebarContainer';
 import { SidebarHead } from './SidebarHead';
 import { SidebarMenu } from './SidebarMenu';
+import DashboardUser from '@/components/Dashboard/TopbarUser';
 
 import '@/style/containers/Dashboard/Sidebar.scss';
 
@@ -15,7 +16,7 @@ export function Sidebar() {
   const menu = useMainSidebarMenu();
 
   return (
-    <SidebarContainer>
+    <SidebarContainer footer={<DashboardUser variant="card" />}>
       <SidebarHead />
 
       <div className="sidebar__menu">

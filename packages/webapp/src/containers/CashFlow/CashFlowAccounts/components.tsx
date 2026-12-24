@@ -7,6 +7,7 @@ import { CashFlowAccountActionsMenu } from './CashFlowAccountActionsMenu';
 import type { BankingAccountsListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { Icon, Money } from '@/components';
+import { OutlineIcon } from '@/components/OutlineIcon';
 import { ACCOUNT_TYPE } from '@/constants/accountTypes';
 
 export type CashflowAccountRow = BankingAccountsListResponse[number] & {
@@ -186,7 +187,8 @@ export function useCashFlowAccountsTableColumns() {
             >
               <Button
                 minimal
-                icon={<Icon icon="more-vert" />}
+                small
+                icon={<OutlineIcon icon="ellipsis" size={18} />}
                 aria-label={intl.get('cash_flow.accounts.actions', {
                   name: accountName(row.original).fullName,
                 })}

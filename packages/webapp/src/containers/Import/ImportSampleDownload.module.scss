@@ -1,7 +1,7 @@
 @import '@/style/_common';
 .root {
   --color-sample-download-background: var(--color-surface);
-  --color-sample-download-border: #d3d8de;
+  --color-sample-download-border: var(--color-separator);
   --color-sample-download-title-text: var(--color-label-secondary);
   --color-sample-download-desc-text: var(--color-label-secondary);
 

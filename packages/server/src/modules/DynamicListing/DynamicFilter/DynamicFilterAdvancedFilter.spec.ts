@@ -118,6 +118,22 @@ describe('bills and invoices advanced filter', () => {
     expect(sql).not.toContain('`due_amount`');
   });
 
+  it.each([
+    { model: Bill, id: '`bills`.`id`', reference: 'Bill' },
+    {
+      model: SaleInvoice,
+      id: '`sales_invoices`.`id`',
+      reference: 'SaleInvoice',
+    },
+  ])('filters by the account of the $reference lines', (item) => {
+    const { sql, bindings } = build(item.model, [['account', 'equal', '12']]);
+
+    expect(sql).toContain(
+      `${item.id} in (select \`items_entries\`.\`reference_id\``,
+    );
+    expect(bindings).toEqual([item.reference, '12']);
+  });
+
   it('filters by the whole day', () => {
     expect(build(Bill, [['bill_date', 'in', '2026/01/31']]).bindings).toEqual([
       '2026-01-31 00:00:00',

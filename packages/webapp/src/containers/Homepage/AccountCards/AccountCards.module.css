@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 256px), 1fr));
   gap: 20px;
-  max-inline-size: 1180px;
   margin-block-end: 20px;
 }
 
@@ -101,7 +100,7 @@
 .issuerName {
   overflow: hidden;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -119,7 +118,7 @@
 
 .amount {
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   line-height: 30px;
@@ -283,4 +282,42 @@
 .umber {
   --face-from: #7a5230;
   --face-to: #3b2614;
+}
+
+/* Cards rise in one after another. */
+.cards > * {
+  animation: rise 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.cards > :nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.cards > :nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.cards > :nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.cards > :nth-child(5) {
+  animation-delay: 240ms;
+}
+
+.cards > :nth-child(n + 6) {
+  animation-delay: 300ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards > * {
+    animation: none;
+  }
 }

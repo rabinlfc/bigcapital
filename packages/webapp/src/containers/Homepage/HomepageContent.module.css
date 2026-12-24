@@ -11,11 +11,13 @@
   --homepage-warning-marker: var(--color-red-300);
   --homepage-profit: var(--color-green-300);
   --homepage-loss: var(--color-red-300);
-  --homepage-previous-period: var(--color-gray2);
+  --homepage-previous-period: var(--color-gray4);
+  --homepage-series-1: #573af8;
+  --homepage-series-2: var(--color-pink);
   --homepage-current-bar: var(--color-accent);
   --homepage-overdue-bar: var(--color-orange-200);
   --homepage-balance-track: var(--color-fill-hover);
-  --homepage-balance-overdue: var(--color-primary);
+  --homepage-balance-overdue: var(--color-orange-200);
 
   flex: 1 0 auto;
   min-inline-size: 0;
@@ -26,7 +28,8 @@
 }
 
 :global(.bp6-dark) .root {
-  --homepage-current-bar: var(--color-primary);
+  --homepage-current-bar: var(--color-accent);
+  --homepage-series-1: var(--color-accent);
 }
 
 .toolbar {

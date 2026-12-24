@@ -173,7 +173,6 @@
 .dashboard__topbar {
   position: relative;
   z-index: 2;
-  border-bottom-color: transparent;
   transition:
     border-color var(--motion-base) var(--ease-standard),
     box-shadow var(--motion-base) var(--ease-standard);

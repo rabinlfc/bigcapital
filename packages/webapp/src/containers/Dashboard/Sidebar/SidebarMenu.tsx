@@ -1,9 +1,34 @@
 import { Intent, Menu } from '@blueprintjs/core';
 import React from 'react';
 import { useIsSidebarMenuItemActive } from './hooks';
+import type { OutlineIconName } from '@/components/OutlineIcon';
 import type { ISidebarMenuItem } from '@/containers/Dashboard/Sidebar/interfaces';
 import { MenuItem, MenuItemLabel } from '@/components';
+import { OutlineIcon } from '@/components/OutlineIcon';
+import { NS } from '@/constants/classes';
 import { ISidebarMenuItemType } from '@/containers/Dashboard/Sidebar/interfaces';
+import { useActivePill } from '@/hooks/useActivePill';
+
+/** Outline counterparts of the icons named in the sidebar menu config. */
+const OUTLINE_ICONS: Partial<
+  Record<NonNullable<ISidebarMenuItem['icon']>, OutlineIconName>
+> = {
+  home: 'house',
+  chat: 'message-square',
+  document: 'file-text',
+  calendar: 'calendar-days',
+  box: 'package',
+  'timeline-line-chart': 'chart-line',
+  'shopping-cart': 'shopping-cart',
+  people: 'users',
+  book: 'book-open',
+  'bank-account': 'landmark',
+  'credit-card': 'credit-card',
+  chart: 'chart-column',
+  cog: 'settings',
+};
+
+const ACTIVE_ITEM_SELECTOR = `.${NS}-menu-item.${NS}-active`;
 
 interface SidebarMenuItemProps {
   item: ISidebarMenuItem;
@@ -12,7 +37,7 @@ interface SidebarMenuItemProps {
 
 interface SidebarMenuItemComponentProps {
   text?: React.ReactNode;
-  icon?: ISidebarMenuItem['icon'];
+  icon?: ISidebarMenuItem['icon'] | React.ReactElement;
   disabled?: boolean;
   dropdownType?: string;
   onClick?: (event: React.MouseEvent) => void;
@@ -33,12 +58,13 @@ const SidebarMenuItemComponent =
 function SidebarMenuItem({ item, index }: SidebarMenuItemProps) {
   // Detarmine whether the item is active.
   const isActive = useIsSidebarMenuItemActive(item);
+  const outlineIcon = item.icon && OUTLINE_ICONS[item.icon];
 
   return (
     <SidebarMenuItemComponent
       key={index}
       text={item.text}
-      icon={item.icon}
+      icon={outlineIcon ? <OutlineIcon icon={outlineIcon} /> : item.icon}
       disabled={item.disabled}
       dropdownType={item.dropdownType || 'collapse'}
       onClick={item.onClick}
@@ -77,8 +103,10 @@ interface SidebarMenuProps {
  * @returns {JSX.Element}
  */
 export function SidebarMenu({ menu }: SidebarMenuProps) {
+  const pillRef = useActivePill<HTMLDivElement>(ACTIVE_ITEM_SELECTOR);
+
   return (
-    <div>
+    <div ref={pillRef} className="active-pill">
       <Menu className="sidebar-menu">
         {menu.map((item, index) => (
           <SidebarMenuItemComposer key={index} index={index} item={item} />

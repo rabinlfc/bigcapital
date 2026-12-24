@@ -14,7 +14,8 @@ import { useMemo } from 'react';
 import intl from 'react-intl-universal';
 import type { Vendor } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
-import { Can, Icon, Money, If, AvatarCell } from '@/components';
+import { Can, Icon, Money, If } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { VendorAction, AbilitySubject } from '@/constants/abilityOption';
 import { safeCallback, firstLettersArgs } from '@/utils';
 
@@ -160,22 +161,15 @@ export function NoteAccessor(row: Vendor) {
 
 const column = createColumnHelper<BP_TableFeatures, Vendor>();
 
-export function useVendorsTableColumns(size: string) {
+export function useVendorsTableColumns() {
   return useMemo(
     () =>
       column.columns([
         column.accessor('displayName', {
-          id: 'avatar',
-          header: '',
-          size: 45,
-          cell: ({ row }) => <AvatarCell row={row} size={size} />,
-          enableSorting: false,
-          enableResizing: false,
-        }),
-        column.accessor('displayName', {
           id: 'display_name',
           header: intl.get('display_name'),
-          size: 250,
+          size: 280,
+          cell: ({ row }) => <ContactCell contact={row.original} />,
         }),
         column.accessor('companyName', {
           id: 'company_name',
@@ -213,6 +207,6 @@ export function useVendorsTableColumns(size: string) {
           meta: { textAlign: 'right', bodyCellClassName: 'numeric-cell' },
         }),
       ]),
-    [size],
+    [],
   );
 }

@@ -27,8 +27,13 @@ describe('SaleInvoice status filter', () => {
     expect(buildSql('delivered')).toContain('`delivered_at` is not null');
   });
 
-  it('keeps the unpaid filter based on the paid amount', () => {
-    expect(buildSql('unpaid')).toContain('PAYMENT_AMOUNT = 0');
+  it('filters unpaid invoices by the balance due, leaving out the drafts', () => {
+    const sql = buildSql('unpaid');
+
+    expect(sql).toContain('`delivered_at` is not null');
+    expect(sql).toContain('GREATEST(');
+    expect(sql).toContain('> 0');
+    expect(sql).not.toContain('PAYMENT_AMOUNT = 0');
   });
 
   it('filters paid invoices by the delivery state and the due amount', () => {

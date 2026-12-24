@@ -4,6 +4,9 @@ import React, { useState, useRef } from 'react';
 import SplitPane from 'react-split-pane';
 import { withDashboard } from '@/containers/Dashboard/withDashboard';
 
+/** Collapsed sidebar width; matches `$sidebar-mini-width`. */
+const MINI_SIDEBAR_SIZE = 62;
+
 interface DashboardSplitPaneProps {
   sidebarExpended: boolean;
   children?: React.ReactNode;
@@ -28,7 +31,7 @@ function DashboardSplitPane({
   sidebarExpended,
   children,
 }: DashboardSplitPaneProps) {
-  const initialSize = 220;
+  const initialSize = 232;
 
   const [defaultSize, setDefaultSize] = useState(
     parseInt(localStorage.getItem('dashboard-size') || '', 10) || initialSize,
@@ -46,10 +49,10 @@ function DashboardSplitPane({
     <SplitPaneComponent
       allowResize={sidebarExpended}
       split="vertical"
-      minSize={180}
+      minSize={200}
       maxSize={300}
-      defaultSize={sidebarExpended ? defaultSize : 50}
-      size={sidebarExpended ? defaultSize : 50}
+      defaultSize={sidebarExpended ? defaultSize : MINI_SIDEBAR_SIZE}
+      size={sidebarExpended ? defaultSize : MINI_SIDEBAR_SIZE}
       onChange={handleChange}
       className="primary"
     >

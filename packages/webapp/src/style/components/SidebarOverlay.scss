@@ -9,7 +9,7 @@
 
   // The collapsed sidebar expands over the page, so start where it ends.
   .has-mini-sidebar & {
-    left: $sidebar-mini-expanded-width;
+    left: $sidebar-mini-expanded-width + 4px;
   }
 
   &__scroll-wrapper {
@@ -77,7 +77,7 @@
 
   &__label {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
     padding: 14px 12px 6px;
     color: var(--color-sidebar-overlay-label-text);
     margin-bottom: 0;

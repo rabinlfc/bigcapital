@@ -1,0 +1,442 @@
+// Finance theme: components.
+// -----------------------------------------------------------------------------
+// White surfaces split by hairlines, near-black primary actions and a violet
+// accent. Colors, radii and shadows live in `_variables.scss`; this file only
+// holds what tokens can't express. Keep it after the `apple` layers.
+
+$solid: ':not(.#{$ns}-minimal, .#{$ns}-outlined)';
+
+body {
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+// Medium is the heaviest weight in running UI; hierarchy comes from size.
+.#{$ns}-heading,
+:where(h1, h2, h3, h4, h5, h6) {
+  font-weight: 500;
+}
+
+.#{$ns}-text-muted {
+  &,
+  .#{$ns}-dark & {
+    color: var(--color-label-secondary);
+  }
+}
+
+:is(input, textarea)::placeholder,
+.#{$ns}-editable-text-placeholder > .#{$ns}-editable-text-content {
+  color: var(--color-label-placeholder) !important;
+}
+
+// Buttons.
+// -----------------------------------------------------------------------------
+.#{$ns}-button {
+  min-height: 34px;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+
+  &.#{$ns}-small {
+    min-height: 26px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+}
+
+.#{$ns}-button:not([class*='#{$ns}-intent-'])#{$solid} {
+  &,
+  .#{$ns}-dark & {
+    border: 1px solid var(--color-separator);
+    background-color: var(--color-surface);
+    box-shadow: none;
+
+    &:hover,
+    &:active,
+    &.#{$ns}-active {
+      background-color: var(--color-fill);
+      box-shadow: none;
+    }
+  }
+}
+
+.#{$ns}-button.#{$ns}-intent-primary#{$solid} {
+  &,
+  .#{$ns}-dark & {
+    background-color: var(--color-ink);
+    color: var(--color-on-ink);
+
+    > .#{$ns}-icon,
+    .#{$ns}-button-text {
+      color: inherit;
+    }
+
+    &:hover,
+    &:active,
+    &.#{$ns}-active {
+      background-color: var(--color-ink);
+      color: var(--color-on-ink);
+    }
+
+    &:hover {
+      box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--color-ink) 70%, transparent);
+    }
+
+    &:disabled,
+    &.#{$ns}-disabled {
+      background-color: var(--color-ink);
+      color: var(--color-on-ink);
+      opacity: 0.4;
+      box-shadow: none;
+    }
+  }
+}
+
+// Joined buttons keep square inner corners.
+.#{$ns}-button-group:not(.#{$ns}-minimal, .#{$ns}-vertical) > {
+  .#{$ns}-button:not(:last-child),
+  .#{$ns}-popover-target:not(:last-child) .#{$ns}-button {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .#{$ns}-button:not(:first-child),
+  .#{$ns}-popover-target:not(:first-child) .#{$ns}-button {
+    margin-inline-start: -1px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+}
+
+// Carets turn over while their menu is open.
+.#{$ns}-button
+  .#{$ns}-icon:is(.#{$ns}-icon-caret-down, .#{$ns}-icon-chevron-down) {
+  transition: transform 300ms var(--ease-spring);
+}
+
+.#{$ns}-popover-open
+  > .#{$ns}-button
+  .#{$ns}-icon:is(.#{$ns}-icon-caret-down, .#{$ns}-icon-chevron-down),
+.#{$ns}-button[aria-expanded='true']
+  .#{$ns}-icon:is(.#{$ns}-icon-caret-down, .#{$ns}-icon-chevron-down) {
+  transform: rotate(180deg);
+}
+
+// Segmented control: a raised card in a bordered tray.
+// -----------------------------------------------------------------------------
+.#{$ns}-segmented-control {
+  &,
+  .#{$ns}-dark & {
+    padding: 3px;
+    border-radius: var(--radius-control);
+    background-color: var(--color-datatable-head-background);
+    box-shadow: inset 0 0 0 1px var(--color-separator);
+  }
+
+  > .#{$ns}-button {
+    min-height: 28px;
+    border-radius: 8px;
+
+    &,
+    .#{$ns}-dark & {
+      border: 0;
+      background-color: transparent;
+      box-shadow: none;
+      color: var(--color-label-secondary);
+    }
+
+    &[aria-checked='true'] {
+      &,
+      .#{$ns}-dark & {
+        background-color: var(--color-surface);
+        box-shadow:
+          inset 0 0 0 1px var(--color-separator),
+          var(--shadow-raised);
+        color: var(--color-label);
+      }
+    }
+  }
+}
+
+// Form controls.
+// -----------------------------------------------------------------------------
+.#{$ns}-input {
+  &:focus,
+  &.#{$ns}-active {
+    box-shadow: 0 0 0 4px var(--color-focus-ring);
+  }
+}
+
+.#{$ns}-control.#{$ns}-checkbox .#{$ns}-control-indicator {
+  border-radius: 5px;
+  transition:
+    background-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-fast) var(--ease-standard),
+    transform var(--motion-base) var(--ease-spring);
+}
+
+.#{$ns}-control.#{$ns}-checkbox input:active ~ .#{$ns}-control-indicator {
+  transform: scale(0.85);
+}
+
+.#{$ns}-control:is(.#{$ns}-checkbox, .#{$ns}-radio, .#{$ns}-switch) {
+  input:checked ~ .#{$ns}-control-indicator,
+  input:indeterminate ~ .#{$ns}-control-indicator {
+    &,
+    .#{$ns}-dark & {
+      background-color: var(--color-control-checked);
+      box-shadow: none;
+    }
+  }
+}
+
+// Menus and popovers.
+// -----------------------------------------------------------------------------
+.#{$ns}-popover:not(.#{$ns}-tooltip) {
+  &,
+  .#{$ns}-dark &,
+  > .#{$ns}-popover-content,
+  .#{$ns}-dark & > .#{$ns}-popover-content {
+    border-radius: 14px;
+  }
+}
+
+.#{$ns}-menu-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 18px;
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.#{$ns}-menu-item:not([class*='#{$ns}-intent-']) .#{$ns}-menu-item-label {
+  &,
+  .#{$ns}-dark & {
+    color: var(--color-label-secondary);
+  }
+}
+
+// Tags: soft chips.
+// -----------------------------------------------------------------------------
+.#{$ns}-tag {
+  min-height: 22px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+
+  &.#{$ns}-round {
+    border-radius: var(--radius-small);
+  }
+
+  &.#{$ns}-minimal {
+    &:not([class*='#{$ns}-intent-']) {
+      &,
+      .#{$ns}-dark & {
+        background-color: var(--color-fill-hover);
+        color: var(--color-label-secondary);
+      }
+    }
+
+    &.#{$ns}-intent-primary {
+      &,
+      .#{$ns}-dark & {
+        background-color: var(--color-accent-soft);
+        color: var(--color-primary);
+      }
+    }
+
+    &.#{$ns}-intent-success {
+      &,
+      .#{$ns}-dark & {
+        background-color: var(--color-success-soft);
+        color: var(--color-green-400);
+      }
+    }
+
+    &.#{$ns}-intent-warning {
+      &,
+      .#{$ns}-dark & {
+        background-color: var(--color-warning-soft);
+        color: var(--color-orange-400);
+      }
+    }
+
+    // Needs attention: the only chip with an outline.
+    &.#{$ns}-intent-danger {
+      &,
+      .#{$ns}-dark & {
+        background-color: var(--color-danger-soft);
+        color: var(--color-red-400);
+        box-shadow: inset 0 0 0 1px
+          color-mix(in srgb, var(--color-red-300) 60%, transparent);
+      }
+    }
+  }
+}
+
+// Dialogs: the page blurs back and the sheet springs forward.
+// -----------------------------------------------------------------------------
+.#{$ns}-overlay-backdrop {
+  background-color: rgba(16, 16, 16, 0.3);
+
+  .#{$ns}-overlay:has(.#{$ns}-dialog-container) > & {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+
+.#{$ns}-dialog-container.#{$ns}-overlay-enter > .#{$ns}-dialog,
+.#{$ns}-dialog-container.#{$ns}-overlay-appear > .#{$ns}-dialog {
+  transform: translateY(12px) scale(0.95);
+}
+
+.#{$ns}-dialog-header .#{$ns}-heading {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+// Tabs.
+// -----------------------------------------------------------------------------
+.#{$ns}-tab-indicator-wrapper {
+  transition-duration: 350ms;
+  transition-timing-function: var(--ease-spring);
+
+  .#{$ns}-tab-indicator {
+    background-color: var(--color-ink);
+  }
+}
+
+// Tables.
+// -----------------------------------------------------------------------------
+.bigcapital-datatable .tbody .tr .td,
+.#{$ns}-table-container .#{$ns}-table-cell {
+  transition: background-color var(--motion-fast) var(--ease-standard);
+}
+
+.#{$ns}-table-container .#{$ns}-table-selection-region {
+  &,
+  .#{$ns}-dark & {
+    border-color: var(--color-accent);
+  }
+}
+
+// Sliding highlight behind the active row of a menu (see `useActivePill`).
+// -----------------------------------------------------------------------------
+.active-pill {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: 8px;
+    height: var(--pill-height, 0);
+    border-radius: var(--radius-control);
+    background-color: var(--color-sidebar-menu-item-active-background);
+    opacity: 0;
+    transform: translateY(var(--pill-y, 0));
+    pointer-events: none;
+  }
+
+  &[data-pill]::before {
+    opacity: 1;
+  }
+
+  &[data-pill='ready']::before {
+    transition: transform 420ms var(--ease-spring);
+  }
+
+  .#{$ns}-menu {
+    position: relative;
+  }
+}
+
+// Loading placeholders: a highlight sweeps across.
+// -----------------------------------------------------------------------------
+@keyframes finance-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.skeleton,
+.#{$ns}-skeleton,
+.bigcapital-datatable .table :is(.th, .td) .skeleton {
+  border-color: transparent !important;
+  background: linear-gradient(
+      100deg,
+      var(--color-skeleton-background-start) 40%,
+      var(--color-skeleton-background-end) 50%,
+      var(--color-skeleton-background-start) 60%
+    )
+    0 0 / 200% 100% !important;
+  animation: finance-shimmer 1.6s linear infinite;
+}
+
+// Entrances.
+// -----------------------------------------------------------------------------
+@keyframes finance-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes finance-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.dashboard__datatable,
+.dashboard__card {
+  animation: finance-rise 450ms var(--ease-spring) backwards;
+}
+
+// Forms hold fixed action bars, which a transform would displace.
+.page-form {
+  animation: finance-fade 300ms var(--ease-standard) backwards;
+}
+
+@keyframes finance-ping {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+// Keyboard focus stays strong even though the field glow is soft.
+// -----------------------------------------------------------------------------
+:where(a, button, [role='button'], [role='tab'], .#{$ns}-button):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard__datatable,
+  .dashboard__card,
+  .page-form,
+  .skeleton,
+  .#{$ns}-skeleton,
+  .bigcapital-datatable .table :is(.th, .td) .skeleton {
+    animation: none;
+  }
+
+  .active-pill[data-pill='ready']::before,
+  .#{$ns}-tab-indicator-wrapper,
+  .#{$ns}-button .#{$ns}-icon {
+    transition: none;
+  }
+
+  .#{$ns}-control.#{$ns}-checkbox input:active ~ .#{$ns}-control-indicator {
+    transform: none;
+  }
+}

@@ -1,16 +1,18 @@
 import { BP_Table as BlueprintTable } from '@bigcapitalhq/blueprintjs-react-table';
-import { CaretDownIcon, CaretUpIcon } from '@blueprintjs/icons';
 import classNames from 'classnames';
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import intl from 'react-intl-universal';
+import { RowMenuContext, withRowMenuColumn } from './rowMenuColumn';
 import styles from './SortableTable.module.css';
+import { useFittedColumns } from './useFittedColumns';
 import type {
   BP_RowData,
   BP_TableFeatures,
   BP_TableProps,
 } from '@bigcapitalhq/blueprintjs-react-table';
 import type { Column } from '@tanstack/react-table';
-import type { FocusEvent, MouseEvent } from 'react';
+import type { FocusEvent, MouseEvent, ReactElement } from 'react';
+import { OutlineIcon } from '@/components/OutlineIcon';
 
 const SCROLL_CONTAINER = '.bp6-table-quadrant-scroll-container';
 
@@ -47,7 +49,6 @@ export function SortableHeader<T extends BP_RowData, TValue>({
   if (!column.getCanSort()) return <>{label}</>;
 
   const sorted = column.getIsSorted();
-  const SortIcon = sorted === 'desc' ? CaretDownIcon : CaretUpIcon;
 
   return (
     <button
@@ -55,6 +56,7 @@ export function SortableHeader<T extends BP_RowData, TValue>({
       title={label}
       className={classNames(styles.header, {
         [styles.sorted]: sorted,
+        [styles.descending]: sorted === 'desc',
         [styles.alignEnd]: column.columnDef.meta?.textAlign === 'right',
       })}
       onFocus={syncBodyScroll}
@@ -62,7 +64,7 @@ export function SortableHeader<T extends BP_RowData, TValue>({
       onClick={() => column.toggleSorting(sorted === 'asc')}
     >
       <span className={styles.label}>{label}</span>
-      <SortIcon className={styles.icon} size={14} aria-hidden />
+      <OutlineIcon icon="chevron-down" size={14} className={styles.icon} />
       {sorted && (
         <span className={styles.status}>
           {intl.get(
@@ -76,36 +78,61 @@ export function SortableHeader<T extends BP_RowData, TValue>({
   );
 }
 
-/** Blueprint table whose columns are sorted by clicking their headers. */
+type SortableTableProps<T extends BP_RowData> = BP_TableProps<T> & {
+  /** Menu of a row, opened with the button of an extra last column. */
+  renderRowMenu?: (row: { original: T }) => ReactElement | null;
+};
+
+/**
+ * Blueprint table that fills its width and whose columns are sorted by
+ * clicking their headers.
+ */
 export function SortableTable<T extends BP_RowData>({
   columns,
   htmlProps,
+  renderRowMenu,
+  enableSorting = true,
   ...props
-}: BP_TableProps<T>) {
-  const sortableColumns = useMemo<BP_TableProps<T>['columns']>(
-    () =>
-      columns.map((definition) => {
-        const label = definition.header;
-        if (typeof label !== 'string') return definition;
-        return {
-          ...definition,
-          header: ({ column }) => (
-            <SortableHeader column={column} label={label} />
-          ),
-        } as typeof definition;
-      }),
-    [columns],
-  );
+}: SortableTableProps<T>) {
+  const hasRowMenu = renderRowMenu !== undefined;
+  const sortableColumns = useMemo<BP_TableProps<T>['columns']>(() => {
+    const sortable = columns.map((definition) => {
+      const label = definition.header;
+      if (typeof label !== 'string') return definition;
+      return {
+        ...definition,
+        header: ({ column }) => (
+          <SortableHeader column={column} label={label} />
+        ),
+      } as typeof definition;
+    });
+    return hasRowMenu ? withRowMenuColumn<T>(sortable) : sortable;
+  }, [columns, hasRowMenu]);
+  const generatedId = useId();
+  const tableId = htmlProps?.id ?? generatedId;
+  const fittedColumns = useFittedColumns<T>(sortableColumns, {
+    tableId,
+    columnSizing: props.state?.columnSizing,
+    columnVisibility: props.columnVisibility,
+    reservedWidth:
+      (props.enableRowHeader === false ? 0 : (props.rowHeaderWidth ?? 30)) +
+      (props.showRowSelectionCheckboxes
+        ? (props.rowSelectionColumnWidth ?? 30)
+        : 0),
+  });
 
   return (
-    <BlueprintTable<T>
-      {...props}
-      columns={sortableColumns}
-      htmlProps={{
-        ...htmlProps,
-        className: classNames(styles.table, htmlProps?.className),
-      }}
-      enableSorting
-    />
+    <RowMenuContext.Provider value={renderRowMenu}>
+      <BlueprintTable<T>
+        {...props}
+        columns={fittedColumns}
+        htmlProps={{
+          ...htmlProps,
+          id: tableId,
+          className: classNames(styles.table, htmlProps?.className),
+        }}
+        enableSorting={enableSorting}
+      />
+    </RowMenuContext.Provider>
   );
 }

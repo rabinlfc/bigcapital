@@ -18,6 +18,7 @@ export function UnpaidTotal({ data }: UnpaidTotalProps) {
 
   return (
     <Tooltip
+      className="unpaid-total"
       position={Position.BOTTOM}
       content={
         <TooltipGrid>

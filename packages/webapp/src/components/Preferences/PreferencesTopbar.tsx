@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import * as FF from 'fp-ts/function';
 import React from 'react';
 import { Route, Switch } from 'react-router-dom';
-import DashboardTopbarUser from '@/components/Dashboard/TopbarUser';
 import { CLASSES } from '@/constants/classes';
 import { Features } from '@/constants/features';
 import { withDashboard } from '@/containers/Dashboard/withDashboard';
@@ -65,10 +64,6 @@ function PreferencesTopbar({ preferencesPageTitle }) {
             />
           </Switch>
         </Route>
-      </div>
-
-      <div class="preferences-topbar__user">
-        <DashboardTopbarUser />
       </div>
     </div>
   );

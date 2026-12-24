@@ -29,8 +29,13 @@ describe('Bill status filter', () => {
     expect(buildSql('delivered')).toContain('`opened_at` is not null');
   });
 
-  it('keeps the unpaid filter based on the paid amount', () => {
-    expect(buildSql('unpaid')).toContain('`payment_amount` = ?');
+  it('filters unpaid bills by the balance due, leaving out the drafts', () => {
+    const sql = buildSql('unpaid');
+
+    expect(sql).toContain('`opened_at` is not null');
+    expect(sql).toContain('GREATEST(');
+    expect(sql).toContain('> 0');
+    expect(sql).not.toContain('`payment_amount` = ?');
   });
 
   it('filters paid bills by the opened state and the due amount', () => {

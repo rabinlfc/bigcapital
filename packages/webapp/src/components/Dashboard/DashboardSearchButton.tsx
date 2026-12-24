@@ -1,7 +1,8 @@
-import { Button, InputGroup, Popover, Spinner } from '@blueprintjs/core';
+import { Button, InputGroup, Spinner } from '@blueprintjs/core';
 import React from 'react';
 import intl from 'react-intl-universal';
 import { Box } from '../Layout/Box/Box';
+import { OutlineIcon } from '@/components/OutlineIcon';
 
 interface DashboardSearchButtonProps {
   value: string;
@@ -9,12 +10,14 @@ interface DashboardSearchButtonProps {
   isLoading?: boolean;
 }
 
+/** Search box of the actions bar. */
 export function DashboardSearchButton({
   value,
   onChange,
   isLoading = false,
 }: DashboardSearchButtonProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const hasValue = value.length > 0;
 
   const handleClear = () => {
     onChange('');
@@ -22,45 +25,29 @@ export function DashboardSearchButton({
   };
 
   return (
-    <Popover
-      minimal
-      shouldReturnFocusOnClose
-      placement="bottom-end"
-      onOpened={() => inputRef.current?.focus()}
-      content={
-        <Box w={300}>
-          <InputGroup
-            inputRef={inputRef}
-            type="text"
-            role="searchbox"
-            rightElement={
-              <Box display="flex" alignItems="center" h="32px" px={1}>
-                {isLoading && <Spinner size={16} />}
-                {value.length > 0 && (
-                  <Button
-                    minimal
-                    icon="cross"
-                    aria-label={intl.get('clear')}
-                    onClick={handleClear}
-                  />
-                )}
-              </Box>
-            }
-            style={{ borderRadius: 0 }}
-            placeholder={intl.get('search')}
-            aria-label={intl.get('search')}
-            value={value}
-            onChange={(event) => onChange(event.target.value)}
-          />
-        </Box>
+    <InputGroup
+      className="dashboard__search"
+      inputRef={inputRef}
+      type="text"
+      role="searchbox"
+      leftElement={<OutlineIcon icon="search" size={16} />}
+      rightElement={
+        hasValue ? (
+          <Box display="flex" alignItems="center" h="32px" px={1}>
+            {isLoading && <Spinner size={16} />}
+            <Button
+              minimal
+              icon="cross"
+              aria-label={intl.get('clear')}
+              onClick={handleClear}
+            />
+          </Box>
+        ) : undefined
       }
-    >
-      <Button
-        minimal
-        icon="search"
-        aria-label={intl.get('search')}
-        active={value.length > 0}
-      />
-    </Popover>
+      placeholder={intl.get('table.search')}
+      aria-label={intl.get('search')}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    />
   );
 }

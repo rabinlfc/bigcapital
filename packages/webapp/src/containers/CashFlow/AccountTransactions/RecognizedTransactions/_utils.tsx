@@ -14,7 +14,7 @@ function recognizeAccessor(transaction: RecognizedTransactionRow) {
       <span>{transaction.assignedCategoryFormatted}</span>
       <Icon
         icon={'arrowRight'}
-        color={'#8F99A8'}
+        color={'var(--color-label-secondary)'}
         iconSize={12}
         style={{ marginLeft: 8, marginRight: 8 }}
       />

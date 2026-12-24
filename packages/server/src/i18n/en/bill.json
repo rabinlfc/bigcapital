@@ -1,5 +1,6 @@
 {
   "field.vendor": "Vendor",
+  "field.account": "Account",
   "field.bill_number": "Bill No.",
   "field.bill_date": "Date",
   "field.due_date": "Due Date",

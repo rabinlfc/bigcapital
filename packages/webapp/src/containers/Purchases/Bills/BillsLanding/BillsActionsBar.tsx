@@ -6,9 +6,11 @@ import {
   Intent,
   Alignment,
 } from '@blueprintjs/core';
+import clsx from 'classnames';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useBillsListContext } from './BillsListProvider';
 import { BillsUnpaidTotal } from './BillsUnpaidTotal';
@@ -22,7 +24,6 @@ import {
   Can,
   Icon,
   FormattedMessage as T,
-  DashboardActionViewsList,
   DashboardFilterButton,
   AdvancedFilterPopover,
   DashboardRowsHeightButton,
@@ -32,8 +33,12 @@ import {
 } from '@/components';
 import { BillAction, AbilitySubject } from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
-import { omitStatusFilterRole } from '@/constants/statusFilter';
+import {
+  omitQuickFilterRoles,
+  replaceAdvancedFilterRoles,
+} from '@/constants/quickFilter';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { QuickFilter } from '@/containers/UnpaidSummary/QuickFilter';
 import { StatusFilterPills } from '@/containers/UnpaidSummary/StatusFilterPills';
 import { useSaveSettings } from '@/hooks/query';
 import { useRefreshBills } from '@/hooks/query/bills';
@@ -63,7 +68,7 @@ function BillActionsBar({
   const history = useHistory();
   const { refresh } = useRefreshBills();
 
-  const { bills, billsViews, fields, billSettings, isBillsFetching } =
+  const { bills, fields, billSettings, isBillsFetching } =
     useBillsListContext();
   const billsTableSize = billSettings?.tableSize as string | undefined;
 
@@ -71,13 +76,6 @@ function BillActionsBar({
 
   const handleClickNewBill = () => {
     history.push('/bills/new');
-  };
-  const handleTabChange = (view: { slug?: string } | null) => {
-    setBillsTableState({
-      viewSlug: view ? view.slug : null,
-      // The views filter by the status too, so they replace the status pill.
-      filterRoles: omitStatusFilterRole(billsConditionsRoles),
-    });
   };
   const handleRefreshBtnClick = () => {
     refresh();
@@ -128,14 +126,6 @@ function BillActionsBar({
   return (
     <DashboardActionsBar>
       <NavbarGroup>
-        <DashboardActionViewsList
-          resourceName={'bills'}
-          views={billsViews}
-          allMenuItem={true}
-          allMenuItemText={<T id={'all'} />}
-          onChange={handleTabChange}
-        />
-        <NavbarDivider />
         <Can I={BillAction.Create} a={AbilitySubject.Bill}>
           <Button
             className={Classes.MINIMAL}
@@ -146,16 +136,21 @@ function BillActionsBar({
         </Can>
         <AdvancedFilterPopover
           advancedFilterProps={{
-            conditions: billsConditionsRoles,
+            conditions: omitQuickFilterRoles(billsConditionsRoles),
             defaultFieldKey: 'bill_number',
             fields: fields,
             onFilterChange: (filterConditions: any) => {
-              setBillsTableState({ filterRoles: filterConditions });
+              setBillsTableState({
+                filterRoles: replaceAdvancedFilterRoles(
+                  billsConditionsRoles,
+                  filterConditions,
+                ),
+              });
             },
           }}
         >
           <DashboardFilterButton
-            conditionsCount={billsConditionsRoles.length}
+            conditionsCount={omitQuickFilterRoles(billsConditionsRoles).length}
           />
         </AdvancedFilterPopover>
 
@@ -169,21 +164,27 @@ function BillActionsBar({
         </If>
         <NavbarDivider />
         <Button
-          className={Classes.MINIMAL}
+          className={clsx(Classes.MINIMAL, 'button--collapsible')}
           icon={<Icon icon={'print-16'} iconSize={16} />}
           text={<T id={'print'} />}
+          aria-label={intl.get('print')}
+          title={intl.get('print')}
           onClick={handlePrintBtnClick}
         />
         <Button
-          className={Classes.MINIMAL}
+          className={clsx(Classes.MINIMAL, 'button--collapsible')}
           icon={<Icon icon={'file-import-16'} />}
           text={<T id={'import'} />}
+          aria-label={intl.get('import')}
+          title={intl.get('import')}
           onClick={handleImportBtnClick}
         />
         <Button
-          className={Classes.MINIMAL}
+          className={clsx(Classes.MINIMAL, 'button--collapsible')}
           icon={<Icon icon={'file-export-16'} iconSize={16} />}
           text={<T id={'export'} />}
+          aria-label={intl.get('export')}
+          title={intl.get('export')}
           onClick={handleExportBtnClick}
         />
         <NavbarDivider />
@@ -196,13 +197,18 @@ function BillActionsBar({
       <NavbarGroup align={Alignment.RIGHT}>
         <StatusFilterPills
           filterRoles={billsConditionsRoles}
-          onChange={(filterRoles) => setBillsTableState({ filterRoles })}
+          onChange={setBillsTableState}
         />
         <BillsUnpaidTotal />
         <DashboardSearchButton
           value={searchKeyword}
           onChange={(searchKeyword) => setBillsTableState({ searchKeyword })}
           isLoading={isBillsFetching}
+        />
+        <QuickFilter
+          fields={['vendor', 'account']}
+          filterRoles={billsConditionsRoles}
+          onChange={setBillsTableState}
         />
         <NavbarDivider />
         <Button

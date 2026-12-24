@@ -40,8 +40,9 @@ export function AgingChart({
           <Bar
             dataKey="amount"
             barSize={10}
-            radius={1.5}
-            isAnimationActive={false}
+            radius={4}
+            animationDuration={600}
+            animationEasing="ease-out"
           />
         </BarChart>
       </ResponsiveContainer>

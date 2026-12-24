@@ -1,7 +1,11 @@
 import { Button, Classes } from '@blueprintjs/core';
 import React from 'react';
-import { Icon, FormattedMessage as T } from '@/components';
+import intl from 'react-intl-universal';
+import { FormattedMessage as T } from '@/components';
+import { OutlineIcon } from '@/components/OutlineIcon';
 import { useGetUniversalSearchTypeOptions } from '@/containers/UniversalSearch/utils';
+import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { setDarkTheme } from '@/utils/themeMode';
 
 export function DashboardTopbarSubscriptionMessage() {
   return (
@@ -17,26 +21,8 @@ export function DashboardHamburgerButton(
   props: React.ComponentProps<typeof Button>,
 ) {
   return (
-    <Button minimal={true} {...props}>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 20 20"
-        role="img"
-        focusable="false"
-      >
-        <title>
-          <T id={'menu'} />
-        </title>
-        <path
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-miterlimit="5"
-          stroke-width="2"
-          d="M4 7h15M4 12h15M4 17h15"
-        ></path>
-      </svg>
+    <Button minimal={true} aria-label={intl.get('menu')} {...props}>
+      <OutlineIcon icon="panel-left" size={18} />
     </Button>
   );
 }
@@ -55,10 +41,32 @@ export function DashboardQuickSearchButton(
   }
   return (
     <Button
-      className={Classes.MINIMAL}
-      icon={<Icon icon={'search-24'} iconSize={20} />}
+      className={`${Classes.MINIMAL} dashboard__search`}
+      icon={<OutlineIcon icon="search" />}
       text={<T id={'quick_find'} />}
+      rightIcon={<kbd>/</kbd>}
       {...rest}
     />
+  );
+}
+
+/**
+ * Light and dark theme switch.
+ */
+export function DashboardThemeToggle() {
+  const isDark = useIsDarkMode();
+
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={isDark}
+      aria-label={intl.get('dark_theme')}
+      className="theme-toggle"
+      onClick={() => setDarkTheme(!isDark)}
+    >
+      <OutlineIcon icon="moon" size={15} />
+      <OutlineIcon icon="sun" size={15} />
+    </button>
   );
 }

@@ -8,5 +8,5 @@ export function AppQueryDevtools() {
     return null;
   }
 
-  return <ReactQueryDevtools initialIsOpen buttonPosition="bottom-left" />;
+  return <ReactQueryDevtools initialIsOpen buttonPosition="bottom-right" />;
 }

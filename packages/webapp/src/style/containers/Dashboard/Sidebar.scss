@@ -1,8 +1,9 @@
 @import 'src/style/_base.scss';
 
 .sidebar {
-  background: var(--color-sidebar-background);
-  box-shadow: inset -1px 0 0 var(--color-separator);
+  box-sizing: border-box;
+  padding: 4px;
+  background: var(--color-surface-grouped);
   width: 100%;
   height: 100%;
   z-index: $sidebar-zindex;
@@ -38,29 +39,20 @@
   }
 
   &__head {
-    padding: 18px 20px 12px;
+    padding: 14px 10px 8px;
 
-    &-logo {
-      position: absolute;
-      top: 16px;
-      left: 11px;
-      opacity: 0;
-      visibility: hidden;
-
-      svg {
-        opacity: $sidebar-logo-opacity;
-      }
-    }
     &-organization {
       .title {
         background: transparent;
-        padding: 0;
+        padding: 4px 6px;
         min-height: auto;
         min-width: auto;
+        width: 100%;
         max-width: 100%;
-        font-weight: 600;
-        outline: 0;
-        font-size: 15px;
+        gap: 6px;
+        justify-content: flex-start;
+        font-weight: 500;
+        font-size: 14px;
 
         &:not([class*="#{$ns}-intent-"]):not(.#{$ns}-minimal) {
           color: var(--color-sidebar-text);
@@ -74,26 +66,24 @@
         }
 
         .#{$ns}-button-text {
+          flex: 1;
           margin-right: 4px;
+          text-align: start;
           text-overflow: ellipsis;
           overflow: hidden;
           white-space: nowrap;
           display: block;
         }
 
-        svg {
-          fill: var(--color-label-secondary);
+        .outline-icon {
+          color: var(--color-label-secondary);
         }
       }
 
       .#{$ns}-popover-target {
         max-width: 100%;
-        display: inline-block;
+        display: block;
       }
-    }
-
-    .sidebar__head-logo {
-      transition: transform 0.05s ease-in-out;
     }
 
     .is-subscription-inactive:not(.sidebar--mini-sidebar) & {
@@ -101,8 +91,60 @@
     }
   }
 
+  // Brand tile: springs on hover.
+  &__brand {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-inline: -1px 4px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+    transition: transform 350ms var(--ease-spring);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .title:hover & {
+      transform: rotate(-8deg) scale(1.06);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      .title:hover & {
+        transform: none;
+      }
+    }
+  }
+
+  // Bordered panel floating inside the page.
   &__scroll-wrapper {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
     height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-separator);
+    border-radius: 14px;
+    background: var(--color-sidebar-background);
+  }
+
+  &__scroller {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__footer {
+    flex: none;
+    padding: 8px;
   }
 
   &__version {
@@ -143,12 +185,14 @@
       color: var(--color-sidebar-menu-item-text);
       align-items: center;
       border-radius: var(--radius-control);
-      padding: 7px 10px;
-      margin-bottom: 1px;
+      padding: 8px 10px;
+      margin-bottom: 2px;
       font-size: 14px;
       line-height: 18px;
       font-weight: 400;
-      transition: background-color 120ms ease;
+      transition:
+        background-color 150ms ease,
+        color 150ms ease;
 
       &:hover {
         background: var(--color-sidebar-menu-item-hover-background);
@@ -159,8 +203,11 @@
         background: var(--color-sidebar-menu-item-focus-background);
       }
       &.#{$ns}-active,
-      &.#{$ns}-active:hover {
-        background: var(--color-sidebar-menu-item-active-background);
+      &.#{$ns}-active:hover,
+      .#{$ns}-dark &.#{$ns}-active,
+      .#{$ns}-dark &.#{$ns}-active:hover {
+        // Drawn by the sliding pill.
+        background: transparent;
         color: var(--color-sidebar-menu-item-active-text);
         font-weight: 500;
       }
@@ -169,8 +216,17 @@
       &:not([class*='#{$ns}-intent-']) > .#{$ns}-icon,
       .#{$ns}-dark &:not([class*='#{$ns}-intent-']) > .#{$ns}-icon,
       > .#{$ns}-icon {
-        color: var(--color-primary);
+        color: inherit;
         margin: 0;
+        transition: transform 300ms var(--ease-spring);
+      }
+
+      &:hover > .#{$ns}-icon {
+        transform: scale(1.1);
+
+        @media (prefers-reduced-motion: reduce) {
+          transform: none;
+        }
       }
 
       >.#{$ns}-icon-caret-right {
@@ -182,10 +238,10 @@
       &-labeler {
         display: block;
         color: var(--color-sidebar-menu-label-color);
-        font-size: 12px;
+        font-size: 13px;
         padding: 6px 10px;
         margin-top: 12px;
-        font-weight: 600;
+        font-weight: 400;
 
         html[lang^="ar"] & {
           font-size: 12px;
@@ -252,21 +308,12 @@
     white-space: nowrap;
     width: $sidebar-mini-width;
 
-    .sidebar__head {
-      .sidebar__head-logo {
-        transition: opacity 0.3s ease-in-out;
-        transition-delay: 0.15s;
-        opacity: 1;
-        visibility: visible;
-      }
-
-      // Hide text of bigcapital logo.
-      &-logo {}
-
-      &-organization {
-        opacity: 0;
-        transition: opacity 0.3s ease-in-out;
-      }
+    // Only the brand tile and avatar stay visible on the collapsed rail.
+    .sidebar__head .title > :not(.sidebar__brand),
+    .user-card__details,
+    .user-card > .outline-icon {
+      transition: opacity 0.2s ease-in-out;
+      opacity: 0;
     }
 
     .sidebar__version {
@@ -289,8 +336,8 @@
 
     .sidebar__scroll-wrapper {
       background: $sidebar-background;
-      transition: min-width 0.15s ease-in-out;
-      min-width: $sidebar-mini-width;
+      transition: min-width 0.25s var(--ease-spring);
+      min-width: $sidebar-mini-width - 8px;
 
       .ScrollbarsCustom-Scroller {
         overflow: hidden !important;
@@ -299,11 +346,6 @@
       &:hover,
       &.is-submenu-open {
         min-width: $sidebar-mini-expanded-width;
-
-        .sidebar__head-logo {
-          opacity: 0;
-          transition-delay: 0s;
-        }
 
         .sidebar-menu .#{$ns}-menu-item {
           > .#{$ns}-fill,
@@ -315,7 +357,9 @@
 
         box-shadow: var(--shadow-popover);
 
-        .sidebar__head-organization,
+        .sidebar__head .title > :not(.sidebar__brand),
+        .user-card__details,
+        .user-card > .outline-icon,
         .sidebar__version {
           opacity: 1;
         }
@@ -363,5 +407,82 @@
       margin: 0;
       display: block;
     }
+  }
+}
+
+// Signed-in user at the foot of the sidebar.
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid var(--color-separator);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-label);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 160ms var(--ease-spring);
+
+  &:hover {
+    background: var(--color-fill);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .outline-icon {
+    flex: none;
+    color: var(--color-label-secondary);
+  }
+
+  &__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--color-accent-soft);
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  &__details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name,
+  &__email {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__name {
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  &__email {
+    color: var(--color-label-secondary);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  // Collapsed rail: the avatar alone, without its frame.
+  .sidebar--mini-sidebar .sidebar__scroll-wrapper:not(:hover, .is-submenu-open) & {
+    padding-inline: 2px;
+    border-color: transparent;
+    background: transparent;
   }
 }

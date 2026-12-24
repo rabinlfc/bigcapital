@@ -64,7 +64,7 @@ export function PaymentMethodSelectField({
 }
 
 const PaymentMethodSelectRoot = styled(Group)`
-  --x-color-border: #d3d8de;
+  --x-color-border: var(--color-separator);
 
   .${NS}-dark & {
     --x-color-border: rgba(255, 255, 255, 0.2);
@@ -91,7 +91,7 @@ const PaymentMethodCheckbox = styled(Checkbox)`
 `;
 
 const PaymentMethodText = styled(Text)`
-  --x-color-text: #404854;
+  --x-color-text: var(--color-label);
 
   .${NS}-dark & {
     --x-color-text: var(--color-light-gray4);

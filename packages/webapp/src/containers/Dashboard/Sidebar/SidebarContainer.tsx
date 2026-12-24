@@ -11,6 +11,8 @@ import { useSidebarSubmenu } from '@/hooks/state';
 
 interface SidebarContainerProps {
   children: React.ReactNode;
+  /** Pinned below the scrolling menu. */
+  footer?: React.ReactNode;
   sidebarExpended: boolean;
 }
 
@@ -21,6 +23,7 @@ interface SidebarContainerProps {
 function SidebarContainerJSX({
   // #ownProps
   children,
+  footer,
 
   // #withDashboard
   sidebarExpended,
@@ -64,12 +67,15 @@ function SidebarContainerJSX({
           'is-submenu-open': isSubmenuOpen,
         })}
       >
-        <Scrollbar
-          noDefaultStyles={true}
-          scrollerProps={{ elementRef: scrollerElementRef }}
-        >
-          <div className="sidebar__inner">{children}</div>
-        </Scrollbar>
+        <div className="sidebar__scroller">
+          <Scrollbar
+            noDefaultStyles={true}
+            scrollerProps={{ elementRef: scrollerElementRef }}
+          >
+            <div className="sidebar__inner">{children}</div>
+          </Scrollbar>
+        </div>
+        {footer && <div className="sidebar__footer">{footer}</div>}
       </div>
     </div>
   );

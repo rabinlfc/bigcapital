@@ -49,9 +49,9 @@
     border-bottom: 1px solid var(--color-preferences-sidebar-head-border);
 
     h2 {
-      font-size: 22px;
+      font-size: 20px;
       color: var(--color-preferences-sidebar-head-text);
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: -0.018em;
       margin: 0;
     }
@@ -81,11 +81,15 @@
         color: var(--color-sidebar-preferences-item-hover-text);
       }
       &.#{$ns}-active {
+        // Drawn by the sliding pill.
         &,
         &:hover,
-        &::before {
-          background-color: var(--color-accent);
-          color: #fff;
+        &::before,
+        .#{$ns}-dark &,
+        .#{$ns}-dark &:hover {
+          background-color: transparent;
+          color: var(--color-label);
+          font-weight: 500;
         }
       }
     }

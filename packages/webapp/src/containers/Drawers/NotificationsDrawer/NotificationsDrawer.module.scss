@@ -1,19 +1,19 @@
 @import '@/style/_common';
 .container {
-  --x-notifications-toolbar-border: #e1e8ed;
+  --x-notifications-toolbar-border: var(--color-separator);
   --x-notifications-item-border: var(--color-separator);
-  --x-notifications-item-hover-background: #f5f8fa;
+  --x-notifications-item-hover-background: var(--color-fill);
   --x-notifications-item-unread-background: #f0f7ff;
   --x-notifications-item-unread-hover-background: #e1effa;
 
   --x-notifications-title-text: var(--color-label);
-  --x-notifications-muted-text: #8a9ba8;
+  --x-notifications-muted-text: var(--color-label-secondary);
   --x-notifications-message-text: var(--color-label-secondary);
 
-  --x-notifications-category-background: #f5f8fa;
-  --x-notifications-category-text: #8a9ba8;
+  --x-notifications-category-background: var(--color-fill);
+  --x-notifications-category-text: var(--color-label-secondary);
 
-  --x-notifications-delete-text: #8a9ba8;
+  --x-notifications-delete-text: var(--color-label-secondary);
   --x-notifications-delete-hover-text: var(--color-red-400);
 
   --x-notifications-unread-indicator: #2b95d6;

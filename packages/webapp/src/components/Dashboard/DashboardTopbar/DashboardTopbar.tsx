@@ -1,4 +1,3 @@
-import type React from 'react';
 import {
   Navbar,
   NavbarGroup,
@@ -14,10 +13,12 @@ import {
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import { useEffect } from 'react';
+import intl from 'react-intl-universal';
 import { useHistory, useLocation } from 'react-router-dom';
 import {
   DashboardHamburgerButton,
   DashboardQuickSearchButton,
+  DashboardThemeToggle,
 } from './_components';
 import type { WithDashboardProps } from '@/containers/Dashboard/withDashboard';
 import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
@@ -26,7 +27,7 @@ import type { WithUniversalSearchActionsProps } from '@/containers/UniversalSear
 import { Can, FormattedMessage as T, Icon, Hint, If } from '@/components';
 import DashboardBackLink from '@/components/Dashboard/DashboardBackLink';
 import DashboardBreadcrumbs from '@/components/Dashboard/DashboardBreadcrumbs';
-import DashboardTopbarUser from '@/components/Dashboard/TopbarUser';
+import { OutlineIcon } from '@/components/OutlineIcon';
 import {
   AbilitySubject,
   AccountAction,
@@ -57,35 +58,30 @@ const TOPBAR_LINKS = [
   {
     text: <T id={'invoices'} />,
     href: '/invoices',
-    color: 'var(--color-accent)',
     ability: SaleInvoiceAction.View,
     subject: AbilitySubject.Invoice,
   },
   {
     text: <T id={'bills'} />,
     href: '/bills',
-    color: 'var(--color-orange-400)',
     ability: BillAction.View,
     subject: AbilitySubject.Bill,
   },
   {
     text: <T id={'sidebar.bank_accounts'} />,
     href: '/bank-accounts',
-    color: 'var(--color-green-400)',
     ability: CashflowAction.View,
     subject: AbilitySubject.Cashflow,
   },
   {
     text: <T id={'sidebar.accounts_chart'} />,
     href: '/accounts',
-    color: 'var(--color-purple-400)',
     ability: AccountAction.View,
     subject: AbilitySubject.Account,
   },
   {
     text: <T id={'sidebar.trial_balance_sheet'} />,
     href: '/financial-reports/trial-balance-sheet',
-    color: 'var(--color-teal-400)',
     ability: ReportsAction.READ_TRIAL_BALANCE_SHEET,
     subject: AbilitySubject.Report,
   },
@@ -165,6 +161,10 @@ function DashboardTopbar({
           </Tooltip>
         </div>
 
+        <div className="dashboard__breadcrumbs">
+          <DashboardBreadcrumbs />
+        </div>
+
         <div className="dashboard__title">
           <h1>{pageTitle}</h1>
 
@@ -183,9 +183,6 @@ function DashboardTopbar({
           </If>
         </div>
 
-        <div className="dashboard__breadcrumbs">
-          <DashboardBreadcrumbs />
-        </div>
         <DashboardBackLink />
       </div>
 
@@ -196,7 +193,6 @@ function DashboardTopbar({
               <Can key={link.href} I={link.ability} a={link.subject}>
                 <Button
                   className={`${Classes.MINIMAL} dashboard__topbar-link`}
-                  style={{ '--link-color': link.color } as React.CSSProperties}
                   text={link.text}
                   active={location.pathname.startsWith(link.href)}
                   onClick={() => history.push(link.href)}
@@ -210,32 +206,15 @@ function DashboardTopbar({
               content={<T id={'notifications'} />}
               position={Position.BOTTOM}
             >
-              <div style={{ position: 'relative', display: 'inline-block' }}>
+              <div className="dashboard__notifications">
                 <Button
                   className={Classes.MINIMAL}
-                  icon={<Icon icon={'notification-24'} iconSize={20} />}
+                  icon={<OutlineIcon icon="bell" />}
+                  aria-label={intl.get('notifications')}
                   onClick={handleNotificationsClick}
                 />
                 {unreadCount > 0 && (
-                  <span
-                    className="notification-badge"
-                    style={{
-                      position: 'absolute',
-                      top: 2,
-                      right: 2,
-                      minWidth: '18px',
-                      height: '18px',
-                      padding: '0 5px',
-                      fontSize: '11px',
-                      lineHeight: '18px',
-                      borderRadius: '9px',
-                      backgroundColor: '#d70015',
-                      color: 'white',
-                      textAlign: 'center',
-                      fontWeight: 600,
-                      pointerEvents: 'none',
-                    }}
-                  >
+                  <span className="notification-badge">
                     {unreadCount > 99 ? '99+' : unreadCount}
                   </span>
                 )}
@@ -266,17 +245,13 @@ function DashboardTopbar({
             >
               <Button
                 className={Classes.MINIMAL}
-                icon={<Icon icon={'help-24'} iconSize={20} />}
-                text={<T id={'help'} />}
+                icon={<OutlineIcon icon="circle-question-mark" />}
+                aria-label={intl.get('help')}
               />
             </Popover>
-            <NavbarDivider />
+            <DashboardThemeToggle />
           </NavbarGroup>
         </Navbar>
-
-        <div className="dashboard__topbar-user">
-          <DashboardTopbarUser />
-        </div>
       </div>
     </div>
   );

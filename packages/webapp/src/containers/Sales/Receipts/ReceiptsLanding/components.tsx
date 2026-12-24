@@ -14,6 +14,7 @@ import intl from 'react-intl-universal';
 import type { SaleReceiptsListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { Money, Icon, If, Can } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import { CLASSES } from '@/constants';
 import { SaleReceiptAction, AbilitySubject } from '@/constants/abilityOption';
@@ -136,11 +137,13 @@ export function useReceiptsTableColumns() {
           id: 'receipt_date',
           header: intl.get('receipt_date'),
           size: 150,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((row) => row.customer?.displayName, {
           id: 'customer',
           header: intl.get('customer_name'),
-          size: 200,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.customer} />,
         }),
         column.accessor('receiptNumber', {
           id: 'receipt_number',

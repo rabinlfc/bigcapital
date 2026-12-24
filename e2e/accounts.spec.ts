@@ -338,21 +338,17 @@ test.describe('accounts chart', () => {
     await addAccount(`Savings ${suffix}`, parent.id);
 
     await waitForAccountsChart(page);
-    const search = page
+    const input = page
       .locator('.dashboard__actions-bar')
-      .getByRole('button', { name: 'Search...', exact: true });
-    const input = page.getByRole('searchbox', { name: 'Search...' });
+      .getByRole('searchbox', { name: 'Search...' });
     const rows = page.getByTestId('account-row');
     const path = [root.name, parent.name, child.name];
 
-    await search.click();
     await input.fill(child.code);
     await expect(rows).toHaveText(path);
 
-    await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Collapse all accounts' }).click();
     await expect(rows).toHaveText([root.name]);
-    await search.click();
     await input.fill(child.name);
     await expect(rows).toHaveText(path);
 
@@ -361,7 +357,6 @@ test.describe('accounts chart', () => {
     await expect(
       page.getByRole('button', { name: 'Expand all accounts' }),
     ).toBeVisible();
-    await page.keyboard.press('Escape');
     await filterAccountsBy(page, child.name);
     await expect(rows).toHaveText(path);
   });

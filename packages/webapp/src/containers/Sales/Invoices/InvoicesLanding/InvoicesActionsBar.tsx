@@ -11,9 +11,11 @@ import {
   PopoverInteractionKind,
   Position,
 } from '@blueprintjs/core';
+import clsx from 'classnames';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useBulkDeleteInvoicesDialog } from '../hooks/use-bulk-delete-accounts-dialog';
 import { useInvoicesListContext } from './InvoicesListProvider';
@@ -26,7 +28,6 @@ import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActio
 import type { WithDrawerActionsProps } from '@/containers/Drawer/withDrawerActions';
 import {
   Can,
-  DashboardActionViewsList,
   Icon,
   FormattedMessage as T,
   AdvancedFilterPopover,
@@ -39,9 +40,13 @@ import {
 import { SaleInvoiceAction, AbilitySubject } from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
-import { omitStatusFilterRole } from '@/constants/statusFilter';
+import {
+  omitQuickFilterRoles,
+  replaceAdvancedFilterRoles,
+} from '@/constants/quickFilter';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
+import { QuickFilter } from '@/containers/UnpaidSummary/QuickFilter';
 import { StatusFilterPills } from '@/containers/UnpaidSummary/StatusFilterPills';
 import { useSaveSettings } from '@/hooks/query';
 import { useDownloadExportPdf } from '@/hooks/query/FinancialReports/use-export-pdf';
@@ -70,13 +75,8 @@ function InvoiceActionsBar({
   const { openBulkDeleteDialog, isValidatingBulkDeleteInvoices } =
     useBulkDeleteInvoicesDialog();
 
-  const {
-    invoices,
-    invoicesViews,
-    invoicesFields,
-    invoiceSettings,
-    isInvoicesFetching,
-  } = useInvoicesListContext();
+  const { invoices, invoicesFields, invoiceSettings, isInvoicesFetching } =
+    useInvoicesListContext();
   const invoicesTableSize = invoiceSettings?.tableSize as string | undefined;
 
   const { downloadAsync: downloadExportPdf } = useDownloadExportPdf();
@@ -86,14 +86,6 @@ function InvoiceActionsBar({
   };
 
   const { refresh } = useRefreshInvoices();
-
-  const handleTabChange = (view: { slug?: string } | null) => {
-    setInvoicesTableState({
-      viewSlug: view ? view.slug : null,
-      // The views filter by the status too, so they replace the status pill.
-      filterRoles: omitStatusFilterRole(invoicesFilterRoles),
-    });
-  };
 
   const handleRefreshBtnClick = () => {
     refresh();
@@ -149,13 +141,6 @@ function InvoiceActionsBar({
   return (
     <DashboardActionsBar>
       <NavbarGroup>
-        <DashboardActionViewsList
-          allMenuItem={true}
-          resourceName={'invoices'}
-          views={invoicesViews}
-          onChange={handleTabChange}
-        />
-        <NavbarDivider />
         <Can I={SaleInvoiceAction.Create} a={AbilitySubject.Invoice}>
           <Button
             className={Classes.MINIMAL}
@@ -166,34 +151,47 @@ function InvoiceActionsBar({
         </Can>
         <AdvancedFilterPopover
           advancedFilterProps={{
-            conditions: invoicesFilterRoles,
+            conditions: omitQuickFilterRoles(invoicesFilterRoles),
             defaultFieldKey: 'invoice_no',
             fields: invoicesFields,
             onFilterChange: (filterConditions: any) => {
-              setInvoicesTableState({ filterRoles: filterConditions });
+              setInvoicesTableState({
+                filterRoles: replaceAdvancedFilterRoles(
+                  invoicesFilterRoles,
+                  filterConditions,
+                ),
+              });
             },
           }}
         >
-          <DashboardFilterButton conditionsCount={invoicesFilterRoles.length} />
+          <DashboardFilterButton
+            conditionsCount={omitQuickFilterRoles(invoicesFilterRoles).length}
+          />
         </AdvancedFilterPopover>
 
         <NavbarDivider />
         <Button
-          className={Classes.MINIMAL}
+          className={clsx(Classes.MINIMAL, 'button--collapsible')}
           icon={<Icon icon={'print-16'} iconSize={16} />}
           text={<T id={'print'} />}
+          aria-label={intl.get('print')}
+          title={intl.get('print')}
           onClick={handlePrintBtnClick}
         />
         <Button
-          className={Classes.MINIMAL}
+          className={clsx(Classes.MINIMAL, 'button--collapsible')}
           icon={<Icon icon={'file-import-16'} />}
           text={<T id={'import'} />}
+          aria-label={intl.get('import')}
+          title={intl.get('import')}
           onClick={handleImportBtnClick}
         />
         <Button
-          className={Classes.MINIMAL}
+          className={clsx(Classes.MINIMAL, 'button--collapsible')}
           icon={<Icon icon={'file-export-16'} iconSize={16} />}
           text={<T id={'export'} />}
+          aria-label={intl.get('export')}
+          title={intl.get('export')}
           onClick={handleExportBtnClick}
         />
         <NavbarDivider />
@@ -206,13 +204,18 @@ function InvoiceActionsBar({
       <NavbarGroup align={Alignment.RIGHT}>
         <StatusFilterPills
           filterRoles={invoicesFilterRoles}
-          onChange={(filterRoles) => setInvoicesTableState({ filterRoles })}
+          onChange={setInvoicesTableState}
         />
         <InvoicesUnpaidTotal />
         <DashboardSearchButton
           value={searchKeyword}
           onChange={(searchKeyword) => setInvoicesTableState({ searchKeyword })}
           isLoading={isInvoicesFetching}
+        />
+        <QuickFilter
+          fields={['customer', 'account']}
+          filterRoles={invoicesFilterRoles}
+          onChange={setInvoicesTableState}
         />
         <Popover
           minimal={true}

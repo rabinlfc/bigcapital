@@ -14,6 +14,7 @@ import intl from 'react-intl-universal';
 import type { BillsListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { FormatDate, Icon, If, Can } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { CLASSES, Features } from '@/constants';
 import {
   BillAction,
@@ -187,16 +188,18 @@ export function useBillsTableColumns({
           id: 'bill_date',
           header: intl.get('bill_date'),
           size: 150,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((row) => row.vendor?.displayName, {
           id: 'vendor',
           header: intl.get('vendor_name'),
-          size: 200,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.vendor} />,
         }),
         column.accessor('billNumber', {
           id: 'bill_number',
           header: intl.get('bill_number'),
-          size: 140,
+          size: 200,
           meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor('totalFormatted', {
@@ -225,6 +228,7 @@ export function useBillsTableColumns({
           header: intl.get('due_date'),
           size: 140,
           cell: ({ getValue }) => <FormatDate value={getValue()} />,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((bill) => bill.attachments?.length ?? 0, {
           id: 'attachments',

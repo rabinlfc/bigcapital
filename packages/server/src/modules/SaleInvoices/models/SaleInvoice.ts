@@ -507,7 +507,8 @@ export class SaleInvoice extends TenantBaseModel {
             query.modify('delivered');
             break;
           case 'unpaid':
-            query.modify('unpaid');
+            query.modify('delivered');
+            query.whereRaw(`${SALE_INVOICE_DUE_AMOUNT_SQL} > 0`);
             break;
           case 'overdue':
           default:

@@ -16,7 +16,7 @@ export function SendMailViewPreviewTabs({
       className={css`
         --x-color-background: var(--color-white);
         --x-color-border: #dcdcdd;
-        --x-color-tab-text: #5f6b7c;
+        --x-color-tab-text: var(--color-label-secondary);
 
         .${NS}-dark & {
           --x-color-background: var(--color-dark-gray2);

@@ -69,7 +69,7 @@ function CustomersTableInner({
     customersSettings,
   } = useCustomersListContext();
   const compact = isSmallTableSize(customersSettings?.tableSize);
-  const columns = useCustomersTableColumns(compact ? 'small' : 'medium');
+  const columns = useCustomersTableColumns();
 
   // Handles the customer delete action.
   const handleCustomerDelete = ({ id }: CustomerRow) => {

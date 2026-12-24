@@ -19,11 +19,11 @@
       overflow: hidden;
 
       .th {
-        padding: 0.68rem 0.5rem;
+        padding: 0.75rem 0.5rem;
         background: var(--color-datatable-head-background);
-        font-size: 13px;
+        font-size: 14px;
         color: var(--color-datatable-head-text);
-        font-weight: 500;
+        font-weight: 400;
         border-bottom: 1px solid var(--color-datatable-head-border);
 
         > div {
@@ -270,8 +270,7 @@
     &-size {
       &--medium {
         .tbody .tr {
-          background-size: red;
-          min-height: 46px;
+          min-height: 54px;
         }
       }
 

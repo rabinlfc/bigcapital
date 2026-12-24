@@ -13,6 +13,7 @@ import intl from 'react-intl-universal';
 import type { BillPaymentsListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { Icon, Money, Can } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import { CLASSES } from '@/constants';
 import { PaymentMadeAction, AbilitySubject } from '@/constants/abilityOption';
@@ -97,11 +98,13 @@ export function usePaymentMadesTableColumns() {
           id: 'payment_date',
           header: intl.get('payment_date'),
           size: 200,
+          meta: { bodyCellInnerClassName: CLASSES.TEXT_MUTED },
         }),
         column.accessor((row) => row.vendor?.displayName, {
           id: 'vendor',
           header: intl.get('vendor_name'),
-          size: 200,
+          size: 260,
+          cell: ({ row }) => <ContactCell contact={row.original.vendor} />,
         }),
         column.accessor('paymentNumber', {
           id: 'payment_number',

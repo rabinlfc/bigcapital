@@ -4,9 +4,11 @@ import React from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import PreferencesSidebarContainer from './PreferencesSidebarContainer';
 import { FormattedMessage as T } from '@/components';
+import { NS } from '@/constants/classes';
 import { PreferencesMenu } from '@/constants/preferencesMenu';
 import { useDashboardMeta } from '@/hooks/query';
 import { useFeatureCan } from '@/hooks/state/feature';
+import { useActivePill } from '@/hooks/useActivePill';
 import { useAbilitiesFilter } from '@/hooks/utils/useAbilityContext';
 
 import '@/style/pages/Preferences/Sidebar.scss';
@@ -16,6 +18,7 @@ import '@/style/pages/Preferences/Sidebar.scss';
  */
 export default function PreferencesSidebar() {
   const history = useHistory();
+  const pillRef = useActivePill(`.${NS}-menu-item.${NS}-active`);
   const location = useLocation();
   const { featureCan } = useFeatureCan();
   const { data: dashboardMeta } = useDashboardMeta();
@@ -58,7 +61,9 @@ export default function PreferencesSidebar() {
         <h2>{<T id={'preferences'} />}</h2>
       </div>
 
-      <Menu className="preferences-sidebar__menu">{items}</Menu>
+      <div ref={pillRef} className="active-pill">
+        <Menu className="preferences-sidebar__menu">{items}</Menu>
+      </div>
     </PreferencesSidebarContainer>
   );
 }

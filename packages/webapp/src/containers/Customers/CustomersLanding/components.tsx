@@ -12,7 +12,8 @@ import { useMemo } from 'react';
 import intl from 'react-intl-universal';
 import type { Customer } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
-import { Can, Icon, Money, If, AvatarCell } from '@/components';
+import { Can, Icon, Money, If } from '@/components';
+import { ContactCell } from '@/components/Datatable/ContactCell';
 import { CLASSES } from '@/constants';
 import { CustomerAction, AbilitySubject } from '@/constants/abilityOption';
 import { safeCallback } from '@/utils';
@@ -135,22 +136,15 @@ export function NoteAccessor(row: Customer) {
 
 const column = createColumnHelper<BP_TableFeatures, Customer>();
 
-export function useCustomersTableColumns(size: string) {
+export function useCustomersTableColumns() {
   return useMemo(
     () =>
       column.columns([
         column.accessor('displayName', {
-          id: 'avatar',
-          header: '',
-          size: 45,
-          cell: ({ row }) => <AvatarCell row={row} size={size} />,
-          enableSorting: false,
-          enableResizing: false,
-        }),
-        column.accessor('displayName', {
           id: 'display_name',
           header: intl.get('display_name'),
-          size: 250,
+          size: 280,
+          cell: ({ row }) => <ContactCell contact={row.original} />,
         }),
         column.accessor('companyName', {
           id: 'company_name',
@@ -188,6 +182,6 @@ export function useCustomersTableColumns(size: string) {
           meta: { textAlign: 'right', bodyCellClassName: 'numeric-cell' },
         }),
       ]),
-    [size],
+    [],
   );
 }

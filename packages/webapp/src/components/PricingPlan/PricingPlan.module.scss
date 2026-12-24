@@ -3,11 +3,11 @@
   --pricing-plan-border: #d8dee4;
   --pricing-plan-featured-background: #f5f6f8;
   --pricing-plan-ribbon-background: #a3acba;
-  --pricing-plan-title-text: #2f343c;
+  --pricing-plan-title-text: var(--color-label);
   --pricing-plan-description-text: #687385;
-  --pricing-plan-price-text: #252a31;
-  --pricing-plan-muted-text: #738091;
-  --pricing-plan-feature-text: #1c2127;
+  --pricing-plan-price-text: var(--color-label);
+  --pricing-plan-muted-text: var(--color-label-secondary);
+  --pricing-plan-feature-text: var(--color-label);
 
   :global(.#{$ns}-dark) & {
     --pricing-plan-border: var(--color-dark-gray4);

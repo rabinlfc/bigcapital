@@ -15,9 +15,9 @@
 }
 
 .attachmentItem{
-  border-top: 1px solid #D3D8DE;
-  border-left: 1px solid #D3D8DE;
-  border-right: 1px solid #D3D8DE;
+  border-top: 1px solid var(--color-separator);
+  border-left: 1px solid var(--color-separator);
+  border-right: 1px solid var(--color-separator);
   padding: 10px 14px;
   justify-content: space-between;
 
@@ -26,7 +26,7 @@
   }
   &:last-child{
     border-radius: 0 0 3px 3px;
-    border-bottom: 1px solid #D3D8DE;
+    border-bottom: 1px solid var(--color-separator);
   }
 }
 
