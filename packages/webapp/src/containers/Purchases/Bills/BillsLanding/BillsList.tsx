@@ -35,7 +35,10 @@ function BillsListInner({
 
   return (
     <BillsListProvider
-      query={transformTableStateToQuery(billsTableState)}
+      query={{
+        ...transformTableStateToQuery(billsTableState),
+        group_by_status: true,
+      }}
       tableStateChanged={billsTableStateChanged}
     >
       <BillsActionsBar />

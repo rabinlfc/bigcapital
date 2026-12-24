@@ -121,6 +121,12 @@ export function ActionsMenu({
   );
 }
 
+/** Label of the table group, matches the server `groupByStatus` order. */
+export function getBillGroupLabel(bill: BillTableRow) {
+  if (bill.isOpen && bill.isFullyPaid) return intl.get('paid');
+  return intl.get(bill.isOpen && bill.isOverdue ? 'overdue' : 'due');
+}
+
 function getBillStatusTags(bill: BillTableRow) {
   if (!bill.isOpen) {
     return [{ text: intl.get('draft'), intent: Intent.NONE }];

@@ -107,6 +107,11 @@ export function ActionsMenu({
   );
 }
 
+/** Label of the table group, matches the server `groupByStatus` order. */
+export function getVendorCreditGroupLabel(credit: VendorCreditTableRow) {
+  return intl.get(credit.isClosed ? 'closed' : 'open');
+}
+
 function getVendorCreditStatus(creditNote: VendorCreditTableRow) {
   if (creditNote.isOpen) {
     return { text: intl.get('open'), intent: Intent.WARNING };

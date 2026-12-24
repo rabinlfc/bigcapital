@@ -1,8 +1,10 @@
+import { SegmentedControl } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import { useCallback, useState } from 'react';
 import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { DocumentsActionsMenu, useDocumentsColumns } from './components';
+import styles from './DocumentsTable.module.scss';
 import type { DocumentsTableActions } from './components';
 import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions';
 import type { PrefilledAttachmentsState } from '@/containers/Attachments/usePrefilledAttachments';
@@ -34,6 +36,8 @@ interface DocumentsTableProps
  */
 function DocumentsTableInner({ openAlert, openDialog }: DocumentsTableProps) {
   const history = useHistory();
+  // The documents attached to a transaction are archived, hidden by default.
+  const [isArchived, setIsArchived] = useState(false);
   const [tableQuery, setTableQuery] = useState<Partial<TableQuery>>({
     pageIndex: 0,
     pageSize: 20,
@@ -46,7 +50,16 @@ function DocumentsTableInner({ openAlert, openDialog }: DocumentsTableProps) {
   } = useDocuments({
     page: (tableQuery.pageIndex ?? 0) + 1,
     pageSize: tableQuery.pageSize,
+    archived: isArchived,
   });
+
+  const handleViewChange = (view: string) => {
+    setIsArchived(view === 'archived');
+    setTableQuery((current) => ({ ...current, pageIndex: 0 }));
+  };
+  const emptyMessage = isArchived
+    ? 'documents.empty_archived'
+    : 'documents.empty';
 
   // Opens the new transaction form with the document attached to it.
   const handleCreate = useCallback(
@@ -71,26 +84,40 @@ function DocumentsTableInner({ openAlert, openDialog }: DocumentsTableProps) {
   const columns = useDocumentsColumns({ onCreate: handleCreate });
 
   return (
-    <Table
-      columns={columns}
-      data={documents?.data}
-      total={documents?.pagination.total}
-      loading={isLoading}
-      fetching={isFetching}
-      compact={false}
-      query={tableQuery}
-      setQuery={(query) =>
-        setTableQuery((current) => ({ ...current, ...query }))
-      }
-      emptyMessage={intl.get(
-        isError ? 'documents.load_failed' : 'documents.empty',
-      )}
-      actions={{
-        onViewDetails: handleViewDetails,
-        onCreate: handleCreate,
-        onDelete: handleDelete,
-      }}
-    />
+    <>
+      <div className={styles.views}>
+        <SegmentedControl
+          size="small"
+          aria-label={intl.get('documents.views')}
+          value={isArchived ? 'archived' : 'active'}
+          onValueChange={handleViewChange}
+          options={[
+            { value: 'active', label: intl.get('documents.active') },
+            { value: 'archived', label: intl.get('documents.archived') },
+          ]}
+        />
+      </div>
+      <Table
+        columns={columns}
+        data={documents?.data}
+        total={documents?.pagination.total}
+        loading={isLoading}
+        fetching={isFetching}
+        compact={false}
+        query={tableQuery}
+        setQuery={(query) =>
+          setTableQuery((current) => ({ ...current, ...query }))
+        }
+        emptyMessage={intl.get(
+          isError ? 'documents.load_failed' : emptyMessage,
+        )}
+        actions={{
+          onViewDetails: handleViewDetails,
+          onCreate: handleCreate,
+          onDelete: handleDelete,
+        }}
+      />
+    </>
   );
 }
 

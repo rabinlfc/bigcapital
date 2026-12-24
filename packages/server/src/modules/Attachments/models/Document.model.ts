@@ -26,6 +26,27 @@ export class DocumentModel extends TenantBaseModel {
   }
 
   /**
+   * Model modifiers.
+   */
+  static get modifiers() {
+    return {
+      /**
+       * Filters the archived documents, the ones attached to a transaction, or
+       * the rest of them.
+       */
+      archived(query, archived = true) {
+        const links = DocumentModel.relatedQuery('links');
+
+        if (archived) {
+          query.whereExists(links);
+        } else {
+          query.whereNotExists(links);
+        }
+      },
+    };
+  }
+
+  /**
    * Relationship mapping.
    */
   static get relationMappings() {

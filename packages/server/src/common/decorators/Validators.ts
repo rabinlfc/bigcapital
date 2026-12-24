@@ -22,6 +22,18 @@ export function ToNumber() {
 }
 
 /**
+ * Decorator that converts the `true`/`false` query values to a boolean.
+ * @returns PropertyDecorator
+ */
+export function ToBoolean() {
+  return Transform(({ value }) => {
+    if (value === 'true') return true;
+    if (value === 'false') return false;
+    return value;
+  });
+}
+
+/**
  * Validates if the property is not empty.
  * @returns PropertyDecorator
  */

@@ -53,6 +53,11 @@ export class GetVendorCreditsService {
       .onBuild((builder) => {
         builder.withGraphFetched('entries');
         builder.withGraphFetched('vendor');
+
+        // The groups come first, the list sorting applies inside each group.
+        if (vendorCreditQuery.groupByStatus) {
+          builder.modify('groupByStatus');
+        }
         dynamicFilter.buildQuery()(builder);
 
         // Gives ability to inject custom query to filter results.

@@ -451,6 +451,27 @@ export class SaleInvoice extends TenantBaseModel {
       },
 
       /**
+       * Lists the overdue invoices first, then the due (drafts included) and the
+       * paid ones. The unpaid invoices follow the due date unless the list has
+       * its own sorting.
+       */
+      groupByStatus(query, sortByDueDate = false) {
+        query.orderByRaw(
+          `CASE
+            WHEN SALES_INVOICES.DELIVERED_AT IS NOT NULL AND ${SALE_INVOICE_DUE_AMOUNT_SQL} = 0 THEN 2
+            WHEN SALES_INVOICES.DELIVERED_AT IS NOT NULL AND SALES_INVOICES.DUE_DATE < ? THEN 0
+            ELSE 1
+          END`,
+          [moment().format('YYYY-MM-DD')],
+        );
+        if (sortByDueDate) {
+          query.orderByRaw(
+            `CASE WHEN ${SALE_INVOICE_DUE_AMOUNT_SQL} > 0 THEN SALES_INVOICES.DUE_DATE END`,
+          );
+        }
+      },
+
+      /**
        * Sort the sale invoices by the due amount.
        */
       sortByDueAmount(query, order) {

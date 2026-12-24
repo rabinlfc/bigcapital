@@ -204,6 +204,20 @@ export class VendorCredit extends TenantBaseModel {
           `COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICED_AMOUNT) = COALESCE(AMOUNT) ${dir}`,
         );
       },
+
+      /**
+       * Lists the open (drafts included) vendor credits before the closed ones.
+       */
+      groupByStatus(query) {
+        query.orderByRaw(
+          `CASE
+            WHEN VENDOR_CREDITS.OPENED_AT IS NOT NULL
+              AND COALESCE(AMOUNT, 0) - COALESCE(REFUNDED_AMOUNT, 0)
+                - COALESCE(INVOICED_AMOUNT, 0) <= 0 THEN 1
+            ELSE 0
+          END`,
+        );
+      },
     };
   }
 

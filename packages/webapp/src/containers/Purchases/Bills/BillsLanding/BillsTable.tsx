@@ -4,7 +4,11 @@ import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { BillsEmptyStatus } from './BillsEmptyStatus';
 import { useBillsListContext } from './BillsListProvider';
-import { useBillsTableColumns, ActionsMenu } from './components';
+import {
+  useBillsTableColumns,
+  ActionsMenu,
+  getBillGroupLabel,
+} from './components';
 import { withBills } from './withBills';
 import { withBillsActions } from './withBillsActions';
 import type { BillTableRow } from './components';
@@ -26,6 +30,7 @@ const Table = createDashboardListTable({
   rowName: 'bill',
   identifierColumn: 'bill_number',
   ActionsMenu,
+  getGroupLabel: getBillGroupLabel,
 });
 
 interface BillsDataTableProps

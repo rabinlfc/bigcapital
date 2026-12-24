@@ -1,8 +1,9 @@
 import { withPagination } from '@bigcapitalhq/blueprintjs-react-table';
 import { functionalUpdate } from '@tanstack/react-table';
-import { noop } from 'lodash';
+import { mapValues, noop } from 'lodash';
 import React from 'react';
 import intl from 'react-intl-universal';
+import styles from './DashboardListTable.module.css';
 import '@bigcapitalhq/blueprintjs-react-table/styles.css';
 import type { TableQuery } from '@/store/store.types';
 import type {
@@ -21,11 +22,14 @@ import {
   TABLE_LOADING_OPTIONS,
   useTableRowSelection,
 } from '@/components/Datatable/blueprintTable';
+import { getGroupDividers } from '@/components/Datatable/groupDividers';
 import { SortableTable } from '@/components/Datatable/SortableTable';
 import { useMemorizedColumnsWidths } from '@/hooks';
 
 const PAGE_SIZE_OPTIONS = [20, 30, 50, 75, 100, 150];
 const PAGINATION_BUTTON_PROPS = { small: true };
+const GROUP_DIVIDER_HEIGHT = 36;
+const HIDDEN_EXPANDER_PROPS = { style: { display: 'none' } };
 const EMPTY_SELECTED_IDS: number[] = [];
 
 interface DashboardListTableConfig<TRecord, TActions> {
@@ -37,6 +41,11 @@ interface DashboardListTableConfig<TRecord, TActions> {
     row: { original: TRecord };
     payload: TActions;
   }>;
+  /**
+   * Optional label of the record group. The list must come ordered by the
+   * group, a labelled divider is drawn wherever the label changes.
+   */
+  getGroupLabel?: (record: TRecord) => string;
 }
 
 type DashboardListTableSelectionProps =
@@ -65,6 +74,7 @@ export function createDashboardListTable<
   rowName,
   identifierColumn,
   ActionsMenu,
+  getGroupLabel,
 }: DashboardListTableConfig<TRecord, TActions>) {
   type TableProps = BP_PaginatedTableProps<TRecord>;
   const PaginatedTable = withPagination<TRecord>(SortableTable);
@@ -99,6 +109,24 @@ export function createDashboardListTable<
     const state = { columnSizing, pagination, sorting };
     const loadingOptions = loading ? TABLE_LOADING_OPTIONS : undefined;
     const hasRows = data.length > 0;
+
+    const groupDividers = React.useMemo(
+      () =>
+        getGroupLabel && !loading ? getGroupDividers(data, getGroupLabel) : {},
+      [data, loading],
+    );
+    // The dividers are drawn as always expanded row details.
+    const dividerProps: Partial<TableProps> = getGroupLabel
+      ? {
+          expandedRows: mapValues(groupDividers, () => true),
+          getRowCanExpand: (row) => row.id in groupDividers,
+          rowExpanderButtonProps: HIDDEN_EXPANDER_PROPS,
+          rowDetailHeight: GROUP_DIVIDER_HEIGHT,
+          renderRowDetail: (row) => (
+            <div className={styles.groupDivider}>{groupDividers[row.id]}</div>
+          ),
+        }
+      : {};
 
     const onSortingChange: TableProps['onSortingChange'] = (update) => {
       setQuery({ sortBy: functionalUpdate(update, sorting) });
@@ -152,6 +180,7 @@ export function createDashboardListTable<
           bodyContextMenuRenderer={bodyContextMenuRenderer}
           enableBodyContextMenu={Boolean(ActionsMenu) && !fetching}
           enableGhostCells
+          {...dividerProps}
           loadingOptions={loadingOptions}
         />
         {!loading && !hasRows && (

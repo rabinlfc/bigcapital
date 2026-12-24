@@ -27,6 +27,7 @@ import {
   BUDGET_VIEW_PERMISSION,
   BUDGET_VS_ACTUAL_PERMISSION,
 } from '@/constants/abilityOption';
+import { FeatureFlags } from '@/constants/featureFlags';
 import { Features } from '@/constants/features';
 import {
   ISidebarMenuItemType,
@@ -88,6 +89,21 @@ export const SidebarMenu: SidebarMenuItem[] = [
     permission: {
       subject: AbilitySubject.Attachment,
       ability: AttachmentAction.View,
+    },
+  },
+  // ---------------
+  // # Dental day sheet
+  // ---------------
+  {
+    text: <T id={'dental_day_sheet.title'} />,
+    icon: IconNames.CALENDAR,
+    type: ISidebarMenuItemType.Link,
+    disabled: false,
+    href: '/dental-day-sheet',
+    feature: FeatureFlags.DentalDaySheet,
+    permission: {
+      subject: AbilitySubject.Invoice,
+      ability: SaleInvoiceAction.Create,
     },
   },
   // ---------------

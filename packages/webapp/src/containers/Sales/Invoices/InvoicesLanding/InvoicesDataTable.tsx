@@ -1,7 +1,11 @@
 import * as FF from 'fp-ts/function';
 import React from 'react';
 import { useHistory } from 'react-router-dom';
-import { useInvoicesTableColumns, ActionsMenu } from './components';
+import {
+  useInvoicesTableColumns,
+  ActionsMenu,
+  getInvoiceGroupLabel,
+} from './components';
 import { InvoicesEmptyStatus } from './InvoicesEmptyStatus';
 import { useInvoicesListContext } from './InvoicesListProvider';
 import { withInvoiceActions } from './withInvoiceActions';
@@ -24,6 +28,7 @@ const Table = createDashboardListTable({
   rowName: 'invoice',
   identifierColumn: 'invoice_no',
   ActionsMenu,
+  getGroupLabel: getInvoiceGroupLabel,
 });
 
 interface InvoicesDataTableProps

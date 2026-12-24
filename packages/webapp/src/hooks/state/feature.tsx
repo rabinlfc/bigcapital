@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useDashboardMeta } from '../query/users/queries';
+import { isFeatureFlagEnabled } from '@/constants/featureFlags';
 
 /**
  * Retrieves the dashboard features accessibility.
@@ -18,7 +19,7 @@ export const useFeatureCan = () => {
   }, [dashboardMeta?.features]);
 
   const featureCan = useCallback(
-    (feature: string) => !!features[feature],
+    (feature: string) => isFeatureFlagEnabled(feature) || !!features[feature],
     [features],
   );
 

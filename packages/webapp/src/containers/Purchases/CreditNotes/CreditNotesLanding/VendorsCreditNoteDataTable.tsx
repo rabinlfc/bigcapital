@@ -1,6 +1,10 @@
 import * as FF from 'fp-ts/function';
 import { useHistory } from 'react-router-dom';
-import { useVendorsCreditNoteTableColumns, ActionsMenu } from './components';
+import {
+  useVendorsCreditNoteTableColumns,
+  ActionsMenu,
+  getVendorCreditGroupLabel,
+} from './components';
 import { VendorsCreditNoteEmptyStatus } from './VendorsCreditNoteEmptyStatus';
 import { useVendorsCreditNoteListContext } from './VendorsCreditNoteListProvider';
 import { withVendorsCreditNotes } from './withVendorsCreditNotes';
@@ -24,6 +28,7 @@ const Table = createDashboardListTable({
   rowName: 'vendor-credit',
   identifierColumn: 'credit_number',
   ActionsMenu,
+  getGroupLabel: getVendorCreditGroupLabel,
 });
 
 interface VendorsCreditNoteDataTableProps

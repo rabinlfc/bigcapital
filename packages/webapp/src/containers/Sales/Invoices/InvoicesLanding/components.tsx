@@ -45,6 +45,12 @@ interface DeleteError {
   type: string;
 }
 
+/** Label of the table group, matches the server `groupByStatus` order. */
+export function getInvoiceGroupLabel(invoice: InvoiceTableRow) {
+  if (invoice.isDelivered && invoice.isFullyPaid) return intl.get('paid');
+  return intl.get(invoice.isDelivered && invoice.isOverdue ? 'overdue' : 'due');
+}
+
 function getInvoiceStatus(invoice: InvoiceTableRow) {
   if (invoice.isDelivered) {
     if (invoice.isFullyPaid)

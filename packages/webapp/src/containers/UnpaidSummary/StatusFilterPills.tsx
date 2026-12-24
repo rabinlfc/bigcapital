@@ -8,10 +8,7 @@ import {
   omitStatusFilterRole,
 } from '@/constants/statusFilter';
 
-const STATUS_PILLS = [
-  { status: 'overdue', intent: Intent.DANGER },
-  { status: 'paid', intent: Intent.SUCCESS },
-];
+const STATUS_PILLS = [{ status: 'paid', intent: Intent.SUCCESS }];
 
 interface StatusFilterPillsProps {
   filterRoles: IFilterRole[];

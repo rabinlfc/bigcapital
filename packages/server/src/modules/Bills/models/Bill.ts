@@ -456,6 +456,27 @@ export class Bill extends TenantBaseModel {
       },
 
       /**
+       * Lists the overdue bills first, then the due (drafts included) and the
+       * paid ones. The unpaid bills follow the due date unless the list has
+       * its own sorting.
+       */
+      groupByStatus(query, sortByDueDate = false) {
+        query.orderByRaw(
+          `CASE
+            WHEN BILLS.OPENED_AT IS NOT NULL AND ${BILL_DUE_AMOUNT_SQL} = 0 THEN 2
+            WHEN BILLS.OPENED_AT IS NOT NULL AND BILLS.DUE_DATE < ? THEN 0
+            ELSE 1
+          END`,
+          [moment().format('YYYY-MM-DD')],
+        );
+        if (sortByDueDate) {
+          query.orderByRaw(
+            `CASE WHEN ${BILL_DUE_AMOUNT_SQL} > 0 THEN BILLS.DUE_DATE END`,
+          );
+        }
+      },
+
+      /**
        * Status filter.
        */
       statusFilter(query, filterType) {

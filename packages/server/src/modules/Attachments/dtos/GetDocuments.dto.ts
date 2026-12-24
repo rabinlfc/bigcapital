@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsInt, IsOptional, Max, Min } from 'class-validator';
-import { ToNumber } from '@/common/decorators/Validators';
+import { IsBoolean, IsInt, IsOptional, Max, Min } from 'class-validator';
+import { ToBoolean, ToNumber } from '@/common/decorators/Validators';
 import { PaginatedResponseDto } from '@/common/dtos/PaginatedResults.dto';
 
 export class GetDocumentsQueryDto {
@@ -18,6 +18,16 @@ export class GetDocumentsQueryDto {
   @ToNumber()
   @IsOptional()
   pageSize?: number;
+
+  @ApiPropertyOptional({
+    description:
+      'A document is archived once it is attached to a transaction. Lists both when omitted.',
+    type: Boolean,
+  })
+  @IsOptional()
+  @IsBoolean()
+  @ToBoolean()
+  archived?: boolean;
 }
 
 export class DocumentLinkResponseDto {

@@ -49,6 +49,10 @@ export class GetSaleInvoicesService {
         builder.withGraphFetched('entries.item');
         builder.withGraphFetched('customer');
 
+        // The groups come first, the list sorting applies inside each group.
+        if (filterDTO.groupByStatus) {
+          builder.modify('groupByStatus', !filterDTO.columnSortBy);
+        }
         dynamicFilter.buildQuery()(builder);
         _filterDto?.filterQuery?.(builder as any);
       })

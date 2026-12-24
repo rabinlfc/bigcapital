@@ -38,7 +38,10 @@ function VendorsCreditNotesListInner({
 
   return (
     <VendorsCreditNoteListProvider
-      query={transformTableStateToQuery(vendorsCreditNoteTableState)}
+      query={{
+        ...transformTableStateToQuery(vendorsCreditNoteTableState),
+        group_by_status: true,
+      }}
       tableStateChanged={vendorsCreditNoteTableStateChanged}
     >
       <VendorsCreditNoteActionsBar />

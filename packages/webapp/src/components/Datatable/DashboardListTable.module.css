@@ -1,0 +1,16 @@
+.groupDivider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  block-size: 100%;
+  color: var(--color-label-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.groupDivider::after {
+  flex: 1;
+  block-size: 2px;
+  background: var(--color-separator);
+  content: '';
+}

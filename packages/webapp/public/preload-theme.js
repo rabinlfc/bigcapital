@@ -1,11 +1,6 @@
-const preference = localStorage.getItem('theme');
+// Light is the default theme; dark applies only when explicitly saved.
 const paymentPortal = window.location.pathname.startsWith('/payment');
-const preferDark =
-  preference === 'dark' ||
-  (!preference && window.matchMedia('(prefers-color-scheme: dark)').matches);
+const dark = !paymentPortal && localStorage.getItem('theme') === 'dark';
 
-if (paymentPortal || preference === 'light' || preferDark) {
-  const dark = !paymentPortal && preferDark;
-  document.documentElement.classList.toggle('bp6-dark', dark);
-  document.body.classList.toggle('bp6-dark', dark);
-}
+document.documentElement.classList.toggle('bp6-dark', dark);
+document.body.classList.toggle('bp6-dark', dark);

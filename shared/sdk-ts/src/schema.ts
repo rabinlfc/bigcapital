@@ -26022,6 +26022,8 @@ export interface operations {
             query?: {
                 page?: number;
                 pageSize?: number;
+                /** @description A document is archived once it is attached to a transaction. Lists both when omitted. */
+                archived?: boolean;
             };
             header: {
                 /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */

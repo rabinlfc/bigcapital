@@ -36,7 +36,10 @@ function InvoicesListInner({
 
   return (
     <InvoicesListProvider
-      query={transformTableStateToQuery(invoicesTableState)}
+      query={{
+        ...transformTableStateToQuery(invoicesTableState),
+        group_by_status: true,
+      }}
       tableStateChanged={invoicesTableStateChanged}
     >
       <InvoicesActionsBar />

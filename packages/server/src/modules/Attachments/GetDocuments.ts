@@ -39,6 +39,11 @@ export class GetDocuments {
     const { results, pagination } = await this.documentModel()
       .query()
       .whereNotIn('key', logoKeys)
+      .onBuild((builder) => {
+        if (query.archived !== undefined) {
+          builder.modify('archived', query.archived);
+        }
+      })
       .withGraphFetched('links')
       .orderBy('id', 'desc')
       .pagination(page - 1, pageSize);

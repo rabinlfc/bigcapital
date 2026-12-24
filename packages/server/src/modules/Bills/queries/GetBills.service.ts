@@ -47,6 +47,11 @@ export class GetBillsService {
         builder.withGraphFetched('vendor');
         builder.withGraphFetched('entries.item');
         builder.withGraphFetched('attachments');
+
+        // The groups come first, the list sorting applies inside each group.
+        if (filterDTO.groupByStatus) {
+          builder.modify('groupByStatus', !filterDTO.columnSortBy);
+        }
         dynamicFilter.buildQuery()(builder);
 
         // Filter query.

@@ -1,0 +1,224 @@
+.page {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding: 20px 24px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-block-end: 12px;
+}
+
+.month {
+  min-inline-size: 170px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.monthTotal {
+  margin-inline-start: auto;
+  color: var(--color-label-secondary);
+
+  strong {
+    color: var(--color-label);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.callout {
+  margin-block-end: 16px;
+}
+
+.calendar {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-separator);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+// The weeks share the height that is left on the screen.
+.days {
+  flex: 1 0 auto;
+  grid-auto-rows: 1fr;
+}
+
+.weekdays span {
+  padding: 8px 10px;
+  color: var(--color-label-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-block-size: 80px;
+  padding: 8px;
+  border: 0;
+  border-block-start: 1px solid var(--color-separator);
+  background: none;
+  color: var(--color-label);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:not(:nth-child(7n)) {
+    border-inline-end: 1px solid var(--color-separator);
+  }
+
+  &:hover:enabled {
+    background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    color: var(--color-label-secondary);
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.outside .dayNumber {
+  color: var(--color-label-secondary);
+}
+
+.dayNumber {
+  align-self: flex-start;
+  min-inline-size: 24px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.today .dayNumber {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.invoiced,
+.pending {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    font-size: 12px;
+  }
+}
+
+.invoiced {
+  background: color-mix(in srgb, var(--bp-palette-green-3) 12%, transparent);
+}
+
+.pending {
+  background: color-mix(in srgb, var(--bp-palette-orange-4) 20%, transparent);
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: var(--color-label-secondary);
+  font-size: 13px;
+}
+
+.dialog {
+  inline-size: 600px;
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 16px;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-block-end: 1px solid var(--color-separator);
+}
+
+.channelLabel {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+  padding-block-start: 6px;
+
+  > span:first-child {
+    flex-basis: 100%;
+    font-weight: 500;
+  }
+}
+
+.amounts {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+
+  > button {
+    align-self: flex-start;
+  }
+}
+
+.amount {
+  display: flex;
+  gap: 4px;
+
+  > :first-child {
+    flex: 1;
+  }
+
+  input {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}
+
+.error {
+  margin: 4px 0 0;
+  color: var(--bp-palette-red-3);
+  font-size: 13px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding-block-start: 14px;
+  font-size: 15px;
+
+  strong {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

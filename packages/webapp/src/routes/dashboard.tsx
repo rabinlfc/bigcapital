@@ -9,7 +9,9 @@ import {
   BUDGET_VIEW_PERMISSION,
   BUDGET_VS_ACTUAL_PERMISSION,
   ManualJournalAction,
+  SaleInvoiceAction,
 } from '@/constants/abilityOption';
+import { FeatureFlags } from '@/constants/featureFlags';
 import { Features } from '@/constants/features';
 import { RESOURCES_TYPES } from '@/constants/resourcesTypes';
 
@@ -34,6 +36,21 @@ const buildDashboardRoutes = () => [
     pageTitle: intl.get('sidebar.documents'),
     permissions: [
       { ability: AttachmentAction.View, subject: AbilitySubject.Attachment },
+    ],
+  },
+  // Dental day sheet.
+  {
+    path: '/dental-day-sheet',
+    component: lazy(() =>
+      import('@/containers/DentalDaySheet/DentalDaySheetPage').then((m) => ({
+        default: m.DentalDaySheetPage,
+      })),
+    ),
+    breadcrumb: intl.get('dental_day_sheet.title'),
+    pageTitle: intl.get('dental_day_sheet.title'),
+    feature: FeatureFlags.DentalDaySheet,
+    permissions: [
+      { ability: SaleInvoiceAction.Create, subject: AbilitySubject.Invoice },
     ],
   },
   // Accounts.
