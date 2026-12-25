@@ -1,0 +1,109 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  color: var(--color-label-secondary);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--color-label-secondary);
+  font-size: 13px;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+
+  td {
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    display: block;
+    color: var(--color-label-secondary);
+    font-size: 12px;
+  }
+}
+
+.name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover:enabled {
+    text-decoration: underline;
+  }
+}
+
+.table .nowrap {
+  white-space: nowrap;
+}
+
+.table .actions {
+  text-align: end;
+  white-space: nowrap;
+
+  > * + * {
+    margin-inline-start: 6px;
+  }
+}
+
+.empty {
+  padding: 40px 0;
+  color: var(--color-label-secondary);
+  text-align: center;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-label-secondary);
+  font-size: 12px;
+}
+
+.dialog {
+  inline-size: min(900px, 95vw);
+}
+
+.frame {
+  inline-size: 100%;
+  block-size: 75vh;
+  border: 0;
+}
+
+.image {
+  display: block;
+  max-inline-size: 100%;
+  margin: 0 auto;
+}

@@ -58,10 +58,12 @@ export function joinPdfTextItems(items: PdfTextItem[]): string {
 
 /**
  * Converts the PDF to message parts for the models that don't accept PDF files:
- * the text of each page, or its image if the page is scanned.
+ * the text of each page, or its image if the page is scanned. Reads all the pages
+ * unless `maxPages` is given.
  */
 export async function convertPdfToParts(
   body: Uint8Array,
+  { maxPages = Infinity }: { maxPages?: number } = {},
 ): Promise<Array<TextPart | FilePart>> {
   // Loaded on demand, only the local models need them.
   // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -74,17 +76,19 @@ export async function convertPdfToParts(
     const { pages } = await unpdf.inspectPages(pdf);
     const { items } = await unpdf.extractTextItems(pdf);
 
-    const isScanned = pages.map(
-      ({ textLength, invisibleTextLength }) =>
-        textLength - invisibleTextLength < MIN_PAGE_TEXT_LENGTH,
-    );
+    const isScanned = pages
+      .slice(0, maxPages)
+      .map(
+        ({ textLength, invisibleTextLength }) =>
+          textLength - invisibleTextLength < MIN_PAGE_TEXT_LENGTH,
+      );
     // Fails instead of leaving pages out, the charges on them would be missing.
     if (isScanned.filter(Boolean).length > MAX_IMAGE_PAGES) {
       throw new Error(`The PDF has over ${MAX_IMAGE_PAGES} scanned pages.`);
     }
     const parts: Array<TextPart | FilePart> = [];
 
-    for (const [index, pageItems] of items.entries()) {
+    for (const [index, pageItems] of items.slice(0, maxPages).entries()) {
       const title = `Page ${index + 1} of ${pages.length}`;
 
       if (!isScanned[index]) {

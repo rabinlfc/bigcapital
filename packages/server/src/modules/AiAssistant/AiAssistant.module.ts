@@ -10,6 +10,8 @@ import { AiConversationService } from './AiConversation.service';
 import { AiAccessGuard } from './AiAccess.guard';
 import { DocumentExtractionController } from './documents/DocumentExtraction.controller';
 import { DocumentExtractionService } from './documents/DocumentExtraction.service';
+import { InvoiceClassificationController } from './documents/InvoiceClassification.controller';
+import { InvoiceClassificationService } from './documents/InvoiceClassification.service';
 import { LinesSummaryController } from './documents/LinesSummary.controller';
 import { LinesSummaryService } from './documents/LinesSummary.service';
 import { aiModelProvider } from './providers/ai-model.provider';
@@ -25,6 +27,7 @@ import { aiModelProvider } from './providers/ai-model.provider';
     AiAssistantController,
     AiConversationsController,
     DocumentExtractionController,
+    InvoiceClassificationController,
     LinesSummaryController,
   ],
   providers: [
@@ -32,6 +35,7 @@ import { aiModelProvider } from './providers/ai-model.provider';
     AiConversationService,
     AiAccessGuard,
     DocumentExtractionService,
+    InvoiceClassificationService,
     LinesSummaryService,
     aiModelProvider,
   ],

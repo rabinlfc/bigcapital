@@ -4,6 +4,7 @@
  */
 export const FeatureFlags = {
   DentalDaySheet: 'dental-day-sheet',
+  GmailInvoices: 'gmail-invoices',
 } as const;
 
 const knownFlags: string[] = Object.values(FeatureFlags);

@@ -15,6 +15,7 @@ import { AuthorizationGuard } from '@/modules/Roles/Authorization.guard';
 import { AiAccessGuard } from './AiAccess.guard';
 import { AiAssistantService } from './AiAssistant.service';
 import { DocumentExtractionService } from './documents/DocumentExtraction.service';
+import { InvoiceClassificationService } from './documents/InvoiceClassification.service';
 import { ChatRequestDto } from './dtos/chat.dto';
 
 @Controller('ai')
@@ -25,6 +26,7 @@ export class AiAssistantController {
   constructor(
     private readonly aiAssistantService: AiAssistantService,
     private readonly documentExtraction: DocumentExtractionService,
+    private readonly invoiceClassification: InvoiceClassificationService,
   ) {}
 
   /**
@@ -35,6 +37,7 @@ export class AiAssistantController {
     return {
       ...this.aiAssistantService.getStatus((req as any).ability),
       documentExtraction: this.documentExtraction.isEnabled(),
+      invoiceClassification: this.invoiceClassification.isEnabled(),
     };
   }
 

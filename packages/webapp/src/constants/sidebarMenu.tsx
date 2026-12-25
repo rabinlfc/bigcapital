@@ -92,6 +92,21 @@ export const SidebarMenu: SidebarMenuItem[] = [
     },
   },
   // ---------------
+  // # Gmail invoices
+  // ---------------
+  {
+    text: <T id={'gmail_invoices.title'} />,
+    icon: IconNames.ENVELOPE,
+    type: ISidebarMenuItemType.Link,
+    disabled: false,
+    href: '/gmail-invoices',
+    feature: FeatureFlags.GmailInvoices,
+    permission: {
+      subject: AbilitySubject.Attachment,
+      ability: AttachmentAction.Create,
+    },
+  },
+  // ---------------
   // # Dental day sheet
   // ---------------
   {

@@ -10,6 +10,8 @@ export interface AiAssistantStatus {
   model?: string;
   /** Whether the server can read the uploaded documents. */
   documentExtraction?: boolean;
+  /** Whether a local AI model can tell which files are invoices. */
+  invoiceClassification?: boolean;
 }
 
 export interface AiConversationSummary {
