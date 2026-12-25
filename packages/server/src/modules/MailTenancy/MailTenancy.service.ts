@@ -4,6 +4,7 @@ import { createTransport, type Transporter } from 'nodemailer';
 import { Mail } from '../Mail/Mail';
 import type { IMailAttachment } from '../Mail/Mail.types';
 import { MailTransporter } from '../Mail/MailTransporter.service';
+import { getResendTransportOptions } from '../Mail/transportOptions';
 import type {
   AddressItem,
   CommonMailOptions,
@@ -16,7 +17,7 @@ export class MailTenancy {
   private readonly platformAddress: string;
   private readonly resend?: Transporter;
 
-  /** Keeps custom-domain delivery separate from the default SMTP relay. */
+  /** Keeps custom-domain delivery separate from the platform mail. */
   constructor(
     private readonly tenancyContext: TenancyContext,
     config: ConfigService,
@@ -27,12 +28,7 @@ export class MailTenancy {
     this.platformAddress = typeof from === 'string' ? from : from?.address;
     const apiKey = config.get<string>('mail.resendApiKey');
     if (apiKey && this.platformAddress) {
-      this.resend = createTransport({
-        host: 'smtp.resend.com',
-        port: 465,
-        secure: true,
-        auth: { user: 'resend', pass: apiKey },
-      });
+      this.resend = createTransport(getResendTransportOptions(apiKey));
     }
   }
 

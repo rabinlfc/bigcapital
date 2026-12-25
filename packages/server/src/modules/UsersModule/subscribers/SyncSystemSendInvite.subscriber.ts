@@ -72,7 +72,7 @@ export class SyncSystemSendInviteSubscriber {
   }
 
   /**
-   * Syncs resend invite to system user.
+   * Replaces the invite token of the system user and sends the new one.
    * @param {IUserInviteResendEventPayload} payload -
    */
   @OnEvent(events.inviteUser.resendInvite)
@@ -86,12 +86,31 @@ export class SyncSystemSendInviteSubscriber {
     // Clear all invite tokens of the given user id.
     await this.clearInviteTokensByUserId(tenantId, user.systemUserId);
 
-    const _invite = await this.inviteModel.query().insert({
+    const invite = await this.inviteModel.query().insert({
       email: user.email,
       tenantId,
       userId: user.systemUserId,
       token: inviteToken,
     });
+    const invitingUser = await this.tenantUserModel()
+      .query()
+      .findOne({ systemUserId: authorizedUser.id });
+
+    // Restarts the time that has to pass before the next resend.
+    await this.tenantUserModel()
+      .query()
+      .findById(user.id)
+      .patch({ invitedAt: new Date() });
+
+    // Sends the mail with the new token.
+    await this.eventEmitter.emitAsync(
+      events.inviteUser.sendInviteTenantSynced,
+      {
+        invite,
+        user,
+        invitingUser,
+      } as IUserInviteTenantSyncedEventPayload,
+    );
   }
 
   /**

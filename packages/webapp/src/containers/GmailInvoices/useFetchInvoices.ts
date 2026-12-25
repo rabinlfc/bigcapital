@@ -9,6 +9,8 @@ import {
   buildSearchQuery,
   getMessageAttachments,
   getMessageKey,
+  getSenderAddress,
+  isSenderBlocked,
   MAX_CLASSIFIED_SIZE,
 } from './utils';
 import type { GmailSession } from './useGmailConnection';
@@ -27,7 +29,8 @@ const UNREADABLE_FILE_STATUSES = [413, 422];
 
 /**
  * Reads the emails one by one and asks the local AI which of their attachments
- * are invoices. The emails that were already read are skipped.
+ * are invoices. The emails that were already read are skipped, and those of the
+ * blocked senders too.
  */
 export function useFetchInvoices(actions: GmailInvoicesActions) {
   const classify = useClassifyInvoice();
@@ -66,8 +69,13 @@ export function useFetchInvoices(actions: GmailInvoicesActions) {
       }
     };
 
-    const readMessage = async (id: string): Promise<number> => {
+    /** Retrieves the number of the invoices, or null if the sender is blocked. */
+    const readMessage = async (id: string): Promise<number | null> => {
       const message = await fetchMessage(token, id, signal);
+      const { blockedSenders } = actions.read();
+      if (isSenderBlocked(getSenderAddress(message), blockedSenders)) {
+        return null;
+      }
       let foundCount = 0;
 
       for (const attachment of getMessageAttachments(message, account)) {
@@ -107,7 +115,10 @@ export function useFetchInvoices(actions: GmailInvoicesActions) {
       for (const [index, id] of newIds.entries()) {
         setProgress({ total: newIds.length, read: index });
         try {
-          foundCount += await readMessage(id);
+          const count = await readMessage(id);
+          // Not marked as read, to be found again once the sender is unblocked.
+          if (count === null) continue;
+          foundCount += count;
         } catch (error) {
           // The email was deleted meanwhile.
           const isDeleted =

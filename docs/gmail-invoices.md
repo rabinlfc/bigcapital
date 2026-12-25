@@ -1,8 +1,9 @@
 # Gmail invoices
 
 Finds the invoices attached to the emails of a Gmail account, to save them as
-documents or discard them. It's behind the `gmail-invoices` front-end feature
-flag and needs a local AI model.
+documents or discard them. It's the **Gmail Invoices** tab of the Documents page,
+for the users who can create attachments. It's behind the `gmail-invoices`
+front-end feature flag and needs a local AI model.
 
 ## Setup
 
@@ -48,6 +49,12 @@ flag and needs a local AI model.
   couldn't be checked, e.g. a PDF with a password or one over 20 MB.
 - **Already fetched** shows the rest: what an earlier fetch has found, what was
   saved or discarded, and what isn't an invoice. They can still be saved there.
+- **Block sender** always leaves out the emails of that address: their files
+  aren't downloaded or checked, and what was already fetched is hidden, except
+  the saved ones. The **Blocked senders** tab also accepts a whole domain, which
+  includes its subdomains, and unblocks them. The next fetch then finds their
+  emails since the selected date.
 - A fetch that was stopped or has failed is continued by the next one.
-- The list is in the local storage of the browser, for each organization. Another
-  browser starts over, and clearing the site data clears the list.
+- The list and the blocked senders are in the local storage of the browser, for
+  each organization. Another browser starts over, and clearing the site data
+  clears them.

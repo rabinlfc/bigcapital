@@ -49,6 +49,7 @@ export class SendInviteUsersMailMessage {
         email: fromUser.email,
         organizationName: tenant.metadata.name,
       });
-    this.mailTransporter.send(mail);
+    // Awaited, so a failed delivery fails the job instead of being lost.
+    await this.mailTransporter.send(mail);
   }
 }

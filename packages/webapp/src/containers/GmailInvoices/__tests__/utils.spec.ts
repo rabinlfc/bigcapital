@@ -2,7 +2,10 @@ import {
   buildSearchQuery,
   decodeBase64Url,
   getMessageAttachments,
+  getSenderAddress,
   getSenderName,
+  isSenderBlocked,
+  parseBlockedSender,
   splitAttachments,
 } from '../utils';
 import type { FetchedAttachment, GmailMessage } from '../utils';
@@ -62,6 +65,7 @@ describe('gmail invoices utils', () => {
       mimeType: 'application/pdf',
       subject: 'Invoice 5',
       sender: 'Acme',
+      senderAddress: 'a@acme.com',
       date: 1000,
     });
   });
@@ -79,6 +83,7 @@ describe('gmail invoices utils', () => {
 
     const { board, fetched } = splitAttachments({
       batch: 2,
+      blockedSenders: ['spam.com'],
       attachments: [
         attachment('new'),
         attachment('unchecked', { verdict: 'unchecked', date: 5 }),
@@ -86,6 +91,15 @@ describe('gmail invoices utils', () => {
         attachment('saved', { decision: 'saved' }),
         attachment('discarded', { decision: 'discarded' }),
         attachment('letter', { verdict: 'not_invoice' }),
+        attachment('blocked', { senderAddress: 'a@spam.com' }),
+        attachment('blocked discarded', {
+          senderAddress: 'a@spam.com',
+          decision: 'discarded',
+        }),
+        attachment('blocked saved', {
+          senderAddress: 'a@spam.com',
+          decision: 'saved',
+        }),
       ],
     });
     expect(board.map(({ key }) => key)).toEqual(['unchecked', 'new']);
@@ -94,6 +108,41 @@ describe('gmail invoices utils', () => {
       'saved',
       'discarded',
       'letter',
+      'blocked saved',
     ]);
+  });
+
+  it('reads the address of the sender', () => {
+    const message = (value: string): GmailMessage => ({
+      id: 'm1',
+      internalDate: '1000',
+      payload: { headers: [{ name: 'From', value }] },
+    });
+    expect(getSenderAddress(message('"A <x@y.z>" <Billing@Acme.com>'))).toBe(
+      'billing@acme.com',
+    );
+    expect(getSenderAddress(message('billing@acme.com'))).toBe(
+      'billing@acme.com',
+    );
+  });
+
+  it('accepts only an address or a domain to block', () => {
+    expect(parseBlockedSender(' News@Acme.com ')).toBe('news@acme.com');
+    expect(parseBlockedSender('Acme <news@acme.com>')).toBe('news@acme.com');
+    expect(parseBlockedSender('@acme.com')).toBe('acme.com');
+    expect(parseBlockedSender('acme.com')).toBe('acme.com');
+
+    for (const value of ['', 'acme', 'a@b', 'a@acme.com, b@acme.com', '.com']) {
+      expect(parseBlockedSender(value)).toBeNull();
+    }
+  });
+
+  it('blocks the exact address, or the domain with its subdomains', () => {
+    expect(isSenderBlocked('a@acme.com', ['a@acme.com'])).toBe(true);
+    expect(isSenderBlocked('b@acme.com', ['a@acme.com'])).toBe(false);
+    expect(isSenderBlocked('b@acme.com', ['acme.com'])).toBe(true);
+    expect(isSenderBlocked('b@mail.acme.com', ['acme.com'])).toBe(true);
+    expect(isSenderBlocked('b@notacme.com', ['acme.com'])).toBe(false);
+    expect(isSenderBlocked(undefined, ['acme.com'])).toBe(false);
   });
 });

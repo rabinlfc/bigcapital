@@ -5,6 +5,10 @@
   padding: 20px 24px;
 }
 
+.loading {
+  padding: 40px 0;
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -84,6 +88,30 @@
   padding: 40px 0;
   color: var(--color-label-secondary);
   text-align: center;
+}
+
+.blocked {
+  max-inline-size: 560px;
+}
+
+.blockedInput {
+  display: flex;
+  gap: 8px;
+}
+
+.blockedList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    overflow-wrap: anywhere;
+  }
 }
 
 .hint {

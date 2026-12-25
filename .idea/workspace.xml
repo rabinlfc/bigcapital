@@ -5,15 +5,24 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7d624fba-5800-47fe-ab0b-917562c902e9" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/AiAssistant/AiAssistant.controller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/AiAssistant/AiAssistant.controller.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/AiAssistant/AiAssistant.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/AiAssistant/AiAssistant.module.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/AiAssistant/documents/pdf.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/AiAssistant/documents/pdf.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/constants/featureFlags.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/constants/featureFlags.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/gmail-invoices.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/gmail-invoices.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/mail-senders.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/mail-senders.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/Mail/Mail.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/Mail/Mail.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/MailTenancy/MailTenancy.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/MailTenancy/MailTenancy.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/UsersModule/commands/SendInviteUsersMailMessage.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/UsersModule/commands/SendInviteUsersMailMessage.service.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/UsersModule/subscribers/SyncSystemSendInvite.subscriber.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/UsersModule/subscribers/SyncSystemSendInvite.subscriber.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/packages/webapp/src/constants/sidebarMenu.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/constants/sidebarMenu.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/hooks/query/ai-assistant/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/hooks/query/ai-assistant/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/hooks/query/ai-assistant/queries.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/hooks/query/ai-assistant/queries.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Documents/DocumentsPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Documents/DocumentsPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/AttachmentsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/AttachmentsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/GmailInvoices.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/GmailInvoices.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/GmailInvoicesPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/GmailInvoicesPanel.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/__tests__/utils.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/__tests__/utils.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/useFetchInvoices.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/useFetchInvoices.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/useGmailInvoicesState.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/useGmailInvoicesState.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/utils.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/utils.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/packages/webapp/src/lang/ar/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/lang/ar/index.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/packages/webapp/src/lang/en/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/lang/en/index.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/packages/webapp/src/lang/es/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/lang/es/index.json" afterDir="false" />
@@ -56,22 +65,22 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0" />
-      <entry key="M10" value="1.0" />
-      <entry key="M15" value="1.0" />
-      <entry key="M30" value="1.0" />
-      <entry key="H1" value="1.0" />
-      <entry key="H2" value="1.0" />
-      <entry key="H4" value="1.0" />
-      <entry key="D1" value="1.0" />
-      <entry key="W1" value="1.0" />
+      <entry key="MS500" value="1.0000000092237542" />
+      <entry key="S2" value="1.010346145316475" />
+      <entry key="S5" value="1.2585091868435052" />
+      <entry key="S10" value="2.0154630295096476" />
+      <entry key="S30" value="3.8669071256528063" />
+      <entry key="S60" value="4.774819302791132" />
+      <entry key="M2" value="5.341302717258805" />
+      <entry key="M5" value="5.7444416452344695" />
+      <entry key="M10" value="6.00149919870552" />
+      <entry key="M15" value="6.177652862351301" />
+      <entry key="M30" value="6.47383443336398" />
+      <entry key="H1" value="6.69814714798904" />
+      <entry key="H2" value="6.837742688019175" />
+      <entry key="H4" value="6.91580343872386" />
+      <entry key="D1" value="6.985519580499715" />
+      <entry key="W1" value="6.997920112933248" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -93,23 +102,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0013433025567770934" />
-      <entry key="MS500" value="0.2664616840169856" />
-      <entry key="S2" value="0.7184700882720316" />
-      <entry key="S5" value="0.8761197626374881" />
-      <entry key="S10" value="0.9360126936305342" />
-      <entry key="S30" value="0.9781990712338503" />
-      <entry key="S60" value="0.9890394689969911" />
-      <entry key="M2" value="0.9945046349801449" />
-      <entry key="M5" value="0.9977982194484619" />
-      <entry key="M10" value="0.9988985030764946" />
-      <entry key="M15" value="0.9992655338410156" />
-      <entry key="M30" value="0.9996326994656665" />
-      <entry key="H1" value="0.9998163328660252" />
-      <entry key="H2" value="0.9999081622159233" />
-      <entry key="H4" value="0.999954080053641" />
-      <entry key="D1" value="0.9999923465291692" />
-      <entry key="W1" value="0.9999989066434379" />
+      <entry key="MS100" value="0.001419895036445616" />
+      <entry key="MS500" value="0.26943328843040454" />
+      <entry key="S2" value="0.7276359056854073" />
+      <entry key="S5" value="1.0975697300528369" />
+      <entry key="S10" value="1.871764263339103" />
+      <entry key="S30" value="3.7673384079338383" />
+      <entry key="S60" value="4.712383460279014" />
+      <entry key="M2" value="5.306144071880347" />
+      <entry key="M5" value="5.729269112343469" />
+      <entry key="M10" value="5.9935907641489115" />
+      <entry key="M15" value="6.172242344469726" />
+      <entry key="M30" value="6.471015913867991" />
+      <entry key="H1" value="6.696695559273972" />
+      <entry key="H2" value="6.837003789183899" />
+      <entry key="H4" value="6.915430333422197" />
+      <entry key="D1" value="6.985456852783555" />
+      <entry key="W1" value="6.997911138029211" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -120,34 +129,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "creditcard-as-payment",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/rabinlfc/Projects/public-github-projects/bigcapital/packages/webapp/public/favicons",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "pnpm",
-    "npm.dev:all.executor": "Run",
-    "npm.dev:server.executor": "Run",
-    "settings.editor.selected.configurable": "vcs.Git",
-    "ts.external.directory.path": "/Users/rabinlfc/Projects/public-github-projects/bigcapital/shared/pdf-templates/node_modules/typescript/lib",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;creditcard-as-payment&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/rabinlfc/Projects/public-github-projects/bigcapital/packages/webapp/public/favicons&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;pnpm&quot;,
+    &quot;npm.dev:all.executor&quot;: &quot;Run&quot;,
+    &quot;npm.dev:server.executor&quot;: &quot;Run&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/Users/rabinlfc/Projects/public-github-projects/bigcapital/shared/pdf-templates/node_modules/typescript/lib&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mariadb"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mariadb&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/packages/webapp/public/favicons" />

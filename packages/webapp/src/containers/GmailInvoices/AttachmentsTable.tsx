@@ -16,6 +16,7 @@ interface AttachmentsTableProps {
   onPreview: (attachment: FetchedAttachment) => void;
   onSave: (attachment: FetchedAttachment) => void;
   onDiscard: (attachment: FetchedAttachment) => void;
+  onBlock: (attachment: FetchedAttachment) => void;
 }
 
 const getMessageUrl = ({ account, messageId }: FetchedAttachment): string =>
@@ -45,6 +46,7 @@ export function AttachmentsTable({
   onPreview,
   onSave,
   onDiscard,
+  onBlock,
 }: AttachmentsTableProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -89,7 +91,9 @@ export function AttachmentsTable({
                     {attachment.subject ||
                       intl.get('gmail_invoices.no_subject')}
                   </a>
-                  <small>{attachment.sender}</small>
+                  <small title={attachment.senderAddress}>
+                    {attachment.sender}
+                  </small>
                 </td>
                 <td className={styles.nowrap}>
                   <FormatDate value={new Date(attachment.date)} />
@@ -115,6 +119,16 @@ export function AttachmentsTable({
                       onClick={() => onDiscard(attachment)}
                     >
                       {intl.get('gmail_invoices.discard')}
+                    </Button>
+                  )}
+                  {attachment.decision !== 'saved' && (
+                    <Button
+                      size="small"
+                      variant="minimal"
+                      disabled={isBusy}
+                      onClick={() => onBlock(attachment)}
+                    >
+                      {intl.get('gmail_invoices.block_sender')}
                     </Button>
                   )}
                 </td>

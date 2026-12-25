@@ -25,7 +25,7 @@
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
   </DataSourceFromHistory>
-  <DataSourceFromHistory isRemovedFromProject="false">
+  <DataSourceFromHistory isRemovedFromProject="true">
     <data-source source="LOCAL" name="96rherk34gmxmp9md0" uuid="2266e266-4bd9-4d47-8535-3ce72c64b4ef">
       <database-info product="MariaDB" version="10.2.44-MariaDB-1:10.2.44+maria~bionic" jdbc-version="4.2" driver-name="MariaDB Connector/J" driver-version="3.5.7" dbms="MARIADB" exact-version="10.2.44" exact-driver-version="3.5">
         <extra-name-characters>#@</extra-name-characters>

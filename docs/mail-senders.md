@@ -4,8 +4,8 @@ Each organization can verify multiple addresses, group them by domain and choose
 
 ## Configure the installation
 
-1. Keep the platform SMTP relay and `MAIL_FROM_ADDRESS` configured. Bigcapital uses them for account emails, mailbox verification codes and fallback delivery.
-2. Set `RESEND_API_KEY` in the server environment (the root `.env` for local development). Use a full-access key for a Resend account with capacity for the organizations’ domains. The API and mail workers must use the same account. Keep the key out of webapp settings. Leaving it blank disables custom sending.
+1. Set `MAIL_FROM_ADDRESS`. Bigcapital uses this platform address for account emails, mailbox verification codes and fallback delivery. They go through the SMTP relay of `MAIL_HOST`, or through Resend if `MAIL_HOST` is blank. For Resend, verify the domain of the address in the Resend dashboard first.
+2. Set `RESEND_API_KEY` in the server environment (the root `.env` for local development). Use a full-access key for a Resend account with capacity for the organizations’ domains. The API and mail workers must use the same account. Keep the key out of webapp settings. Leaving it blank disables custom sending. A sending-only key is enough to send the platform emails, but not to manage the organizations’ domains.
 3. Allow outbound HTTPS to `api.resend.com` and [Resend SMTP](https://resend.com/docs/send-with-smtp) over TLS on port 465.
 4. From the repository root, build the server and migrate tenant databases before restarting the API and workers.
 
@@ -25,7 +25,7 @@ pnpm run tenants:migrate:latest
 
 ## Delivery and cleanup
 
-The worker checks the chosen address in the current organization and confirms the domain with Resend before submitting custom mail. If it cannot confirm eligibility, it uses platform SMTP. If a custom SMTP submission fails, Bigcapital reports the failure without immediately resending through another relay, which could duplicate the message. Sending a document requires permission to edit it.
+The worker checks the chosen address in the current organization and confirms the domain with Resend before submitting custom mail. If it cannot confirm eligibility, it uses the platform address. If a custom SMTP submission fails, Bigcapital reports the failure without immediately resending through another relay, which could duplicate the message. Sending a document requires permission to edit it.
 
 **Disconnect domain** removes the registration from Resend and keeps the verified inboxes. Removing the last sender also releases the registration. Remove obsolete DNS records at your DNS provider. If Resend already has a registration, Bigcapital will never claim it for another organization. Use a separate subdomain with its own working mailbox or ask the administrator to resolve the conflict.
 

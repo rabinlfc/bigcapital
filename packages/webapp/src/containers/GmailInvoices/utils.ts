@@ -47,6 +47,8 @@ export interface FetchedAttachment {
   size: number;
   subject: string;
   sender: string;
+  /** Missing for the ones fetched before the senders could be blocked. */
+  senderAddress?: string;
   /** Milliseconds since the epoch. */
   date: number;
   verdict: AttachmentVerdict;
@@ -63,6 +65,8 @@ export interface GmailInvoicesState {
   /** Keys of the emails that don't have to be read again. */
   readMessages: string[];
   attachments: FetchedAttachment[];
+  /** Email addresses and domains whose emails are always left out. */
+  blockedSenders: string[];
 }
 
 export const EMPTY_STATE: GmailInvoicesState = {
@@ -70,6 +74,7 @@ export const EMPTY_STATE: GmailInvoicesState = {
   isBatchFinished: true,
   readMessages: [],
   attachments: [],
+  blockedSenders: [],
 };
 
 /** The message ids are unique in a mailbox only. */
@@ -107,6 +112,39 @@ export const getSenderName = (from: string): string => {
   return name || from.replace(/[<>]/g, '').trim();
 };
 
+/** The address of the sender in lower case, without the name. */
+const parseAddress = (from: string): string =>
+  (from.match(/<([^<>]*)>\s*$/)?.[1] ?? from).trim().toLowerCase();
+
+export const getSenderAddress = (message: GmailMessage): string =>
+  parseAddress(getHeader(message, 'From'));
+
+/**
+ * Reads an address or a domain typed by the user, e.g. `news@acme.com`,
+ * `acme.com` or `@acme.com`. Retrieves null if it's neither.
+ */
+export const parseBlockedSender = (value: string): string | null => {
+  const rule = parseAddress(value).replace(/^@/, '');
+  return /^([^\s@<>,;]+@)?[^\s@<>,;.]+(\.[^\s@<>,;.]+)+$/.test(rule)
+    ? rule
+    : null;
+};
+
+/** A blocked domain blocks its subdomains too. */
+export const isSenderBlocked = (
+  address: string | undefined,
+  blockedSenders: string[],
+): boolean => {
+  if (!address) return false;
+  const domain = address.slice(address.lastIndexOf('@') + 1);
+
+  return blockedSenders.some((rule) =>
+    rule.includes('@')
+      ? rule === address
+      : domain === rule || domain.endsWith(`.${rule}`),
+  );
+};
+
 /** Flattens the nested parts of the email. */
 export const flattenParts = (part?: GmailMessagePart): GmailMessagePart[] =>
   part ? [part, ...(part.parts ?? []).flatMap(flattenParts)] : [];
@@ -140,6 +178,7 @@ export const getMessageAttachments = (
         size,
         subject: getHeader(message, 'Subject'),
         sender: getSenderName(getHeader(message, 'From')),
+        senderAddress: getSenderAddress(message),
         date: Number(message.internalDate),
       },
     ];
@@ -148,12 +187,19 @@ export const getMessageAttachments = (
 /**
  * Splits the attachments to the ones waiting on the board, and the ones that
  * were already fetched: found by an earlier fetch, decided, or not an invoice.
+ * Those of the blocked senders are left out, unless they were saved.
  */
 export const splitAttachments = ({
   attachments,
   batch,
-}: Pick<GmailInvoicesState, 'attachments' | 'batch'>) => {
-  const sorted = [...attachments].sort((a, b) => b.date - a.date);
+  blockedSenders,
+}: Pick<GmailInvoicesState, 'attachments' | 'batch' | 'blockedSenders'>) => {
+  const sorted = attachments
+    .filter(
+      ({ decision, senderAddress }) =>
+        decision === 'saved' || !isSenderBlocked(senderAddress, blockedSenders),
+    )
+    .sort((a, b) => b.date - a.date);
   const isOnBoard = (attachment: FetchedAttachment) =>
     attachment.batch === batch &&
     !attachment.decision &&

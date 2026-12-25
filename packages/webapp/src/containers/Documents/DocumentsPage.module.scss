@@ -1,0 +1,26 @@
+// Passes the height of the page on to the documents table, which fills it.
+.tabs {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  min-height: 0;
+
+  > [role='tablist'] {
+    flex: none;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--color-separator);
+  }
+
+  > [role='tabpanel'] {
+    margin-top: 0;
+  }
+
+  // The hidden panel has to keep its `display: none`.
+  > [role='tabpanel'][aria-hidden='false'] {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}

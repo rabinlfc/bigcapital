@@ -38,21 +38,6 @@ const buildDashboardRoutes = () => [
       { ability: AttachmentAction.View, subject: AbilitySubject.Attachment },
     ],
   },
-  // Gmail invoices.
-  {
-    path: '/gmail-invoices',
-    component: lazy(() =>
-      import('@/containers/GmailInvoices/GmailInvoicesPage').then((m) => ({
-        default: m.GmailInvoicesPage,
-      })),
-    ),
-    breadcrumb: intl.get('gmail_invoices.title'),
-    pageTitle: intl.get('gmail_invoices.title'),
-    feature: FeatureFlags.GmailInvoices,
-    permissions: [
-      { ability: AttachmentAction.Create, subject: AbilitySubject.Attachment },
-    ],
-  },
   // Dental day sheet.
   {
     path: '/dental-day-sheet',

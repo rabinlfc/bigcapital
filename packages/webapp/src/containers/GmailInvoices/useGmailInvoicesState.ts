@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { EMPTY_STATE } from './utils';
+import { EMPTY_STATE, getMessageKey } from './utils';
 import type {
   AttachmentDecision,
   FetchedAttachment,
@@ -84,6 +84,27 @@ export function useGmailInvoicesState() {
         update(({ attachments }) => ({
           attachments: attachments.map((attachment) =>
             attachment.key === key ? { ...attachment, decision } : attachment,
+          ),
+        })),
+
+      blockSender: (rule: string) =>
+        update(({ blockedSenders }) => ({
+          blockedSenders: [...new Set([...blockedSenders, rule])].sort(),
+        })),
+
+      unblockSender: (rule: string) =>
+        update(({ blockedSenders }) => ({
+          blockedSenders: blockedSenders.filter((blocked) => blocked !== rule),
+        })),
+
+      /** Completes the attachments that were fetched without the address. */
+      setSenderAddress: (messageKey: string, senderAddress: string) =>
+        update(({ attachments }) => ({
+          attachments: attachments.map((attachment) =>
+            getMessageKey(attachment.account, attachment.messageId) ===
+            messageKey
+              ? { ...attachment, senderAddress }
+              : attachment,
           ),
         })),
     }),
