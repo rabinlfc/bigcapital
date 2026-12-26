@@ -2,13 +2,12 @@ import * as FF from 'fp-ts/function';
 import React from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { useHistory } from 'react-router-dom';
-import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import type { WithUniversalSearchActionsProps } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { NS } from '@/constants/classes';
-import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
+import { useToggleSidebar } from '@/hooks/state/sidebarDrawer';
 import { getDashboardRoutes } from '@/routes/dashboard';
 import { setDarkTheme } from '@/utils/themeMode';
 
@@ -22,16 +21,12 @@ const handleToggleDarkMode = () => {
 };
 
 type GlobalHotkeysProps = Pick<
-  WithDashboardActionsProps,
-  'toggleSidebarExpand'
+  WithUniversalSearchActionsProps,
+  'openGlobalSearch'
 > &
-  Pick<WithUniversalSearchActionsProps, 'openGlobalSearch'> &
   Pick<WithDialogActionsProps, 'openDialog'>;
 
 function GlobalHotkeys({
-  // #withDashboardActions
-  toggleSidebarExpand,
-
   // withUniversalSearchActions
   openGlobalSearch,
 
@@ -39,6 +34,7 @@ function GlobalHotkeys({
   openDialog,
 }: GlobalHotkeysProps) {
   const history = useHistory();
+  const toggleSidebar = useToggleSidebar();
   const routes = getDashboardRoutes() as GlobalHotkeyRoute[];
 
   const globalHotkeys = routes
@@ -46,9 +42,6 @@ function GlobalHotkeys({
     .map(({ hotkey }) => hotkey)
     .toString();
 
-  const handleSidebarToggleBtn = () => {
-    toggleSidebarExpand();
-  };
   useHotkeys(
     globalHotkeys,
     (_event, handle) => {
@@ -60,9 +53,7 @@ function GlobalHotkeys({
     },
     [history],
   );
-  useHotkeys('ctrl+/', () => {
-    handleSidebarToggleBtn();
-  });
+  useHotkeys('ctrl+/', () => toggleSidebar(), [toggleSidebar]);
   useHotkeys('shift+d', () => {
     openDialog('money-in', {});
   });
@@ -85,5 +76,4 @@ export default FF.pipe(
   GlobalHotkeys,
   withUniversalSearchActions,
   withDialogActions,
-  withDashboardActions,
 );

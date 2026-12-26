@@ -13,7 +13,7 @@ export function EstimateFormHeader() {
     <Group
       position="apart"
       align={'flex-start'}
-      p="25px 32px"
+      p="25px var(--page-form-gutter)"
       bg="var(--x-estimate-form-header-background)"
       borderBottom="1px solid var(--x-estimate-form-header-border)"
       style={

@@ -33,6 +33,8 @@ export interface DataTableColumnMeta {
   skeletonWidthMin?: number;
   skeletonWidthMax?: number;
   forceWidthAccess?: string;
+  /** Leaves the column out on phones, where the table has to fit the width. */
+  hideOnPhone?: boolean;
 }
 
 /**

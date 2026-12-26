@@ -15,6 +15,9 @@ import { Align, TableStyle } from '@/constants';
 import { NS } from '@/constants/classes';
 import { tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['deposit', 'withdrawal', 'status'];
+
 type ReportTable = ReconciliationStatusTableResponse['table'];
 type ReconciliationStatusRow = ReportTable['rows'][number];
 
@@ -89,6 +92,7 @@ export function ReconciliationStatusTable({ table }: { table: ReportTable }) {
         TableRowsRenderer={TableVirtualizedListRows}
         vListrowHeight={28}
         vListOverscanRowCount={2}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </>

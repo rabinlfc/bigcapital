@@ -41,6 +41,11 @@ interface AccountsDataTableProps
 
 type AccountsTableProps = BP_TableProps<AccountTableRow>;
 
+const SMALL_SCREEN_COLUMNS = {
+  name: 205,
+  balance: 110,
+  row_menu: 36,
+};
 const EMPTY_ACCOUNTS: AccountTableRow[] = [];
 /** Supplies the children returned for each branch of the chart. */
 const getSubRows = (account: AccountTableRow) => account.children;
@@ -158,6 +163,7 @@ function AccountsDataTableInner({
       <SortableTable<AccountTableRow>
         data={data}
         columns={columns}
+        smallScreenColumns={SMALL_SCREEN_COLUMNS}
         getRowId={getRowId}
         getSubRows={getSubRows}
         autoResetExpanded={false}

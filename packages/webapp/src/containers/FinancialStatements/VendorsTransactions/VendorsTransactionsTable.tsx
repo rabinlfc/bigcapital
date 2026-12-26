@@ -4,9 +4,16 @@ import styled from 'styled-components';
 import { getReportRowTestId } from '../reportTestIds';
 import { useVendorsTransactionsColumns } from './components';
 import { useVendorsTransactionsContext } from './VendorsTransactionsProvider';
-import { DataTable, FinancialSheet } from '@/components';
+import { FinancialSheet, ReportDataTable } from '@/components';
 import { TableStyle } from '@/constants';
 import { defaultExpanderReducer, tableRowTypesToClassnames } from '@/utils';
+
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = [
+  'cells[6].value', // Running balance
+  'cells[5].value', // Debit
+  'cells[4].value', // Credit
+];
 
 interface VendorsTransactionsTableProps {
   companyName: any;
@@ -52,13 +59,14 @@ export function VendorsTransactionsTable({
         expandToggleColumn={1}
         expandColumnSpace={0.8}
         sticky={true}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>
   );
 }
 
-const VendorsTransactionsDataTable = styled(DataTable)`
+const VendorsTransactionsDataTable = styled(ReportDataTable)`
   --color-table-border-left-color: var(--color-separator);
   --color-table-customer-border-color: var(--color-separator);
 

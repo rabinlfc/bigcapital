@@ -6,7 +6,9 @@ import {
   getSchemaPath,
   ApiExtraModels,
 } from '@nestjs/swagger';
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Query, Req, UseGuards } from '@nestjs/common';
+import type { Ability } from '@casl/ability';
+import type { Request } from 'express';
 import { ApiCommonHeaders } from '@/common/decorators/ApiCommonHeaders';
 import { ReportsAction } from '../FinancialStatements/types/Report.types';
 import { AuthorizationGuard } from '../Roles/Authorization.guard';
@@ -17,6 +19,7 @@ import { DashboardBalanceSummaryService } from './DashboardBalanceSummary.servic
 import { DashboardCashFlowService } from './DashboardCashFlow.service';
 import { DashboardIncomeAndExpensesService } from './DashboardIncomeAndExpenses.service';
 import { DashboardNetProfitService } from './DashboardNetProfit.service';
+import { DashboardOverviewService } from './DashboardOverview.service';
 import { DashboardService } from './Dashboard.service';
 import { DashboardBalanceSummaryResponseDto } from './dtos/DashboardBalanceSummaryResponse.dto';
 import { DashboardCashFlowResponseDto } from './dtos/DashboardCashFlowResponse.dto';
@@ -24,6 +27,8 @@ import { DashboardDateRangeQueryDto } from './dtos/DashboardDateRangeQuery.dto';
 import { DashboardIncomeAndExpensesResponseDto } from './dtos/DashboardIncomeAndExpensesResponse.dto';
 import { DashboardNetProfitQueryDto } from './dtos/DashboardNetProfitQuery.dto';
 import { DashboardNetProfitResponseDto } from './dtos/DashboardNetProfitResponse.dto';
+import { DashboardOverviewQueryDto } from './dtos/DashboardOverviewQuery.dto';
+import { DashboardOverviewResponseDto } from './dtos/DashboardOverviewResponse.dto';
 import { GetDashboardBootMetaResponseDto } from './dtos/GetDashboardBootMetaResponse.dto';
 
 @ApiTags('Dashboard')
@@ -36,6 +41,7 @@ export class DashboardController {
     private readonly cashFlowService: DashboardCashFlowService,
     private readonly incomeAndExpensesService: DashboardIncomeAndExpensesService,
     private readonly netProfitService: DashboardNetProfitService,
+    private readonly overviewService: DashboardOverviewService,
   ) {}
 
   @ApiOperation({ summary: 'Get dashboard boot metadata' })
@@ -101,5 +107,19 @@ export class DashboardController {
   @ApiOkResponse({ type: DashboardIncomeAndExpensesResponseDto })
   getIncomeAndExpenses(@Query() query: DashboardDateRangeQueryDto) {
     return this.incomeAndExpensesService.getIncomeAndExpenses(query);
+  }
+
+  @Get('overview')
+  @UseGuards(AuthorizationGuard)
+  @ApiCommonHeaders()
+  @ApiOperation({
+    summary: 'Get record counts the user can view for the dashboard',
+  })
+  @ApiOkResponse({ type: DashboardOverviewResponseDto })
+  getOverview(
+    @Query() query: DashboardOverviewQueryDto,
+    @Req() request: Request & { ability: Ability },
+  ) {
+    return this.overviewService.getOverview(query, request.ability);
   }
 }

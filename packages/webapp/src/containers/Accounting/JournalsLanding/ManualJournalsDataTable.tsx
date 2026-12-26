@@ -21,6 +21,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.MANUAL_JOURNALS,
   rowName: 'manual-journal',
   identifierColumn: 'journal_number',
+  smallScreenColumns: {
+    date: 76,
+    journal_number: 90,
+    status: 86,
+    amount: 99,
+  },
   ActionsMenu,
 });
 

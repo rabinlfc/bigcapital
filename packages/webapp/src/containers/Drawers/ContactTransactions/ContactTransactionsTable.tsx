@@ -106,6 +106,7 @@ const useContactTransactionsColumns = () =>
       },
       {
         id: 'account',
+        hideOnPhone: true,
         Header: intl.get('account_name'),
         accessor: 'cells[1].value',
         width: 120,
@@ -133,6 +134,7 @@ const useContactTransactionsColumns = () =>
       },
       {
         id: 'running_balance',
+        hideOnPhone: true,
         Header: intl.get('running_balance'),
         accessor: 'cells[6].value',
         className: 'running_balance',

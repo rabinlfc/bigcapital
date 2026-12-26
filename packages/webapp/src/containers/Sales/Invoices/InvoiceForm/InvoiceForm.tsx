@@ -214,7 +214,7 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
             <InvoiceDocumentAutofill />
             <InvoiceFormHeader />
 
-            <Box p="18px 32px 0">
+            <Box p="18px var(--page-form-gutter) 0">
               <InvoiceFormActions />
               <InvoiceItemsEntriesEditorField />
             </Box>

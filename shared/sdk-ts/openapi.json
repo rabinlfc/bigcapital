@@ -26556,6 +26556,58 @@
         ]
       }
     },
+    "/api/dashboard/overview": {
+      "get": {
+        "operationId": "DashboardController_getOverview",
+        "summary": "Get record counts the user can view for the dashboard",
+        "parameters": [
+          {
+            "name": "fromDate",
+            "required": true,
+            "in": "query",
+            "description": "First day of the period the growth is measured over",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardOverviewResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Dashboard"
+        ]
+      }
+    },
     "/api/roles": {
       "post": {
         "operationId": "RolesController_createRole",
@@ -56243,6 +56295,51 @@
           "income",
           "expenses",
           "history"
+        ]
+      },
+      "DashboardOverviewMetricDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "items",
+              "vendors",
+              "customers",
+              "invoices",
+              "estimates",
+              "bills"
+            ],
+            "description": "Counted resource"
+          },
+          "total": {
+            "type": "number",
+            "description": "Number of records"
+          },
+          "openingTotal": {
+            "type": "number",
+            "description": "Number of those records dated before the period started"
+          }
+        },
+        "required": [
+          "key",
+          "total",
+          "openingTotal"
+        ]
+      },
+      "DashboardOverviewResponseDto": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "description": "Record counts of the resources the user can view",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DashboardOverviewMetricDto"
+            }
+          }
+        },
+        "required": [
+          "metrics"
         ]
       },
       "RolePermissionResponseDto": {

@@ -69,6 +69,7 @@ export const useAccountReadEntriesColumns = () => {
       {
         Header: intl.get('contact'),
         accessor: 'contactName',
+        hideOnPhone: true,
         width: 140,
         textOverview: true,
       },

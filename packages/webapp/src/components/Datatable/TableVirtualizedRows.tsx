@@ -28,7 +28,7 @@ function TableVirtualizedListRow({
 
 export function TableVirtualizedListRows() {
   const {
-    table: { page },
+    table: { page, totalColumnsWidth },
     props: { vListrowHeight = 0, vListOverscanRowCount, windowScrollerProps },
   } = useContext(TableContext);
 
@@ -59,7 +59,8 @@ export function TableVirtualizedListRows() {
               rowHeight={vListrowHeight}
               rowRenderer={rowRenderer}
               scrollTop={scrollTop}
-              width={width}
+              // Narrow screens scroll to the rest of the columns.
+              width={Math.max(width, totalColumnsWidth)}
             />
           )}
         </AutoSizer>

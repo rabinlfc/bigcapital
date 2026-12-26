@@ -105,6 +105,7 @@ export function useLocatedLandedCostColumns() {
       {
         Header: intl.get('allocation_method'),
         accessor: 'allocationMethodFormatted',
+        hideOnPhone: true,
         width: 100,
         textOverview: true,
       },

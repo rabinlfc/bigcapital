@@ -1,6 +1,8 @@
+import { Classes } from '@blueprintjs/core';
 import * as FA from 'fp-ts/Array';
 import * as FF from 'fp-ts/function';
 import * as FO from 'fp-ts/Option';
+import { get } from 'lodash';
 import React from 'react';
 import { useJournalSheetContext } from './JournalProvider';
 import type { JournalColumnKey } from '@bigcapital/sdk-ts';
@@ -105,14 +107,39 @@ const numericColumnAccessor =
   };
 
 /**
+ * Date cell of phones, which also shows the account of the entry since the
+ * account column has no room there.
+ */
+const createPhoneDateCell = (accountAccessor?: string) =>
+  function PhoneDateCell({ cell: { value }, row }: any) {
+    const account = accountAccessor && get(row.original, accountAccessor);
+
+    return React.createElement(
+      React.Fragment,
+      null,
+      account &&
+        React.createElement(
+          'div',
+          { className: Classes.TEXT_OVERFLOW_ELLIPSIS },
+          account,
+        ),
+      value &&
+        React.createElement('div', { className: CLASSES.TEXT_MUTED }, value),
+    );
+  };
+
+/**
  * Date column accessor.
  */
-const dateColumnAccessor: ColumnDecorator = (column) => {
-  return {
-    ...column,
-    width: 100,
+const dateColumnAccessor =
+  (accountAccessor?: string): ColumnDecorator =>
+  (column) => {
+    return {
+      ...column,
+      width: 100,
+      PhoneCell: createPhoneDateCell(accountAccessor),
+    };
   };
-};
 
 /**
  * Transaction type column accessor.
@@ -191,8 +218,9 @@ const descriptionColumnAccessor: ColumnDecorator = (column) => {
 const dynamicColumnMatchers = (
   onViewDetail: (referenceType: string, referenceId: number) => void,
   data: unknown[],
+  accountAccessor?: string,
 ): ColumnMatcher[] => [
-  when(isColumnKey('date'), dateColumnAccessor),
+  when(isColumnKey('date'), dateColumnAccessor(accountAccessor)),
   when(
     isColumnKey('transaction_type'),
     transactionTypeColumnAccessor(onViewDetail),
@@ -212,13 +240,13 @@ const dynamicColumnMatchers = (
  */
 const dynamicColumnMapper =
   (onViewDetail: (referenceType: string, referenceId: number) => void) =>
-  (data: unknown[]) =>
+  (data: unknown[], accountAccessor?: string) =>
   (column: DynamicColumn): Record<string, any> => {
     const fallback = commonAccessor(data)(column);
 
     return FF.pipe(
       fallback,
-      firstMatch(dynamicColumnMatchers(onViewDetail, data)),
+      firstMatch(dynamicColumnMatchers(onViewDetail, data, accountAccessor)),
       FO.match(() => fallback, FF.identity),
     );
   };
@@ -232,7 +260,14 @@ export const dynamicColumns = (
   columns: DynamicColumn[],
   data: unknown[],
 ) => {
-  return FF.pipe(columns, FA.map(dynamicColumnMapper(onViewDetail)(data)));
+  const account = columns.find(isColumnKey('account_name'));
+  const accountAccessor =
+    account && getTableCellValueAccessor(account.cellIndex);
+
+  return FF.pipe(
+    columns,
+    FA.map(dynamicColumnMapper(onViewDetail)(data, accountAccessor)),
+  );
 };
 
 /**

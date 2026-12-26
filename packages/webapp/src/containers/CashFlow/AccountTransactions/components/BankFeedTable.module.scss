@@ -64,3 +64,9 @@
   color: var(--color-datatable-no-results-text);
   text-align: center;
 }
+
+@media (max-width: 767px) {
+  :global(.dashboard__page-content) .card {
+    padding: 8px 0;
+  }
+}

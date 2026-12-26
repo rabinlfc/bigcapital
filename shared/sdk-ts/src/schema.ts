@@ -5528,6 +5528,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dashboard/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get record counts the user can view for the dashboard */
+        get: operations["DashboardController_getOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/roles": {
         parameters: {
             query?: never;
@@ -20227,6 +20244,21 @@ export interface components {
             expenses: number;
             /** @description Days with ledger activity, in date order */
             history: components["schemas"]["DashboardIncomeAndExpensesPointDto"][];
+        };
+        DashboardOverviewMetricDto: {
+            /**
+             * @description Counted resource
+             * @enum {string}
+             */
+            key: "items" | "vendors" | "customers" | "invoices" | "estimates" | "bills";
+            /** @description Number of records */
+            total: number;
+            /** @description Number of those records dated before the period started */
+            openingTotal: number;
+        };
+        DashboardOverviewResponseDto: {
+            /** @description Record counts of the resources the user can view */
+            metrics: components["schemas"]["DashboardOverviewMetricDto"][];
         };
         RolePermissionResponseDto: {
             /**
@@ -38950,6 +38982,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DashboardIncomeAndExpensesResponseDto"];
+                };
+            };
+        };
+    };
+    DashboardController_getOverview: {
+        parameters: {
+            query: {
+                /** @description First day of the period the growth is measured over */
+                fromDate: string;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardOverviewResponseDto"];
                 };
             };
         };

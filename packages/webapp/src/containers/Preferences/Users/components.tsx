@@ -141,6 +141,7 @@ export const useUsersListColumns = () => {
     () => [
       {
         id: 'avatar',
+        hideOnPhone: true,
         Header: '',
         accessor: AvatarCell,
         width: 40,
@@ -155,6 +156,7 @@ export const useUsersListColumns = () => {
         id: 'email',
         Header: intl.get('email'),
         accessor: 'email',
+        hideOnPhone: true,
         width: 150,
       },
       {

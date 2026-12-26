@@ -3,23 +3,28 @@
   background: var(--color-element-customize-background);
 }
 
-.mainFields{
+.mainFields {
   width: 400px;
-  height: 100vh;
+  height: 100dvh;
+
+  @media (max-width: 767px) {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
 }
 .fieldGroup {
-
-  :global .#{$ns}-form-content{
+  :global .#{$ns}-form-content {
     margin-left: auto;
   }
 }
 
-.footerActions{
+.footerActions {
   padding: 10px 16px;
   border-top: 1px solid var(--color-element-customize-divider);
   flex-flow: row-reverse;
 }
 
-.showCompanyLogoField:global(.#{$ns}-large){
+.showCompanyLogoField:global(.#{$ns}-large) {
   font-size: 14px;
 }

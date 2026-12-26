@@ -97,7 +97,13 @@ export function JournalTemplateEntriesTable({
         width: 160,
         ...textColumn,
       },
-      { Header: intl.get('note'), accessor: 'note', width: 145, ...textColumn },
+      {
+        Header: intl.get('note'),
+        accessor: 'note',
+        width: 145,
+        hideOnPhone: true,
+        ...textColumn,
+      },
     ];
 
     if (enterAmount) {

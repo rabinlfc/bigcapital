@@ -21,6 +21,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.EXPENSES,
   rowName: 'expense',
   identifierColumn: 'payment_date',
+  smallScreenColumns: {
+    payment_date: 76,
+    expense_account: 90,
+    published: 86,
+    amount: 99,
+  },
   ActionsMenu,
 });
 

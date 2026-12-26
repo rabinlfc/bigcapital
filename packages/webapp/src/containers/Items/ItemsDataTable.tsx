@@ -23,6 +23,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.ITEMS,
   rowName: 'item',
   identifierColumn: 'name',
+  smallScreenColumns: {
+    name: 135,
+    sell_price: 85,
+    quantity_on_hand: 75,
+    row_menu: 36,
+  },
   ActionsMenu: ItemsActionMenuList,
 });
 

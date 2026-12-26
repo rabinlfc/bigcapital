@@ -26,6 +26,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.RECEIPTS,
   rowName: 'receipt',
   identifierColumn: 'receipt_number',
+  smallScreenColumns: {
+    receipt_date: 76,
+    customer: 90,
+    status: 86,
+    amount: 99,
+  },
   ActionsMenu,
 });
 

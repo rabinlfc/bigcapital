@@ -43,7 +43,7 @@ const PageFormHeader: FC<GroupProps> = ({ className, ...props }) => {
     <Group
       position="apart"
       align={'flex-start'}
-      p="25px 32px"
+      p="25px var(--page-form-gutter)"
       {...props}
       className={clsx(css(pageFormHeaderStyle), className)}
     />
@@ -82,7 +82,6 @@ const footerActionsStyle = `
     --x-color-background: var(--color-dark-gray1);
     --x-color-border: rgba(255, 255, 255, 0.1);
   }
-  width: 100%;
   background: var(--x-color-background);
   padding: 14px 20px;
   border-top: 1px solid var(--x-color-border);
@@ -112,7 +111,11 @@ const PageFormFooterActions: FC<GroupProps> = ({
     <Group
       spacing={20}
       {...restProps}
-      className={clsx(css(footerActionsStyle), className)}
+      className={clsx(
+        'page-form__footer-actions',
+        css(footerActionsStyle),
+        className,
+      )}
     >
       {children}
     </Group>

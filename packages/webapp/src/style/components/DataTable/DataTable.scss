@@ -117,7 +117,8 @@
         }
       }
 
-      .#{$ns}-control.#{$ns}-checkbox:not(.#{$ns}-large) .#{$ns}-control-indicator {
+      .#{$ns}-control.#{$ns}-checkbox:not(.#{$ns}-large)
+        .#{$ns}-control-indicator {
         cursor: auto;
 
         &,
@@ -126,7 +127,9 @@
           width: 15px;
         }
       }
-      .#{$ns}-control.#{$ns}-checkbox input:not(:checked):not(:indeterminate) ~ .#{$ns}-control-indicator{
+      .#{$ns}-control.#{$ns}-checkbox
+        input:not(:checked):not(:indeterminate)
+        ~ .#{$ns}-control-indicator {
         box-shadow: inset 0 0 0 1px var(--color-datatable-checkbox-border);
       }
 
@@ -334,7 +337,7 @@
   &.has-virtualized-rows {
     .tbody {
       overflow-y: scroll;
-      overflow-x: hidden;
+      overflow-x: auto;
     }
   }
 

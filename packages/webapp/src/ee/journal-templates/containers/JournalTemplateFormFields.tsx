@@ -166,7 +166,10 @@ export function JournalTemplateFormFields() {
               </FFormGroup>
             </Stack>
           </PageForm.Header>
-          <Stack spacing={12} className={css({ padding: '18px 32px' })}>
+          <Stack
+            spacing={12}
+            className={css({ padding: '18px var(--page-form-gutter)' })}
+          >
             <Switch
               className={css({ alignSelf: 'flex-end', marginBottom: 0 })}
               label={intl.get('journal_template.enter_amount')}

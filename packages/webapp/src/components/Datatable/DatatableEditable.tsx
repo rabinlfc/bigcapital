@@ -17,7 +17,7 @@ export function DataTableEditable({
   ...tableProps
 }: DataTableEditableProps) {
   return (
-    <DatatableEditableRoot>
+    <DatatableEditableRoot className={'table--editable'}>
       <DataTable {...tableProps} />
     </DatatableEditableRoot>
   );

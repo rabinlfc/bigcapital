@@ -1,4 +1,6 @@
+// Narrow columns only have room for the name.
 .root {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -64,4 +66,18 @@
 .email {
   color: var(--color-label-secondary);
   font-size: 12px;
+}
+
+@container (max-width: 130px) {
+  .avatar,
+  .email {
+    display: none;
+  }
+
+  .name {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
 }

@@ -25,7 +25,7 @@ export function ReceiptFormHeader() {
       position="apart"
       align={'flex-start'}
       display="flex"
-      p="25px 32px"
+      p="25px var(--page-form-gutter)"
       bg="var(--x-header-background)"
       borderBottom="1px solid var(--x-header-border)"
       style={headerStyle(isDarkMode)}

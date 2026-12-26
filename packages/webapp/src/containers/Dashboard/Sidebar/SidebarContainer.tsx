@@ -8,6 +8,7 @@ import {
   WithDashboardProps,
 } from '@/containers/Dashboard/withDashboard';
 import { useSidebarSubmenu } from '@/hooks/state';
+import { useIsCompactScreen } from '@/hooks/useScreenSize';
 
 interface SidebarContainerProps {
   children: React.ReactNode;
@@ -26,8 +27,11 @@ function SidebarContainerJSX({
   footer,
 
   // #withDashboard
-  sidebarExpended,
+  sidebarExpended: isWidened,
 }: SidebarContainerProps) {
+  // The drawer always shows the full menu.
+  const isCompact = useIsCompactScreen();
+  const sidebarExpended = isWidened || isCompact;
   const { submenuId } = useSidebarSubmenu();
   const isSubmenuOpen = Boolean(submenuId);
   const sidebarScrollerRef = React.useRef<HTMLDivElement | null>(null);

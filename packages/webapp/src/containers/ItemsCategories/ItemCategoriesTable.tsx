@@ -26,6 +26,11 @@ import { isSmallTableSize } from '@/constants/tables';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 
+const SMALL_SCREEN_COLUMNS = {
+  name: 220,
+  count: 95,
+  row_menu: 36,
+};
 const EMPTY_ROWS: ItemCategoryTableRow[] = [];
 
 interface ItemsCategoryTableProps
@@ -91,6 +96,7 @@ function ItemsCategoryTable({
       {isCategoriesFetching && !isCategoriesLoading && <MaterialProgressBar />}
       <SortableTable
         columns={columns}
+        smallScreenColumns={SMALL_SCREEN_COLUMNS}
         data={itemsCategories ?? EMPTY_ROWS}
         getRowId={getRowId}
         enableRowHeader={false}

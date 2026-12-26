@@ -27,6 +27,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.RECURRING_JOURNALS,
   rowName: 'recurring-journal',
   identifierColumn: 'profile_name',
+  smallScreenColumns: {
+    next_journal_date: 76,
+    profile_name: 90,
+    status: 86,
+    amount: 99,
+  },
   ActionsMenu,
 });
 

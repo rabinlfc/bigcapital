@@ -26,6 +26,7 @@ export const useRecurringInvoiceReadonlyEntriesColumns = () => {
       {
         Header: intl.get('description'),
         accessor: 'description',
+        hideOnPhone: true,
         Cell: TextOverviewTooltipCell,
         disableSortBy: true,
         textOverview: true,
@@ -54,6 +55,7 @@ export const useRecurringInvoiceReadonlyEntriesColumns = () => {
       },
       {
         id: 'discount',
+        hideOnPhone: true,
         Header: intl.get('recurring_invoice.details.discount'),
         accessor: 'discountFormatted',
         align: 'right',

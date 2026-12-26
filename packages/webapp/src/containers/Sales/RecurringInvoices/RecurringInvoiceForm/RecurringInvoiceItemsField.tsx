@@ -21,7 +21,7 @@ export function RecurringInvoiceItemsField() {
   const isSalesTax = featureCan(Features.SalesTax);
 
   return (
-    <x.div px={'32px'} pt={'18px'}>
+    <x.div px={'var(--page-form-gutter)'} pt={'18px'}>
       {isSalesTax && (
         <x.div display={'flex'} justifyContent={'flex-end'} mb={'10px'}>
           <FFormGroup

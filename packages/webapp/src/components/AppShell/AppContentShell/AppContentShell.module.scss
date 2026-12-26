@@ -4,13 +4,13 @@
   --aside-min-width: 400px;
 }
 
-.main{
+.main {
   flex: 1 0;
-  height: inherit;  
+  height: inherit;
   overflow: auto;
 }
 
-.aside{
+.aside {
   width: var(--aside-width);
   min-width: var(--aside-min-width);
   height: 100dvh;
@@ -24,4 +24,27 @@
 .root {
   display: flex;
   height: calc(100dvh - var(--aside-topbar-offset));
+}
+
+// No room beside the main content, the aside covers it.
+@media (max-width: 1023px) {
+  .root {
+    position: relative;
+  }
+
+  .main {
+    min-width: 0;
+  }
+
+  .aside {
+    position: absolute;
+    z-index: 5;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(100%, 440px);
+    min-width: 0;
+    height: auto;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-popover);
+  }
 }

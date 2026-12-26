@@ -9,6 +9,9 @@ import { NS } from '@/constants/classes';
 import { useCurrentOrganizationName } from '@/hooks/query';
 import { defaultExpanderReducer, tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['taxRate', 'taxAmount', 'taxableAmount'];
+
 function SalesTaxLiabilitySummaryTableRoot() {
   const organizationName = useCurrentOrganizationName();
   const { salesTaxLiabilitySummary } = useSalesTaxLiabilitySummaryContext();
@@ -43,6 +46,7 @@ function SalesTaxLiabilitySummaryTableRoot() {
         expandColumnSpace={0.8}
         headerLoading={true}
         sticky={true}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>

@@ -13,6 +13,9 @@ import { getReportRowTestId } from '@/containers/FinancialStatements/reportTestI
 import { BatchStatusTag } from '@/ee/batches/components';
 import { tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['quantity_on_hand', 'batch_number'];
+
 interface BatchDetailsTableProps {
   companyName: string;
 }
@@ -85,6 +88,7 @@ export function BatchDetailsTable({ companyName }: BatchDetailsTableProps) {
         noInitialFetch={true}
         noResults={intl.get('batch.no_results')}
         sticky={true}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </BatchDetailsSheet>

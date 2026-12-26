@@ -16,7 +16,7 @@ export function CreditNoteFormHeader() {
       position="apart"
       align={'flex-start'}
       display="flex"
-      p="25px 32px"
+      p="25px var(--page-form-gutter)"
       bg="var(--x-credit-note-form-header-background)"
       borderBottom="1px solid var(--x-credit-note-form-header-border)"
       style={

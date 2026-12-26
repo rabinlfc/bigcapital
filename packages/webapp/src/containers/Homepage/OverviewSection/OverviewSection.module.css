@@ -1,0 +1,150 @@
+.pager {
+  display: flex;
+  gap: 6px;
+}
+
+.list {
+  display: flex;
+  gap: 12px;
+  /* Leaves room for the focus rings the scroll area would cut off. */
+  margin: 10px -4px -4px;
+  padding: 4px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-padding-inline: 4px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.card,
+.skeleton {
+  flex: 0 0 max(210px, calc((100% - 36px) / 4));
+  min-inline-size: 0;
+  border-radius: 14px;
+  scroll-snap-align: start;
+}
+
+.skeleton {
+  block-size: 126px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--homepage-border);
+  background-color: var(--homepage-card);
+  transition: background-color 150ms;
+}
+
+/* Doubled to win over the link color of the dark theme. */
+.card.card,
+.card.card:hover {
+  color: var(--homepage-text);
+}
+
+.card:hover {
+  background-color: var(--homepage-balance-track);
+  text-decoration: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--homepage-accent);
+  outline-offset: 1px;
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+}
+
+.label {
+  display: block;
+  color: var(--homepage-caption);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.total {
+  display: block;
+  margin-block-start: 6px;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 32px;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 10px;
+  background-color: var(--color-accent);
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 18%);
+  color: #fff;
+}
+
+.icon :global(.bp6-icon) {
+  color: inherit;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-block-start: 1px solid var(--homepage-border);
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.growth {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background-color: var(--homepage-balance-track);
+  color: var(--homepage-caption);
+}
+
+.growthUp {
+  background-color: color-mix(in srgb, var(--homepage-profit) 14%, transparent);
+  color: color-mix(in srgb, var(--homepage-profit) 65%, var(--homepage-text));
+}
+
+.period {
+  overflow: hidden;
+  color: var(--homepage-caption);
+  text-overflow: ellipsis;
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  font-weight: 500;
+}
+
+.arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.status {
+  margin-block-start: 5px;
+  color: var(--homepage-muted);
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list {
+    scroll-behavior: auto;
+  }
+}

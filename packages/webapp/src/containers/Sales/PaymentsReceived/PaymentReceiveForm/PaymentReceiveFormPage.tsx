@@ -29,8 +29,8 @@ function PaymentReceivedFormPageContent() {
     <DashboardInsider
       loading={isBootLoading}
       className={css`
-        min-height: calc(100vh - var(--top-offset));
-        max-height: calc(100vh - var(--top-offset));
+        min-height: calc(100dvh - var(--top-offset));
+        max-height: calc(100dvh - var(--top-offset));
       `}
     >
       <PaymentReceivedForm />

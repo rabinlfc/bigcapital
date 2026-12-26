@@ -110,6 +110,7 @@ export function useApiKeysTableColumns() {
       },
       {
         id: 'token',
+        hideOnPhone: true,
         Header: intl.get('api_key.token'),
         accessor: TokenAccessor,
         width: 100,
@@ -131,6 +132,7 @@ export function useApiKeysTableColumns() {
       },
       {
         id: 'created_at',
+        hideOnPhone: true,
         Header: intl.get('api_key.generated_at'),
         accessor: 'createdAt',
         Cell: FormatDateCell,

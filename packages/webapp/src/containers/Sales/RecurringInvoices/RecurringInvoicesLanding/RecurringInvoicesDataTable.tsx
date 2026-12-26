@@ -27,6 +27,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.RECURRING_INVOICES,
   rowName: 'recurring-invoice',
   identifierColumn: 'profile_name',
+  smallScreenColumns: {
+    next_invoice_date: 76,
+    customer: 90,
+    status: 86,
+    total: 99,
+  },
   ActionsMenu,
 });
 

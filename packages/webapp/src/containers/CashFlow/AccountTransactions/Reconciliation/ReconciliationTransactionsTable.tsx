@@ -79,6 +79,7 @@ export function ReconciliationTransactionsTable({
       },
       {
         id: 'type',
+        hideOnPhone: true,
         Header: intl.get('type'),
         width: 150,
         textOverview: true,
@@ -96,6 +97,7 @@ export function ReconciliationTransactionsTable({
       },
       {
         id: 'reference',
+        hideOnPhone: true,
         Header: intl.get('banking.reconciliation.reference'),
         accessor: (transaction) =>
           transaction.referenceNumber || transaction.transactionNumber || '—',
@@ -142,6 +144,7 @@ export function ReconciliationTransactionsTable({
     if (showStatus) {
       cols.push({
         id: 'status',
+        hideOnPhone: true,
         Header: intl.get('status'),
         width: 110,
         Cell: ({ row }) => (

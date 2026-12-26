@@ -9,7 +9,7 @@ export const FinancialSheetRoot = styled.div<FinancialSheetRootProps>`
   background: var(--color-surface);
   border: 1px solid var(--color-financial-sheet-card-border);
   border-radius: var(--radius-card);
-  min-width: 640px;
+  min-width: min(640px, 100%);
   width: auto;
   padding: 30px 18px;
   max-width: 100%;

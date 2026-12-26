@@ -27,6 +27,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.VENDOR_CREDITS,
   rowName: 'vendor-credit',
   identifierColumn: 'credit_number',
+  smallScreenColumns: {
+    credit_date: 76,
+    vendor: 90,
+    status: 86,
+    amount: 99,
+  },
   ActionsMenu,
   getGroupLabel: getVendorCreditGroupLabel,
 });

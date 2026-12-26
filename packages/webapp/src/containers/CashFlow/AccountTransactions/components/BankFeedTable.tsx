@@ -26,6 +26,17 @@ const feedTables = {
   pending: TABLES.PENDING_BANK_TRANSACTIONS,
 };
 
+/** Each feed shows the ones that it has. */
+const SMALL_SCREEN_COLUMNS = {
+  date: 62,
+  type: 80,
+  description: 80,
+  deposit: 82,
+  withdrawal: 82,
+  categorize_include: 32,
+  row_menu: 34,
+};
+
 type BankFeedRowData = BP_RowData & {
   deposit?: number | string | null;
   withdrawal?: number | string | null;
@@ -126,6 +137,7 @@ export function BankFeedTable<T extends BankFeedRowData>({
       {fetching && !loading && <MaterialProgressBar />}
       <SortableTable<T>
         {...tableProps}
+        smallScreenColumns={SMALL_SCREEN_COLUMNS}
         htmlProps={{ className: 'table--finance' }}
         state={{ columnSizing }}
         onColumnSizingChange={setColumnSizing}

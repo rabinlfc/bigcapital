@@ -151,7 +151,7 @@ function ExpenseFormInner() {
             <ExpenseFormTopBar />
             <ExpenseFormHeader />
 
-            <Box p="18px 32px 0">
+            <Box p="18px var(--page-form-gutter) 0">
               <ExpenseFormBody />
             </Box>
             <ExpenseFormFooter />

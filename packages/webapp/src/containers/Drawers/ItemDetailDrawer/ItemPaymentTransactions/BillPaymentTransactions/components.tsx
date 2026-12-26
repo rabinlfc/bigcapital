@@ -71,6 +71,7 @@ export const useBillTransactionsColumns = () => {
       },
       {
         id: 'bill_number',
+        hideOnPhone: true,
         Header: intl.get('bill_number'),
         accessor: (row: ItemBillTransaction) =>
           row.billNumber ? `${row.billNumber}` : null,
@@ -86,6 +87,7 @@ export const useBillTransactionsColumns = () => {
       },
       {
         id: 'rate',
+        hideOnPhone: true,
         Header: 'Rate',
         accessor: 'formattedRate',
         align: 'right',

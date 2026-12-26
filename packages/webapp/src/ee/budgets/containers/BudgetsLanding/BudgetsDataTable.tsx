@@ -20,6 +20,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.BUDGETS,
   rowName: 'budget',
   identifierColumn: 'name',
+  smallScreenColumns: {
+    name: 130,
+    from_date: 95,
+    total_budget: 90,
+    row_menu: 36,
+  },
   ActionsMenu: BudgetActionsMenu,
 });
 

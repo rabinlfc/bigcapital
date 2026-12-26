@@ -9,7 +9,7 @@ import { Row, Col, Paper } from '@/components';
  */
 export function RecurringInvoiceFormFooter() {
   return (
-    <x.div mt={'20px'} px={'32px'} pb={'20px'} flex={1}>
+    <x.div mt={'20px'} px={'var(--page-form-gutter)'} pb={'20px'} flex={1}>
       <Paper p={'20px'}>
         <Row>
           <Col md={8}>

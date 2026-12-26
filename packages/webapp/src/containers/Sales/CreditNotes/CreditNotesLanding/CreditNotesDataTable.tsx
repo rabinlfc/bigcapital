@@ -24,6 +24,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.CREDIT_NOTES,
   rowName: 'credit-note',
   identifierColumn: 'credit_number',
+  smallScreenColumns: {
+    credit_date: 76,
+    customer: 90,
+    status: 86,
+    amount: 99,
+  },
   ActionsMenu,
 });
 

@@ -9,6 +9,9 @@ import { TableStyle } from '@/constants';
 import { NS } from '@/constants/classes';
 import { tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['valuation', 'quantity'];
+
 interface InventoryValuationTableProps {
   companyName: string;
 }
@@ -45,6 +48,7 @@ export function InventoryValuationTable({
         sticky={true}
         rowClassNames={tableRowTypesToClassnames}
         rowTestId={getReportRowTestId('inventory-valuation')}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
         noResults={intl.get(
           'there_were_no_inventory_transactions_during_the_selected_date_range',

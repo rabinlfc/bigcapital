@@ -20,6 +20,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.PAYMENT_MADES,
   rowName: 'payment-made',
   identifierColumn: 'payment_number',
+  smallScreenColumns: {
+    payment_date: 90,
+    vendor: 140,
+    amount: 90,
+    row_menu: 36,
+  },
   ActionsMenu,
 });
 

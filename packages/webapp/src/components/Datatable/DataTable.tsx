@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { ContextMenuPopover } from '@blueprintjs/core';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   useTable,
   useExpanded,
@@ -29,6 +29,7 @@ import TableTBody from './TableTBody';
 import TableWrapper from './TableWrapper';
 import { useResizeObserver } from './utils';
 import { useUpdateEffect } from '@/hooks';
+import { useIsPhoneScreen } from '@/hooks/useScreenSize';
 import { saveInvoke } from '@/utils';
 
 /**
@@ -36,7 +37,7 @@ import { saveInvoke } from '@/utils';
  */
 export function DataTable(props) {
   const {
-    columns,
+    columns: allColumns,
     data,
 
     onFetchData,
@@ -89,6 +90,15 @@ export function DataTable(props) {
 
     ...restProps
   } = props;
+
+  const isPhone = useIsPhoneScreen();
+  const columns = useMemo(
+    () =>
+      isPhone && allColumns.some((column) => column.hideOnPhone)
+        ? allColumns.filter((column) => !column.hideOnPhone)
+        : allColumns,
+    [allColumns, isPhone],
+  );
 
   // Keep the open menu attached to the table when filtering or scrolling
   // replaces the virtual row that opened it.

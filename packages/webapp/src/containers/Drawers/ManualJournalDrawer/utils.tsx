@@ -83,6 +83,7 @@ export const useManualJournalEntriesColumns = () => {
       {
         Header: intl.get('contact'),
         accessor: 'contact.display_name',
+        hideOnPhone: true,
         Cell: TextOverviewTooltipCell,
         width: 100,
         disableSortBy: true,
@@ -91,6 +92,7 @@ export const useManualJournalEntriesColumns = () => {
       {
         Header: intl.get('note'),
         accessor: 'note',
+        hideOnPhone: true,
         Cell: TextOverviewTooltipCell,
         disableSortBy: true,
         textOverview: true,
@@ -102,6 +104,7 @@ export const useManualJournalEntriesColumns = () => {
               Header: intl.get('branch'),
               width: 100,
               accessor: 'branch.name',
+              hideOnPhone: true,
               disableSortBy: true,
             },
           ]
@@ -109,6 +112,7 @@ export const useManualJournalEntriesColumns = () => {
       ...(featureCan(Features.TrackingCategories)
         ? usedTrackingCategories.map((category) => ({
             id: `tracking-category-${category.id}`,
+            hideOnPhone: true,
             Header: category.name,
             accessor: (entry: ManualJournalDetailEntry) =>
               (entry.trackingCategories ?? []).find(

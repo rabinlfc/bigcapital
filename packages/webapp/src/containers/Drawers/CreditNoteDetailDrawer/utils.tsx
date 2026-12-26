@@ -51,6 +51,7 @@ export const useCreditNoteReadOnlyEntriesColumns = () => {
       {
         Header: intl.get('description'),
         accessor: 'description',
+        hideOnPhone: true,
         Cell: TextOverviewTooltipCell,
         className: 'description',
         disableSortBy: true,
@@ -80,6 +81,7 @@ export const useCreditNoteReadOnlyEntriesColumns = () => {
       },
       {
         id: 'discount',
+        hideOnPhone: true,
         Header: 'Discount',
         accessor: 'discountFormatted',
         align: 'right',

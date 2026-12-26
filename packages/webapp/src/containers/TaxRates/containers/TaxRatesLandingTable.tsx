@@ -40,6 +40,12 @@ import {
   useInactivateTaxRate,
 } from '@/hooks/query/tax-rates';
 
+const SMALL_SCREEN_COLUMNS = {
+  name: 155,
+  rate: 70,
+  status: 90,
+  row_menu: 36,
+};
 const EMPTY_ROWS: TaxRate[] = [];
 
 interface TaxRatesDataTableProps
@@ -125,6 +131,7 @@ function TaxRatesDataTable({
       {isTaxRatesFetching && !isTaxRatesLoading && <MaterialProgressBar />}
       <SortableTable
         columns={columns}
+        smallScreenColumns={SMALL_SCREEN_COLUMNS}
         data={taxRates ?? EMPTY_ROWS}
         getRowId={getRowId}
         enableRowHeader={false}

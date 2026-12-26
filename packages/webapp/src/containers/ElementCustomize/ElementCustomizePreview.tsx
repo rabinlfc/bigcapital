@@ -17,7 +17,7 @@ function ElementCustomizePreviewRoot({ closeDrawer }: WithDrawerActionsProps) {
       spacing={0}
       style={{
         borderLeft: '1px solid var(--color-element-customize-divider)',
-        height: '100vh',
+        height: '100dvh',
         flex: '1 1',
       }}
     >

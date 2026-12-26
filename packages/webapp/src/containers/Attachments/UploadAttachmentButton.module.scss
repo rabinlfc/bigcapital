@@ -1,10 +1,10 @@
 @import '@/style/_common';
 
-.popover :global .#{$ns}-popover-content{
-  min-width: 600px;
+.popover :global .#{$ns}-popover-content {
+  min-width: min(600px, calc(100vw - 16px));
 }
 
-.attachmentButton:not([class*=#{$ns}-intent-]) {
+.attachmentButton:not([class*='#{$ns}-intent-']) {
   --x-background-color: var(--color-surface);
   --x-border-color: rgb(206, 212, 218);
 
@@ -13,13 +13,13 @@
   }
 
   &,
-  &:hover{
+  &:hover {
     background-color: var(--color-surface);
   }
   border: 1px solid var(--x-border-color);
 }
 
-.attachmentField :global .#{$ns}-label{
+.attachmentField :global .#{$ns}-label {
   font-weight: 500;
   font-size: 12px;
 }

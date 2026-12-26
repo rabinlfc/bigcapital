@@ -39,6 +39,7 @@ export const usePaymentReceiveEntriesColumns = () => {
       {
         Header: intl.get('invoice_amount'),
         accessor: 'invoice.totalFormatted',
+        hideOnPhone: true,
         width: getColumnWidth(entries, 'invoice.totalFormatted', {
           minWidth: 60,
           magicSpacing: 5,
@@ -49,6 +50,7 @@ export const usePaymentReceiveEntriesColumns = () => {
       {
         Header: intl.get('amount_due'),
         accessor: 'invoice.dueAmountFormatted',
+        hideOnPhone: true,
         align: 'right',
         width: getColumnWidth(entries, 'invoice.dueAmountFormatted', {
           minWidth: 60,

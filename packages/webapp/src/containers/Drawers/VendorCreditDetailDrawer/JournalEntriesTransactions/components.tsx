@@ -32,6 +32,7 @@ export const useJournalEntriesTransactionsColumns =
           {
             Header: intl.get('contact'),
             accessor: 'formattedContactType',
+            hideOnPhone: true,
             width: 140,
           },
           {

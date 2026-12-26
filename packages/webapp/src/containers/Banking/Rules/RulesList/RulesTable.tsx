@@ -24,6 +24,11 @@ import { DialogsName } from '@/constants/dialogs';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 
+const SMALL_SCREEN_COLUMNS = {
+  name: 140,
+  assignAccount: 145,
+  row_menu: 36,
+};
 const EMPTY_ROWS: BankRuleTableRow[] = [];
 
 interface RulesTableProps
@@ -83,6 +88,7 @@ function RulesTable({
       <SortableTable
         htmlProps={{ className: styles.table }}
         columns={columns}
+        smallScreenColumns={SMALL_SCREEN_COLUMNS}
         data={bankRules ?? EMPTY_ROWS}
         getRowId={getRowId}
         enableRowHeader={showRowHandles}

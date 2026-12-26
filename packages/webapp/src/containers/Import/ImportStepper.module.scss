@@ -1,9 +1,9 @@
 @import '@/style/_common';
 .content {
   --border-color: var(--color-separator);
-  
+
   :global(.#{$ns}-dark) & {
-    --border-color: var(--color-dark-gray5);    
+    --border-color: var(--color-dark-gray5);
   }
   margin-top: 0;
   margin-bottom: 0;
@@ -11,12 +11,11 @@
 }
 
 .root {
-  
 }
 
 .items {
   padding: 32px 20px;
-  min-width: 660px;
+  min-width: min(660px, 100%);
   max-width: 760px;
   width: 75%;
   margin-left: auto;

@@ -8,6 +8,9 @@ import { ReportDataTable, FinancialSheet } from '@/components';
 import { TableStyle } from '@/constants';
 import { tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['purchase_amount', 'quantity_purchases'];
+
 interface PurchasesByItemsTableProps {
   companyName: string;
 }
@@ -45,6 +48,7 @@ export function PurchasesByItemsTable({
         noResults={intl.get(
           'there_were_no_purchases_during_the_selected_date_range',
         )}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </PurchasesByItemsSheet>

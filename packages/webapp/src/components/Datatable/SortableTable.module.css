@@ -88,3 +88,65 @@
     transition: none;
   }
 }
+
+/* Phones: smaller text on up to two lines, tighter cells. */
+.table.narrow {
+  --bp6-table-cell-padding: 0 6px;
+}
+
+.table.narrow.narrow :global(.bp6-table-cell-client) {
+  --bp6-table-font-size-small: 12px;
+}
+
+.narrow .header {
+  text-align: start;
+  white-space: normal;
+}
+
+.narrow .header.alignEnd {
+  text-align: end;
+}
+
+.narrow .header:not(.sorted) .icon {
+  display: none;
+}
+
+.narrow :global(.bp6-table-column-header-cell) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.narrow :global(.bp6-table-column-name-text) {
+  padding-inline: 6px;
+  font-size: 12px;
+  line-height: 15px;
+  white-space: normal;
+}
+
+.narrow :global(.bp6-table-cell .bp6-table-no-wrap-text) {
+  line-height: 17px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.narrow :global(.bp6-table-cell .bp6-table-no-wrap-text:not(:has(> *))) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.narrow :global(.bp6-tag) {
+  padding: 2px 6px;
+  font-size: 11px;
+  line-height: 13px;
+}
+
+.narrow :global(.bp6-tag .bp6-text-overflow-ellipsis) {
+  white-space: normal;
+}
+
+/* Only the main status fits. */
+.narrow :global(.status-accessor > .bp6-tag + .bp6-tag) {
+  display: none;
+}

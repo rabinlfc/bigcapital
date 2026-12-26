@@ -3,6 +3,7 @@ import type {
   DashboardCashFlowQuery,
   DashboardIncomeAndExpensesQuery,
   DashboardNetProfitQuery,
+  DashboardOverviewQuery,
 } from '@bigcapital/sdk-ts';
 
 // Query key constants
@@ -19,4 +20,6 @@ export const dashboardKeys = {
     [DASHBOARD, DASHBOARD_ROUTES.INCOME_AND_EXPENSES, query] as const,
   netProfit: (query: DashboardNetProfitQuery) =>
     [DASHBOARD, DASHBOARD_ROUTES.NET_PROFIT, query] as const,
+  overview: (query: DashboardOverviewQuery) =>
+    [DASHBOARD, DASHBOARD_ROUTES.OVERVIEW, query] as const,
 };

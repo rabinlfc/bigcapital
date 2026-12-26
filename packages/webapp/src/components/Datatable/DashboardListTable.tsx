@@ -5,6 +5,7 @@ import React from 'react';
 import intl from 'react-intl-universal';
 import styles from './DashboardListTable.module.css';
 import '@bigcapitalhq/blueprintjs-react-table/styles.css';
+import type { SmallScreenColumns } from './fitColumns';
 import type { TableQuery } from '@/store/store.types';
 import type {
   BP_BodyElementProps,
@@ -40,6 +41,8 @@ interface DashboardListTableConfig<TRecord, TActions> {
   tableName: string;
   rowName: string;
   identifierColumn: string;
+  /** Columns kept on small screens, with their relative widths. */
+  smallScreenColumns: SmallScreenColumns;
   /** Optional row menu, opened from the last column or with a right click. */
   ActionsMenu?: React.ComponentType<{
     row: { original: TRecord };
@@ -77,6 +80,7 @@ export function createDashboardListTable<
   tableName,
   rowName,
   identifierColumn,
+  smallScreenColumns,
   ActionsMenu,
   getGroupLabel,
 }: DashboardListTableConfig<TRecord, TActions>) {
@@ -215,6 +219,7 @@ export function createDashboardListTable<
 
         <PaginatedTable
           columns={tableColumns}
+          smallScreenColumns={smallScreenColumns}
           data={data}
           getRowId={getRowId}
           enableRowHeader={false}

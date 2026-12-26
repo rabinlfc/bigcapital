@@ -22,10 +22,11 @@ export function AuthContainer({ children }: AuthContainerProps) {
 
 const AuthPage = styled.div``;
 const AuthInsider = styled.div`
-  width: 384px;
+  width: 100%;
+  max-width: 416px;
   margin: 0 auto;
   margin-bottom: 40px;
-  padding-top: 80px;
+  padding: clamp(32px, 9vh, 80px) 16px 0;
 `;
 
 const AuthLogo = styled.div`

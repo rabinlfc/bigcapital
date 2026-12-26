@@ -72,6 +72,7 @@ export const useInvoicePaymentTransactionsColumns = () => {
       },
       {
         id: 'invoice_no',
+        hideOnPhone: true,
         Header: intl.get('invoice_no__'),
         accessor: 'invoiceNumber',
         width: 120,
@@ -87,6 +88,7 @@ export const useInvoicePaymentTransactionsColumns = () => {
       },
       {
         id: 'rate',
+        hideOnPhone: true,
         Header: intl.get('rate'),
         accessor: 'formattedRate',
         align: 'right',

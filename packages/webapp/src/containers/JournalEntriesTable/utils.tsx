@@ -28,6 +28,7 @@ export const useGLEntriesTableColumns =
           {
             Header: intl.get('contact'),
             accessor: 'formattedContactType',
+            hideOnPhone: true,
             width: 140,
             textOverview: true,
           },

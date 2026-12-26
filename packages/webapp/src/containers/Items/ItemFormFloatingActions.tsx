@@ -13,6 +13,7 @@ import styled from 'styled-components';
 import { useItemFormContext } from './ItemFormProvider';
 import type { ItemFormValues } from './types';
 import { Group, Icon, FormattedMessage as T } from '@/components';
+import { PHONE_SCREEN } from '@/constants/breakpoints';
 
 /**
  * Item form floating actions bar.
@@ -74,6 +75,9 @@ export function ItemFormFloatingActions() {
 const FloatingActionsGroup = styled(Group)`
   padding: 10px 0;
   padding-left: 165px;
+  @media ${PHONE_SCREEN} {
+    padding-left: 0;
+  }
   border-top: 1px solid var(--color-separator);
   position: sticky;
   bottom: 0;

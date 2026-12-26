@@ -4,6 +4,7 @@ $dashboard-views-bar-height: 44px;
 .dashboard-layout {
   display: flex;
   height: 100vh;
+  height: 100dvh;
 
   &__main {
     flex: 1;
@@ -23,6 +24,7 @@ $dashboard-views-bar-height: 44px;
 .dashboard {
   display: flex;
   height: 100vh;
+  height: 100dvh;
 
   &__topbar {
     width: 100%;
@@ -620,7 +622,7 @@ $dashboard-views-bar-height: 44px;
     display: flex;
     flex-direction: column;
     height: 100%;
-    min-width: 850px;
+    min-width: 0;
 
     .sidebar--mini-sidebar + & {
       margin-left: $sidebar-mini-width;

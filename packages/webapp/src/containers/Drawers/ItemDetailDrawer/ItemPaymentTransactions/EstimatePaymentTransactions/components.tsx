@@ -72,6 +72,7 @@ export const useEstimateTransactionsColumns = () => {
       },
       {
         id: 'estimate_number',
+        hideOnPhone: true,
         Header: intl.get('estimate_no'),
         accessor: 'estimateNumber',
         width: 120,
@@ -87,6 +88,7 @@ export const useEstimateTransactionsColumns = () => {
       },
       {
         id: 'rate',
+        hideOnPhone: true,
         Header: 'Rate',
         accessor: 'formattedRate',
         align: 'right',

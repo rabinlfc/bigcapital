@@ -72,6 +72,7 @@ export const useReceiptTransactionsColumns = () => {
       },
       {
         id: 'receipt_number',
+        hideOnPhone: true,
         Header: intl.get('receipt_no'),
         accessor: 'receipNumber',
         width: 120,
@@ -88,6 +89,7 @@ export const useReceiptTransactionsColumns = () => {
       },
       {
         id: 'rate',
+        hideOnPhone: true,
         Header: 'Rate',
         accessor: 'formattedRate',
         align: 'right',

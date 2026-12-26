@@ -1,0 +1,723 @@
+// Phones and tablets.
+// -----------------------------------------------------------------------------
+// Shared layout for narrow and touch screens. Keep it after the theme layers.
+// The widths match `constants/breakpoints.ts`.
+
+$compact-width: 1023px;
+$phone-width: 767px;
+$drawer-width: min(300px, 86vw);
+
+// Sidebar: slides over the page instead of sitting beside it.
+// -----------------------------------------------------------------------------
+@media (max-width: $compact-width) {
+  .dashboard-layout .SplitPane.primary {
+    > .Pane1 {
+      position: fixed !important;
+      z-index: 18;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: $drawer-width !important;
+      visibility: hidden;
+      transform: translateX(-100%);
+      transition:
+        transform 260ms cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s 260ms;
+
+      [dir='rtl'] & {
+        transform: translateX(100%);
+      }
+    }
+
+    &.is-sidebar-open > .Pane1 {
+      visibility: visible;
+      transform: none;
+      transition:
+        transform 260ms cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 0s;
+    }
+
+    > .Resizer {
+      display: none;
+    }
+
+    > .Pane2 {
+      min-width: 0;
+    }
+  }
+
+  .sidebar-drawer-backdrop {
+    position: fixed;
+    z-index: 17;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(16, 16, 16, 0.4);
+    animation: finance-fade 200ms ease;
+  }
+
+  .sidebar-overlay {
+    width: $drawer-width;
+    z-index: 21;
+
+    &__back {
+      align-self: flex-start;
+      margin: 10px 8px 0;
+    }
+
+    &__item a {
+      padding-block: 12px;
+    }
+  }
+
+  .sidebar-overlay-backdrop {
+    z-index: 20;
+  }
+
+  .sidebar-menu .#{$ns}-menu-item {
+    padding-block: 11px;
+  }
+}
+
+@media (max-width: $compact-width) and (prefers-reduced-motion: reduce) {
+  .dashboard-layout .SplitPane.primary > .Pane1 {
+    transition: none;
+  }
+}
+
+@media (min-width: $compact-width + 1px) {
+  .preferences-topbar__sidebar-toggle {
+    display: none;
+  }
+}
+
+// iOS zooms the page into any focused field with smaller text.
+// -----------------------------------------------------------------------------
+@media (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio']),
+  textarea,
+  select,
+  .#{$ns}-input {
+    font-size: 16px !important;
+  }
+}
+
+// Drawers and dialogs.
+// -----------------------------------------------------------------------------
+.#{$ns}-dialog {
+  max-width: calc(100vw - 24px);
+}
+
+.#{$ns}-drawer {
+  // Above the inline sizes of the drawers.
+  max-width: 100vw !important;
+}
+
+@media (max-width: $compact-width) {
+  // Sized as a share of a desktop screen.
+  .#{$ns}-drawer:is(.#{$ns}-position-right, .#{$ns}-position-left)[style*='%'] {
+    width: 90vw !important;
+  }
+}
+
+@media (max-width: $phone-width) {
+  .#{$ns}-drawer:is(.#{$ns}-position-right, .#{$ns}-position-left),
+  .#{$ns}-drawer:is(.#{$ns}-position-right, .#{$ns}-position-left)[style*='%'] {
+    width: 100vw !important;
+    min-width: 0 !important;
+  }
+
+  .#{$ns}-dialog {
+    margin: 12px 0;
+  }
+
+  .#{$ns}-popover {
+    max-width: calc(100vw - 16px);
+  }
+}
+
+// Top bar.
+// -----------------------------------------------------------------------------
+@media (max-width: $phone-width) {
+  .dashboard__topbar {
+    min-height: 56px;
+
+    .dashboard__breadcrumbs,
+    .dashboard__topbar-help {
+      display: none;
+    }
+
+    .dashboard__title {
+      margin-inline: 2px 8px;
+
+      h1 {
+        font-size: 17px;
+      }
+    }
+
+    .dashboard__back-link {
+      display: none;
+    }
+
+    .dashboard__topbar-navbar {
+      margin-inline-end: 10px;
+    }
+
+    // Only the current theme's icon, still a switch.
+    .theme-toggle {
+      &::before,
+      &[aria-checked='true'] .outline-icon:last-child,
+      &[aria-checked='false'] .outline-icon:first-child {
+        display: none;
+      }
+    }
+  }
+
+  :root {
+    --top-offset: 56px;
+    --aside-topbar-offset: 56px;
+    --page-form-gutter: 16px;
+  }
+}
+
+// Pages.
+// -----------------------------------------------------------------------------
+@media (max-width: $phone-width) {
+  .App .dashboard__datatable {
+    margin: 12px;
+  }
+
+  .dashboard__card--page {
+    margin: 12px;
+  }
+
+  // Labels sit above their fields.
+  .#{$ns}-form-group.#{$ns}-inline {
+    flex-direction: column;
+    align-items: stretch;
+
+    > label.#{$ns}-label {
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      margin: 0 0 5px;
+      line-height: 20px;
+    }
+
+    > .#{$ns}-form-content {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      margin-inline: 0;
+    }
+  }
+}
+
+@media (max-width: $phone-width) {
+  .App .cashflow-accounts-table.cashflow-accounts-table {
+    .#{$ns}-table-column-name-text,
+    .#{$ns}-table-cell {
+      padding-inline: 6px;
+    }
+
+    .cashflow-account-logo {
+      display: none;
+    }
+  }
+}
+
+// Document forms.
+// -----------------------------------------------------------------------------
+@media (max-width: $compact-width) {
+  // The grid has no columns this narrow, so give each the full row.
+  .row > [class*='col-md-']:not([class*='col-xs-'], [class*='col-sm-']) {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: $phone-width) {
+  // The total heads the form, above full width fields.
+  .page-form__big-numbers {
+    order: -1;
+    flex: 0 0 100%;
+    margin: 0;
+
+    > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+  }
+
+  .App .page-form__header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+
+    .page-form__header-fields {
+      width: 100%;
+    }
+  }
+
+  // One row of actions that scrolls sideways.
+  .App :is(.page-form__footer-actions, .page-form__floating-actions) {
+    flex-wrap: nowrap;
+    padding: 10px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &,
+    > div {
+      flex-wrap: nowrap;
+    }
+
+    > * {
+      flex: none;
+    }
+
+    .#{$ns}-button {
+      white-space: nowrap;
+    }
+
+    .#{$ns}-form-group.#{$ns}-inline {
+      flex-direction: row;
+      align-items: center;
+
+      > label.#{$ns}-label {
+        margin: 0 6px 0 0;
+      }
+    }
+  }
+
+  // Keeps the cells wide enough to type in, the table scrolls sideways.
+  .App .table--editable.table--editable .table :is(.thead-inner, .tbody-inner) {
+    min-width: 640px;
+  }
+
+  // Section tabs above the sections, instead of beside them.
+  .App .form-sections {
+    flex-direction: column;
+    align-items: stretch;
+
+    // Sections.
+    > :last-child {
+      flex: none;
+      width: 100%;
+    }
+
+    > .#{$ns}-tabs.#{$ns}-vertical {
+      z-index: 2;
+      top: 0;
+      display: block;
+      // The tabs scroll instead of widening the form.
+      width: 0;
+      min-width: 100%;
+      background: var(--color-card-background);
+
+      > .#{$ns}-tab-list {
+        flex-direction: row;
+        width: 100%;
+        padding: 6px 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        > .#{$ns}-tab {
+          flex: none;
+          width: auto;
+        }
+      }
+    }
+  }
+}
+
+// Document details in drawers.
+// -----------------------------------------------------------------------------
+@media (max-width: $phone-width) {
+  .#{$ns}-drawer {
+    // Two columns of details become one list.
+    .row > .col-xs-6:has(.details-menu--horizantal) {
+      flex: 0 0 100%;
+      max-width: 100%;
+
+      + .col-xs-6 {
+        margin-top: 12px;
+      }
+    }
+
+    .details-menu--horizantal .detail-item {
+      justify-content: space-between;
+
+      &__label {
+        min-width: 0 !important;
+      }
+
+      &__content {
+        width: auto;
+        text-align: end;
+      }
+    }
+
+    .#{$ns}-navbar .#{$ns}-button {
+      white-space: nowrap;
+    }
+  }
+}
+
+// A form beside its preview, or above it when there is no room.
+// -----------------------------------------------------------------------------
+@media (max-width: $compact-width) {
+  .split-view.split-view {
+    > * {
+      flex: 0 0 100%;
+      min-width: 0;
+      max-width: none;
+    }
+
+    &--page {
+      height: 100dvh;
+      overflow: auto;
+    }
+  }
+}
+
+// Reports.
+// -----------------------------------------------------------------------------
+@media (max-width: $phone-width) {
+  .App .financial-header-drawer {
+    .#{$ns}-tabs.#{$ns}-vertical {
+      flex-direction: column;
+      min-height: 0;
+
+      > .#{$ns}-tab-list {
+        flex: none;
+        flex-direction: row;
+        width: 100%;
+        padding: 6px 10px;
+        overflow-x: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-separator);
+
+        .#{$ns}-tab {
+          flex: none;
+          width: auto;
+        }
+      }
+
+      > .#{$ns}-tab-panel {
+        margin: 0;
+        border-top-width: 14px;
+      }
+    }
+
+    .row > [class*='col-xs-'] {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    [class*='__footer'] {
+      padding-inline-start: 16px;
+    }
+  }
+
+  .App .financial-reports {
+    padding: 12px 16px;
+
+    &__list {
+      margin: 0;
+    }
+
+    &__item {
+      width: 100%;
+      min-height: 0;
+      margin-inline: 0;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+// Setup and sign in.
+// -----------------------------------------------------------------------------
+@media (max-width: $compact-width) {
+  .setup-page.setup-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+
+    .setup-page__left-section {
+      border: 0;
+
+      .content {
+        height: auto;
+        padding: 20px;
+
+        &__logo {
+          margin-bottom: 12px;
+        }
+
+        &__title {
+          font-size: 26px;
+        }
+
+        &__text {
+          font-size: 15px;
+        }
+
+        &__footer {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: $phone-width) {
+  .App .register-organizaton-form {
+    width: 100%;
+    padding: 32px 20px;
+
+    .register-org-note,
+    .#{$ns}-form-group .#{$ns}-input-group .#{$ns}-input {
+      width: 100%;
+    }
+
+    .#{$ns}-button.#{$ns}-button {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+
+  // Filters.
+  .filter-dropdown {
+    width: min(600px, calc(100vw - 16px));
+
+    &__condition {
+      flex-wrap: wrap;
+      gap: 6px;
+
+      > .#{$ns}-form-group {
+        flex: 1 1 40%;
+        min-width: 0;
+      }
+    }
+  }
+
+  // Dialogs size their fields for a desktop dialog.
+  .#{$ns}-dialog {
+    .#{$ns}-form-content,
+    .#{$ns}-form-content > * {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+}
+
+// Preferences.
+// -----------------------------------------------------------------------------
+@media (max-width: $compact-width) {
+  .App .preferences-topbar {
+    padding-inline-start: 10px;
+
+    &__sidebar-toggle {
+      margin-inline-end: 4px;
+    }
+  }
+}
+
+@media (max-width: $phone-width) {
+  .App .preferences-page {
+    flex-direction: column;
+    min-width: 0;
+
+    &__content {
+      order: 0;
+      min-width: 0;
+      min-height: 0;
+      margin-inline-start: 0;
+    }
+  }
+
+  .App .preferences-sidebar {
+    position: static;
+    flex: none;
+    order: 1;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    border-top: 1px solid var(--color-sidebar-preferences-border);
+    border-inline-end: 0;
+
+    &__head {
+      display: none;
+    }
+
+    .active-pill::before {
+      content: none;
+    }
+
+    &__menu.#{$ns}-menu {
+      display: flex;
+      gap: 4px;
+      padding: 8px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      > li {
+        flex: none;
+      }
+
+      .#{$ns}-menu-item {
+        margin: 0;
+        padding: 9px 12px;
+        white-space: nowrap;
+
+        &.#{$ns}-active,
+        &.#{$ns}-active:hover {
+          background-color: var(--color-fill-hover);
+        }
+      }
+
+      .#{$ns}-menu-divider,
+      .#{$ns}-menu-header {
+        display: none;
+      }
+    }
+  }
+}
+
+// Tables.
+// -----------------------------------------------------------------------------
+// Read-only tables shrink their columns to the width instead of scrolling.
+// `ReportDataTable` fits the reports, and the tables one types in still scroll.
+@media (max-width: $compact-width) {
+  .bigcapital-datatable:not(
+      .has-virtualized-rows,
+      .financial-sheet *,
+      .table--editable *
+    )
+    > .table {
+    :is(.thead, .tbody) > :is(.thead-inner, .tbody-inner) {
+      min-width: 0;
+    }
+
+    :is(.tr, .tr-context) {
+      min-width: 0 !important;
+    }
+
+    .tr-context {
+      flex-shrink: 1 !important;
+    }
+
+    :is(.th, .td) {
+      flex-shrink: 1 !important;
+      min-width: 0 !important;
+
+      > .cell-inner {
+        min-width: 0;
+      }
+    }
+  }
+}
+
+@media (max-width: $phone-width) {
+  .bigcapital-datatable:not(
+      .has-virtualized-rows,
+      .financial-sheet *,
+      .table--editable *
+    )
+    > .table {
+    :is(.th, .td) {
+      padding-inline: 5px !important;
+      font-size: 12px !important;
+
+      // Amounts give up less of their width than names.
+      &.align-right {
+        padding-inline-start: 2px !important;
+        flex-shrink: 0.4 !important;
+      }
+    }
+
+    .td .#{$ns}-tag {
+      padding-inline: 5px;
+      font-size: 11px;
+    }
+
+    // Names wrap, amounts stay in one piece.
+    .tbody
+      .td:not(.align-right)
+      :is(.cell-inner, .text-overview, .#{$ns}-popover-target) {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+  }
+}
+
+// Reports.
+// -----------------------------------------------------------------------------
+@media (max-width: 1199px), (max-width: 1366px) and (pointer: coarse) {
+  .App .financial-sheet.financial-sheet {
+    min-width: 0;
+  }
+
+  .App .report-table--fitted > .table {
+    :is(.thead-inner, .tbody-inner, .tr) {
+      min-width: 0 !important;
+    }
+
+    // Column names wrap instead of being cut.
+    .thead .th > .cell-inner {
+      line-height: 1.3;
+      text-overflow: clip;
+      white-space: normal;
+    }
+  }
+
+  // Long names wrap, except in virtual lists.
+  .App
+    .report-table--fitted.report-table--wraps
+    > .table
+    .tbody
+    .td:not(.align-right)
+    > .cell-inner {
+    &,
+    .text-overview {
+      overflow-wrap: anywhere;
+      white-space: normal !important;
+    }
+  }
+}
+
+@media (max-width: $phone-width) {
+  .App .financial-sheet.financial-sheet {
+    padding: 20px 8px;
+  }
+
+  .App .report-table--fitted > .table {
+    .tr :is(.th, .td) {
+      padding-inline: 5px;
+      font-size: 12px;
+    }
+  }
+
+  // Labels of the ledger stop before the amounts instead of running over them.
+  .App
+    .report-table--fitted
+    > .table
+    .tbody
+    .tr:not(.is-expanded)
+    .td.date
+    > .cell-inner {
+    position: static;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

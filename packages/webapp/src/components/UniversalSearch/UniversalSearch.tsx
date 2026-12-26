@@ -21,6 +21,7 @@ import {
 } from './UniversalSearchProvider';
 import { filterItemsByResourceType } from './utils';
 import { Icon, If, FormattedMessage as T } from '@/components';
+import { PHONE_SCREEN } from '@/constants/breakpoints';
 import { NS } from '@/constants/classes';
 import { RESOURCES_TYPES } from '@/constants/resourcesTypes';
 
@@ -78,9 +79,13 @@ const containerStyles = css`
   overflow: hidden;
   box-shadow: var(--shadow-sheet);
   backdrop-filter: var(--material-blur);
-  left: calc(50% - 250px);
+  left: max(12px, 50% - 250px);
   top: 20vh;
-  width: 500px;
+  width: min(500px, 100vw - 24px);
+
+  @media ${PHONE_SCREEN} {
+    top: 64px;
+  }
   z-index: 20;
 
   .${NS}-input-group {

@@ -30,8 +30,8 @@ function RecurringInvoiceFormPageContent() {
       loading={isLoading}
       name={'recurring-invoice-form'}
       className={css`
-        min-height: calc(100vh - var(--top-offset));
-        max-height: calc(100vh - var(--top-offset));
+        min-height: calc(100dvh - var(--top-offset));
+        max-height: calc(100dvh - var(--top-offset));
       `}
     >
       <RecurringInvoiceForm />

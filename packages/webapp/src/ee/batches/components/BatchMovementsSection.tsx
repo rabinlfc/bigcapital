@@ -74,6 +74,7 @@ const useBatchMovementsColumns = (
         ? [
             {
               id: 'batch_ref',
+              hideOnPhone: true,
               Header: intl.get('batch.column.batch_ref'),
               accessor: 'batchRef',
               disableSortBy: true,

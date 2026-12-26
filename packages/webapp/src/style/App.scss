@@ -42,12 +42,13 @@
 
 // fonts
 @import 'pages/fonts';
-@import "section";
+@import 'section';
 
 // Theme layer, keep it after every Blueprint and object style.
 @import 'themes/apple';
 @import 'themes/apple-interaction';
 @import 'themes/finance';
+@import 'responsive';
 
 body {
   background-color: var(--color-app-body);
@@ -55,8 +56,8 @@ body {
 }
 // App
 .App {
-  min-width: 1100px;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 // =======
 
@@ -65,7 +66,6 @@ body.hide-scrollbar .Pane2 {
 }
 
 .#{$ns}-fill {
-
   .#{$ns}-popover-target {
     display: block;
     width: 100%;
@@ -123,21 +123,27 @@ body.hide-scrollbar .Pane2 {
   border: 1px solid var(--color-card-border);
 }
 
-.ReactVirtualized__Collection {}
+.ReactVirtualized__Collection {
+}
 
-.ReactVirtualized__Collection__innerScrollContainer {}
+.ReactVirtualized__Collection__innerScrollContainer {
+}
 
 /* Grid default theme */
 
-.ReactVirtualized__Grid {}
+.ReactVirtualized__Grid {
+}
 
-.ReactVirtualized__Grid__innerScrollContainer {}
+.ReactVirtualized__Grid__innerScrollContainer {
+}
 
 /* Table default theme */
 
-.ReactVirtualized__Table {}
+.ReactVirtualized__Table {
+}
 
-.ReactVirtualized__Table__Grid {}
+.ReactVirtualized__Table__Grid {
+}
 
 .ReactVirtualized__Table__headerRow {
   font-weight: 700;
@@ -200,7 +206,8 @@ body.hide-scrollbar .Pane2 {
 
 /* List default theme */
 
-.ReactVirtualized__List {}
+.ReactVirtualized__List {
+}
 
 .#{$ns}-drawer {
   background-color: var(--color-surface-grouped);
@@ -256,7 +263,7 @@ html[lang^='ar'] {
         margin: 0;
       }
 
-      >.#{$ns}-spinner {
+      > .#{$ns}-spinner {
         margin: 20px 0;
       }
     }
@@ -304,14 +311,13 @@ html[lang^='ar'] {
 a.text-link {
   text-decoration: none;
   &,
-  .#{$ns}-dark &{
+  .#{$ns}-dark & {
     color: inherit;
   }
   &:hover {
     text-decoration: underline;
   }
 }
-
 
 span.table-tooltip-overview-target {
   display: inline;
@@ -325,4 +331,5 @@ span.table-tooltip-overview-target {
 
 :root {
   --top-offset: 60px;
+  --page-form-gutter: 32px;
 }

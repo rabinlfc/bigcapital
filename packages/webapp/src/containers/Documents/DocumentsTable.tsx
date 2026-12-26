@@ -23,6 +23,7 @@ const Table = createDashboardListTable<UploadedDocument, DocumentsTableActions>(
     tableName: TABLES.DOCUMENTS,
     rowName: 'document',
     identifierColumn: 'name',
+    smallScreenColumns: { name: 215, created_at: 100, row_menu: 36 },
     ActionsMenu: DocumentsActionsMenu,
   },
 );

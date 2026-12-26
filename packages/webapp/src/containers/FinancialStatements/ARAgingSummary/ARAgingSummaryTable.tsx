@@ -9,6 +9,9 @@ import { TableStyle } from '@/constants';
 import { NS } from '@/constants/classes';
 import { tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['total', 'current'];
+
 interface ARAgingSummaryTableProps {
   organizationName: string;
 }
@@ -35,6 +38,7 @@ export function ARAgingSummaryTable({
         rowTestId={getReportRowTestId('ar-aging')}
         noInitialFetch={true}
         sticky={true}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>

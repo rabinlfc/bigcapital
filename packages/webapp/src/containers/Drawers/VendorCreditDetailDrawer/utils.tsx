@@ -40,6 +40,7 @@ export const useVendorCreditReadonlyEntriesTableColumns = () => {
       {
         Header: intl.get('description'),
         accessor: 'description',
+        hideOnPhone: true,
         Cell: TextOverviewTooltipCell,
         className: 'description',
         disableSortBy: true,
@@ -69,6 +70,7 @@ export const useVendorCreditReadonlyEntriesTableColumns = () => {
       },
       {
         id: 'discount',
+        hideOnPhone: true,
         Header: 'Discount',
         accessor: 'discountFormatted',
         width: getColumnWidth(entries, 'discountFormatted', {

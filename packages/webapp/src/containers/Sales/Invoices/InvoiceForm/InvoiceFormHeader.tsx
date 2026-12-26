@@ -13,7 +13,7 @@ export function InvoiceFormHeader() {
     <Group
       position="apart"
       align={'flex-start'}
-      p="25px 32px"
+      p="25px var(--page-form-gutter)"
       className={styles.root}
     >
       <InvoiceFormHeaderFields />

@@ -27,6 +27,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.INVOICES,
   rowName: 'invoice',
   identifierColumn: 'invoice_no',
+  smallScreenColumns: {
+    invoice_date: 76,
+    customer: 90,
+    status: 86,
+    amount: 99,
+  },
   ActionsMenu,
   getGroupLabel: getInvoiceGroupLabel,
 });

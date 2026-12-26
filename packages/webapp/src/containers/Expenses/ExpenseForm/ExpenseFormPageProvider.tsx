@@ -116,8 +116,8 @@ function ExpenseFormPageProvider({
       }
       name={'expense-form'}
       className={css`
-        min-height: calc(100vh - var(--top-offset));
-        max-height: calc(100vh - var(--top-offset));
+        min-height: calc(100dvh - var(--top-offset));
+        max-height: calc(100dvh - var(--top-offset));
       `}
     >
       <ExpenseFormPageContext.Provider value={provider} {...props} />

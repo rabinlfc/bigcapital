@@ -30,6 +30,7 @@ export const usePaymentMadeEntriesColumns = () => {
       {
         Header: intl.get('bill_amount'),
         accessor: 'bill.totalFormatted',
+        hideOnPhone: true,
         Cell: FormatNumberCell,
         width: getColumnWidth(entries, 'bill.totalFormatted', {
           minWidth: 60,
@@ -40,6 +41,7 @@ export const usePaymentMadeEntriesColumns = () => {
       {
         Header: intl.get('due_amount'),
         accessor: 'bill.dueAmountFormatted',
+        hideOnPhone: true,
         Cell: FormatNumberCell,
         width: getColumnWidth(entries, 'bill.dueAmountFormatted', {
           minWidth: 60,

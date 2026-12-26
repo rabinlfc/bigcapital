@@ -1,0 +1,111 @@
+.viewAll {
+  display: block;
+  padding: 2px 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Doubled to win over the link color of the dark theme. */
+.viewAll.viewAll,
+.report.report {
+  color: var(--homepage-caption);
+}
+
+.viewAll.viewAll:hover,
+.report.report:hover {
+  color: var(--homepage-text);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  align-items: start;
+  gap: 12px;
+  margin-block-start: 14px;
+}
+
+.group {
+  min-inline-size: 0;
+  padding: 14px;
+  border: 1px solid var(--homepage-border);
+  border-radius: 14px;
+}
+
+.groupTitle {
+  margin: 0;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--homepage-divider);
+  color: var(--homepage-text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border: 1px solid var(--homepage-border);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  transition: background-color 150ms;
+}
+
+.report:dir(rtl) {
+  padding: 8px 12px 8px 8px;
+}
+
+.report:hover {
+  background-color: var(--homepage-balance-track);
+  text-decoration: none;
+}
+
+.arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid var(--homepage-border);
+  border-radius: 8px;
+  background-color: var(--homepage-card);
+}
+
+.arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.toggle {
+  inline-size: 100%;
+  margin-block-start: 8px;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--homepage-caption);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background-color: var(--homepage-balance-track);
+  color: var(--homepage-text);
+}
+
+.report:focus-visible,
+.toggle:focus-visible,
+.viewAll:focus-visible {
+  outline: 2px solid var(--homepage-accent);
+  outline-offset: 1px;
+}

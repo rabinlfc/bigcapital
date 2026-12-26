@@ -45,6 +45,7 @@ function useGeneratedInvoicesTableColumns(): Array<
       },
       {
         id: 'due_date',
+        hideOnPhone: true,
         Header: intl.get('due_date'),
         accessor: 'dueDateFormatted',
         width: 120,

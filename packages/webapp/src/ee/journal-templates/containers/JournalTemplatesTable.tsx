@@ -43,6 +43,11 @@ import { useAppDispatch } from '@/store/hooks';
 
 type JournalTemplateRow = ManualJournalTemplateList[number];
 
+const SMALL_SCREEN_COLUMNS = {
+  name: 180,
+  type: 135,
+  actions: 36,
+};
 const EMPTY_TEMPLATES: ManualJournalTemplateList = [];
 const EMPTY_SELECTED_IDS: number[] = [];
 const column = createColumnHelper<BP_TableFeatures, JournalTemplateRow>();
@@ -171,6 +176,7 @@ export function JournalTemplatesTable({
       {fetching && !loading && <MaterialProgressBar />}
       <SortableTable
         columns={columns}
+        smallScreenColumns={SMALL_SCREEN_COLUMNS}
         data={data}
         getRowId={getRowId}
         enableRowHeader={false}

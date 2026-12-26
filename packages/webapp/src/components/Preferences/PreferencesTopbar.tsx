@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import * as FF from 'fp-ts/function';
 import React from 'react';
 import { Route, Switch } from 'react-router-dom';
+import { DashboardHamburgerButton } from '@/components/Dashboard/DashboardTopbar/_components';
 import { CLASSES } from '@/constants/classes';
 import { Features } from '@/constants/features';
 import { withDashboard } from '@/containers/Dashboard/withDashboard';
@@ -13,6 +14,7 @@ import { TrackingCategoriesActions } from '@/containers/Preferences/TrackingCate
 import { UsersActions } from '@/containers/Preferences/Users/UsersActions';
 import { WarehousesActions } from '@/containers/Preferences/Warehouses/WarehousesActions';
 import { useFeatureCan } from '@/hooks/state';
+import { useToggleSidebar } from '@/hooks/state/sidebarDrawer';
 import '@/style/pages/Preferences/Topbar.scss';
 
 /**
@@ -20,6 +22,7 @@ import '@/style/pages/Preferences/Topbar.scss';
  */
 function PreferencesTopbar({ preferencesPageTitle }) {
   const { featureCan } = useFeatureCan();
+  const toggleSidebar = useToggleSidebar();
 
   return (
     <div
@@ -28,6 +31,9 @@ function PreferencesTopbar({ preferencesPageTitle }) {
         CLASSES.PREFERENCES_TOPBAR,
       )}
     >
+      <div className="preferences-topbar__sidebar-toggle">
+        <DashboardHamburgerButton onClick={toggleSidebar} />
+      </div>
       <div class="preferences-topbar__title">
         <h2>{preferencesPageTitle}</h2>
       </div>

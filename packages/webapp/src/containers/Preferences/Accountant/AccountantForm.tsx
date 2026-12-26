@@ -187,4 +187,5 @@ export function AccountantForm() {
 
 const AccountantFormGroup = styled(FFormGroup)`
   width: 450px;
+  max-width: 100%;
 `;

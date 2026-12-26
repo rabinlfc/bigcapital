@@ -1,3 +1,4 @@
+import classNames from 'classnames';
 import moment from 'moment';
 import React, { useMemo, useCallback } from 'react';
 import intl from 'react-intl-universal';
@@ -60,7 +61,7 @@ export function FinancialSheet({
     <FinancialSheetRoot
       $minimal={minimal}
       $fullWidth={fullWidth}
-      className={className}
+      className={classNames('financial-sheet', className)}
     >
       {hasHead && (
         <div>

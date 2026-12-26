@@ -1,8 +1,10 @@
-import { Overlay, OverlayProps } from '@blueprintjs/core';
+import { Button, Overlay, OverlayProps } from '@blueprintjs/core';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { Link } from 'react-router-dom';
 import { ISidebarMenuItem, ISidebarMenuItemType } from '../Sidebar/interfaces';
 import { SidebarOverlayContainer } from './SidebarOverlayContainer';
+import { useIsCompactScreen } from '@/hooks/useScreenSize';
 
 export interface ISidebarOverlayItem {
   text: string;
@@ -124,10 +126,14 @@ export interface SidebarOverlayProps extends OverlayProps {
  * @returns {JSX.Element}
  */
 export function SidebarOverlay({ items, label, ...rest }: SidebarOverlayProps) {
+  // Covers the sidebar drawer on compact screens, instead of the page.
+  const isCompact = useIsCompactScreen();
+
   return (
     <Overlay
       portalContainer={
-        (document.querySelector('.Pane.vertical.Pane2') as HTMLElement) ||
+        (!isCompact &&
+          (document.querySelector('.Pane.vertical.Pane2') as HTMLElement)) ||
         document.body
       }
       transitionDuration={100}
@@ -136,6 +142,15 @@ export function SidebarOverlay({ items, label, ...rest }: SidebarOverlayProps) {
     >
       <div className="sidebar-overlay sidebar-overlay-transition">
         <SidebarOverlayContainer>
+          {isCompact && (
+            <Button
+              className="sidebar-overlay__back"
+              variant="minimal"
+              icon="chevron-left"
+              text={intl.get('menu')}
+              onClick={rest.onClose}
+            />
+          )}
           {label && <SidebarOverlayLabel text={label} />}
 
           <SidebarOverlayMenu items={items} />

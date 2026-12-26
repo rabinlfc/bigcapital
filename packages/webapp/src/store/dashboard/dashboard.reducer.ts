@@ -20,6 +20,7 @@ import {
   RESET_AUTOFILL_REF,
   SET_DASHBOARD_BACK_LINK,
   SET_TOPBAR_EDIT_VIEW,
+  SIDEBAR_DRAWER_TOGGLE,
   SIDEBAR_EXPEND_TOGGLE,
   SIDEBAR_SUBMENU_CLOSE,
   SIDEBAR_SUBMENU_OPEN,
@@ -43,6 +44,8 @@ export interface DashboardState {
   pageHint: string;
   preferencesPageTitle: string;
   sidebarExpended: boolean;
+  /** Whether the sidebar covers the page, on compact screens. */
+  sidebarDrawerOpen: boolean;
   dialogs: Record<string, OverlayEntry>;
   alerts: Record<string, OverlayEntry>;
   drawers: Record<string, DrawerEntry>;
@@ -62,6 +65,7 @@ const initialState: DashboardState = {
   pageHint: '',
   preferencesPageTitle: '',
   sidebarExpended: true,
+  sidebarDrawerOpen: false,
   dialogs: {},
   alerts: {},
   drawers: {},
@@ -163,6 +167,10 @@ const reducerInstance = createReducer(initialState, {
     state.sidebarExpended = isUndefined(toggle)
       ? !state.sidebarExpended
       : !!toggle;
+  },
+  [SIDEBAR_DRAWER_TOGGLE]: (state: DashboardState, action: DashboardAction) => {
+    const { toggle } = (action.payload || {}) as { toggle?: boolean };
+    state.sidebarDrawerOpen = toggle ?? !state.sidebarDrawerOpen;
   },
   [SET_DASHBOARD_BACK_LINK]: (
     state: DashboardState,

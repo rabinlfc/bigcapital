@@ -41,7 +41,11 @@ export function ElementCustomizeContent({
   return (
     <ElementCustomizeTabsControllerProvider>
       <ElementCustomizeProvider value={value}>
-        <Group spacing={0} align="stretch">
+        <Group
+          spacing={0}
+          align="stretch"
+          className="split-view split-view--page"
+        >
           <ElementCustomizeFields />
           <ElementCustomizePreview />
         </Group>

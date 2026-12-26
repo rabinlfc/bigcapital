@@ -18,6 +18,7 @@ export const useCashflowTransactionColumns = () =>
       {
         Header: intl.get('contact'),
         accessor: 'contact.displayName',
+        hideOnPhone: true,
         width: 130,
         disableSortBy: true,
         className: 'contact',

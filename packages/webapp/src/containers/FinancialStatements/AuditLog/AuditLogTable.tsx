@@ -11,6 +11,9 @@ import {
 import { TableStyle } from '@/constants';
 import { NS } from '@/constants/classes';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['summary', 'userName'];
+
 // Dynamic columns for audit log
 const useAuditLogTableColumns = () => {
   return useMemo(
@@ -115,6 +118,7 @@ export function AuditLogTable() {
         vListrowHeight={28}
         vListOverscanRowCount={2}
         TableCellRenderer={TableFastCell}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>

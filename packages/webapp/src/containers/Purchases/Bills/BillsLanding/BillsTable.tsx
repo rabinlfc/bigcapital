@@ -29,6 +29,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.BILLS,
   rowName: 'bill',
   identifierColumn: 'bill_number',
+  smallScreenColumns: {
+    bill_date: 76,
+    vendor: 90,
+    status: 86,
+    amount: 99,
+  },
   ActionsMenu,
   getGroupLabel: getBillGroupLabel,
 });

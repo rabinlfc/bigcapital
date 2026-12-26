@@ -28,8 +28,8 @@ export function TransactionsLockingListPage() {
 const TransactionsLocking = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 32px 40px;
-  min-width: 800px;
+  padding: 32px var(--page-form-gutter);
+  min-width: min(800px, 100%);
   max-width: 900px;
   width: 75%;
 `;

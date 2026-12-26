@@ -16,6 +16,12 @@ import { SortableTable } from '@/components/Datatable/SortableTable';
 import { TABLES } from '@/constants/tables';
 import { useMemorizedColumnsWidths } from '@/hooks';
 
+const SMALL_SCREEN_COLUMNS = {
+  name: 123,
+  status: 88,
+  amount: 104,
+  actions: 36,
+};
 const EMPTY_ACCOUNTS: CashflowAccountRow[] = [];
 
 export function CashFlowAccountsDataTable() {
@@ -33,6 +39,7 @@ export function CashFlowAccountsDataTable() {
         htmlProps={{ className: 'cashflow-accounts-table' }}
         data={cashflowAccounts}
         columns={columns}
+        smallScreenColumns={SMALL_SCREEN_COLUMNS}
         getRowId={getRowId}
         state={{ columnSizing }}
         onColumnSizingChange={setColumnSizing}

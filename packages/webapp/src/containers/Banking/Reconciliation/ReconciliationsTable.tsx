@@ -17,6 +17,11 @@ const Table = createDashboardListTable<
   tableName: TABLES.RECONCILIATIONS,
   rowName: 'reconciliation',
   identifierColumn: 'period',
+  smallScreenColumns: {
+    period: 160,
+    status: 90,
+    ending_balance: 100,
+  },
 });
 
 interface ReconciliationsTableProps {

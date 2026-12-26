@@ -12,6 +12,7 @@ import {
   OPEN_DRAWER,
   REMOVE_AUTOFILL_REF,
   RESET_AUTOFILL_REF,
+  SIDEBAR_DRAWER_TOGGLE,
   SIDEBAR_EXPEND_TOGGLE,
   SIDEBAR_SUBMENU_CLOSE,
   SIDEBAR_SUBMENU_OPEN,
@@ -45,6 +46,9 @@ export function closeDrawer(name: string, payload?: Record<string, unknown>) {
 }
 export function toggleExpendSidebar(toggle?: boolean) {
   return { type: SIDEBAR_EXPEND_TOGGLE, payload: { toggle } };
+}
+export function toggleSidebarDrawer(toggle?: boolean) {
+  return { type: SIDEBAR_DRAWER_TOGGLE, payload: { toggle } };
 }
 export function appIsLoading(toggle: boolean) {
   return { type: APP_IS_LOADING, payload: { isLoading: toggle } };

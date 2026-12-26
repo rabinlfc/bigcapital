@@ -124,6 +124,7 @@ export function useSMSIntegrationTableColumns({
       {
         Header: intl.get('sms_messages.column.message'),
         accessor: 'smsMessage',
+        hideOnPhone: true,
         Cell: SMSMessageCell,
         className: 'sms_message',
         width: '180',

@@ -9,6 +9,7 @@ import { DashboardCacheService } from './DashboardCache.service';
 import { DashboardCashFlowService } from './DashboardCashFlow.service';
 import { DashboardIncomeAndExpensesService } from './DashboardIncomeAndExpenses.service';
 import { DashboardNetProfitService } from './DashboardNetProfit.service';
+import { DashboardOverviewService } from './DashboardOverview.service';
 import { TenancyModule } from '../Tenancy/Tenancy.module';
 
 @Module({
@@ -25,6 +26,7 @@ import { TenancyModule } from '../Tenancy/Tenancy.module';
     DashboardCashFlowService,
     DashboardIncomeAndExpensesService,
     DashboardNetProfitService,
+    DashboardOverviewService,
   ],
   controllers: [DashboardController],
 })

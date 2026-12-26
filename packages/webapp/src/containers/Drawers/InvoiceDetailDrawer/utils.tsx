@@ -69,6 +69,7 @@ export const useInvoiceReadonlyEntriesColumns = () => {
             {
               Header: intl.get('batch.column.batch_number'),
               id: 'batch',
+              hideOnPhone: true,
               accessor: (entry: any) => getEntryBatchAllocationsSummary(entry),
               disableSortBy: true,
               textOverview: true,
@@ -79,6 +80,7 @@ export const useInvoiceReadonlyEntriesColumns = () => {
       {
         Header: intl.get('description'),
         accessor: 'description',
+        hideOnPhone: true,
         Cell: TextOverviewTooltipCell,
         disableSortBy: true,
         textOverview: true,
@@ -107,6 +109,7 @@ export const useInvoiceReadonlyEntriesColumns = () => {
       },
       {
         id: 'discount',
+        hideOnPhone: true,
         Header: 'Discount',
         accessor: 'discountFormatted',
         align: 'right',

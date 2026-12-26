@@ -22,6 +22,11 @@ const Table = createDashboardListTable({
   tableName: TABLES.VENDORS,
   rowName: 'vendor',
   identifierColumn: 'display_name',
+  smallScreenColumns: {
+    display_name: 200,
+    balance: 115,
+    row_menu: 36,
+  },
   ActionsMenu,
 });
 

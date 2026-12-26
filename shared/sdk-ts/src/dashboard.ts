@@ -9,6 +9,7 @@ export const DASHBOARD_ROUTES = {
   CASH_FLOW: '/api/dashboard/cash-flow',
   NET_PROFIT: '/api/dashboard/net-profit',
   INCOME_AND_EXPENSES: '/api/dashboard/income-and-expenses',
+  OVERVIEW: '/api/dashboard/overview',
 } as const satisfies Record<string, keyof paths>;
 
 export type GetDashboardBootMetaResponse = OpResponseBody<
@@ -34,6 +35,10 @@ type IncomeAndExpensesOp = OpForPath<
 export type DashboardIncomeAndExpensesQuery = OpQueryParams<IncomeAndExpensesOp>;
 export type DashboardIncomeAndExpensesResponse =
   OpResponseBody<IncomeAndExpensesOp>;
+
+type OverviewOp = OpForPath<typeof DASHBOARD_ROUTES.OVERVIEW, 'get'>;
+export type DashboardOverviewQuery = OpQueryParams<OverviewOp>;
+export type DashboardOverviewResponse = OpResponseBody<OverviewOp>;
 
 export async function fetchDashboardBootMeta(
   fetcher: ApiFetcher
@@ -85,6 +90,15 @@ export async function fetchDashboardIncomeAndExpenses(
     .path(DASHBOARD_ROUTES.INCOME_AND_EXPENSES)
     .method('get')
     .create();
+  const { data } = await get(query);
+  return data;
+}
+
+export async function fetchDashboardOverview(
+  fetcher: ApiFetcher,
+  query: DashboardOverviewQuery
+): Promise<DashboardOverviewResponse> {
+  const get = fetcher.path(DASHBOARD_ROUTES.OVERVIEW).method('get').create();
   const { data } = await get(query);
   return data;
 }

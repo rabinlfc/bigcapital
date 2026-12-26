@@ -189,6 +189,13 @@ const AccountTransactionDetailsWrap = styled.div`
   padding: 0 22px;
   height: 42px;
   align-items: center;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+
+  > * {
+    flex: none;
+  }
 `;
 const AccountSwitchText = styled.div`
   font-weight: 600;

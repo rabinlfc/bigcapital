@@ -61,6 +61,7 @@ export function useRefundCreditTransactionsTableColumns() {
         id: 'referenceNo',
         Header: intl.get('reference_no'),
         accessor: 'referenceNo',
+        hideOnPhone: true,
         width: 100,
         className: 'reference_no',
         textOverview: true,

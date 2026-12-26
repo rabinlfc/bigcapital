@@ -1,5 +1,31 @@
 @import 'src/style/_base.scss';
 
+// The collapsed sidebar, grown to its full width.
+@mixin expanded-rail {
+  min-width: $sidebar-mini-expanded-width;
+
+  .sidebar-menu .#{$ns}-menu-item {
+    > .#{$ns}-fill,
+    > .#{$ns}-menu-item-label,
+    &-labeler {
+      opacity: 1;
+    }
+  }
+
+  box-shadow: var(--shadow-popover);
+
+  .sidebar__head .title > :not(.sidebar__brand),
+  .user-card__details,
+  .user-card > .outline-icon,
+  .sidebar__version {
+    opacity: 1;
+  }
+
+  .ScrollbarsCustom-Scroller {
+    overflow: scroll !important;
+  }
+}
+
 .sidebar {
   box-sizing: border-box;
   padding: 4px;
@@ -54,7 +80,7 @@
         font-weight: 500;
         font-size: 14px;
 
-        &:not([class*="#{$ns}-intent-"]):not(.#{$ns}-minimal) {
+        &:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
           color: var(--color-sidebar-text);
         }
 
@@ -162,10 +188,10 @@
   }
 
   &__head-organization {
-    .#{$ns}-button:not([class*=#{$ns}-intent-]):not(.#{$ns}-minimal) {
+    .#{$ns}-button:not([class*='#{$ns}-intent-']):not(.#{$ns}-minimal) {
       background-color: transparent;
       border-color: transparent;
-      box-shadow: 0 0 0
+      box-shadow: 0 0 0;
     }
   }
 
@@ -229,7 +255,7 @@
         }
       }
 
-      >.#{$ns}-icon-caret-right {
+      > .#{$ns}-icon-caret-right {
         margin-right: -4px;
         margin-top: 3px;
         color: var(--color-label-secondary);
@@ -243,7 +269,7 @@
         margin-top: 12px;
         font-weight: 400;
 
-        html[lang^="ar"] & {
+        html[lang^='ar'] & {
           font-size: 12px;
         }
       }
@@ -343,29 +369,13 @@
         overflow: hidden !important;
       }
       // Stays expanded next to an opened submenu, as the pointer moves into it.
-      &:hover,
       &.is-submenu-open {
-        min-width: $sidebar-mini-expanded-width;
-
-        .sidebar-menu .#{$ns}-menu-item {
-          > .#{$ns}-fill,
-          > .#{$ns}-menu-item-label,
-          &-labeler {
-            opacity: 1;
-          }
-        }
-
-        box-shadow: var(--shadow-popover);
-
-        .sidebar__head .title > :not(.sidebar__brand),
-        .user-card__details,
-        .user-card > .outline-icon,
-        .sidebar__version {
-          opacity: 1;
-        }
-
-        .ScrollbarsCustom-Scroller {
-          overflow: scroll !important;
+        @include expanded-rail;
+      }
+      // A tap would leave the rail stuck open on touch screens.
+      @media (hover: hover) {
+        &:hover {
+          @include expanded-rail;
         }
       }
     }
@@ -480,7 +490,9 @@
   }
 
   // Collapsed rail: the avatar alone, without its frame.
-  .sidebar--mini-sidebar .sidebar__scroll-wrapper:not(:hover, .is-submenu-open) & {
+  .sidebar--mini-sidebar
+    .sidebar__scroll-wrapper:not(:hover, .is-submenu-open)
+    & {
     padding-inline: 2px;
     border-color: transparent;
     background: transparent;

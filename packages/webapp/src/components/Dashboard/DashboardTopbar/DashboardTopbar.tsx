@@ -21,7 +21,6 @@ import {
   DashboardThemeToggle,
 } from './_components';
 import type { WithDashboardProps } from '@/containers/Dashboard/withDashboard';
-import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import type { WithUniversalSearchActionsProps } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { Can, FormattedMessage as T, Icon, Hint, If } from '@/components';
@@ -43,12 +42,13 @@ import {
   DOCS_BIGCAPITAL_LINK,
 } from '@/constants/routes';
 import { withDashboard } from '@/containers/Dashboard/withDashboard';
-import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { QuickNewDropdown } from '@/containers/QuickNewDropdown/QuickNewDropdown';
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { useNotificationsUnreadCount } from '@/hooks/query/notifications';
 import { useDrawerActions } from '@/hooks/state/dashboard';
+import { useToggleSidebar } from '@/hooks/state/sidebarDrawer';
+import { useIsCompactScreen } from '@/hooks/useScreenSize';
 import { useScrollEdge } from '@/hooks/useScrollEdge';
 
 /**
@@ -91,7 +91,6 @@ type DashboardTopbarProps = Pick<
   WithDashboardProps,
   'pageTitle' | 'pageHint' | 'editViewId' | 'sidebarExpended'
 > &
-  Pick<WithDashboardActionsProps, 'toggleSidebarExpand'> &
   Pick<WithUniversalSearchActionsProps, 'openGlobalSearch'> &
   Pick<WithDialogActionsProps, 'openDialog'>;
 
@@ -104,9 +103,6 @@ function DashboardTopbar({
   editViewId,
   pageHint,
 
-  // #withDashboardActions
-  toggleSidebarExpand,
-
   // #withDashboard
   sidebarExpended,
 
@@ -117,6 +113,8 @@ function DashboardTopbar({
   openDialog,
 }: DashboardTopbarProps) {
   const history = useHistory();
+  const toggleSidebar = useToggleSidebar();
+  const isCompact = useIsCompactScreen();
   const location = useLocation();
   const { openDrawer } = useDrawerActions();
   const { data: unreadCount = 0 } = useNotificationsUnreadCount();
@@ -129,10 +127,6 @@ function DashboardTopbar({
 
   const handlerClickEditView = () => {
     history.push(`/custom_views/${editViewId}/edit`);
-  };
-
-  const handleSidebarToggleBtn = () => {
-    toggleSidebarExpand();
   };
 
   const handleNotificationsClick = () => {
@@ -156,8 +150,9 @@ function DashboardTopbar({
               )
             }
             position={Position.RIGHT}
+            disabled={isCompact}
           >
-            <DashboardHamburgerButton onClick={handleSidebarToggleBtn} />
+            <DashboardHamburgerButton onClick={toggleSidebar} />
           </Tooltip>
         </div>
 
@@ -222,6 +217,7 @@ function DashboardTopbar({
             </Tooltip>
 
             <Popover
+              className="dashboard__topbar-help"
               content={
                 <Menu>
                   <MenuItem
@@ -260,7 +256,6 @@ function DashboardTopbar({
 export default FF.pipe(
   DashboardTopbar,
   withDialogActions,
-  withDashboardActions,
   withDashboard(({ pageTitle, pageHint, editViewId, sidebarExpended }) => ({
     pageTitle,
     editViewId,

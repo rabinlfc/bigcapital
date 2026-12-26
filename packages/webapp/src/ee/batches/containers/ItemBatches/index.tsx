@@ -45,12 +45,14 @@ function useItemBatchesColumns() {
       },
       {
         id: 'batch_ref',
+        hideOnPhone: true,
         accessor: 'batchRef',
         Header: intl.get('batch.column.batch_ref'),
         width: 120,
       },
       {
         id: 'manufactured_date',
+        hideOnPhone: true,
         accessor: 'manufacturedDate',
         Header: intl.get('batch.column.manufactured_date'),
         Cell: OptionalDateCell,

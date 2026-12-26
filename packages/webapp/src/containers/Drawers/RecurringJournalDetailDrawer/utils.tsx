@@ -45,6 +45,7 @@ export const useRecurringJournalReadonlyEntriesColumns = () => {
       },
       {
         Header: intl.get('contact'),
+        hideOnPhone: true,
         accessor: (entry: RecurringJournalDetailEntry) =>
           entry.contact?.displayName ??
           entry.contact?.display_name ??
@@ -58,6 +59,7 @@ export const useRecurringJournalReadonlyEntriesColumns = () => {
       {
         Header: intl.get('note'),
         accessor: 'note',
+        hideOnPhone: true,
         Cell: TextOverviewTooltipCell,
         disableSortBy: true,
         textOverview: true,
@@ -69,6 +71,7 @@ export const useRecurringJournalReadonlyEntriesColumns = () => {
               Header: intl.get('branch'),
               width: 100,
               accessor: 'branch.name',
+              hideOnPhone: true,
               disableSortBy: true,
             },
           ]
@@ -76,6 +79,7 @@ export const useRecurringJournalReadonlyEntriesColumns = () => {
       ...(featureCan(Features.TrackingCategories)
         ? usedTrackingCategories.map((category) => ({
             id: `tracking-category-${category.id}`,
+            hideOnPhone: true,
             Header: category.name,
             accessor: (entry: RecurringJournalDetailEntry) =>
               (entry.trackingCategories ?? []).find(

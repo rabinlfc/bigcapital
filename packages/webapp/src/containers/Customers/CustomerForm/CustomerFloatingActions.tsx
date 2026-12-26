@@ -13,6 +13,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { useCustomerFormContext } from './CustomerFormProvider';
 import { Group, Icon, FormattedMessage as T } from '@/components';
+import { PHONE_SCREEN } from '@/constants/breakpoints';
 
 export function CustomerFloatingActions() {
   // Customer form context.
@@ -74,6 +75,9 @@ export function CustomerFloatingActions() {
 const FloatingActionsGroup = styled(Group)`
   padding: 10px 0;
   padding-left: 165px;
+  @media ${PHONE_SCREEN} {
+    padding-left: 0;
+  }
   border-top: 1px solid var(--color-separator);
   position: sticky;
   bottom: 0;

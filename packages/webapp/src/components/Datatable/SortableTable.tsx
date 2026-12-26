@@ -5,6 +5,7 @@ import intl from 'react-intl-universal';
 import { RowMenuContext, withRowMenuColumn } from './rowMenuColumn';
 import styles from './SortableTable.module.css';
 import { useFittedColumns } from './useFittedColumns';
+import type { SmallScreenColumns } from './fitColumns';
 import type {
   BP_RowData,
   BP_TableFeatures,
@@ -13,6 +14,10 @@ import type {
 import type { Column } from '@tanstack/react-table';
 import type { FocusEvent, MouseEvent, ReactElement } from 'react';
 import { OutlineIcon } from '@/components/OutlineIcon';
+
+/** Row height of narrow tables, enough for two lines of text. */
+const NARROW_ROW_HEIGHT = 56;
+const NO_COLUMN_SIZING = {};
 
 const SCROLL_CONTAINER = '.bp6-table-quadrant-scroll-container';
 
@@ -81,16 +86,19 @@ export function SortableHeader<T extends BP_RowData, TValue>({
 type SortableTableProps<T extends BP_RowData> = BP_TableProps<T> & {
   /** Menu of a row, opened with the button of an extra last column. */
   renderRowMenu?: (row: { original: T }) => ReactElement | null;
+  /** Columns kept on small screens; the others show in the record details. */
+  smallScreenColumns?: SmallScreenColumns;
 };
 
 /**
  * Blueprint table that fills its width and whose columns are sorted by
- * clicking their headers.
+ * clicking their headers. It never scrolls sideways on small screens.
  */
 export function SortableTable<T extends BP_RowData>({
   columns,
   htmlProps,
   renderRowMenu,
+  smallScreenColumns,
   enableSorting = true,
   ...props
 }: SortableTableProps<T>) {
@@ -110,26 +118,50 @@ export function SortableTable<T extends BP_RowData>({
   }, [columns, hasRowMenu]);
   const generatedId = useId();
   const tableId = htmlProps?.id ?? generatedId;
-  const fittedColumns = useFittedColumns<T>(sortableColumns, {
+  const {
+    columns: fittedColumns,
+    fitsScreen,
+    isNarrow,
+  } = useFittedColumns<T>(sortableColumns, {
     tableId,
     columnSizing: props.state?.columnSizing,
     columnVisibility: props.columnVisibility,
-    reservedWidth:
-      (props.enableRowHeader === false ? 0 : (props.rowHeaderWidth ?? 30)) +
-      (props.showRowSelectionCheckboxes
-        ? (props.rowSelectionColumnWidth ?? 30)
-        : 0),
+    rowHeaderWidth:
+      props.enableRowHeader === false ? 0 : (props.rowHeaderWidth ?? 30),
+    selectionWidth: props.showRowSelectionCheckboxes
+      ? (props.rowSelectionColumnWidth ?? 30)
+      : 0,
+    smallScreenColumns,
   });
+  // The widths picked on a large screen don't fit, but are kept for it.
+  const fittedProps: Partial<BP_TableProps<T>> = fitsScreen
+    ? {
+        state: { ...props.state, columnSizing: NO_COLUMN_SIZING },
+        enableColumnResizing: false,
+      }
+    : {};
+  const narrowProps: Partial<BP_TableProps<T>> = isNarrow
+    ? {
+        rowHeight: Math.max(Number(props.rowHeight) || 0, NARROW_ROW_HEIGHT),
+        showRowSelectionCheckboxes: false,
+      }
+    : {};
 
   return (
     <RowMenuContext.Provider value={renderRowMenu}>
       <BlueprintTable<T>
         {...props}
+        {...fittedProps}
+        {...narrowProps}
         columns={fittedColumns}
         htmlProps={{
           ...htmlProps,
           id: tableId,
-          className: classNames(styles.table, htmlProps?.className),
+          className: classNames(
+            styles.table,
+            { [styles.narrow]: isNarrow },
+            htmlProps?.className,
+          ),
         }}
         enableSorting={enableSorting}
       />

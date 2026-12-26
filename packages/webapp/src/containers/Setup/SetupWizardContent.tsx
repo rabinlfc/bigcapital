@@ -12,6 +12,12 @@ interface SetupWizardContentProps {
 
 const itemsClassName = css`
   padding: 40px 40px 20px;
+
+  @media (max-width: 767px) {
+    gap: 6px;
+    padding: 24px 16px 8px;
+    font-size: 13px;
+  }
 `;
 
 /**

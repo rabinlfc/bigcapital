@@ -29,6 +29,7 @@ export function CustomerFormContent() {
         verticalAlign={'top'}
         alignItems={'flex-start'}
         flexWrap={'nowrap'}
+        className={'form-sections'}
       >
         <Tabs
           selectedTabId={selectedTabId}

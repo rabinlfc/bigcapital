@@ -4,9 +4,12 @@ import styled from 'styled-components';
 import { getReportRowTestId } from '../reportTestIds';
 import { useCashFlowStatementContext } from './CashFlowStatementProvider';
 import { useCashFlowStatementColumns } from './components';
-import { DataTable, FinancialSheet } from '@/components';
+import { FinancialSheet, ReportDataTable } from '@/components';
 import { TableStyle } from '@/constants';
 import { defaultExpanderReducer, tableRowTypesToClassnames } from '@/utils';
+
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['total'];
 
 interface CashFlowStatementTableProps {
   companyName: string;
@@ -43,13 +46,14 @@ export function CashFlowStatementTable({
         expandToggleColumn={1}
         sticky={true}
         expandColumnSpace={0.8}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>
   );
 }
 
-const CashflowStatementDataTable = styled(DataTable)`
+const CashflowStatementDataTable = styled(ReportDataTable)`
   .table {
     .tbody {
       .tr:not(.no-results) {

@@ -4,30 +4,198 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d624fba-5800-47fe-ab0b-917562c902e9" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources/data_sources_history.xml" afterDir="false" />
+    <list default="true" id="7d624fba-5800-47fe-ab0b-917562c902e9" name="Changes" comment="gmail invoices">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/gmail-invoices.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/gmail-invoices.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/mail-senders.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/mail-senders.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/Mail/Mail.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/Mail/Mail.module.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/MailTenancy/MailTenancy.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/MailTenancy/MailTenancy.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/UsersModule/commands/SendInviteUsersMailMessage.service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/UsersModule/commands/SendInviteUsersMailMessage.service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/UsersModule/subscribers/SyncSystemSendInvite.subscriber.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/UsersModule/subscribers/SyncSystemSendInvite.subscriber.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/constants/sidebarMenu.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/constants/sidebarMenu.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Documents/DocumentsPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Documents/DocumentsPage.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/AttachmentsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/AttachmentsTable.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/GmailInvoices.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/GmailInvoices.module.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/GmailInvoicesPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/GmailInvoicesPanel.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/__tests__/utils.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/__tests__/utils.spec.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/useFetchInvoices.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/useFetchInvoices.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/useGmailInvoicesState.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/useGmailInvoicesState.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/utils.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/GmailInvoices/utils.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/Dashboard/Dashboard.controller.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/Dashboard/Dashboard.controller.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/server/src/modules/Dashboard/Dashboard.module.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/server/src/modules/Dashboard/Dashboard.module.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/AppShell/AppContentShell/AppContentShell.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/AppShell/AppContentShell/AppContentShell.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Dashboard/DashboardSplitePane.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Dashboard/DashboardSplitePane.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Dashboard/DashboardTopbar/DashboardTopbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Dashboard/DashboardTopbar/DashboardTopbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Dashboard/GlobalHotkeys.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Dashboard/GlobalHotkeys.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/ContactCell.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/ContactCell.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/DashboardListTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/DashboardListTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/DataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/DataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/DatatableEditable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/DatatableEditable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/SortableTable.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/SortableTable.module.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/SortableTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/SortableTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/TableVirtualizedRows.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/TableVirtualizedRows.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/types.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/types.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/useFittedColumns.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Datatable/useFittedColumns.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/FinancialSheet/FinancialSheet.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/FinancialSheet/FinancialSheet.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/FinancialSheet/ReportDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/FinancialSheet/ReportDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/FinancialSheet/StyledFinancialSheet.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/FinancialSheet/StyledFinancialSheet.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/PageForm/PageForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/PageForm/PageForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Preferences/PreferencesSidebarContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Preferences/PreferencesSidebarContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/Preferences/PreferencesTopbar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/Preferences/PreferencesTopbar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/components/UniversalSearch/UniversalSearch.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/components/UniversalSearch/UniversalSearch.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Accounting/JournalsLanding/ManualJournalsDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Accounting/JournalsLanding/ManualJournalsDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Accounts/AccountsDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Accounts/AccountsDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Attachments/UploadAttachmentButton.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Attachments/UploadAttachmentButton.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Authentication/AuthContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Authentication/AuthContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Authentication/Authentication.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Authentication/Authentication.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Banking/Reconciliation/ReconciliationsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Banking/Reconciliation/ReconciliationsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Banking/Rules/RulesList/RulesTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Banking/Rules/RulesList/RulesTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/AccountTransactions/AccountTransactionsDetailsBar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/AccountTransactions/AccountTransactionsDetailsBar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/AccountTransactions/Reconciliation/ReconciliationTransactionsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/AccountTransactions/Reconciliation/ReconciliationTransactionsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/AccountTransactions/components/BankFeedTable.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/AccountTransactions/components/BankFeedTable.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/AccountTransactions/components/BankFeedTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/AccountTransactions/components/BankFeedTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/CashFlowAccounts/CashFlowAccountsDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/CashFlow/CashFlowAccounts/CashFlowAccountsDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Customers/CustomerForm/CustomerFloatingActions.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Customers/CustomerForm/CustomerFloatingActions.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Customers/CustomerForm/CustomerFormContent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Customers/CustomerForm/CustomerFormContent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Customers/CustomerForm/CustomerFormFormik.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Customers/CustomerForm/CustomerFormFormik.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Customers/CustomersLanding/CustomersTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Customers/CustomersLanding/CustomersTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Dashboard/Sidebar/SidebarContainer.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Dashboard/Sidebar/SidebarContainer.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Dashboard/SidebarOverlay/SidebarOverlay.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Dashboard/SidebarOverlay/SidebarOverlay.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Documents/DocumentsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Documents/DocumentsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/AccountDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/AccountDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/BillDrawer/BillPaymentTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/BillDrawer/BillPaymentTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/BillDrawer/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/BillDrawer/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/BillDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/BillDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/CashflowTransactionDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/CashflowTransactionDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ContactTransactions/ContactTransactionsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ContactTransactions/ContactTransactionsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/CreditNoteDetailDrawer/JournalEntriesTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/CreditNoteDetailDrawer/JournalEntriesTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/CreditNoteDetailDrawer/RefundCreditNoteTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/CreditNoteDetailDrawer/RefundCreditNoteTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/CreditNoteDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/CreditNoteDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/EstimateDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/EstimateDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/InvoiceDetailDrawer/InvoicePaymentTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/InvoiceDetailDrawer/InvoicePaymentTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/InvoiceDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/InvoiceDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/ItemPaymentTransactions/BillPaymentTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/ItemPaymentTransactions/BillPaymentTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/ItemPaymentTransactions/EstimatePaymentTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/ItemPaymentTransactions/EstimatePaymentTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/ItemPaymentTransactions/InvoicePaymentTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/ItemPaymentTransactions/InvoicePaymentTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/ItemPaymentTransactions/ReceiptPaymentTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/ItemPaymentTransactions/ReceiptPaymentTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/WarehousesLocations/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ItemDetailDrawer/WarehousesLocations/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ManualJournalDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ManualJournalDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/PaymentMadeDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/PaymentMadeDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/PaymentReceiveDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/PaymentReceiveDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ReceiptDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/ReceiptDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/RecurringInvoiceDetailDrawer/RecurringInvoiceGeneratedInvoicesTab.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/RecurringInvoiceDetailDrawer/RecurringInvoiceGeneratedInvoicesTab.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/RecurringInvoiceDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/RecurringInvoiceDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/RecurringJournalDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/RecurringJournalDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/VendorCreditDetailDrawer/JournalEntriesTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/VendorCreditDetailDrawer/JournalEntriesTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/VendorCreditDetailDrawer/RefundVendorCreditTransactions/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/VendorCreditDetailDrawer/RefundVendorCreditTransactions/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/VendorCreditDetailDrawer/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Drawers/VendorCreditDetailDrawer/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/ElementCustomize/ElementCustomize.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/ElementCustomize/ElementCustomize.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/ElementCustomize/ElementCustomize.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/ElementCustomize/ElementCustomize.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/ElementCustomize/ElementCustomizePreview.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/ElementCustomize/ElementCustomizePreview.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Expenses/ExpenseForm/ExpenseForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Expenses/ExpenseForm/ExpenseForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Expenses/ExpenseForm/ExpenseFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Expenses/ExpenseForm/ExpenseFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Expenses/ExpenseForm/ExpenseFormPageProvider.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Expenses/ExpenseForm/ExpenseFormPageProvider.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Expenses/ExpensesLanding/ExpenseDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Expenses/ExpensesLanding/ExpenseDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/APAgingSummary/APAgingSummaryTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/APAgingSummary/APAgingSummaryTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/ARAgingSummary/ARAgingSummaryTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/ARAgingSummary/ARAgingSummaryTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/AuditLog/AuditLogTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/AuditLog/AuditLogTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/BalanceSheet/BalanceSheetHeaderComparisonPanal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/BalanceSheet/BalanceSheetHeaderComparisonPanal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/CashFlowStatement/CashFlowStatementTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/CashFlowStatement/CashFlowStatementTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/CustomersTransactions/CustomersTransactionsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/CustomersTransactions/CustomersTransactionsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/ExpenseDetails/ExpenseDetailsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/ExpenseDetails/ExpenseDetailsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/FinancialStatementTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/FinancialStatementTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/GeneralLedger/GeneralLedgerTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/GeneralLedger/GeneralLedgerTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/InventoryItemDetails/InventoryItemDetailsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/InventoryItemDetails/InventoryItemDetailsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/InventorySummary/InventorySummaryTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/InventorySummary/InventorySummaryTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/InventoryValuation/InventoryValuationTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/InventoryValuation/InventoryValuationTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/Journal/JournalTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/Journal/JournalTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/Journal/dynamicColumns.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/Journal/dynamicColumns.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/PurchasesByItems/PurchasesByItemsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/PurchasesByItems/PurchasesByItemsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/ReconciliationStatus/ReconciliationStatusTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/ReconciliationStatus/ReconciliationStatusTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/SalesByItems/SalesByItemsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/SalesByItems/SalesByItemsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/SalesTaxLiabilitySummary/SalesTaxLiabilitySummaryTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/SalesTaxLiabilitySummary/SalesTaxLiabilitySummaryTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/TrialBalanceSheet/TrialBalanceSheetTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/TrialBalanceSheet/TrialBalanceSheetTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/VendorsTransactions/VendorsTransactionsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/FinancialStatements/VendorsTransactions/VendorsTransactionsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Homepage/HomepageContent.module.css" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Homepage/HomepageContent.module.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Homepage/HomepageContent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Homepage/HomepageContent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Homepage/_constants.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Homepage/_constants.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Import/ImportFileUploadStep.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Import/ImportFileUploadStep.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Import/ImportStepper.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Import/ImportStepper.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/InventoryAdjustments/InventoryAdjustmentTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/InventoryAdjustments/InventoryAdjustmentTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Items/ItemFormContent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Items/ItemFormContent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Items/ItemFormFloatingActions.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Items/ItemFormFloatingActions.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Items/ItemFormFormik.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Items/ItemFormFormik.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Items/ItemsDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Items/ItemsDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/ItemsCategories/ItemCategoriesTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/ItemsCategories/ItemCategoriesTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/JournalEntriesTable/utils.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/JournalEntriesTable/utils.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/PaymentPortal/PaymentPortal.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/PaymentPortal/PaymentPortal.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/Accountant/AccountantForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/Accountant/AccountantForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/ApiKeys/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/ApiKeys/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/Branches/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/Branches/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/SMSIntegration/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/SMSIntegration/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/TrackingCategories/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/TrackingCategories/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/Users/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Preferences/Users/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/Bills/BillForm/BillForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/Bills/BillForm/BillForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/Bills/BillForm/BillFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/Bills/BillForm/BillFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/Bills/BillForm/BillMergeDescription.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/Bills/BillForm/BillMergeDescription.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/Bills/BillsLanding/BillsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/Bills/BillsLanding/BillsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/CreditNotes/CreditNoteForm/VendorCreditNoteForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/CreditNotes/CreditNoteForm/VendorCreditNoteForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/CreditNotes/CreditNoteForm/VendorCreditNoteFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/CreditNotes/CreditNoteForm/VendorCreditNoteFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/CreditNotes/CreditNotesLanding/VendorsCreditNoteDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/CreditNotes/CreditNotesLanding/VendorsCreditNoteDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/PaymentsMade/PaymentForm/PaymentMadeFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/PaymentsMade/PaymentForm/PaymentMadeFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/PaymentsMade/PaymentForm/PaymentMadeForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/PaymentsMade/PaymentForm/PaymentMadeForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/PaymentsMade/PaymentsLanding/PaymentMadesTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Purchases/PaymentsMade/PaymentsLanding/PaymentMadesTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNoteForm/CreditNoteFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNoteForm/CreditNoteFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNoteForm/CreditNoteFormHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNoteForm/CreditNoteFormHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNoteForm/CreditNoteFormPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNoteForm/CreditNoteFormPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNoteForm/CreditNoteItemsEntriesEditorField.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNoteForm/CreditNoteItemsEntriesEditorField.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNotesLanding/CreditNotesDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/CreditNotes/CreditNotesLanding/CreditNotesDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimateForm/EstimateFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimateForm/EstimateFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimateForm/EstimateFormHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimateForm/EstimateFormHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimateForm/EstimateFormPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimateForm/EstimateFormPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimateForm/EstimateItemsEntriesField.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimateForm/EstimateItemsEntriesField.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimatesLanding/EstimatesDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/EstimatesLanding/EstimatesDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/SendMailViewDrawer/SendMailViewLayout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Estimates/SendMailViewDrawer/SendMailViewLayout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceCustomize/InvoiceCustomizeFields.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceCustomize/InvoiceCustomizeFields.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceForm/InvoiceForm.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceForm/InvoiceForm.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceForm/InvoiceFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceForm/InvoiceFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceForm/InvoiceFormHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceForm/InvoiceFormHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceForm/InvoiceFormPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoiceForm/InvoiceFormPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoicesLanding/InvoicesDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Invoices/InvoicesLanding/InvoicesDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentReceiveForm/PaymentReceiveFormBody.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentReceiveForm/PaymentReceiveFormBody.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentReceiveForm/PaymentReceiveFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentReceiveForm/PaymentReceiveFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentReceiveForm/PaymentReceiveFormHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentReceiveForm/PaymentReceiveFormHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentReceiveForm/PaymentReceiveFormPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentReceiveForm/PaymentReceiveFormPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentsLanding/PaymentsReceivedTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/PaymentsReceived/PaymentsLanding/PaymentsReceivedTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptForm/ReceiptFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptForm/ReceiptFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptForm/ReceiptFormHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptForm/ReceiptFormHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptForm/ReceiptFormPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptForm/ReceiptFormPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptForm/ReceiptItemsEntriesEditor.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptForm/ReceiptItemsEntriesEditor.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptsLanding/ReceiptsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/Receipts/ReceiptsLanding/ReceiptsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoiceForm/RecurringInvoiceFormFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoiceForm/RecurringInvoiceFormFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoiceForm/RecurringInvoiceFormHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoiceForm/RecurringInvoiceFormHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoiceForm/RecurringInvoiceFormPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoiceForm/RecurringInvoiceFormPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoiceForm/RecurringInvoiceItemsField.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoiceForm/RecurringInvoiceItemsField.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoicesLanding/RecurringInvoicesDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Sales/RecurringInvoices/RecurringInvoicesLanding/RecurringInvoicesDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Setup/SetupWizardContent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Setup/SetupWizardContent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Subscriptions/BillingSubscription.module.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Subscriptions/BillingSubscription.module.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/TaxRates/containers/TaxRatesLandingTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/TaxRates/containers/TaxRatesLandingTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/TransactionsLocking/TransactionsLockingList.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/TransactionsLocking/TransactionsLockingList.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Vendors/VendorForm/VendorFloatingActions.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Vendors/VendorForm/VendorFloatingActions.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Vendors/VendorForm/VendorFormContent.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Vendors/VendorForm/VendorFormContent.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Vendors/VendorForm/VendorFormFormik.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Vendors/VendorForm/VendorFormFormik.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/Vendors/VendorsLanding/VendorsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/Vendors/VendorsLanding/VendorsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/containers/WarehouseTransfers/WarehouseTransfersLanding/components.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/containers/WarehouseTransfers/WarehouseTransfersLanding/components.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/ee/batches/components/BatchMovementsSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/ee/batches/components/BatchMovementsSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/ee/batches/containers/BatchDetails/BatchDetailsTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/ee/batches/containers/BatchDetails/BatchDetailsTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/ee/batches/containers/ItemBatches/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/ee/batches/containers/ItemBatches/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/ee/budgets/containers/BudgetsLanding/BudgetsDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/ee/budgets/containers/BudgetsLanding/BudgetsDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/ee/journal-templates/containers/JournalTemplateEntriesTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/ee/journal-templates/containers/JournalTemplateEntriesTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/ee/journal-templates/containers/JournalTemplateFormFields.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/ee/journal-templates/containers/JournalTemplateFormFields.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/ee/journal-templates/containers/JournalTemplatesTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/ee/journal-templates/containers/JournalTemplatesTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/ee/recurring-journals/containers/RecurringJournalsLanding/RecurringJournalsDataTable.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/ee/recurring-journals/containers/RecurringJournalsLanding/RecurringJournalsDataTable.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/hooks/query/dashboard/queries.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/hooks/query/dashboard/queries.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/hooks/query/dashboard/query-keys.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/hooks/query/dashboard/query-keys.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/packages/webapp/src/lang/ar/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/lang/ar/index.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/packages/webapp/src/lang/en/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/lang/en/index.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/packages/webapp/src/lang/es/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/lang/es/index.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/packages/webapp/src/lang/sv/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/lang/sv/index.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/packages/webapp/src/routes/dashboard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/routes/dashboard.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/store/dashboard/dashboard.actions.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/store/dashboard/dashboard.actions.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/store/dashboard/dashboard.reducer.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/store/dashboard/dashboard.reducer.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/store/dashboard/dashboard.types.ts" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/store/dashboard/dashboard.types.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/style/App.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/style/App.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/style/components/DataTable/DataTable.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/style/components/DataTable/DataTable.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/style/components/PageForm.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/style/components/PageForm.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/style/containers/Dashboard/Sidebar.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/style/containers/Dashboard/Sidebar.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/packages/webapp/src/style/pages/Dashboard/Dashboard.scss" beforeDir="false" afterPath="$PROJECT_DIR$/packages/webapp/src/style/pages/Dashboard/Dashboard.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/sdk-ts/openapi.json" beforeDir="false" afterPath="$PROJECT_DIR$/shared/sdk-ts/openapi.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/sdk-ts/src/dashboard.ts" beforeDir="false" afterPath="$PROJECT_DIR$/shared/sdk-ts/src/dashboard.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/sdk-ts/src/schema.ts" beforeDir="false" afterPath="$PROJECT_DIR$/shared/sdk-ts/src/schema.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,23 +232,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000092237542" />
-      <entry key="S2" value="1.010346145316475" />
-      <entry key="S5" value="1.2585091868435052" />
-      <entry key="S10" value="2.0154630295096476" />
-      <entry key="S30" value="3.8669071256528063" />
-      <entry key="S60" value="4.774819302791132" />
-      <entry key="M2" value="5.341302717258805" />
-      <entry key="M5" value="5.7444416452344695" />
-      <entry key="M10" value="6.00149919870552" />
-      <entry key="M15" value="6.177652862351301" />
-      <entry key="M30" value="6.47383443336398" />
-      <entry key="H1" value="6.69814714798904" />
-      <entry key="H2" value="6.837742688019175" />
-      <entry key="H4" value="6.91580343872386" />
-      <entry key="D1" value="6.985519580499715" />
-      <entry key="W1" value="6.997920112933248" />
+      <entry key="MS100" value="1.6778440128276362" />
+      <entry key="MS500" value="3.67975907558033" />
+      <entry key="S2" value="5.71510068430179" />
+      <entry key="S5" value="6.430191774564928" />
+      <entry key="S10" value="6.704894992163344" />
+      <entry key="S30" value="7.007486882480406" />
+      <entry key="S60" value="7.519206146091754" />
+      <entry key="M2" value="8.28209185201753" />
+      <entry key="M5" value="9.141840427957971" />
+      <entry key="M10" value="9.538255369361169" />
+      <entry key="M15" value="9.716346236349716" />
+      <entry key="M30" value="10.31852257554734" />
+      <entry key="H1" value="11.744547416373434" />
+      <entry key="H2" value="13.529760208369902" />
+      <entry key="H4" value="14.977220309501332" />
+      <entry key="D1" value="16.61398825366365" />
+      <entry key="W1" value="16.943521051479166" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -102,23 +270,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.001419895036445616" />
-      <entry key="MS500" value="0.26943328843040454" />
-      <entry key="S2" value="0.7276359056854073" />
-      <entry key="S5" value="1.0975697300528369" />
-      <entry key="S10" value="1.871764263339103" />
-      <entry key="S30" value="3.7673384079338383" />
-      <entry key="S60" value="4.712383460279014" />
-      <entry key="M2" value="5.306144071880347" />
-      <entry key="M5" value="5.729269112343469" />
-      <entry key="M10" value="5.9935907641489115" />
-      <entry key="M15" value="6.172242344469726" />
-      <entry key="M30" value="6.471015913867991" />
-      <entry key="H1" value="6.696695559273972" />
-      <entry key="H2" value="6.837003789183899" />
-      <entry key="H4" value="6.915430333422197" />
-      <entry key="D1" value="6.985456852783555" />
-      <entry key="W1" value="6.997911138029211" />
+      <entry key="MS100" value="1.6379955848982617" />
+      <entry key="MS500" value="3.6089636324548953" />
+      <entry key="S2" value="5.685529458469886" />
+      <entry key="S5" value="6.4170327818688415" />
+      <entry key="S10" value="6.698075124830827" />
+      <entry key="S30" value="7.005136860012545" />
+      <entry key="S60" value="7.517978034430997" />
+      <entry key="M2" value="8.281439123428473" />
+      <entry key="M5" value="9.141561980771657" />
+      <entry key="M10" value="9.538108915747115" />
+      <entry key="M15" value="9.716219821985286" />
+      <entry key="M30" value="10.318264066980415" />
+      <entry key="H1" value="11.744126904674003" />
+      <entry key="H2" value="13.529361986087265" />
+      <entry key="H4" value="14.976944509830858" />
+      <entry key="D1" value="16.61392780416463" />
+      <entry key="W1" value="16.943511999009203" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -129,34 +297,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;creditcard-as-payment&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/rabinlfc/Projects/public-github-projects/bigcapital/packages/webapp/public/favicons&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;pnpm&quot;,
-    &quot;npm.dev:all.executor&quot;: &quot;Run&quot;,
-    &quot;npm.dev:server.executor&quot;: &quot;Run&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/Users/rabinlfc/Projects/public-github-projects/bigcapital/shared/pdf-templates/node_modules/typescript/lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "creditcard-as-payment",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/rabinlfc/Projects/public-github-projects/bigcapital/packages/webapp/public/favicons",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "pnpm",
+    "npm.dev:all.executor": "Run",
+    "npm.dev:server.executor": "Run",
+    "settings.editor.selected.configurable": "vcs.Git",
+    "ts.external.directory.path": "/Users/rabinlfc/Projects/public-github-projects/bigcapital/shared/sdk-ts/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;mariadb&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "mariadb"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/packages/webapp/public/favicons" />
@@ -269,5 +437,9 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="gmail invoices" />
+    <option name="LAST_COMMIT_MESSAGE" value="gmail invoices" />
   </component>
 </project>

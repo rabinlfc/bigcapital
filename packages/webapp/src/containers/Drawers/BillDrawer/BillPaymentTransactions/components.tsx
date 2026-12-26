@@ -80,6 +80,7 @@ export const useBillPaymentTransactionsColumns = () => {
       },
       {
         id: 'payment_number',
+        hideOnPhone: true,
         Header: intl.get('payment_no'),
         accessor: 'paymentNumber',
         width: 100,
@@ -87,6 +88,7 @@ export const useBillPaymentTransactionsColumns = () => {
       },
       {
         id: 'reference',
+        hideOnPhone: true,
         Header: intl.get('reference_no'),
         accessor: 'paymentReferenceNo',
         width: 90,

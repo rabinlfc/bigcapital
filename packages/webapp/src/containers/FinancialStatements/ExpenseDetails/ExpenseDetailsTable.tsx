@@ -23,6 +23,9 @@ import { Align, TableStyle } from '@/constants';
 import { useDrawerActions } from '@/hooks/state/dashboard';
 import { tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['amount', 'category'];
+
 type ReportTable = ExpenseDetailsTableResponse['table'];
 type ExpenseRow = ReportTable['rows'][number];
 
@@ -96,6 +99,7 @@ export function ExpenseDetailsTable({ table }: { table: ReportTable }) {
       TableRowsRenderer={TableVirtualizedListRows}
       vListrowHeight={28}
       vListOverscanRowCount={2}
+      smallScreenKeys={SMALL_SCREEN_KEYS}
       styleName={TableStyle.Constrant}
     />
   );

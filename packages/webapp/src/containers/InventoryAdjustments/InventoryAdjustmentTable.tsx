@@ -23,6 +23,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.INVENTORY_ADJUSTMENTS,
   rowName: 'inventory-adjustment',
   identifierColumn: 'reference_no',
+  smallScreenColumns: {
+    date: 80,
+    type: 90,
+    reason: 97,
+    published_at: 84,
+  },
   ActionsMenu,
 });
 

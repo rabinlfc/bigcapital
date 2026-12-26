@@ -16,6 +16,7 @@ export const useWarehouseLocationsColumns = () => {
       },
       {
         id: 'warehouse_code',
+        hideOnPhone: true,
         accessor: 'warehouseCode',
         Header: intl.get('warehouse_locations.column.warehouse_code'),
         width: 100,

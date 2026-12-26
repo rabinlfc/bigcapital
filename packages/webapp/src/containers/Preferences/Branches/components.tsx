@@ -90,6 +90,7 @@ export function useBranchesTableColumns() {
       {
         Header: intl.get('branches.column.address'),
         accessor: 'address',
+        hideOnPhone: true,
         width: '180',
         disableSortBy: true,
         textOverview: true,

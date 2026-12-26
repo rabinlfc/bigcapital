@@ -23,6 +23,7 @@ export const useReceiptReadonlyEntriesTableColumns = () => {
       {
         Header: intl.get('description'),
         accessor: 'description',
+        hideOnPhone: true,
         Cell: TextOverviewTooltipCell,
         className: 'description',
         disableSortBy: true,
@@ -51,6 +52,7 @@ export const useReceiptReadonlyEntriesTableColumns = () => {
       },
       {
         id: 'discount',
+        hideOnPhone: true,
         Header: 'Discount',
         accessor: 'discountFormatted',
         align: 'right',

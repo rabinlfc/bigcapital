@@ -13,6 +13,7 @@ import styled from 'styled-components';
 import { useVendorFormContext } from './VendorFormProvider';
 import type { VendorFormSubmitPayload } from './VendorFormProvider';
 import { Group, Icon, FormattedMessage as T } from '@/components';
+import { PHONE_SCREEN } from '@/constants/breakpoints';
 
 /**
  * Vendor floating actions bar.
@@ -74,6 +75,9 @@ export function VendorFloatingActions() {
 const FloatingActionsGroup = styled(Group)`
   padding: 10px 0;
   padding-left: 165px;
+  @media ${PHONE_SCREEN} {
+    padding-left: 0;
+  }
   border-top: 1px solid var(--color-separator);
   position: sticky;
   bottom: 0;

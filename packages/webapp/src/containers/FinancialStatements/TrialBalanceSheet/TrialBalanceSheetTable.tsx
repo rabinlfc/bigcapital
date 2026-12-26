@@ -10,6 +10,9 @@ import { TableStyle } from '@/constants';
 import { NS } from '@/constants/classes';
 import { tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = ['debit', 'credit', 'total'];
+
 interface TrialBalanceSheetTableProps {
   companyName: string;
 }
@@ -55,6 +58,7 @@ export function TrialBalanceSheetTable({
         {...sortableTableProps}
         rowClassNames={tableRowTypesToClassnames}
         rowTestId={getReportRowTestId('trial-balance')}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>

@@ -100,7 +100,7 @@ export function BillMergeDescription() {
   return (
     <Group spacing={8} style={{ flex: 1 }}>
       <InputGroup
-        style={{ width: 440 }}
+        style={{ flex: '0 1 440px', minWidth: 0 }}
         value={description}
         onChange={(event) => setDescription(event.target.value)}
         // Enter would submit the bill.

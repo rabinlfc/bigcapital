@@ -9,6 +9,14 @@ import { TableStyle } from '@/constants';
 import { NS } from '@/constants/classes';
 import { defaultExpanderReducer, tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = [
+  'total',
+  'total_actual',
+  'total_budget',
+  'total_difference',
+];
+
 interface StatementRow {
   children?: StatementRow[];
 }
@@ -61,6 +69,7 @@ export function FinancialStatementTable({
         expanded={expanded}
         headerLoading={headerLoading}
         sticky={true}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>

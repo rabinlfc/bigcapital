@@ -121,6 +121,7 @@ export function useWarehouseTransfersTableColumns() {
       },
       {
         id: 'transaction_number',
+        hideOnPhone: true,
         Header: intl.get('warehouse_transfer.column.transfer_no'),
         accessor: 'transactionNumber',
         width: 100,

@@ -17,6 +17,14 @@ import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 import { handleViewTransactionDetail } from '@/containers/FinancialStatements/utils/transactionDrawer';
 import { defaultExpanderReducer, tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = [
+  'debit',
+  'credit',
+  'account_name',
+  'transaction_type',
+];
+
 interface JournalTableProps extends WithDrawerActionsProps {
   companyName: string;
 }
@@ -73,6 +81,8 @@ function JournalTableInner({
         vListOverscanRowCount={2}
         TableCellRenderer={TableFastCell}
         id={'journal'}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
+        phoneRowHeight={42}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>
@@ -110,7 +120,7 @@ const JournalDataTable = styled(ReportDataTable)`
         color: var(--color-table-total-text-color);
       }
       .tr:not(.no-results) {
-        height: 28px;
+        min-height: 28px;
       }
     }
   }

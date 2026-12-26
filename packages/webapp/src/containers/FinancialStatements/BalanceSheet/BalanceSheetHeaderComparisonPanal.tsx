@@ -147,4 +147,5 @@ const FlexSubFields = styled(Flex)`
 
 const BalanceSheetComparisonFieldsWrap = styled.div`
   width: 400px;
+  max-width: 100%;
 `;

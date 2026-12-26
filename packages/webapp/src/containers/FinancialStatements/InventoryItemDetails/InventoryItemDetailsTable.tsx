@@ -8,6 +8,15 @@ import { ReportDataTable, FinancialSheet } from '@/components';
 import { TableStyle } from '@/constants';
 import { defaultExpanderReducer, tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = [
+  'value',
+  'quantity',
+  'transaction_type',
+  'total',
+  'rate',
+];
+
 interface InventoryItemDetailsTableProps {
   companyName: string;
 }
@@ -50,6 +59,7 @@ export function InventoryItemDetailsTable({
         expandToggleColumn={1}
         expandColumnSpace={0.8}
         sticky={true}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>

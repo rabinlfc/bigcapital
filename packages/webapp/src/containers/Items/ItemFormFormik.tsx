@@ -137,7 +137,7 @@ export function ItemFormFormik({
 
 const ItemFormFields = styled.div`
   .${NS}-form-content, .${NS}-form-content {
-    min-width: 300px;
+    min-width: min(300px, 100%);
   }
   .${NS}-form-group {
     margin-bottom: 20px;

@@ -18,6 +18,14 @@ import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 import { handleViewTransactionDetail } from '@/containers/FinancialStatements/utils/transactionDrawer';
 import { defaultExpanderReducer, tableRowTypesToClassnames } from '@/utils';
 
+/** Columns that small screens show first. */
+const SMALL_SCREEN_KEYS = [
+  'amount',
+  'running_balance',
+  'reference_type',
+  'reference_number',
+];
+
 interface GeneralLedgerTableProps extends WithDrawerActionsProps {
   companyName: string;
 }
@@ -78,6 +86,7 @@ function GeneralLedgerTableInner({
         vListrowHeight={28}
         vListOverscanRowCount={0}
         TableCellRenderer={TableFastCell}
+        smallScreenKeys={SMALL_SCREEN_KEYS}
         styleName={TableStyle.Constrant}
       />
     </FinancialSheet>

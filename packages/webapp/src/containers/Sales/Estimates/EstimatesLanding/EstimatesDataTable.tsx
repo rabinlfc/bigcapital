@@ -23,6 +23,12 @@ const Table = createDashboardListTable({
   tableName: TABLES.ESTIMATES,
   rowName: 'estimate',
   identifierColumn: 'estimate_number',
+  smallScreenColumns: {
+    estimate_date: 76,
+    customer: 90,
+    status: 86,
+    amount: 99,
+  },
   ActionsMenu,
 });
 

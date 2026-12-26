@@ -2,6 +2,7 @@ import {
   fetchDashboardCashFlow,
   fetchDashboardIncomeAndExpenses,
   fetchDashboardNetProfit,
+  fetchDashboardOverview,
   fetchDashboardPayables,
   fetchDashboardReceivables,
 } from '@bigcapital/sdk-ts';
@@ -20,6 +21,8 @@ import type {
   DashboardIncomeAndExpensesResponse,
   DashboardNetProfitQuery,
   DashboardNetProfitResponse,
+  DashboardOverviewQuery,
+  DashboardOverviewResponse,
 } from '@bigcapital/sdk-ts';
 import { useAppIntlContext } from '@/components/AppIntlProvider';
 import { useApiFetcher } from '@/hooks/useRequest';
@@ -90,6 +93,19 @@ export function useDashboardNetProfitQuery(
     ...options,
     queryKey: dashboardKeys.netProfit(query),
     queryFn: () => fetchDashboardNetProfit(fetcher, query),
+  });
+}
+
+export function useDashboardOverviewQuery(
+  query: DashboardOverviewQuery,
+  options?: DashboardQueryOptions<DashboardOverviewResponse>,
+) {
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+
+  return useQuery({
+    ...options,
+    queryKey: dashboardKeys.overview(query),
+    queryFn: () => fetchDashboardOverview(fetcher, query),
   });
 }
 
