@@ -17,3 +17,6 @@ e2e/.auth/
 
 
 .pnpm-store
+
+# Output of backup.sh: holds the books and the .env secrets
+/backups/
