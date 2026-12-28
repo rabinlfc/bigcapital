@@ -241,10 +241,12 @@ function startServices() {
         local migrator_exit_code=$(docker inspect --format='{{.State.ExitCode}}' $migrator_container_id)
         if [ $migrator_exit_code -ne 0 ]; then
             echo "Bigcapital Server failed to start ❌"
-            stopServices
+            # Stop without removing the containers, "down" would delete the migration logs.
+            /bin/bash -c "$COMPOSE_CMD -f $DOCKER_FILE_PATH --env-file=$DOCKER_ENV_PATH stop"
             echo
-            echo "Please check the logs for the 'migrator' service and resolve the issue(s)."
-            echo "Stop the services by running the command: ./setup.sh stop"
+            echo "The database migration failed (exit code: $migrator_exit_code) and the services have been stopped."
+            echo "Please check the migration logs by running the command: docker logs bigcapital-database-migration"
+            echo "Once resolved, start the services again by running the command: ./setup.sh start"
             exit 1
         fi
         echo "   Database migration completed successfully ✅"
