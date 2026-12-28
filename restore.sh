@@ -7,17 +7,34 @@ set -euo pipefail
 umask 077
 
 SRC=$(cd "${1:?usage: restore.sh <backup-folder> [organization-id]}" && pwd); ORG=${2:-}
-COMPOSE=(docker compose -f docker-compose.prod.yml)
 MYSQL=bigcapital-mysql GARAGE=bigcapital-garage
 [ -f .env ] || { echo "No .env here. On a new server first run: tar -xzf $SRC/config.tar.gz" >&2; exit 1; }
 sql() { docker exec -i "$MYSQL" sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --default-character-set=utf8mb4 -N "$@"' sh "$@"; }
 envval() { sed -n "s/^$1=//p" .env | tail -1 | tr -d "\r\"'"; }
 PREFIX=$(envval TENANT_DB_NAME_PERFIX); PREFIX=${PREFIX:-bigcapital_tenant_}
+# The same compose files a plain `docker compose` would use here.
+FILES=${COMPOSE_FILE:-$(envval COMPOSE_FILE)}; FILES=${FILES:-docker-compose.prod.yml}; FILES=${FILES//:/ }
+COMPOSE=(docker compose); for f in $FILES; do COMPOSE+=(-f "$f"); done
 
 (cd "$SRC" && sha256sum --quiet -c SHA256SUMS) || { echo "Backup is damaged. Nothing was changed." >&2; exit 1; }
 if [ -n "$ORG" ]; then
   grep -qx "$PREFIX$ORG" "$SRC/databases.txt" || { echo "No $PREFIX$ORG in this backup. Nothing was changed." >&2; exit 1; }
 fi
+# A server that lacks a migration recorded in the backup can neither migrate nor
+# safely run that data, so find out now rather than after replacing everything.
+echo "Checking that the configured server version can run this backup..."
+known=$("${COMPOSE[@]}" run --rm --no-deps -T server sh -c \
+  'ls /app/packages/server/dist/database/tenant/migrations /app/packages/server/src/database/system/migrations' </dev/null)
+missing=$(gzip -dc "$SRC/databases.sql.gz" | grep -F 'INSERT INTO `knex_migrations`' \
+  | grep -oE "'[0-9]{14}_[^']+\.js'" | tr -d "'" | sort -u | grep -vxF "$known" || true)
+if [ -n "$missing" ]; then
+  echo "The server configured here ($FILES) lacks migrations this backup already has:" >&2
+  printf '  %s\n' $missing >&2
+  echo "Use the version that made the backup, or a newer one: see server-image.txt and source-commit.txt" >&2
+  echo "in the backup. For your own build, see docker-compose.local.yml. Nothing was changed." >&2
+  exit 1
+fi
+
 echo "This REPLACES ${ORG:+the books of $ORG in }the current data with the backup $(basename "$SRC")."
 read -rp "Type RESTORE to continue: " answer; [ "$answer" = RESTORE ] || { echo "Cancelled. Nothing was changed."; exit 1; }
 
@@ -47,7 +64,7 @@ else
   fi
 fi
 # Queued jobs (emails, cost runs) describe data that is gone. The app re-creates its schedules.
-docker exec "$(docker compose -f docker-compose.prod.yml ps -q redis)" redis-cli FLUSHALL >/dev/null
+"${COMPOSE[@]}" exec -T redis redis-cli FLUSHALL </dev/null >/dev/null
 
 # Bring an older backup up to the schema the installed server version expects.
 "${COMPOSE[@]}" run --rm --no-deps -T -w /app/packages/server server \
@@ -59,4 +76,4 @@ for db in $(sql -e "SELECT schema_name FROM information_schema.schemata WHERE LE
   sql "$db" -e "SELECT DATABASE(), 'invoice', ID, PROFILE_NAME, NEXT_INVOICE_DATE, DELIVERY_MODE FROM RECURRING_INVOICES WHERE STATUS='active' AND NEXT_INVOICE_DATE<=CURDATE()
     UNION ALL SELECT DATABASE(), 'journal', ID, '', NEXT_JOURNAL_DATE, '' FROM RECURRING_JOURNALS WHERE STATUS='active' AND NEXT_JOURNAL_DATE<=CURDATE()"
 done | grep . || echo "  none"
-echo; echo "When you are happy with that list, start with:  docker compose -f docker-compose.prod.yml up -d"
+echo; echo "When you are happy with that list, start with:  ${COMPOSE[*]} up -d"

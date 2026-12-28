@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Back up a self-hosted Bigcapital (docker-compose.prod.yml).
+# Back up a self-hosted Bigcapital (docker-compose.prod.yml, or your own build
+# through COMPOSE_FILE in .env; see docker-compose.local.yml).
 # Usage, from the folder holding docker-compose.prod.yml and .env:
 #   ./backup.sh [destination-folder]        (default: ./backups)
 # The result contains your books AND your secrets (.env). Encrypt it off-site.
@@ -7,16 +8,18 @@ set -euo pipefail
 umask 077
 
 ROOT=${1:-./backups}
-COMPOSE=(docker compose -f docker-compose.prod.yml)
 MYSQL=bigcapital-mysql GARAGE=bigcapital-garage SERVER=bigcapital-server
 [ -f .env ] && [ -f docker-compose.prod.yml ] || { echo "Run this next to .env and docker-compose.prod.yml" >&2; exit 1; }
+envval() { sed -n "s/^$1=//p" .env | tail -1 | tr -d "\r\"'"; }
+# The same compose files a plain `docker compose` would use here.
+FILES=${COMPOSE_FILE:-$(envval COMPOSE_FILE)}; FILES=${FILES:-docker-compose.prod.yml}; FILES=${FILES//:/ }
+COMPOSE=(docker compose); for f in $FILES; do COMPOSE+=(-f "$f"); done
 
 mkdir -p "$ROOT"
 OUT=$(cd "$ROOT" && pwd)/$(date -u +%Y%m%dT%H%M%SZ)
 TMP=$OUT.incomplete          # renamed only when every step has succeeded
 mkdir "$TMP"
 sql() { docker exec -i "$MYSQL" sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -N "$@"' sh "$@"; }
-envval() { sed -n "s/^$1=//p" .env | tail -1 | tr -d "\r\"'"; }
 
 # 1. Databases: the system one plus one per company, in a single consistent snapshot.
 SYSTEM=$(envval SYSTEM_DB_NAME); PREFIX=$(envval TENANT_DB_NAME_PERFIX); PREFIX=${PREFIX:-bigcapital_tenant_}
@@ -43,8 +46,11 @@ if docker inspect "$GARAGE" >/dev/null 2>&1; then
 fi
 
 # 3. Secrets and config, plus the exact server version this data belongs to.
-tar -czf "$TMP/config.tar.gz" .env docker-compose.prod.yml docker
+# shellcheck disable=SC2086
+tar -czf "$TMP/config.tar.gz" .env docker $FILES
 docker image inspect -f '{{join .RepoDigests "\n"}}' "$(docker inspect -f '{{.Image}}' "$SERVER")" > "$TMP/server-image.txt"
+# Your own build is not in any registry: note the commit to rebuild it from.
+git describe --always --dirty --abbrev=40 --exclude '*' > "$TMP/source-commit.txt" 2>/dev/null || rm -f "$TMP/source-commit.txt"
 
 (cd "$TMP" && sha256sum -- * > SHA256SUMS)
 mv "$TMP" "$OUT"

@@ -1,0 +1,64 @@
+# Runs this checkout (your server, UI and migrations) instead of the official
+# bigcapitalhq images. It only works on top of docker-compose.prod.yml, and needs
+# Docker Compose 2.24.4 or newer (`docker compose version`).
+#
+# Turn it on once, in the `.env` next to this file:
+#   COMPOSE_FILE=docker-compose.prod.yml:docker-compose.local.yml
+#
+# Then, now and after every change or `git pull`:
+#   docker compose build && docker compose run --rm database_migration && docker compose up -d
+#
+# Keep that order. If the build or a migration fails, the site keeps running the
+# old version. `docker compose up -d --build` alone stops the old server before it
+# migrates, so there a failed migration means downtime.
+#
+# Do not pass `-f docker-compose.prod.yml` and do not use `./setup.sh start` or
+# `./setup.sh upgrade`: both ignore COMPOSE_FILE and bring the official images
+# back. Your data survives that, your server and UI changes do not. Official
+# releases reach you only when you merge them and build again.
+
+services:
+  # `localhost/` keeps Docker from ever looking these images up in a registry.
+  server:
+    image: localhost/bigcapital-server
+    build:
+      context: ./
+      dockerfile: packages/server/Dockerfile
+    labels: !reset []
+    depends_on:
+      # New code never serves an old schema, whichever way it is started.
+      database_migration:
+        condition: service_completed_successfully
+
+  webapp:
+    image: localhost/bigcapital-webapp
+    build:
+      context: ./
+      dockerfile: packages/webapp/Dockerfile
+    labels: !reset []
+
+  # Migrates with this checkout's migrations instead of the official ones.
+  database_migration:
+    image: localhost/bigcapital-server
+    build: !override
+      context: ./
+      dockerfile: packages/server/Dockerfile
+    working_dir: /app/packages/server
+    command: sh -c "node dist/cli.js system:migrate:latest && node dist/cli.js tenants:migrate:latest"
+    healthcheck:
+      disable: true
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    # Over TCP, because the image's first-run setup only listens on the socket.
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1']
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  # Would replace your build with the official one. Zero also removes a running one.
+  auto-update:
+    scale: 0
