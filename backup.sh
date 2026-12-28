@@ -13,12 +13,28 @@ MYSQL=bigcapital-mysql GARAGE=bigcapital-garage SERVER=bigcapital-server
 envval() { sed -n "s/^$1=//p" .env | tail -1 | tr -d "\r\"'"; }
 # The same compose files a plain `docker compose` would use here.
 FILES=${COMPOSE_FILE:-$(envval COMPOSE_FILE)}; FILES=${FILES:-docker-compose.prod.yml}; FILES=${FILES//:/ }
-COMPOSE=(docker compose); for f in $FILES; do COMPOSE+=(-f "$f"); done
+
+[ "$(docker inspect -f '{{.State.Running}}' "$MYSQL")" = true ] || { echo "$MYSQL is not running. Nothing was backed up." >&2; exit 1; }
+# Another folder's .env and compose files would not match the data being saved.
+FROM=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$MYSQL")
+if [ -d "$FROM" ] && ! [ "$FROM" -ef . ]; then
+  echo "Bigcapital is running from $FROM, not from this folder. Run backup.sh there. Nothing was backed up." >&2; exit 1
+fi
 
 mkdir -p "$ROOT"
 OUT=$(cd "$ROOT" && pwd)/$(date -u +%Y%m%dT%H%M%SZ)
 TMP=$OUT.incomplete          # renamed only when every step has succeeded
 mkdir "$TMP"
+GARAGE_STOPPED=
+finish() {
+  status=$?
+  if [ -n "$GARAGE_STOPPED" ] && ! docker start "$GARAGE" >/dev/null; then
+    echo "Could not start $GARAGE again. Attachments are unavailable until you run: docker start $GARAGE" >&2; status=1
+  fi
+  [ "$status" = 0 ] || echo "BACKUP FAILED. Do not use $TMP" >&2
+  exit "$status"
+}
+trap finish EXIT
 sql() { docker exec -i "$MYSQL" sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -N "$@"' sh "$@"; }
 
 # 1. Databases: the system one plus one per company, in a single consistent snapshot.
@@ -38,11 +54,11 @@ gzip -dc "$TMP/databases.sql.gz" | tail -1 | grep -q '^-- Dump completed' || { e
 #    Garage stops for a few seconds: its metadata file is only safe to copy at rest.
 if docker inspect "$GARAGE" >/dev/null 2>&1; then
   IMG=$(docker inspect -f '{{.Image}}' "$MYSQL")   # already on this server, and has tar
-  trap '"${COMPOSE[@]}" start garage >/dev/null 2>&1 || true' EXIT
-  "${COMPOSE[@]}" stop garage 2>/dev/null
+  GARAGE_STOPPED=1
+  docker stop "$GARAGE" >/dev/null
   docker run --rm --volumes-from "$GARAGE:ro" --entrypoint tar "$IMG" -C /var/lib/garage -cf - . | gzip > "$TMP/garage.tar.gz"
-  "${COMPOSE[@]}" start garage 2>/dev/null
-  trap - EXIT
+  docker start "$GARAGE" >/dev/null
+  GARAGE_STOPPED=
 fi
 
 # 3. Secrets and config, plus the exact server version this data belongs to.
