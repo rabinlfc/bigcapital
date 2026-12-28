@@ -39,6 +39,7 @@ services:
 
   gotenberg:
     image: gotenberg/gotenberg:7
+    command: ['gotenberg', '--chromium-disable-javascript']
     ports:
       - '9000:3000'
 
@@ -75,7 +76,6 @@ services:
       - GARAGE_ADMIN_TOKEN=${GARAGE_ADMIN_TOKEN}
     volumes:
       - ./docker/garage/garage.toml:/etc/garage.toml
-      - ./docker/garage/setup.sh:/garage-setup/setup.sh
       - garage:/var/lib/garage
     ports:
       - '3900:3900'

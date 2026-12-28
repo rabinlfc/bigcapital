@@ -1,112 +1,136 @@
 #!/usr/bin/env bash
 #
-# One-time bootstrap for the Garage server.
+# One-time bootstrap for the self-hosted Garage (S3) server.
 #
-# Run inside the running container:
-#   docker compose exec server bash /garage-setup/setup.sh
-#   (or: docker compose exec garage bash /garage-setup/setup.sh)
+# Run it on the Docker host, from the repository root, once the garage
+# container is up:
 #
-# Prerequisites (set in the compose file / .env):
-#   GARAGE_RPC_SECRET   must match the node's RPC secret.
-#   GARAGE_ADMIN_TOKEN  admin API token (also used by the CLI).
-#   S3_BUCKET           bucket to create (defaults to "bigcapital").
+#   docker compose up -d garage        # add -f docker-compose.prod.yml in production
+#   bash docker/garage/setup.sh
 #
-# The script is idempotent: re-running it on an already configured
-# cluster is a no-op.
+# The Garage image contains only the /garage binary (no shell), so this script
+# cannot run inside the container; it calls the binary through
+# `docker compose exec` instead.
+#
+# Settings are read from the environment, then from `.env`:
+#   S3_BUCKET            bucket to create (default "bigcapital").
+#   GARAGE_LOCAL_ZONE    zone of the node in the layout (default "dc1").
+#   GARAGE_CAPACITY      capacity of the node in the layout (default "10G").
+#
+# Re-running is harmless: an applied layout, the access key and the bucket are
+# kept as they are, and the same credentials are printed again.
 
 set -euo pipefail
 
-GARAGE_LOCAL_ZONE="${GARAGE_LOCAL_ZONE:-dc1}"
-GARAGE_CAPACITY="${GARAGE_CAPACITY:-10G}"
-S3_BUCKET="${S3_BUCKET:-bigcapital}"
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 
-if command -v garage >/dev/null 2>&1; then
-  GARAGE_BIN="garage"
-elif [ -x /garage ]; then
-  GARAGE_BIN="/garage"
-else
-  echo "ERROR: could not find the 'garage' CLI in PATH or at /garage." >&2
+KEY_NAME="bigcapital"
+
+die() {
+  echo "ERROR: $*" >&2
   exit 1
-fi
+}
 
-echo "==> Waiting for the Garage node to answer on the RPC/admin endpoints..."
-for _ in $(seq 1 30); do
-  if ${GARAGE_BIN} status >/dev/null 2>&1; then
+# setting NAME DEFAULT: value from the environment, `.env` or the default.
+setting() {
+  local value="${!1:-}"
+  if [ -z "${value}" ] && [ -f .env ]; then
+    value=$(sed -n "s/^[[:space:]]*$1=//p" .env | tail -n1 |
+      sed -e 's/[[:space:]]#.*$//' -e 's/[[:space:]]*$//' \
+        -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'\$/\1/")
+  fi
+  echo "${value:-$2}"
+}
+
+# Lower log levels hide the connection logs; errors are still printed.
+garage() {
+  docker --log-level error compose exec -T -e RUST_LOG=error garage /garage "$@" </dev/null
+}
+
+# field LABEL: value of a "LABEL: value" line read from stdin.
+field() {
+  sed -n "s/^$1:[[:space:]]*//p"
+}
+
+GARAGE_LOCAL_ZONE=$(setting GARAGE_LOCAL_ZONE dc1)
+GARAGE_CAPACITY=$(setting GARAGE_CAPACITY 10G)
+S3_BUCKET=$(setting S3_BUCKET bigcapital)
+
+echo "==> Waiting for Garage to answer..."
+ready=""
+for _ in $(seq 1 15); do
+  if error=$(garage status 2>&1 >/dev/null); then
+    ready=1
     break
   fi
   sleep 2
 done
-if ! ${GARAGE_BIN} status >/dev/null 2>&1; then
-  echo "ERROR: Garage did not become reachable. Is the daemon running?" >&2
-  exit 1
+if [ -z "${ready}" ]; then
+  echo "${error}" >&2
+  die "Garage is not reachable. Check that the container is running (docker compose up -d garage), that GARAGE_RPC_SECRET is set in .env (openssl rand -hex 32), and its logs (docker compose logs garage)."
 fi
 
-NODE_ID=$(${GARAGE_BIN} node id 2>/dev/null | awk 'NR==1{print $1}')
-if [ -z "${NODE_ID}" ]; then
-  echo "ERROR: could not determine the node id (garage node id)." >&2
-  exit 1
-fi
+# A fresh node is listed under HEALTHY NODES in `garage status` before it has a
+# role, so rely on the layout version: 0 means no layout was ever applied.
+LAYOUT_VERSION=$(garage layout show | field "Current cluster layout version")
+[ -n "${LAYOUT_VERSION}" ] || die "could not read the cluster layout version."
 
-# Apply the cluster layout only when the node is not part of a live layout yet.
-if ${GARAGE_BIN} status | grep -q "Healthy"; then
-  echo "==> Node is already part of a healthy layout, skipping layout assignment."
+if [ "${LAYOUT_VERSION}" != "0" ]; then
+  echo "==> Cluster layout already applied (version ${LAYOUT_VERSION}), skipping."
 else
-  echo "==> Assigning cluster layout (node ${NODE_ID}, zone ${GARAGE_LOCAL_ZONE}, capacity ${GARAGE_CAPACITY})..."
-  # 'assign' fails harmlessly if already assigned; 'apply' fails harmlessly if nothing is staged.
-  ${GARAGE_BIN} layout assign "${NODE_ID}" -z "${GARAGE_LOCAL_ZONE}" -c "${GARAGE_CAPACITY}" >/dev/null 2>&1 || true
-  ${GARAGE_BIN} layout apply --version 1 >/dev/null 2>&1 || ${GARAGE_BIN} layout apply >/dev/null 2>&1 || true
-
-  echo "==> Waiting for the cluster to become healthy..."
-  for _ in $(seq 1 30); do
-    if ${GARAGE_BIN} status | grep -q "Healthy"; then
-      break
-    fi
-    sleep 2
-  done
-  ${GARAGE_BIN} status | grep -q "Healthy" || {
-    echo "ERROR: Garage did not become healthy. Inspect: ${GARAGE_BIN} status" >&2
-    exit 1
-  }
+  # Prints <id> or <id>@<address>; explanatory notes go to stderr.
+  NODE_ID=$(garage node id -q 2>/dev/null) || die "could not determine the node id."
+  NODE_ID="${NODE_ID%%@*}"
+  echo "==> Applying cluster layout (zone ${GARAGE_LOCAL_ZONE}, capacity ${GARAGE_CAPACITY})..."
+  garage layout assign "${NODE_ID}" -z "${GARAGE_LOCAL_ZONE}" -c "${GARAGE_CAPACITY}" >/dev/null
+  garage layout apply --version 1 >/dev/null
 fi
 
-# Access key (idempotent).
-if ${GARAGE_BIN} key list | grep -qw bigcapital; then
-  echo "==> Access key 'bigcapital' already exists, reusing it."
-  KEY_ID=$(${GARAGE_BIN} key info bigcapital | awk '/Key ID/{print $NF}' | head -n1)
-  SECRET_KEY=""
+# Garage allows several keys with the same name, and then refuses to look them
+# up by name. Always work with the key id, preferring the one already in use.
+KEYS=$(garage key list)
+KEY_IDS=$(echo "${KEYS}" | awk -v name="${KEY_NAME}" 'NF == 2 && $2 == name { print $1 }')
+CURRENT_KEY_ID=$(setting S3_ACCESS_KEY_ID "")
+if [ -n "${CURRENT_KEY_ID}" ] && grep -qxF -- "${CURRENT_KEY_ID}" <<<"${KEY_IDS}"; then
+  KEY_ID="${CURRENT_KEY_ID}"
 else
-  echo "==> Creating access key 'bigcapital'..."
-  OUT=$(${GARAGE_BIN} key create --name bigcapital)
-  KEY_ID=$(echo "${OUT}" | awk '/Key ID/{print $NF}' | head -n1)
-  SECRET_KEY=$(echo "${OUT}" | awk '/Secret key/{print $NF}' | head -n1)
-  echo "    Key ID: ${KEY_ID}"
+  KEY_ID="${KEY_IDS%%$'\n'*}"
 fi
 
-# Bucket (idempotent).
-if ${GARAGE_BIN} bucket list | grep -qw "${S3_BUCKET}"; then
+if [ -n "${KEY_ID}" ]; then
+  echo "==> Access key '${KEY_NAME}' already exists, reusing it."
+else
+  echo "==> Creating access key '${KEY_NAME}'..."
+  KEY_ID=$(garage key create "${KEY_NAME}" | field "Key ID")
+fi
+SECRET_KEY=$(garage key info --show-secret "${KEY_ID}" | field "Secret key")
+[ -n "${KEY_ID}" ] && [ -n "${SECRET_KEY}" ] || die "could not read the access key."
+
+if garage bucket info "${S3_BUCKET}" >/dev/null 2>&1; then
   echo "==> Bucket '${S3_BUCKET}' already exists, skipping."
 else
   echo "==> Creating bucket '${S3_BUCKET}'..."
-  ${GARAGE_BIN} bucket create "${S3_BUCKET}"
+  garage bucket create "${S3_BUCKET}" >/dev/null
 fi
 
-# Allow the key to read/write the bucket.
-echo "==> Allowing key 'bigcapital' on bucket '${S3_BUCKET}'..."
-${GARAGE_BIN} bucket allow --read --write --owner --key bigcapital --bucket "${S3_BUCKET}"
+echo "==> Allowing the key on bucket '${S3_BUCKET}'..."
+garage bucket allow --read --write --owner --key "${KEY_ID}" "${S3_BUCKET}" >/dev/null
 
-echo ""
-echo "================================================================"
-echo " Garage is ready. Add the following to your .env file:"
-echo "================================================================"
-echo "S3_REGION=garage"
-if [ -n "${SECRET_KEY:-}" ]; then
-  echo "S3_ACCESS_KEY_ID=${KEY_ID}"
-  echo "S3_SECRET_ACCESS_KEY=${SECRET_KEY}"
-else
-  echo "S3_ACCESS_KEY_ID=${KEY_ID}"
-  echo "S3_SECRET_ACCESS_KEY= (get the secret with: garage key info bigcapital)"
-fi
-echo "S3_ENDPOINT=http://garage:3900"
-echo "S3_BUCKET=${S3_BUCKET}"
-echo "S3_FORCE_PATH_STYLE=true"
-echo "================================================================"
+cat <<EOT
+
+================================================================
+ Garage is ready. Set the following in your .env file:
+================================================================
+S3_REGION=garage
+S3_ACCESS_KEY_ID=${KEY_ID}
+S3_SECRET_ACCESS_KEY=${SECRET_KEY}
+S3_ENDPOINT=http://garage:3900
+S3_BUCKET=${S3_BUCKET}
+S3_FORCE_PATH_STYLE=true
+================================================================
+If the server runs on the host instead of in Docker (development), set
+S3_ENDPOINT to http://localhost:3900 instead.
+
+Then recreate the server so it picks up the new values:
+  docker compose -f docker-compose.prod.yml up -d server
+EOT

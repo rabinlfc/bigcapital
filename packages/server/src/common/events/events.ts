@@ -1,4 +1,7 @@
 export const events = {
+  salesChannel: {
+    onPostingUndone: 'onSalesChannelPostingUndone',
+  },
   /**
    * Authentication service.
    */
@@ -68,6 +71,10 @@ export const events = {
    * Organization subscription.
    */
   subscription: {
+    onSubscriptionCheckoutCreated: 'onSubscriptionCheckoutCreated',
+    onSubscriptionCheckoutCompleted: 'onSubscriptionCheckoutCompleted',
+    onSubscriptionCheckoutExpired: 'onSubscriptionCheckoutExpired',
+
     onSubscriptionCancel: 'onSubscriptionCancel',
     onSubscriptionCancelled: 'onSubscriptionCancelled',
 
@@ -147,6 +154,7 @@ export const events = {
    * Expenses service.
    */
   expenses: {
+    onViewed: 'onExpenseViewed',
     onCreating: 'onExpenseCreating',
     onCreated: 'onExpenseCreated',
 
@@ -283,6 +291,7 @@ export const events = {
    * Payment receipts service.
    */
   paymentReceive: {
+    onViewed: 'onPaymentReceiveViewed',
     onPdfViewed: 'onPaymentReceivedPdfViewed',
 
     onCreated: 'onPaymentReceiveCreated',
@@ -309,6 +318,7 @@ export const events = {
    * Bills service.
    */
   bill: {
+    onViewed: 'onBillViewed',
     onCreating: 'onBillCreating',
     onCreated: 'onBillCreated',
 
@@ -329,6 +339,7 @@ export const events = {
    * Bill payments service.
    */
   billPayment: {
+    onViewed: 'onBillPaymentViewed',
     onCreating: 'onBillPaymentCreating',
     onCreated: 'onBillPaymentCreated',
 
@@ -715,7 +726,21 @@ export const events = {
     onInactivated: 'onTaxRateInactivated',
   },
 
+  recurringInvoice: {
+    onCreated: 'onRecurringInvoiceCreated',
+    onEdited: 'onRecurringInvoiceEdited',
+    onDeleted: 'onRecurringInvoiceDeleted',
+    onPaused: 'onRecurringInvoicePaused',
+    onResumed: 'onRecurringInvoiceResumed',
+    onGenerated: 'onRecurringInvoiceGenerated',
+    onGenerationFailed: 'onRecurringInvoiceGenerationFailed',
+    onCompleted: 'onRecurringInvoiceCompleted',
+  },
+
   plaid: {
+    onConnectionFailed: 'onPlaidConnectionFailed',
+    onSyncCompleted: 'onPlaidSyncCompleted',
+    onSyncFailed: 'onPlaidSyncFailed',
     onItemCreated: 'onPlaidItemCreated',
     onTransactionsSynced: 'onPlaidTransactionsSynced',
     onWebhookReceived: 'onPlaidWebhookReceived',
@@ -767,9 +792,13 @@ export const events = {
 
   // Import files.
   import: {
+    onFileUploaded: 'onImportFileUploaded',
+    onColumnsMapped: 'onImportColumnsMapped',
+    onPreviewed: 'onImportFilePreviewed',
     onProcessing: 'onImportFileProcessing',
     onProcessed: 'onImportFileProcessed',
     onImportCommitted: 'onImportFileCommitted',
+    onFailed: 'onImportFileFailed',
   },
 
   // Branding templates
