@@ -1,13 +1,73 @@
 import {
   deleteAttachment,
-  fetchAttachment,
+  fetchAttachmentBlob,
+  fetchAttachmentLinks,
+  fetchAttachments,
   uploadAttachment,
 } from '@bigcapital/sdk-ts';
-import { useMutation, UseMutationOptions } from '@tanstack/react-query';
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type UseMutationOptions,
+} from '@tanstack/react-query';
+import { chunk } from 'lodash';
+import { useAuthOrganizationId } from '../../state/authentication';
 import { downloadFile } from '../../useDownloadFile';
 import { useApiFetcher } from '../../useRequest';
+import { attachmentsKeys } from './query-keys';
 
 type UploadAttachmentResponse = Awaited<ReturnType<typeof uploadAttachment>>;
+
+/**
+ * Read a page of document metadata without downloading the underlying files.
+ */
+export function useAttachments(page: number, pageSize: number) {
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+  const lists = attachmentsKeys.lists(useAuthOrganizationId());
+  return useQuery({
+    queryKey: [...lists, page, pageSize],
+    /**
+     * Request the latest upload dates and linked record types.
+     */
+    queryFn: () => fetchAttachments(fetcher, { page, pageSize }),
+    refetchOnMount: 'always',
+    retry: false,
+  });
+}
+
+/**
+ * Cancel in-flight previews on close and release the file from memory.
+ */
+export function useAttachmentBlob(key: string) {
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+  return useQuery({
+    queryKey: attachmentsKeys.file(useAuthOrganizationId(), key),
+    /**
+     * Fetch the original file with the current workspace credentials.
+     */
+    queryFn: ({ signal }) => fetchAttachmentBlob(fetcher, key, signal),
+    gcTime: 0,
+    staleTime: Infinity,
+    retry: false,
+  });
+}
+
+/**
+ * Load only the linked transactions the current user can view while the preview is open.
+ */
+export function useAttachmentLinks(key: string) {
+  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+  return useQuery({
+    queryKey: attachmentsKeys.links(useAuthOrganizationId(), key),
+    /**
+     * Cancel the reference lookup when the user closes the preview.
+     */
+    queryFn: ({ signal }) => fetchAttachmentLinks(fetcher, key, signal),
+    gcTime: 0,
+    retry: false,
+  });
+}
 
 function toFormData(values: FormData | Record<string, unknown>): FormData {
   if (values instanceof FormData) {
@@ -46,6 +106,64 @@ export function useDeleteAttachment(
 }
 
 /**
+ * Delete each stored file independently, then refresh the list and affected transactions once.
+ */
+export function useBulkDeleteAttachments() {
+  const fetcher = useApiFetcher();
+  const client = useQueryClient();
+  const queryKey = attachmentsKeys.lists(useAuthOrganizationId());
+  return useMutation({
+    retry: false,
+    /**
+     * Limit concurrent storage requests and record which deletes the server confirmed.
+     */
+    async mutationFn(keys: string[]) {
+      const deleted = new Set<string>();
+      for (const batch of chunk(keys, 5)) {
+        const results = await Promise.allSettled(
+          batch.map(
+            /**
+             * Use the complete tenant-prefixed key through the existing attachment endpoint.
+             */
+            (key) => deleteAttachment(fetcher, key),
+          ),
+        );
+        for (const [index, result] of results.entries()) {
+          if (result.status === 'fulfilled') deleted.add(batch[index]);
+        }
+      }
+      return deleted;
+    },
+    /**
+     * A linked transaction can still have the old attachment list in its detail cache.
+     */
+    async onSuccess(deleted) {
+      await client.invalidateQueries({ queryKey });
+      if (!deleted.size) return;
+      await client.invalidateQueries({
+        /**
+         * Refresh only records that contain a successfully deleted attachment.
+         */
+        predicate({ state: { data } }) {
+          if (!data || typeof data !== 'object' || !('attachments' in data)) {
+            return false;
+          }
+          return (
+            Array.isArray(data.attachments) &&
+            data.attachments.some(
+              /**
+               * Match the document key across all linked record types.
+               */
+              (attachment) => deleted.has(attachment?.key),
+            )
+          );
+        },
+      });
+    },
+  });
+}
+
+/**
  * Downloads an attachment through the API. The object storage may only be
  * reachable by the server, so the browser can't rely on its presigned URLs.
  */
@@ -56,7 +174,7 @@ export function useDownloadAttachment(
   return useMutation({
     ...props,
     mutationFn: async ({ key, filename }) => {
-      downloadFile(await fetchAttachment(fetcher, key), filename);
+      downloadFile(await fetchAttachmentBlob(fetcher, key), filename);
     },
   });
 }
