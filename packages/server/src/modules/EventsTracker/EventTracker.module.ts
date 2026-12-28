@@ -20,10 +20,19 @@ import { PaymentLinkEventsTracker } from './events/PaymentLinkEventsTracker';
 import { StripeIntegrationEventsTracker } from './events/StripeIntegrationEventsTracker';
 import { PostHogModule } from './postHog.module';
 import { ReportsEventsTracker } from './events/ReportsEventsTracker';
+import { SubscriptionEventsTracker } from './events/SubscriptionEventsTracker';
+import { TransactionsLockingEventsTracker } from './events/TransactionsLockingEventsTracker';
+import { ImportEventsTracker } from './events/ImportEventsTracker';
+import { DocumentEventsTracker } from './events/DocumentEventsTracker';
+import { BankReconciliationEventsTracker } from './events/BankReconciliationEventsTracker';
+import { RecurringInvoiceEventsTracker } from './events/RecurringInvoiceEventsTracker';
 
 @Module({
   imports: [PostHogModule],
   providers: [
+    RecurringInvoiceEventsTracker,
+    BankReconciliationEventsTracker,
+    DocumentEventsTracker,
     SaleInvoiceEventsTracker,
     SaleEstimateEventsTracker,
     PaymentMadeEventsTracker,
@@ -44,6 +53,9 @@ import { ReportsEventsTracker } from './events/ReportsEventsTracker';
     PaymentLinkEventsTracker,
     StripeIntegrationEventsTracker,
     ReportsEventsTracker,
+    SubscriptionEventsTracker,
+    TransactionsLockingEventsTracker,
+    ImportEventsTracker,
   ],
 })
 export class EventTrackerModule {}
