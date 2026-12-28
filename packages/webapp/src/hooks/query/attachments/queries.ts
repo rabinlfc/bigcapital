@@ -2,7 +2,6 @@ import {
   deleteAttachment,
   fetchAttachmentBlob,
   fetchAttachmentLinks,
-  fetchAttachmentPresignedUrl,
   fetchAttachments,
   uploadAttachment,
 } from '@bigcapital/sdk-ts';
@@ -14,9 +13,9 @@ import {
 } from '@tanstack/react-query';
 import { chunk } from 'lodash';
 import { useAuthOrganizationId } from '../../state/authentication';
+import { downloadFile } from '../../useDownloadFile';
 import { useApiFetcher } from '../../useRequest';
 import { attachmentsKeys } from './query-keys';
-import type { AttachmentPresignedUrlResponse } from '@bigcapital/sdk-ts';
 
 type UploadAttachmentResponse = Awaited<ReturnType<typeof uploadAttachment>>;
 
@@ -164,12 +163,18 @@ export function useBulkDeleteAttachments() {
   });
 }
 
-export function useGetPresignedUrlAttachment(
-  props?: UseMutationOptions<AttachmentPresignedUrlResponse, Error, string>,
+/**
+ * Downloads an attachment through the API. The object storage may only be
+ * reachable by the server, so the browser can't rely on its presigned URLs.
+ */
+export function useDownloadAttachment(
+  props?: UseMutationOptions<void, Error, { key: string; filename: string }>,
 ) {
-  const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
+  const fetcher = useApiFetcher();
   return useMutation({
     ...props,
-    mutationFn: (key: string) => fetchAttachmentPresignedUrl(fetcher, key),
+    mutationFn: async ({ key, filename }) => {
+      downloadFile(await fetchAttachmentBlob(fetcher, key), filename);
+    },
   });
 }
