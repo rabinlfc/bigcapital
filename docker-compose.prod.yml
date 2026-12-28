@@ -32,8 +32,6 @@ services:
     container_name: bigcapital-webapp
     image: bigcapitalhq/webapp:latest
     restart: on-failure
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
     networks:
       - bigcapital_network
 
@@ -50,8 +48,6 @@ services:
       - redis
       - garage
     restart: on-failure
-    labels:
-      - "com.centurylinklabs.watchtower.enable=true"
     networks:
       - bigcapital_network
     env_file:
@@ -80,16 +76,23 @@ services:
 
   database_migration:
     container_name: bigcapital-database-migration
-    build:
-      context: ./
-      dockerfile: docker/migration/Dockerfile
+    # The same image as the server, so the migrations always match its code.
+    image: bigcapitalhq/server:latest
+    working_dir: /app/packages/server
+    command: sh -c "node dist/cli.js system:migrate:latest && node dist/cli.js tenants:migrate:latest"
+    # The image's health check probes the HTTP server, which does not run here.
+    healthcheck:
+      disable: true
+    # Interrupting a migration can leave a half-applied schema: let it finish.
+    stop_grace_period: 5m
     env_file:
       - .env
     environment:
       # Migrations run inside the compose network, not on the host.
       - DB_HOST=mysql
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - bigcapital_network
 
@@ -105,6 +108,12 @@ services:
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}
     volumes:
       - mysql:/var/lib/mysql
+    # Over TCP, because the image's first-run setup only listens on the socket.
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1']
+      interval: 5s
+      timeout: 5s
+      retries: 60
     expose:
       - '3306'
     networks:
@@ -162,16 +171,26 @@ services:
     networks:
       - bigcapital_network
 
-  # Auto-updates the containers labelled "com.centurylinklabs.watchtower.enable=true"
-  # (webapp and server) by polling the registry for newer :latest images.
+  # Polls the registry for newer webapp and server images. A new server image
+  # migrates the databases first (in a one-off database_migration container) and
+  # replaces the running containers only if that succeeds; otherwise the old
+  # version keeps running and this container is reported as unhealthy.
   # Everything else (mysql, redis, gotenberg, garage, clickhouse, proxy) is untouched.
   auto-update:
     container_name: bigcapital-auto-update
-    image: containrrr/watchtower:1.7.1
+    image: docker:28-cli
+    init: true
     restart: on-failure
+    entrypoint: ['sh', '/project/docker/auto-update/auto-update.sh']
+    environment:
+      - AUTO_UPDATE_INTERVAL=${AUTO_UPDATE_INTERVAL:-3600}
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-    command: --label-enable --cleanup --interval ${AUTO_UPDATE_INTERVAL:-3600}
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./:/project:ro
+    healthcheck:
+      test: ['CMD', 'test', '!', '-e', '/tmp/auto-update-failed']
+      interval: 30s
+      retries: 1
     networks:
       - bigcapital_network
 
