@@ -2,6 +2,11 @@ import { Command } from 'nest-commander';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { BaseCommand } from './BaseCommand';
+import {
+  migrateToLatest,
+  waitForDatabase,
+  withMigrationLock,
+} from '../utils/migrations';
 
 @Injectable()
 @Command({
@@ -13,11 +18,19 @@ export class SystemMigrateLatestCommand extends BaseCommand {
     super(configService);
   }
 
+  /** Migrates the system database once it is reachable and no other replica is migrating. */
   async run(): Promise<void> {
     try {
       const sysKnex = this.initSystemKnex();
-      const [batchNo, log] = await sysKnex.migrate.latest();
+      await waitForDatabase(sysKnex);
+      const { batchNo, log, aheadReason } = await withMigrationLock(
+        sysKnex,
+        () => migrateToLatest(sysKnex),
+      );
 
+      if (aheadReason) {
+        this.log(`Warning: the schema is newer than the code. ${aheadReason}`);
+      }
       if (log.length === 0) {
         this.success('Already up to date');
       }
