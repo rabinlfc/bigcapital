@@ -15,6 +15,17 @@ PREFIX=$(envval TENANT_DB_NAME_PERFIX); PREFIX=${PREFIX:-bigcapital_tenant_}
 # The same compose files a plain `docker compose` would use here.
 FILES=${COMPOSE_FILE:-$(envval COMPOSE_FILE)}; FILES=${FILES:-docker-compose.prod.yml}; FILES=${FILES//:/ }
 COMPOSE=(docker compose); for f in $FILES; do COMPOSE+=(-f "$f"); done
+# Compose reports progress on stderr too, so show it only when the command fails.
+compose() { local out; out=$("${COMPOSE[@]}" "$@" 2>&1) || { echo "$out" >&2; return 1; }; }
+
+# Compose only manages containers started from this folder, and their names are fixed.
+FROM=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$MYSQL" 2>/dev/null || true)
+if [ -d "$FROM" ] && ! [ "$FROM" -ef . ]; then
+  echo "Bigcapital was started from $FROM, not from this folder. Nothing was changed." >&2
+  USED=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.config_files"}}' "$MYSQL")
+  echo "Restore there, or stop it first (never add -v, it deletes the data):  docker compose -f ${USED//,/ -f } down" >&2
+  exit 1
+fi
 
 (cd "$SRC" && sha256sum --quiet -c SHA256SUMS) || { echo "Backup is damaged. Nothing was changed." >&2; exit 1; }
 if [ -n "$ORG" ]; then
@@ -37,18 +48,21 @@ fi
 
 echo "This REPLACES ${ORG:+the books of $ORG in }the current data with the backup $(basename "$SRC")."
 read -rp "Type RESTORE to continue: " answer; [ "$answer" = RESTORE ] || { echo "Cancelled. Nothing was changed."; exit 1; }
+STATE="The current data was not changed, but the server may be stopped."
+trap 's=$?; [ "$s" = 0 ] || echo "RESTORE FAILED. $STATE" >&2' EXIT
 
 # Stop everything that writes, including the auto-updater that could restart the server.
 "${COMPOSE[@]}" stop auto-update 2>/dev/null || true   # may be disabled in the compose file
-"${COMPOSE[@]}" stop server 2>/dev/null
-"${COMPOSE[@]}" up -d mysql redis 2>/dev/null
+compose stop server
+compose up -d mysql redis
 # On a new server the first start takes a while. Ready = answers over TCP with the app's own login.
 for i in $(seq 1 90); do
   docker exec "$MYSQL" sh -c 'mysql -h127.0.0.1 -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" -e "SELECT 1"' >/dev/null 2>&1 && break
-  [ "$i" = 90 ] && { echo "Database did not become ready. Nothing was changed." >&2; exit 1; }
+  [ "$i" = 90 ] && { echo "Database did not become ready." >&2; exit 1; }
   sleep 2
 done
 
+STATE="The data may be partly restored: do not start the server. Fix the cause and run this again."
 if [ -n "$ORG" ]; then
   # The dump's header (character set, key checks) plus only this company's section.
   gzip -dc "$SRC/databases.sql.gz" | awk -v want="-- Current Database: \`$PREFIX$ORG\`" \
@@ -57,10 +71,10 @@ else
   gzip -dc "$SRC/databases.sql.gz" | sql
   if [ -f "$SRC/garage.tar.gz" ]; then
     IMG=$(docker inspect -f '{{.Image}}' "$MYSQL")
-    "${COMPOSE[@]}" up --no-start garage 2>/dev/null; "${COMPOSE[@]}" stop garage 2>/dev/null
+    compose up --no-start garage; compose stop garage
     gzip -dc "$SRC/garage.tar.gz" | docker run --rm -i --volumes-from "$GARAGE" --entrypoint sh "$IMG" \
       -c 'find /var/lib/garage -mindepth 1 -delete && tar -C /var/lib/garage -xf -'
-    "${COMPOSE[@]}" up -d garage 2>/dev/null
+    compose up -d garage
   fi
 fi
 # Queued jobs (emails, cost runs) describe data that is gone. The app re-creates its schedules.
