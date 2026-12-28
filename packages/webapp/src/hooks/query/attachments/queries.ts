@@ -3,6 +3,7 @@ import {
   fetchAttachmentBlob,
   fetchAttachmentLinks,
   fetchAttachments,
+  fetchAttachmentTotal,
   uploadAttachment,
 } from '@bigcapital/sdk-ts';
 import {
@@ -65,6 +66,25 @@ export function useAttachmentLinks(key: string) {
      */
     queryFn: ({ signal }) => fetchAttachmentLinks(fetcher, key, signal),
     gcTime: 0,
+    retry: false,
+  });
+}
+
+/**
+ * Read the total printed on a file, which never changes once uploaded.
+ */
+export function useAttachmentTotal(key: string) {
+  const fetcher = useApiFetcher({
+    enableCamelCaseTransform: true,
+    suppressServerErrorToast: true,
+  });
+  return useQuery({
+    queryKey: attachmentsKeys.total(useAuthOrganizationId(), key),
+    /**
+     * Stop waiting for the reading when its banner is closed.
+     */
+    queryFn: ({ signal }) => fetchAttachmentTotal(fetcher, key, signal),
+    staleTime: Infinity,
     retry: false,
   });
 }

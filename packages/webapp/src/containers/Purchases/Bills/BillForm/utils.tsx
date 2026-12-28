@@ -125,7 +125,7 @@ export const defaultBill: BillFormValues = {
 
 export const ERRORS = {
   // Bills
-  BILL_NUMBER_EXISTS: 'BILL.NUMBER.EXISTS',
+  BILL_NUMBER_EXISTS: 'BILL_NUMBER_EXISTS',
   ENTRIES_ALLOCATED_COST_COULD_NOT_DELETED:
     'ENTRIES_ALLOCATED_COST_COULD_NOT_DELETED',
   BILL_AMOUNT_SMALLER_THAN_PAID_AMOUNT: 'BILL_AMOUNT_SMALLER_THAN_PAID_AMOUNT',
@@ -416,17 +416,24 @@ export const useBillSubtotalFormatted = (): string => {
 };
 
 /**
+ * Calculates the discount amount of the form values.
+ */
+const getBillDiscountAmount = (values: BillFormValues): number => {
+  const discount = toSafeNumber(values.discount);
+
+  return values.discountType === 'percentage'
+    ? (getEntriesTotal(values.entries) * discount) / 100
+    : discount;
+};
+
+/**
  * Retrieves the bill discount amount.
  * @returns {number}
  */
 export const useBillDiscountAmount = (): number => {
   const { values } = useFormikContext<BillFormValues>();
-  const subtotal = useBillSubtotal();
-  const discount = toSafeNumber(values.discount);
 
-  return values?.discountType === 'percentage'
-    ? (subtotal * discount) / 100
-    : discount;
+  return getBillDiscountAmount(values);
 };
 
 /**
@@ -462,18 +469,25 @@ export const useBillAdjustmentAmountFormatted = (): string => {
 };
 
 /**
+ * Sums the tax amounts of the bill entries.
+ */
+const getEntriesTaxAmount = (entries: BillFormEntry[]): number =>
+  chain(entries)
+    .filter((entry) => Boolean(entry.taxAmount))
+    .sumBy('taxAmount')
+    .value();
+
+/**
  * Retrieves the bill total tax amount.
  * @returns {number}
  */
 export const useBillTotalTaxAmount = (): number => {
   const { values } = useFormikContext<BillFormValues>();
 
-  return React.useMemo(() => {
-    return chain(values.entries)
-      .filter((entry) => Boolean(entry.taxAmount))
-      .sumBy('taxAmount')
-      .value();
-  }, [values.entries]);
+  return React.useMemo(
+    () => getEntriesTaxAmount(values.entries),
+    [values.entries],
+  );
 };
 
 /**
@@ -487,21 +501,27 @@ export const useIsBillTaxExclusive = (): boolean => {
 };
 
 /**
+ * Calculates the bill total of the form values.
+ */
+export const getBillTotal = (values: BillFormValues): number => {
+  const total =
+    getEntriesTotal(values.entries) +
+    toSafeNumber(values.adjustment) -
+    getBillDiscountAmount(values);
+
+  return values.inclusiveExclusiveTax === TaxType.Exclusive
+    ? total + getEntriesTaxAmount(values.entries)
+    : total;
+};
+
+/**
  * Retrieves the bill total.
  * @returns {number}
  */
 export const useBillTotal = (): number => {
-  const subtotal = useBillSubtotal();
-  const totalTaxAmount = useBillTotalTaxAmount();
-  const isExclusiveTax = useIsBillTaxExclusive();
-  const discountAmount = useBillDiscountAmount();
-  const adjustmentAmount = useBillAdjustmentAmount();
+  const { values } = useFormikContext<BillFormValues>();
 
-  let total = subtotal + adjustmentAmount - discountAmount;
-  if (isExclusiveTax) {
-    total += totalTaxAmount;
-  }
-  return total;
+  return getBillTotal(values);
 };
 
 /**

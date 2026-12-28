@@ -102,6 +102,52 @@ describe('Bills (e2e)', () => {
     expect(response.body.errors[0].type).toBe('BILL_NUMBER_EXISTS');
   });
 
+  /** Checks that a repeated bill is found for its own vendor, with what the bills share. */
+  it('/bills/duplicates (GET)', async () => {
+    const vendor = await createVendor(await getBaseCurrency());
+    const bill = {
+      ...createBillRequest(),
+      vendorId: vendor,
+      billNumber: `INV-${faker.string.numeric(10)}`,
+    };
+    const created = await post('/bills', bill).expect(201);
+    const find = (query: object) =>
+      request(app.getHttpServer())
+        .get('/bills/duplicates')
+        .set(authHeaders())
+        .query({ vendor_id: vendor, ...query });
+
+    const byNumber = await find({
+      bill_number: bill.billNumber.replace('-', ' ').toLowerCase(),
+    }).expect(200);
+    expect(byNumber.body).toEqual([
+      {
+        id: created.body.id,
+        bill_number: bill.billNumber,
+        reference_no: bill.referenceNo,
+        formatted_bill_date: expect.any(String),
+        total_formatted: '$2,000.00',
+        matched_fields: ['billNumber'],
+      },
+    ]);
+    const byDateAndAmount = await find({
+      bill_number: 'another',
+      bill_date: bill.billDate,
+      amount: 2000,
+    }).expect(200);
+    expect(byDateAndAmount.body[0].matched_fields).toEqual([
+      'billDate',
+      'amount',
+    ]);
+    const otherVendor = await find({
+      vendor_id: vendorId,
+      bill_number: bill.billNumber,
+    }).expect(200);
+    expect(otherVendor.body).toEqual([]);
+
+    await find({ vendor_id: '' }).expect(400);
+  });
+
   // JSON serialization omits undefined but sends an explicit null.
   const invalidDueDates = [undefined, null, '', '2023-02-30'];
 

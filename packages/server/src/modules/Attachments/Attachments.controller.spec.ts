@@ -23,6 +23,7 @@ describe('AttachmentsController authorization', () => {
   const cases: Array<[string, string]> = [
     ['getAttachments', AttachmentAction.View],
     ['getAttachmentLinks', AttachmentAction.View],
+    ['getAttachmentTotal', AttachmentAction.View],
     ['uploadAttachment', AttachmentAction.Create],
     ['linkDocument', AttachmentAction.Create],
     ['unlinkDocument', AttachmentAction.Delete],

@@ -13,6 +13,8 @@ import { BillFormHeader } from './BillFormHeader';
 import { useBillFormContext } from './BillFormProvider';
 import { BillFormTopBar } from './BillFormTopBar';
 import { BillFormBody as BillItemsEntriesEditor } from './BillItemsEntriesEditor';
+import { DuplicateBillsCallout } from './DuplicateBills';
+import { useConfirmDuplicateBills } from './useConfirmDuplicateBills';
 import {
   defaultBill,
   filterNonZeroEntries,
@@ -42,6 +44,8 @@ function BillFormInner() {
   const { bill, isNewMode, submitPayload, createBillMutate, editBillMutate } =
     useBillFormContext();
 
+  const { confirmDuplicates, duplicatesAlert } = useConfirmDuplicateBills();
+
   // Initial values in create and edit mode.
   const initialValues = useMemo<BillFormValues>(
     () => ({
@@ -56,7 +60,7 @@ function BillFormInner() {
   );
 
   // Handles form submit.
-  const handleFormSubmit = (
+  const handleFormSubmit = async (
     values: BillFormValues,
     { setSubmitting, setErrors, resetForm }: FormikHelpers<BillFormValues>,
   ) => {
@@ -68,6 +72,10 @@ function BillFormInner() {
         message: intl.get('quantity_cannot_be_zero_or_empty'),
         intent: Intent.DANGER,
       });
+      setSubmitting(false);
+      return;
+    }
+    if (isNewMode && !(await confirmDuplicates(values))) {
       setSubmitting(false);
       return;
     }
@@ -99,10 +107,11 @@ function BillFormInner() {
       handleErrors(error?.data?.errors ?? [], { setErrors });
       setSubmitting(false);
     };
+    // Formik lets the form be submitted again once this promise settles.
     if (isNewMode) {
-      createBillMutate(form).then(onSuccess).catch(onError);
+      await createBillMutate(form).then(onSuccess).catch(onError);
     } else {
-      editBillMutate([bill!.id, form]).then(onSuccess).catch(onError);
+      await editBillMutate([bill!.id, form]).then(onSuccess).catch(onError);
     }
   };
 
@@ -124,6 +133,7 @@ function BillFormInner() {
           <PageForm.Body>
             <BillFormTopBar />
             <BillFormHeader />
+            <DuplicateBillsCallout />
 
             <Box p="18px 32px 0">
               <BillFormEntriesActions />
@@ -136,6 +146,7 @@ function BillFormInner() {
             <BillFloatingActions />
           </PageForm.Footer>
         </PageForm>
+        {duplicatesAlert}
       </Form>
     </Formik>
   );

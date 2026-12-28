@@ -1,5 +1,6 @@
 import { x } from '@xstyled/emotion';
 import React from 'react';
+import { BillFormAttachmentTotals } from './BillFormAttachmentTotals';
 import { BillFormFooterLeft } from './BillFormFooterLeft';
 import { BillFormFooterRight } from './BillFormFooterRight';
 import { Paper, Row, Col } from '@/components';
@@ -14,6 +15,7 @@ export function BillFormFooter() {
           <Col md={8}>
             <BillFormFooterLeft />
             <UploadAttachmentButton />
+            <BillFormAttachmentTotals />
           </Col>
 
           <Col md={4}>

@@ -6,6 +6,7 @@ export const ATTACHMENTS_ROUTES = {
   LIST: '/api/attachments',
   BY_ID: '/api/attachments/{id}',
   LINKS: '/api/attachments/{id}/links',
+  TOTAL: '/api/attachments/{id}/total',
   PRESIGNED_URL: '/api/attachments/{id}/presigned-url',
 } as const satisfies Record<string, keyof paths>;
 
@@ -15,6 +16,9 @@ export type AttachmentsResponse = OpResponseBody<ListOp>;
 export type AttachmentDocument = AttachmentsResponse['documents'][number];
 type LinksOp = OpForPath<typeof ATTACHMENTS_ROUTES.LINKS, 'get'>;
 export type AttachmentLink = OpResponseBody<LinksOp>[number];
+export type AttachmentTotal = OpResponseBody<
+  OpForPath<typeof ATTACHMENTS_ROUTES.TOTAL, 'get'>
+>;
 
 /**
  * Lists the tenant's uploaded documents in descending upload order.
@@ -37,6 +41,19 @@ export async function fetchAttachmentLinks(
   signal?: AbortSignal
 ): Promise<AttachmentLink[]> {
   const get = fetcher.path(ATTACHMENTS_ROUTES.LINKS).method('get').create();
+  const { data } = await get({ id: key }, { signal });
+  return data;
+}
+
+/**
+ * Reads the total printed on an attachment, which takes a few seconds for a scan.
+ */
+export async function fetchAttachmentTotal(
+  fetcher: ApiFetcher,
+  key: string,
+  signal?: AbortSignal
+): Promise<AttachmentTotal> {
+  const get = fetcher.path(ATTACHMENTS_ROUTES.TOTAL).method('get').create();
   const { data } = await get({ id: key }, { signal });
   return data;
 }

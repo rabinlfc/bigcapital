@@ -25,6 +25,10 @@ import {
 import { BillsApplication } from './Bills.application';
 import { CreateBillDto, EditBillDto } from './dtos/Bill.dto';
 import { GetBillsQueryDto } from './dtos/GetBillsQuery.dto';
+import {
+  DuplicateBillDto,
+  GetDuplicateBillsQueryDto,
+} from './dtos/DuplicateBills.dto';
 import { BillResponseDto } from './dtos/BillResponse.dto';
 import { PaginatedResponseDto } from '@/common/dtos/PaginatedResults.dto';
 import { ApiCommonHeaders } from '@/common/decorators/ApiCommonHeaders';
@@ -151,6 +155,22 @@ export class BillsController {
   })
   getBills(@Query() filterDTO: GetBillsQueryDto) {
     return this.billsApplication.getBills(filterDTO);
+  }
+
+  /**
+   * Find possible duplicates for whoever can create the bill. Declared before `:id`,
+   * which would otherwise take the path as a bill id.
+   */
+  @Get('duplicates')
+  @RequirePermission(BillAction.Create, AbilitySubject.Bill)
+  @ApiOperation({
+    summary: 'Find bills of the vendor that may already record a new bill.',
+  })
+  @ApiResponse({ status: 200, type: [DuplicateBillDto] })
+  getDuplicateBills(
+    @Query() query: GetDuplicateBillsQueryDto,
+  ): Promise<DuplicateBillDto[]> {
+    return this.billsApplication.getDuplicateBills(query);
   }
 
   @Get(':id/payment-transactions')

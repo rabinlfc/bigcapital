@@ -6159,6 +6159,57 @@
         ]
       }
     },
+    "/api/attachments/{id}/total": {
+      "get": {
+        "operationId": "AttachmentsController_getAttachmentTotal",
+        "summary": "Read the total printed on an attachment",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Attachment storage key",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentTotalDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Attachments"
+        ]
+      }
+    },
     "/api/attachments/{id}": {
       "get": {
         "operationId": "AttachmentsController_getAttachment",
@@ -13331,6 +13382,98 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BillResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Bills"
+        ]
+      }
+    },
+    "/api/bills/duplicates": {
+      "get": {
+        "operationId": "BillsController_getDuplicateBills",
+        "summary": "Find bills of the vendor that may already record a new bill.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vendorId",
+            "required": true,
+            "in": "query",
+            "description": "Vendor of the new bill",
+            "schema": {
+              "example": 1001,
+              "type": "number"
+            }
+          },
+          {
+            "name": "billDate",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2024-03-15",
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "required": false,
+            "in": "query",
+            "description": "Total of the new bill, including tax and adjustments",
+            "schema": {
+              "example": 525.38,
+              "type": "number"
+            }
+          },
+          {
+            "name": "billNumber",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "BILL-2024-001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "referenceNo",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "PO-2024-001",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DuplicateBillDto"
+                  }
                 }
               }
             }
@@ -38496,6 +38639,27 @@
           "reference"
         ]
       },
+      "AttachmentTotalDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "nullable": true,
+            "description": "Total printed on the document, or null when none was found",
+            "example": 525.38
+          },
+          "label": {
+            "type": "string",
+            "nullable": true,
+            "description": "Words printed next to the total",
+            "example": "Invoice Total"
+          }
+        },
+        "required": [
+          "amount",
+          "label"
+        ]
+      },
       "UploadAttachmentDto": {
         "type": "object",
         "properties": {
@@ -45170,6 +45334,54 @@
           "dueDate",
           "vendorId",
           "entries"
+        ]
+      },
+      "DuplicateBillDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "billNumber": {
+            "type": "string",
+            "nullable": true,
+            "example": "BILL-2024-001"
+          },
+          "referenceNo": {
+            "type": "string",
+            "nullable": true,
+            "example": "PO-2024-001"
+          },
+          "formattedBillDate": {
+            "type": "string",
+            "example": "2024 Mar 15"
+          },
+          "totalFormatted": {
+            "type": "string",
+            "example": "$525.38"
+          },
+          "matchedFields": {
+            "type": "array",
+            "description": "Fields that are the same on both bills",
+            "items": {
+              "type": "string",
+              "enum": [
+                "billNumber",
+                "referenceNo",
+                "billDate",
+                "amount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "billNumber",
+          "referenceNo",
+          "formattedBillDate",
+          "totalFormatted",
+          "matchedFields"
         ]
       },
       "TrackingCategorySummaryResponseDto": {
