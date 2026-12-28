@@ -1,6 +1,5 @@
 import { Button, Intent, Text, Spinner } from '@blueprintjs/core';
 import { isEmpty } from 'lodash';
-import { useState } from 'react';
 import styles from './UploadAttachmentPopoverContent.module.scss';
 import { Box, Group, Icon, Stack } from '@/components';
 import { MIME_TYPES } from '@/components/Dropzone/mine-types';
@@ -9,7 +8,7 @@ import {
   ImportDropzoneFieldProps,
 } from '@/containers/Import/ImportDropzoneFile';
 import {
-  useGetPresignedUrlAttachment,
+  useDownloadAttachment,
   useUploadAttachments,
 } from '@/hooks/query/attachments';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
@@ -183,7 +182,7 @@ export function UploadAttachmentsPopoverContent({
 
                 {!localFile.loading && (
                   <Group spacing={2}>
-                    <ViewButton fileKey={localFile.key} />
+                    <ViewButton file={localFile} />
                     <Button
                       small
                       minimal
@@ -203,26 +202,19 @@ export function UploadAttachmentsPopoverContent({
   );
 }
 
-const ViewButton = ({ fileKey }: { fileKey: string }) => {
-  const [isLoading, setLoading] = useState<boolean>(false);
-  const { mutateAsync: getAttachmentPresignedUrl } =
-    useGetPresignedUrlAttachment();
+const ViewButton = ({ file }: { file: AttachmentFile }) => {
+  const { mutate: downloadAttachment, isPending } = useDownloadAttachment();
 
-  const handleViewBtnClick = (key: string) => () => {
-    setLoading(true);
-
-    getAttachmentPresignedUrl(key).then((data) => {
-      window.open(data.presignedUrl);
-      setLoading(false);
-    });
+  const handleViewBtnClick = () => {
+    downloadAttachment({ key: file.key, filename: file.originName });
   };
 
   return (
     <Button
       small
       minimal
-      onClick={handleViewBtnClick(fileKey)}
-      disabled={isLoading}
+      onClick={handleViewBtnClick}
+      disabled={isPending}
       intent={Intent.PRIMARY}
     >
       View

@@ -45,6 +45,16 @@ export async function deleteAttachment(fetcher: ApiFetcher, id: string): Promise
   await del({ id });
 }
 
+/**
+ * Downloads the attachment content through the API as a Blob. The binary
+ * `Accept` header makes the raw-response middleware preserve the bytes.
+ */
+export async function fetchAttachment(fetcher: ApiFetcher, id: string): Promise<Blob> {
+  const get = fetcher.path(ATTACHMENTS_ROUTES.BY_ID).method('get').create();
+  const { data } = await get({ id }, { headers: { Accept: 'application/octet-stream' } });
+  return data as unknown as Blob;
+}
+
 export interface AttachmentPresignedUrlResponse {
   presignedUrl: string;
 }
