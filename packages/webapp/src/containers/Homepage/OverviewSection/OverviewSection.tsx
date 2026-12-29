@@ -1,4 +1,14 @@
-import { Button, Icon } from '@blueprintjs/core';
+import { Button } from '@blueprintjs/core';
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BoxIcon,
+  CartIcon,
+  ClipboardIcon,
+  FileIcon,
+  StoreIcon,
+  UsersIcon,
+} from '@blueprintjs/icons/next';
 import classNames from 'classnames';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import intl from 'react-intl-universal';
@@ -9,7 +19,6 @@ import { useHomepageVisibility } from '../HomepageProvider';
 import { useDashboardOverview } from '../queries/useDashboardOverview';
 import styles from './OverviewSection.module.css';
 import type { DashboardOverviewResponse } from '@bigcapital/sdk-ts';
-import type { IconName } from '@blueprintjs/core';
 import { useAppIntlContext } from '@/components/AppIntlProvider';
 import '@/style/components/Skeleton.scss';
 
@@ -17,14 +26,14 @@ type OverviewMetric = DashboardOverviewResponse['metrics'][number];
 
 const metricDetails: Record<
   OverviewMetric['key'],
-  { labelKey: string; icon: IconName; to: string }
+  { labelKey: string; Icon: typeof BoxIcon; to: string }
 > = {
-  items: { labelKey: 'items', icon: 'box', to: '/items' },
-  vendors: { labelKey: 'vendors', icon: 'shop', to: '/vendors' },
-  customers: { labelKey: 'customers', icon: 'people', to: '/customers' },
-  invoices: { labelKey: 'invoices', icon: 'document', to: '/invoices' },
-  estimates: { labelKey: 'estimates', icon: 'clipboard', to: '/estimates' },
-  bills: { labelKey: 'bills', icon: 'shopping-cart', to: '/bills' },
+  items: { labelKey: 'items', Icon: BoxIcon, to: '/items' },
+  vendors: { labelKey: 'vendors', Icon: StoreIcon, to: '/vendors' },
+  customers: { labelKey: 'customers', Icon: UsersIcon, to: '/customers' },
+  invoices: { labelKey: 'invoices', Icon: FileIcon, to: '/invoices' },
+  estimates: { labelKey: 'estimates', Icon: ClipboardIcon, to: '/estimates' },
+  bills: { labelKey: 'bills', Icon: CartIcon, to: '/bills' },
 };
 
 function OverviewCard({
@@ -36,7 +45,7 @@ function OverviewCard({
   locale: string;
   showSensitiveData: boolean;
 }) {
-  const { labelKey, icon, to } = metricDetails[key];
+  const { labelKey, Icon, to } = metricDetails[key];
   const added = total - openingTotal;
   // Without records to compare with, the number added says more.
   const growth =
@@ -64,7 +73,7 @@ function OverviewCard({
           </span>
         </span>
         <span className={styles.icon} aria-hidden="true">
-          <Icon icon={icon} size={18} />
+          <Icon size={18} />
         </span>
       </span>
       <span className={styles.footer}>
@@ -84,7 +93,7 @@ function OverviewCard({
         )}
         <span className={styles.more}>
           {intl.get('homepage.overview.show_more')}
-          <Icon icon="arrow-right" size={12} className={styles.arrow} />
+          <ArrowRightIcon size={12} className={styles.arrow} />
         </span>
       </span>
     </Link>
@@ -173,7 +182,7 @@ export function OverviewSection() {
             <Button
               type="button"
               size="small"
-              icon={<Icon icon="arrow-left" className={styles.arrow} />}
+              icon={<ArrowLeftIcon className={styles.arrow} />}
               aria-label={intl.get('homepage.overview.previous')}
               disabled={edges.atStart}
               onClick={() => scroll(-1)}
@@ -181,7 +190,7 @@ export function OverviewSection() {
             <Button
               type="button"
               size="small"
-              icon={<Icon icon="arrow-right" className={styles.arrow} />}
+              icon={<ArrowRightIcon className={styles.arrow} />}
               aria-label={intl.get('homepage.overview.next')}
               disabled={edges.atEnd}
               onClick={() => scroll(1)}

@@ -31,7 +31,7 @@ describe('Attachments upload limit of the local storage', () => {
     app.post('/', multer(options).single('file'), (req, res) => {
       res.json({ size: req.file.size });
     });
-    app.use((error, req, res, next) => {
+    app.use((error, req, res, _next) => {
       res.status(413).json({ code: error.code });
     });
   });

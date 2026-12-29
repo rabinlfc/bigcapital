@@ -1,4 +1,4 @@
-import { Icon } from '@blueprintjs/core';
+import { ArrowUpRightIcon } from '@blueprintjs/icons/next';
 import { useId, useState } from 'react';
 import intl from 'react-intl-universal';
 import { Link } from 'react-router-dom';
@@ -29,7 +29,7 @@ function ReportsGroup({ sectionTitle, reports }: FinancialSection) {
             <Link className={styles.report} to={link}>
               <span>{title}</span>
               <span className={styles.arrow} aria-hidden="true">
-                <Icon icon="arrow-top-right" size={12} />
+                <ArrowUpRightIcon size={12} />
               </span>
             </Link>
           </li>

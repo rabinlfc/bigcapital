@@ -1,6 +1,5 @@
 import {
   Button,
-  Icon as BlueprintIcon,
   Intent,
   Menu,
   MenuItem,
@@ -13,6 +12,7 @@ import {
   CopyIcon,
   CreditCardIcon,
   FileLinesIcon,
+  PaperclipIcon,
   PencilIcon,
   ScrollIcon,
   TrashIcon,
@@ -254,11 +254,7 @@ export function useBillsTableColumns({
                 aria-label={intl.get('attachment')}
                 title={intl.get('attachment')}
                 icon={
-                  <BlueprintIcon
-                    icon="paperclip"
-                    size={14}
-                    className={CLASSES.TEXT_MUTED}
-                  />
+                  <PaperclipIcon size={14} className={CLASSES.TEXT_MUTED} />
                 }
                 onClick={(event: React.MouseEvent) => {
                   // Prevents the row click from opening the bill details drawer.

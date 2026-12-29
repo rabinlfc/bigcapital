@@ -3,9 +3,9 @@ import {
   Button,
   Classes,
   Dialog,
-  Icon as BlueprintIcon,
   NonIdealState,
 } from '@blueprintjs/core';
+import { FileIcon, ImageIcon, PaperclipIcon } from '@blueprintjs/icons/next';
 import clsx from 'classnames';
 import * as FF from 'fp-ts/function';
 import { useEffect, useState } from 'react';
@@ -52,10 +52,10 @@ function getPreviewKind(attachment: ViewerAttachment): PreviewKind {
   return 'other';
 }
 
-function getFileIcon(kind: PreviewKind) {
-  if (kind === 'image') return 'media';
-  if (kind === 'pdf') return 'document';
-  return 'paperclip';
+function FileKindIcon({ kind, size }: { kind: PreviewKind; size: number }) {
+  if (kind === 'image') return <ImageIcon size={size} />;
+  if (kind === 'pdf') return <FileIcon size={size} />;
+  return <PaperclipIcon size={size} />;
 }
 
 interface AttachmentsViewerProps {
@@ -115,7 +115,7 @@ export function AttachmentsViewer({
                     })}
                     onClick={() => setSelectedKey(attachment.key)}
                   >
-                    <BlueprintIcon icon={getFileIcon(kind)} size={14} />
+                    <FileKindIcon kind={kind} size={14} />
                     <span className={styles.listItemText}>
                       <span className={styles.fileName}>
                         {attachment.originName ?? attachment.key}
@@ -225,7 +225,7 @@ export function AttachmentThumbnail({
           aria-hidden
         />
       ) : (
-        <BlueprintIcon icon={getFileIcon(kind)} size={16} />
+        <FileKindIcon kind={kind} size={16} />
       )}
       {/* Covers the PDF's frame, which would take the clicks otherwise. */}
       <button
@@ -284,7 +284,7 @@ function AttachmentPreview({
   }
   return (
     <NonIdealState
-      icon={getFileIcon(kind)}
+      icon={<FileKindIcon kind={kind} size={48} />}
       title={attachment.originName ?? attachment.key}
       description="This file type can't be previewed here."
       action={
