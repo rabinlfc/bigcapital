@@ -6,6 +6,7 @@
 set -euo pipefail
 umask 077
 
+SHA=(sha256sum); [ "$(uname)" = Darwin ] && SHA=(shasum -a 256)   # macOS lacks a compatible sha256sum
 SRC=$(cd "${1:?usage: restore.sh <backup-folder> [organization-id]}" && pwd); ORG=${2:-}
 MYSQL=bigcapital-mysql GARAGE=bigcapital-garage
 [ -f .env ] || { echo "No .env here. On a new server first run: tar -xzf $SRC/config.tar.gz" >&2; exit 1; }
@@ -27,7 +28,7 @@ if [ -d "$FROM" ] && ! [ "$FROM" -ef . ]; then
   exit 1
 fi
 
-(cd "$SRC" && sha256sum --quiet -c SHA256SUMS) || { echo "Backup is damaged. Nothing was changed." >&2; exit 1; }
+(cd "$SRC" && "${SHA[@]}" -c SHA256SUMS >/dev/null) || { echo "Backup is damaged. Nothing was changed." >&2; exit 1; }
 if [ -n "$ORG" ]; then
   grep -qx "$PREFIX$ORG" "$SRC/databases.txt" || { echo "No $PREFIX$ORG in this backup. Nothing was changed." >&2; exit 1; }
 fi
