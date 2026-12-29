@@ -946,7 +946,7 @@
   "sale_receipt_number_not_unique": "El número de recibo de venta no es único",
   "sale_invoice_number_is_exists": "El número de factura de venta ya existe",
   "sale_invoice.total_smaller_than_paid_amount": "El total de la factura es menor que el monto pagado de la factura.",
-  "bill_number_exists": "El número de factura ya existe",
+  "bill_number_exists": "Este proveedor ya tiene una factura con este número",
   "bill.total_smaller_than_paid_amount": "El total de la factura es menor que el monto pagado de la factura.",
   "ok": "¡Ok!",
   "quantity_cannot_be_zero_or_empty": "La cantidad no puede ser cero o estar vacía.",

@@ -50,15 +50,19 @@ export class BillsValidators {
   }
 
   /**
-   * Validates the bill number existance.
+   * Validates that the vendor has no other bill with the given number, which
+   * other vendors may use for their own bills.
    */
   public async validateBillNumberExists(
     billNumber: string,
+    vendorId: number,
     notBillId?: number,
+    trx?: Knex.Transaction,
   ) {
     const foundBills = await this.billModel()
-      .query()
+      .query(trx)
       .where('bill_number', billNumber)
+      .where('vendor_id', vendorId)
       .onBuild((builder) => {
         if (notBillId) {
           builder.whereNot('id', notBillId);
@@ -68,7 +72,7 @@ export class BillsValidators {
     if (foundBills.length > 0) {
       throw new ServiceError(
         ERRORS.BILL_NUMBER_EXISTS,
-        'The bill number is not unique.',
+        'The vendor already has a bill with this number.',
       );
     }
   }

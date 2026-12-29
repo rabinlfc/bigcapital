@@ -8,9 +8,11 @@ import {
   bulkDeleteBills,
   validateBulkDeleteBills,
   fetchDueBills,
+  fetchDuplicateBills,
   fetchBillPaymentTransactions,
 } from '@bigcapital/sdk-ts';
 import {
+  keepPreviousData,
   useMutation,
   useQuery,
   useQueryClient,
@@ -23,6 +25,7 @@ import type {
   Bill,
   BillsListResponse,
   CreateBillBody,
+  DuplicateBillsQuery,
   EditBillBody,
   GetBillsQuery,
   BulkDeleteBillsBody,
@@ -45,6 +48,43 @@ export function useCreateBill(
     ...props,
     mutationFn: (values: CreateBillBody) => createBill(fetcher, values),
     onSuccess: () => commonInvalidateQueries(queryClient),
+  });
+}
+
+/** Lets the bill form report a failed check itself. */
+const duplicatesFetcherOptions = {
+  enableCamelCaseTransform: true,
+  suppressServerErrorToast: true,
+};
+
+/**
+ * Look for duplicates of a bill while it is being filled in.
+ */
+export function useDuplicateBills(
+  query: DuplicateBillsQuery,
+  options: { enabled: boolean },
+) {
+  const fetcher = useApiFetcher(duplicatesFetcherOptions);
+
+  return useQuery({
+    ...options,
+    queryKey: billsKeys.duplicates(query),
+    queryFn: ({ signal }) => fetchDuplicateBills(fetcher, query, signal),
+    // Keep the warning in place while the next field is being checked.
+    placeholderData: keepPreviousData,
+    retry: false,
+  });
+}
+
+/**
+ * Look for duplicates right before saving, past anything cached.
+ */
+export function useFindDuplicateBills() {
+  const fetcher = useApiFetcher(duplicatesFetcherOptions);
+
+  return useMutation({
+    mutationFn: (query: DuplicateBillsQuery) =>
+      fetchDuplicateBills(fetcher, query),
   });
 }
 

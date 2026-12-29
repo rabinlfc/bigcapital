@@ -69,7 +69,7 @@ export class AttachmentsOnCreditNote {
    * Handles unlinking all the unpresented keys of the edited credit note.
    * @param {ICreditNoteEditedPayload}
    */
-  @OnEvent(events.creditNote.onEdited)
+  @OnEvent(events.creditNote.onEdited, { suppressErrors: false })
   async handleUnlinkUnpresentedKeysOnCreditNoteEdited({
     creditNoteEditDTO,
     oldCreditNote,
@@ -115,7 +115,7 @@ export class AttachmentsOnCreditNote {
    * @param {ICreditNoteDeletingPayload}
    * @returns {Promise<void>}
    */
-  @OnEvent(events.creditNote.onDeleting)
+  @OnEvent(events.creditNote.onDeleting, { suppressErrors: false })
   async handleUnlinkAttachmentsOnCreditNoteDeleted({
     oldCreditNote,
     trx,

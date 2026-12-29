@@ -61,6 +61,24 @@ export class AttachmentsListDto {
   total: number;
 }
 
+export class AttachmentTotalDto {
+  @ApiProperty({
+    type: Number,
+    nullable: true,
+    description: 'Total printed on the document, or null when none was found',
+    example: 525.38,
+  })
+  amount: number | null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'Words printed next to the total',
+    example: 'Invoice Total',
+  })
+  label: string | null;
+}
+
 export class AttachmentTransactionDto {
   @ApiProperty({
     enum: ATTACHMENT_TARGETS.map(

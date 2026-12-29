@@ -27,6 +27,7 @@ import {
 } from '@nestjs/common';
 import {
   AttachmentsListDto,
+  AttachmentTotalDto,
   AttachmentTransactionDto,
   GetAttachmentsQueryDto,
   LinkAttachmentDto,
@@ -87,6 +88,20 @@ export class AttachmentsController {
     @Req() { ability }: { ability: Ability },
   ): Promise<AttachmentTransactionDto[]> {
     return this.attachmentsApplication.links(documentKey, ability);
+  }
+
+  /**
+   * Read the total printed on a document, to compare it with its transaction.
+   */
+  @Get('/:id/total')
+  @RequirePermission(AttachmentAction.View, AbilitySubject.Attachment)
+  @ApiOperation({ summary: 'Read the total printed on an attachment' })
+  @ApiParam({ name: 'id', description: 'Attachment storage key' })
+  @ApiResponse({ status: 200, type: AttachmentTotalDto })
+  getAttachmentTotal(
+    @Param('id') documentKey: string,
+  ): Promise<AttachmentTotalDto> {
+    return this.attachmentsApplication.total(documentKey);
   }
 
   /**
@@ -197,7 +212,7 @@ export class AttachmentsController {
   }
 
   /**
-   * Links the given document key.
+   * Unlinks the given document key.
    */
   @Post('/:id/unlink')
   @ApiOperation({ summary: 'Unlink attachment from a model' })
@@ -212,7 +227,7 @@ export class AttachmentsController {
     @Body() unlinkDto: UnlinkAttachmentDto,
     @Param('id') documentId: string,
   ) {
-    await this.attachmentsApplication.link(
+    await this.attachmentsApplication.unlink(
       documentId,
       unlinkDto.modelRef,
       unlinkDto.modelId,
@@ -220,7 +235,7 @@ export class AttachmentsController {
 
     return {
       status: 200,
-      message: 'The document has been linked successfully.',
+      message: 'The document has been unlinked successfully.',
     };
   }
 

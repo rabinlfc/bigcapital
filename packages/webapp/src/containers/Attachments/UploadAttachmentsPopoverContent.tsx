@@ -1,17 +1,21 @@
 import { Button, Intent, Text, Spinner } from '@blueprintjs/core';
 import { ImageIcon, TrashIcon } from '@blueprintjs/icons/next';
 import { isEmpty } from 'lodash';
+import { useState } from 'react';
+import intl from 'react-intl-universal';
 import styles from './UploadAttachmentPopoverContent.module.scss';
+import { ViewAttachmentButton } from './ViewAttachmentButton';
+import type { AttachmentDocument } from '@bigcapital/sdk-ts';
 import { Box, Group, Stack } from '@/components';
 import { MIME_TYPES } from '@/components/Dropzone/mine-types';
+import { AbilitySubject, AttachmentAction } from '@/constants/abilityOption';
+import { SelectDocumentsDialog } from '@/containers/Documents/SelectDocumentsDialog';
 import {
   ImportDropzoneField,
   ImportDropzoneFieldProps,
 } from '@/containers/Import/ImportDropzoneFile';
-import {
-  useDownloadAttachment,
-  useUploadAttachments,
-} from '@/hooks/query/attachments';
+import { useAbilityContext } from '@/hooks';
+import { useUploadAttachments } from '@/hooks/query/attachments';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
 import { formatBytes } from '@/utils/format-bytes';
 
@@ -52,6 +56,9 @@ export function UploadAttachmentsPopoverContent({
     value,
     onChange: onChange,
   });
+  const ability = useAbilityContext();
+  const [isSelecting, setIsSelecting] = useState(false);
+
   // Stops loading of the given attachment key and updates it to new key,
   // that came from the server-side after uploading is done.
   const stopLoadingAttachment = (
@@ -117,6 +124,23 @@ export function UploadAttachmentsPopoverContent({
     uploadAttachments(formData);
   };
 
+  /**
+   * Attach documents that were uploaded before, without uploading them again.
+   */
+  const handleSelectDocuments = (documents: AttachmentDocument[]) => {
+    const selectedFiles = documents.map(
+      ({ key, originName, size, mimeType }) => ({
+        key,
+        originName,
+        size,
+        mimeType,
+      }),
+    );
+    const updatedFiles = [...selectedFiles, ...localFiles];
+    handleFilesChange(updatedFiles);
+    onUploadedChange?.(updatedFiles);
+  };
+
   return (
     <div className={styles.content}>
       <div>
@@ -142,8 +166,24 @@ export function UploadAttachmentsPopoverContent({
           />
           <Group className={styles.hintText}>
             <Box>Maximum: 25MB</Box>
+            {ability.can(AttachmentAction.View, AbilitySubject.Attachment) && (
+              <Button
+                small
+                minimal
+                intent={Intent.PRIMARY}
+                onClick={() => setIsSelecting(true)}
+                text={intl.get('attachments.choose_from_documents')}
+              />
+            )}
           </Group>
         </Stack>
+        {isSelecting && (
+          <SelectDocumentsDialog
+            attachedKeys={localFiles.map(({ key }) => key)}
+            onSelect={handleSelectDocuments}
+            onClose={() => setIsSelecting(false)}
+          />
+        )}
 
         {!isEmpty(localFiles) && (
           <Stack spacing={0} className={styles.attachments}>
@@ -179,7 +219,7 @@ export function UploadAttachmentsPopoverContent({
 
                 {!localFile.loading && (
                   <Group spacing={2}>
-                    <ViewButton file={localFile} />
+                    <ViewAttachmentButton file={localFile} />
                     <Button
                       small
                       minimal
@@ -198,23 +238,3 @@ export function UploadAttachmentsPopoverContent({
     </div>
   );
 }
-
-const ViewButton = ({ file }: { file: AttachmentFile }) => {
-  const { mutate: downloadAttachment, isPending } = useDownloadAttachment();
-
-  const handleViewBtnClick = () => {
-    downloadAttachment({ key: file.key, filename: file.originName });
-  };
-
-  return (
-    <Button
-      small
-      minimal
-      onClick={handleViewBtnClick}
-      disabled={isPending}
-      intent={Intent.PRIMARY}
-    >
-      View
-    </Button>
-  );
-};

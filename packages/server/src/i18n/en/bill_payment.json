@@ -15,6 +15,6 @@
   "field.description": "Description",
   "field.created_at": "Created At",
   "field.payment_number_hint": "The payment number should be unique.",
-  "field.bill_hint": "Matches the bill number."
+  "field.bill_hint": "Matches the bill number of the vendor."
 }
 

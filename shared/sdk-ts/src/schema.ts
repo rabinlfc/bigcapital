@@ -1862,6 +1862,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/attachments/{id}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the total printed on an attachment */
+        get: operations["AttachmentsController_getAttachmentTotal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/attachments/{id}": {
         parameters: {
             query?: never;
@@ -3637,6 +3654,23 @@ export interface paths {
         post?: never;
         /** Delete the given bill. */
         delete: operations["BillsController_deleteBill"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bills/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find bills of the vendor that may already record a new bill. */
+        get: operations["BillsController_getDuplicateBills"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -10481,6 +10515,18 @@ export interface components {
             /** @description Transaction number or record ID when unnumbered */
             reference: string;
         };
+        AttachmentTotalDto: {
+            /**
+             * @description Total printed on the document, or null when none was found
+             * @example 525.38
+             */
+            amount: number | null;
+            /**
+             * @description Words printed next to the total
+             * @example Invoice Total
+             */
+            label: string | null;
+        };
         UploadAttachmentDto: {
             /** Format: binary */
             file: string;
@@ -14644,7 +14690,7 @@ export interface components {
         };
         CreateBillDto: {
             /**
-             * @description Unique bill number
+             * @description Bill number, unique among the bills of the vendor
              * @example BILL-2024-001
              */
             billNumber?: string;
@@ -14728,7 +14774,7 @@ export interface components {
         };
         EditBillDto: {
             /**
-             * @description Unique bill number
+             * @description Bill number, unique among the bills of the vendor
              * @example BILL-2024-001
              */
             billNumber?: string;
@@ -14809,6 +14855,20 @@ export interface components {
              * @example 50
              */
             adjustment?: number;
+        };
+        DuplicateBillDto: {
+            /** @example 1 */
+            id: number;
+            /** @example BILL-2024-001 */
+            billNumber: string | null;
+            /** @example PO-2024-001 */
+            referenceNo: string | null;
+            /** @example 2024 Mar 15 */
+            formattedBillDate: string;
+            /** @example $525.38 */
+            totalFormatted: string;
+            /** @description Fields that are the same on both bills */
+            matchedFields: ("billNumber" | "referenceNo" | "billDate" | "amount")[];
         };
         TrackingCategorySummaryResponseDto: {
             /**
@@ -26718,6 +26778,33 @@ export interface operations {
             };
         };
     };
+    AttachmentsController_getAttachmentTotal: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                /** @description Attachment storage key */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttachmentTotalDto"];
+                };
+            };
+        };
+    };
     AttachmentsController_getAttachment: {
         parameters: {
             query?: never;
@@ -30687,6 +30774,38 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    BillsController_getDuplicateBills: {
+        parameters: {
+            query: {
+                /** @description Vendor of the new bill */
+                vendorId: number;
+                billDate?: string;
+                /** @description Total of the new bill, including tax and adjustments */
+                amount?: number;
+                billNumber?: string;
+                referenceNo?: string;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DuplicateBillDto"][];
+                };
             };
         };
     };

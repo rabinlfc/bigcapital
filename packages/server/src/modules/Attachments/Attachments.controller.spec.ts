@@ -23,6 +23,7 @@ describe('AttachmentsController authorization', () => {
   const cases: Array<[string, string]> = [
     ['getAttachments', AttachmentAction.View],
     ['getAttachmentLinks', AttachmentAction.View],
+    ['getAttachmentTotal', AttachmentAction.View],
     ['uploadAttachment', AttachmentAction.Create],
     ['linkDocument', AttachmentAction.Create],
     ['unlinkDocument', AttachmentAction.Delete],
@@ -102,4 +103,24 @@ it('returns a binary preview for a tenant-prefixed key', async () => {
   );
   expect(response.set).toHaveBeenCalledWith('Content-Type', 'image/png');
   expect(response.send).toHaveBeenCalledWith(bytes);
+});
+
+/** Checks that the unlink route removes the link instead of adding one. */
+it('unlinks the document from the given record', async () => {
+  const link = jest.fn();
+  const unlink = jest.fn().mockResolvedValue(undefined);
+  const controller = new AttachmentsController(
+    { link, unlink } as never,
+    null,
+    null,
+  );
+
+  await expect(
+    controller.unlinkDocument({ modelRef: 'Bill', modelId: 7 }, 'tenant/key'),
+  ).resolves.toEqual({
+    status: 200,
+    message: 'The document has been unlinked successfully.',
+  });
+  expect(unlink).toHaveBeenCalledWith('tenant/key', 'Bill', 7);
+  expect(link).not.toHaveBeenCalled();
 });

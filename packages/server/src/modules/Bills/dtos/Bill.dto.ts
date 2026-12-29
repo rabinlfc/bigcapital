@@ -47,7 +47,7 @@ class AttachmentDto {
 
 export class CommandBillDto {
   @ApiProperty({
-    description: 'Unique bill number',
+    description: 'Bill number, unique among the bills of the vendor',
     example: 'BILL-2024-001',
     required: false,
   })

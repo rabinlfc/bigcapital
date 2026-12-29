@@ -6,6 +6,7 @@ import { GetBill } from './queries/GetBill';
 import { BillDTOTransformer } from './commands/BillDTOTransformer.service';
 import { EditBillService } from './commands/EditBill.service';
 import { GetDueBills } from './queries/GetDueBills.service';
+import { GetDuplicateBills } from './queries/GetDuplicateBills.service';
 import { OpenBillService } from './commands/OpenBill.service';
 import { BillsValidators } from './commands/BillsValidators.service';
 import { ItemsEntriesService } from '../Items/ItemsEntries.service';
@@ -57,6 +58,7 @@ import { BatchAllocationsIntegrationModule } from '../TransactionItemEntry/integ
     CreateBill,
     EditBillService,
     GetDueBills,
+    GetDuplicateBills,
     OpenBillService,
     GetBill,
     GetBillsService,

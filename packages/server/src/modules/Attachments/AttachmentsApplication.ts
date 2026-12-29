@@ -4,12 +4,14 @@ import { UploadDocument } from './UploadDocument';
 import { DeleteAttachment } from './DeleteAttachment';
 import { GetAttachment } from './GetAttachment';
 import { GetAttachmentLinks } from './GetAttachmentLinks';
+import { GetAttachmentTotal } from './totals/GetAttachmentTotal';
 import { LinkAttachment } from './LinkAttachment';
 import { UnlinkAttachment } from './UnlinkAttachment';
 import { GetAttachmentPresignedUrl } from './GetAttachmentPresignedUrl';
 import type { UploadedAttachment } from './Attachments.types';
 import type {
   AttachmentsListDto,
+  AttachmentTotalDto,
   GetAttachmentsQueryDto,
 } from './dtos/Attachment.dto';
 
@@ -20,6 +22,7 @@ export class AttachmentsApplication {
     private readonly deleteDocumentService: DeleteAttachment,
     private readonly getDocumentService: GetAttachment,
     private readonly getAttachmentLinks: GetAttachmentLinks,
+    private readonly getAttachmentTotal: GetAttachmentTotal,
     private readonly linkDocumentService: LinkAttachment,
     private readonly unlinkDocumentService: UnlinkAttachment,
     private readonly getPresignedUrlService: GetAttachmentPresignedUrl,
@@ -37,6 +40,13 @@ export class AttachmentsApplication {
    */
   public links(documentKey: string, ability: Ability) {
     return this.getAttachmentLinks.get(documentKey, ability);
+  }
+
+  /**
+   * Reads the total printed on the document.
+   */
+  public total(documentKey: string): Promise<AttachmentTotalDto> {
+    return this.getAttachmentTotal.getTotal(documentKey);
   }
 
   /**

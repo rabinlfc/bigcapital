@@ -7,6 +7,8 @@ import { DeleteAttachment } from './DeleteAttachment';
 import { GetAttachment } from './GetAttachment';
 import { GetAttachmentLinks } from './GetAttachmentLinks';
 import { GetAttachmentPresignedUrl } from './GetAttachmentPresignedUrl';
+import { AttachmentTextReader } from './totals/AttachmentTextReader';
+import { GetAttachmentTotal } from './totals/GetAttachmentTotal';
 import { LinkAttachment } from './LinkAttachment';
 import { UnlinkAttachment } from './UnlinkAttachment';
 import { ValidateAttachments } from './ValidateAttachments';
@@ -44,6 +46,8 @@ const models = [
     DeleteAttachment,
     GetAttachment,
     GetAttachmentLinks,
+    AttachmentTextReader,
+    GetAttachmentTotal,
     GetAttachmentPresignedUrl,
     LinkAttachment,
     UnlinkAttachment,

@@ -65,7 +65,7 @@ export class AttachmentsOnVendorCredits {
    * Handles unlinking all the unpresented keys of the edited vendor credit.
    * @param {IVendorCreditEditedPayload}
    */
-  @OnEvent(events.vendorCredit.onEdited)
+  @OnEvent(events.vendorCredit.onEdited, { suppressErrors: false })
   async handleUnlinkUnpresentedKeysOnVendorCreditEdited({
     vendorCreditDTO,
     oldVendorCredit,
@@ -111,7 +111,7 @@ export class AttachmentsOnVendorCredits {
    * @param {IVendorCreditDeletingPayload}
    * @returns {Promise<void>}
    */
-  @OnEvent(events.vendorCredit.onDeleting)
+  @OnEvent(events.vendorCredit.onDeleting, { suppressErrors: false })
   async handleUnlinkAttachmentsOnVendorCreditDeleted({
     oldVendorCredit,
     trx,

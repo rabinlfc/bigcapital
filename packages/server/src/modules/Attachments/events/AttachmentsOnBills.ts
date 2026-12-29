@@ -64,7 +64,7 @@ export class AttachmentsOnBills {
    * Handles unlinking all the unpresented keys of the edited bill.
    * @param {IBillEditedPayload}
    */
-  @OnEvent(events.bill.onEdited)
+  @OnEvent(events.bill.onEdited, { suppressErrors: false })
   async handleUnlinkUnpresentedKeysOnBillEdited({
     billDTO,
     bill,
@@ -103,7 +103,7 @@ export class AttachmentsOnBills {
    * @param {ISaleInvoiceDeletedPayload}
    * @returns {Promise<void>}
    */
-  @OnEvent(events.bill.onDeleting)
+  @OnEvent(events.bill.onDeleting, { suppressErrors: false })
   async handleUnlinkAttachmentsOnBillDeleted({
     oldBill,
     trx,

@@ -1116,7 +1116,7 @@
   "sale_receipt_number_not_unique": "Kvittonumret är inte unikt",
   "sale_invoice_number_is_exists": "Kundfakturanumret finns redan",
   "sale_invoice.total_smaller_than_paid_amount": "Fakturans totalbelopp är mindre än det belopp som redan betalats på fakturan.",
-  "bill_number_exists": "Leverantörsfakturanumret finns redan",
+  "bill_number_exists": "Leverantören har redan en faktura med detta nummer",
   "bill.total_smaller_than_paid_amount": "Leverantörsfakturans totalbelopp är lägre än det belopp som redan betalats på fakturan.",
   "ok": "OK",
   "quantity_cannot_be_zero_or_empty": "Kvantiteten kan inte vara noll eller tom.",

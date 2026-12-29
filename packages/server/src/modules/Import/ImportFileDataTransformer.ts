@@ -1,5 +1,5 @@
 import * as bluebird from 'bluebird';
-import { isUndefined, pickBy, set } from 'lodash';
+import { isUndefined, pickBy, set, sortBy } from 'lodash';
 import { Knex } from 'knex';
 import { Injectable } from '@nestjs/common';
 import { ImportMappingAttr, ResourceMetaFieldsMap } from './interfaces';
@@ -123,14 +123,15 @@ export class ImportFileDataTransformer {
         valueDTO,
         (value, key) => !isUndefined(fields[getFieldKey(key)]),
       );
-      // Keys of mapped values. key structure: `group.key` or `key`.
-      const keys = Object.keys(_valueDTO);
+      // Keys of mapped values. key structure: `group.key` or `key`. Grouped
+      // keys go last, because they can depend on the other values of the row.
+      const keys = sortBy(Object.keys(_valueDTO), (key) => key.includes('.'));
 
       // Map the object values.
       return bluebird.reduce(
         keys,
         async (acc, key) => {
-          const parsedValue = await _valueParser(_valueDTO[key], key);
+          const parsedValue = await _valueParser(_valueDTO[key], key, '', acc);
           const parsedKey = await _keyParser(key);
 
           set(acc, parsedKey, parsedValue);

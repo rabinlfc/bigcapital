@@ -21,6 +21,11 @@ export const attachmentsKeys = {
    */
   links: (organizationId: string | null | undefined, key: string) =>
     [...attachmentsKeys.all(), 'links', organizationId, key] as const,
+  /**
+   * Scope the total read from a file to this workspace.
+   */
+  total: (organizationId: string | null | undefined, key: string) =>
+    [...attachmentsKeys.all(), 'total', organizationId, key] as const,
 } as const;
 
 // Grouped object for use in components/hooks
