@@ -59,10 +59,15 @@ export class CreateBill {
       .findById(billDTO.vendorId)
       .throwIfNotFound();
 
-    // Validate the bill number uniqiness on the storage. Bills without a
-    // number are skipped, as their number is optional.
+    // Validate the bill number uniqiness among the vendor's bills. Bills
+    // without a number are skipped, as their number is optional.
     if (billDTO.billNumber) {
-      await this.validators.validateBillNumberExists(billDTO.billNumber);
+      await this.validators.validateBillNumberExists(
+        billDTO.billNumber,
+        vendor.id,
+        undefined,
+        trx,
+      );
     }
 
     // Validate items IDs existance.

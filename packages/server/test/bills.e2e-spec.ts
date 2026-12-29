@@ -90,7 +90,7 @@ describe('Bills (e2e)', () => {
     },
   );
 
-  /** Checks that a bill number already used by another bill is rejected. */
+  /** Checks that a bill number already used by the same vendor is rejected. */
   it('/bills (POST) rejects a duplicate bill number', async () => {
     const billNumber = faker.string.alphanumeric(10);
     await post('/bills', { ...createBillRequest(), billNumber }).expect(201);
@@ -100,6 +100,32 @@ describe('Bills (e2e)', () => {
       billNumber,
     }).expect(400);
     expect(response.body.errors[0].type).toBe('BILL_NUMBER_EXISTS');
+  });
+
+  /** Checks that vendors number their bills independently, also when a bill changes vendor. */
+  it('accepts the same bill number from two vendors', async () => {
+    const billNumber = faker.string.alphanumeric(10);
+    const otherVendorId = await createVendor(await getBaseCurrency());
+    await post('/bills', { ...createBillRequest(), billNumber }).expect(201);
+    const other = await post('/bills', {
+      ...createBillRequest(),
+      vendorId: otherVendorId,
+      billNumber,
+    }).expect(201);
+
+    const edit = (body: object) =>
+      request(app.getHttpServer())
+        .put(`/bills/${other.body.id}`)
+        .set(authHeaders())
+        .send(body);
+    const sameRequest = { ...createBillRequest(), billNumber };
+    await edit({ ...sameRequest, vendorId: otherVendorId }).expect(200);
+
+    // The kept number is taken there, whether or not it is sent again.
+    for (const body of [sameRequest, omit(sameRequest, ['billNumber'])]) {
+      const response = await edit(body).expect(400);
+      expect(response.body.errors[0].type).toBe('BILL_NUMBER_EXISTS');
+    }
   });
 
   /** Checks that a repeated bill is found for its own vendor, with what the bills share. */

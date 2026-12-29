@@ -14690,7 +14690,7 @@ export interface components {
         };
         CreateBillDto: {
             /**
-             * @description Unique bill number
+             * @description Bill number, unique among the bills of the vendor
              * @example BILL-2024-001
              */
             billNumber?: string;
@@ -14774,7 +14774,7 @@ export interface components {
         };
         EditBillDto: {
             /**
-             * @description Unique bill number
+             * @description Bill number, unique among the bills of the vendor
              * @example BILL-2024-001
              */
             billNumber?: string;

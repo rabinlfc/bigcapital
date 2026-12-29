@@ -113,11 +113,19 @@ export class EditBillService {
       .findById(billDTO.vendorId)
       .throwIfNotFound();
 
-    // Validate bill number uniqiness on the storage.
-    if (billDTO.billNumber) {
+    // Validate the bill number uniqiness among the vendor's bills. An omitted
+    // number is kept, so it still has to be free if the vendor changes.
+    const billNumber =
+      billDTO.billNumber === undefined
+        ? oldBill.billNumber
+        : billDTO.billNumber;
+
+    if (billNumber) {
       await this.validators.validateBillNumberExists(
-        billDTO.billNumber,
+        billNumber,
+        vendor.id,
         billId,
+        trx,
       );
     }
     // Validate the entries ids existance.

@@ -45129,7 +45129,7 @@
         "properties": {
           "billNumber": {
             "type": "string",
-            "description": "Unique bill number",
+            "description": "Bill number, unique among the bills of the vendor",
             "example": "BILL-2024-001"
           },
           "referenceNo": {
@@ -45235,7 +45235,7 @@
         "properties": {
           "billNumber": {
             "type": "string",
-            "description": "Unique bill number",
+            "description": "Bill number, unique among the bills of the vendor",
             "example": "BILL-2024-001"
           },
           "referenceNo": {

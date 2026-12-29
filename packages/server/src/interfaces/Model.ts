@@ -162,6 +162,8 @@ export interface IModelMetaRelationField2 {
   fieldType: 'relation';
   relationModel: string;
   importableRelationLabel: string | string[];
+  /** Field of the imported row whose value the matched record has to share. */
+  relationImportScope?: string;
 }
 
 export type IModelMetaField2 = IModelMetaFieldCommon2 &

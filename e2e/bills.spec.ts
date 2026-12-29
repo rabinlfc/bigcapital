@@ -9,6 +9,7 @@ import { selectEntryItem } from './_invoices';
 
 const apiBase = process.env.PLAYWRIGHT_TEST_API_URL || 'http://localhost:3000';
 const vendorName = `E2E bills vendor ${Date.now()}`;
+const otherVendorName = `E2E other vendor ${Date.now()}`;
 const itemName = `E2E bills service ${Date.now()}`;
 const billNumber = `INV-${Date.now()}`;
 
@@ -25,6 +26,7 @@ test.beforeAll(async () => {
   const vendor = await createVendorViaApi(apiBase, auth, {
     displayName: vendorName,
   });
+  await createVendorViaApi(apiBase, auth, { displayName: otherVendorName });
   const item = await createItemViaApi(apiBase, auth, {
     name: itemName,
     type: 'service',
@@ -101,12 +103,23 @@ test('warns about a recorded bill and asks before saving another', async ({
   await expect(page).toHaveURL(/\/bills$/);
 });
 
-test('shows that the exact bill number is taken', async ({ page }) => {
+test('refuses a taken bill number for the same vendor only', async ({
+  page,
+}) => {
   await openNewBill(page);
   await page.locator('input[name="billNumber"]').fill(billNumber);
   await selectEntryItem(page, itemName);
   await page.getByRole('button', { name: 'Save & Open' }).click();
-  await expect(page.getByText('Bill number exists')).toBeVisible();
+  await expect(
+    page.getByText('This vendor already has a bill with this number'),
+  ).toBeVisible();
+
+  await page.getByTestId('bill-vendor-select').click();
+  await page.getByPlaceholder('Filter...').fill(otherVendorName);
+  await page.getByRole('menuitem', { name: otherVendorName }).first().click();
+  await expect(page.getByTestId('duplicate-bills')).toBeHidden();
+  await page.getByRole('button', { name: 'Save & Open' }).click();
+  await expect(page).toHaveURL(/\/bills$/);
 });
 
 test('attaches documents and compares their totals with the bill', async ({
