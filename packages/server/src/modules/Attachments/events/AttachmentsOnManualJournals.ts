@@ -65,7 +65,7 @@ export class AttachmentsOnManualJournals {
    * Handles unlinking all the unpresented keys of the edited manual journal.
    * @param {ISaleInvoiceEditedPayload}
    */
-  @OnEvent(events.manualJournals.onEdited)
+  @OnEvent(events.manualJournals.onEdited, { suppressErrors: false })
   async handleUnlinkUnpresentedKeysOnManualJournalEdited({
     manualJournalDTO,
     manualJournal,
@@ -76,7 +76,7 @@ export class AttachmentsOnManualJournals {
     );
     await this.unlinkAttachmentService.unlinkUnpresentedKeys(
       keys,
-      'SaleInvoice',
+      'ManualJournal',
       manualJournal.id,
       trx,
     );
@@ -111,13 +111,13 @@ export class AttachmentsOnManualJournals {
    * @param {ISaleInvoiceDeletedPayload}
    * @returns {Promise<void>}
    */
-  @OnEvent(events.manualJournals.onDeleting)
+  @OnEvent(events.manualJournals.onDeleting, { suppressErrors: false })
   async handleUnlinkAttachmentsOnManualJournalDeleted({
     oldManualJournal,
     trx,
   }: IManualJournalEventDeletedPayload) {
     await this.unlinkAttachmentService.unlinkAllModelKeys(
-      'SaleInvoice',
+      'ManualJournal',
       oldManualJournal.id,
       trx,
     );

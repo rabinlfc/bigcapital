@@ -12,6 +12,12 @@ import { DocumentModel } from './models/Document.model';
 import { getAttachableModelsMap } from './decorators/InjectAttachable.decorator';
 import { ModuleRef } from '@nestjs/core';
 
+/**
+ * Lists the file keys of the links, skipping links whose document is gone.
+ */
+const getLinkedKeys = (links: DocumentLinkModel[]): string[] =>
+  links.flatMap((link) => link.document?.key ?? []);
+
 @Injectable()
 export class UnlinkAttachment {
   constructor(
@@ -49,7 +55,8 @@ export class UnlinkAttachment {
 
     const document = await this.documentModel()
       .query(trx)
-      .findOne('key', filekey);
+      .findOne('key', filekey)
+      .throwIfNotFound();
 
     // Delete the document link.
     await this.documentLinkModel()
@@ -61,8 +68,9 @@ export class UnlinkAttachment {
   }
 
   /**
-   * Bulk unlink the attachments from the model entry.
-   * @param {string} fieldkey
+   * Bulk unlink the attachments from the model entry, stopping at the first
+   * failure so that the caller's transaction rolls back.
+   * @param {string[]} filekeys
    * @param {string} modelRef
    * @param {number} modelId
    * @returns {Promise<void>}
@@ -73,13 +81,9 @@ export class UnlinkAttachment {
     modelId: number,
     trx?: Knex.Transaction,
   ): Promise<void> {
-    await bluebird.each(filekeys, (fieldKey: string) => {
-      try {
-        this.unlink(fieldKey, modelRef, modelId, trx);
-      } catch {
-        // Ignore catching exceptions on bulk action.
-      }
-    });
+    await bluebird.each(filekeys, (filekey: string) =>
+      this.unlink(filekey, modelRef, modelId, trx),
+    );
   }
 
   /**
@@ -102,7 +106,7 @@ export class UnlinkAttachment {
       .where('modelId', modelId)
       .withGraphFetched('document');
 
-    const modelLinkKeys = modelLinks.map((link) => link.document.key);
+    const modelLinkKeys = getLinkedKeys(modelLinks);
     const unpresentedKeys = difference(modelLinkKeys, presentedKeys);
 
     await this.bulkUnlink(unpresentedKeys, modelRef, modelId, trx);
@@ -127,7 +131,7 @@ export class UnlinkAttachment {
       .where('modelId', modelId)
       .withGraphFetched('document');
 
-    const modelLinkKeys = modelLinks.map((link) => link.document.key);
+    const modelLinkKeys = getLinkedKeys(modelLinks);
 
     await this.bulkUnlink(modelLinkKeys, modelRef, modelId, trx);
   }

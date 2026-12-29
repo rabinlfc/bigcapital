@@ -65,7 +65,7 @@ export class AttachmentsOnSaleInvoiceCreated {
    * Handles unlinking all the unpresented keys of the edited sale invoice.
    * @param {ISaleInvoiceEditedPayload}
    */
-  @OnEvent(events.saleInvoice.onEdited)
+  @OnEvent(events.saleInvoice.onEdited, { suppressErrors: false })
   async handleUnlinkUnpresentedKeysOnInvoiceEdited({
     saleInvoiceDTO,
     saleInvoice,
@@ -113,7 +113,7 @@ export class AttachmentsOnSaleInvoiceCreated {
    * @param {ISaleInvoiceDeletedPayload}
    * @returns {Promise<void>}
    */
-  @OnEvent(events.saleInvoice.onDeleting)
+  @OnEvent(events.saleInvoice.onDeleting, { suppressErrors: false })
   async handleUnlinkAttachmentsOnInvoiceDeleted({
     oldSaleInvoice,
     trx,

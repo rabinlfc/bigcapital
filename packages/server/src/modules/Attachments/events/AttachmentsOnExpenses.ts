@@ -59,7 +59,7 @@ export class AttachmentsOnExpenses {
    * Handles unlinking all the unpresented keys of the edited expense.
    * @param {ISaleInvoiceEditedPayload}
    */
-  @OnEvent(events.expenses.onEdited)
+  @OnEvent(events.expenses.onEdited, { suppressErrors: false })
   async handleUnlinkUnpresentedKeysOnExpenseEdited({
     expenseDTO,
     expense,
@@ -101,7 +101,7 @@ export class AttachmentsOnExpenses {
    * @param {ISaleInvoiceDeletedPayload}
    * @returns {Promise<void>}
    */
-  @OnEvent(events.expenses.onDeleting)
+  @OnEvent(events.expenses.onDeleting, { suppressErrors: false })
   async handleUnlinkAttachmentsOnExpenseDeleted({
     oldExpense,
     trx,
