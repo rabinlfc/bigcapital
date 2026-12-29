@@ -77,6 +77,11 @@ else
       -c 'find /var/lib/garage -mindepth 1 -delete && tar -C /var/lib/garage -xf -'
     compose up -d garage
   fi
+  if [ -f "$SRC/local-files.tar.gz" ]; then   # older backups do not have it
+    # As the server's own user, so that it can read them. Files that are not in the
+    # backup stay: no restored record points at them, and they may be the only copy.
+    gzip -dc "$SRC/local-files.tar.gz" | "${COMPOSE[@]}" run --rm --no-deps -T server tar -C /app/local-files -xf -
+  fi
 fi
 # Queued jobs (emails, cost runs) describe data that is gone. The app re-creates its schedules.
 "${COMPOSE[@]}" exec -T redis redis-cli FLUSHALL </dev/null >/dev/null

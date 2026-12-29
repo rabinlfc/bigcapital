@@ -25,6 +25,9 @@ services:
       context: ./
       dockerfile: packages/server/Dockerfile
     labels: !reset []
+    volumes:
+      # Attachments, when FILE_STORAGE_DRIVER=local. Replaces the named volume.
+      - ./local-files:/app/local-files
     depends_on:
       # New code never serves an old schema, whichever way it is started.
       database_migration:
@@ -35,6 +38,12 @@ services:
     build:
       context: ./
       dockerfile: packages/webapp/Dockerfile
+      # Browser settings from the `.env` next to this file. `packages/webapp/.env`
+      # is only read by the dev server.
+      args:
+        - VITE_FEATURE_FLAGS=${VITE_FEATURE_FLAGS:-}
+        - VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID:-}
+        - VITE_LOGO_DEV_PUBLISHABLE_KEY=${VITE_LOGO_DEV_PUBLISHABLE_KEY:-}
     labels: !reset []
 
   # Migrates with this checkout's migrations instead of the official ones.

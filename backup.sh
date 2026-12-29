@@ -62,6 +62,15 @@ if docker inspect "$GARAGE" >/dev/null 2>&1; then
   docker start "$GARAGE" >/dev/null
   GARAGE_STOPPED=
 fi
+#    The local attachments, used when FILE_STORAGE_DRIVER=local. Read through the
+#    server's own mount, so it works for a folder and for a Docker volume.
+LOCAL_FILES=/app/local-files
+if docker inspect -f '{{range .Mounts}}{{println .Destination}}{{end}}' "$SERVER" | grep -qx "$LOCAL_FILES"; then
+  IMG=$(docker inspect -f '{{.Config.Image}}' "$MYSQL")
+  docker run --rm --volumes-from "$SERVER:ro" --entrypoint tar "$IMG" -C "$LOCAL_FILES" -cf - . | gzip > "$TMP/local-files.tar.gz"
+elif docker exec "$SERVER" sh -c 'ls -A "$1" 2>/dev/null | grep -q .' sh "$LOCAL_FILES"; then
+  echo "$SERVER keeps attachments in $LOCAL_FILES without a folder or volume behind it" >&2; exit 1
+fi
 
 # 3. Secrets and config, plus the exact server version this data belongs to.
 # shellcheck disable=SC2086

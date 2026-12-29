@@ -33,7 +33,7 @@ docker compose stop
 
 ## Back up
 
-Bigcapital must be running. Attachments are unavailable for a few seconds.
+Bigcapital must be running. Files kept in Garage are unavailable for a few seconds.
 
 ```bash
 ./backup.sh ~/bigcapital-backups
@@ -81,7 +81,8 @@ your passwords, so do not put it in email or an unencrypted cloud folder.
 | ---------------------- | -------------------------------------------------------- |
 | Backups                | `~/bigcapital-backups`, one folder per backup            |
 | Your books             | Docker volume `bigcapital_prod_mysql`                    |
-| Your attachments       | Docker volume `bigcapital_prod_garage`                   |
+| Your attachments       | `local-files` in the `bigcapital-own` folder             |
+| Files kept in Garage   | Docker volume `bigcapital_prod_garage`                   |
 | Settings and passwords | `.env` in the `bigcapital-own` folder (hidden in Finder) |
 
 A backup folder is named after its date and time in UTC, for example
@@ -89,10 +90,15 @@ A backup folder is named after its date and time in UTC, for example
 your settings and passwords. To see the folders in Finder, choose Go > Go to
 Folder and enter `~/bigcapital-backups`.
 
+Attachments are in `local-files.tar.gz` inside the backup folder. Backups without
+that file were made before it was added: they do not contain `local-files`, so
+never delete that folder because you have one of them.
+
 ## Restore on this computer
 
 Restoring replaces everything with the backup, so anything entered after that
-backup is lost. Use one Terminal window for all steps.
+backup is lost. Attachment files added since then stay in `local-files`, but the
+restored books do not show them. Use one Terminal window for all steps.
 
 1. Choose the newest backup:
 

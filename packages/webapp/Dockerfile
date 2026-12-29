@@ -23,6 +23,13 @@ RUN pnpm install --frozen-lockfile
 # Copy source code for webapp and dependencies
 COPY --chown=node:node ./packages/webapp ./packages/webapp
 
+# Vite bakes these into the bundle, so changing one needs a rebuild. They all end
+# up in the browser: never pass a secret here. See packages/webapp/.env.example.
+ARG VITE_FEATURE_FLAGS=
+ARG VITE_GOOGLE_CLIENT_ID=
+ARG VITE_LOGO_DEV_PUBLISHABLE_KEY=
+ARG VITE_REACT_QUERY_DEVTOOLS=false
+
 # Build webapp package
 # Node caps its heap at about 2 GB on machines with less than about 15 GB of
 # memory (often the case in Docker Desktop), and this build needs more.
