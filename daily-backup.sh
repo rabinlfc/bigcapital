@@ -21,8 +21,13 @@ STAGING=$DEST/.daily RUN_NOW=$DEST/.run-now RESULT=$DEST/.last-result WARNED=$DE
 DIR=$(cd "$(dirname "$0")" && pwd)
 
 now=$(date +%s)
-newest() { find "$DEST" -maxdepth 1 -type d -name '20*Z' 2>/dev/null | sort | tail -1; }
-# Folder names hold the UTC time of the backup.
+# Folder names hold the UTC time of the backup. One from the future (the clock was
+# wrong once) must not hide the real newest one.
+newest() {
+  [ -d "$DEST" ] || return 0
+  find "$DEST" -maxdepth 1 -type d -name '20*Z' 2>/dev/null | sort \
+    | awk -v max="$DEST/$(date -u +%Y%m%dT%H%M%SZ)" '$0 <= max' | tail -1
+}
 made_at() { if [ -n "$1" ]; then date -j -u -f %Y%m%dT%H%M%SZ "$(basename "$1")" +%s; else echo 0; fi; }
 day() { date -r "$1" +%Y-%m-%d; }
 period() { day $(($1 - HOUR * 3600)); }   # the day whose 8 pm most recently passed
@@ -51,7 +56,7 @@ run() {
     mv "$made" "$DEST/"
     rm -rf "$STAGING" "$WARNED"
     echo "$(date '+%Y-%m-%d %H:%M') Backup complete: $DEST/$(basename "$made")"
-    echo "ok" > "$RESULT"
+    echo "$DEST/$(basename "$made")" > "$RESULT"
     [ -z "$forced" ] || show_alert "Daily Bigcapital backups are on" \
       "This is a test. A window like this appears when there has been no good backup for $WARN_AFTER hours."
     return 0
@@ -75,7 +80,7 @@ turn_off() {
 xml() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' <<<"$1"; }
 
 install() {
-  local docker before
+  local docker result
   docker=$(command -v docker) || { echo "Docker was not found. Open Docker Desktop and try again." >&2; exit 1; }
   [ -f "$DIR/.env" ] && [ -f "$DIR/backup.sh" ] || { echo "Run this in your Bigcapital folder, next to .env and backup.sh." >&2; exit 1; }
   mkdir -p "$DEST" "$(dirname "$PLIST")"
@@ -99,7 +104,6 @@ install() {
 </dict>
 </plist>
 END
-  before=$(newest)
   rm -f "$RESULT"; touch "$RUN_NOW"
   launchctl bootstrap "gui/$UID" "$PLIST"
   echo "Asking macOS to make a backup now, the way it will every day..."
@@ -108,8 +112,9 @@ END
     if [ "$i" = 30 ] && [ -e "$RUN_NOW" ]; then break; fi   # it never started
     sleep 1
   done
-  if [ "$(cat "$RESULT" 2>/dev/null)" = ok ] && [ "$(newest)" != "$before" ]; then
-    echo "DAILY BACKUP IS ON. First one: $(newest)"
+  result=$(cat "$RESULT" 2>/dev/null || true)
+  if [ -d "$result" ]; then
+    echo "DAILY BACKUP IS ON. First one: $result"
     echo "A test alert should be on your screen now, maybe behind other windows."
     echo "Without it you would not be warned about failed backups, so check that you can see it."
   else
