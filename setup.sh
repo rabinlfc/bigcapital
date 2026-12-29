@@ -11,6 +11,9 @@ DOCKER_COMPOSE_DIR=docker
 DOCKER_ENV_EXAMPLE_PATH=$CURRENT/.env.example
 DOCKER_ENV_PATH=$CURRENT/.env
 
+# Maximum time (in seconds) to wait for the server to become healthy.
+SERVER_START_TIMEOUT=${SERVER_START_TIMEOUT:-600}
+
 # if docker-compose is installed
 if command -v docker-compose &> /dev/null
 then
@@ -128,6 +131,8 @@ function askForAction() {
     elif [ "$ACTION" == "2" ] || [ "$DEFAULT_ACTION" == "start" ]
     then
         startServices
+        # Return to the shell when invoked as "./setup.sh start".
+        [ "$DEFAULT_ACTION" == "start" ] && exit 0
         askForAction
     elif [ "$ACTION" == "3" ] || [ "$DEFAULT_ACTION" == "stop" ]
     then
@@ -171,6 +176,48 @@ function download() {
     echo ""
 }
 
+# Waits until the server container reports healthy.
+# Returns non-zero if the container stops or the time limit is reached.
+function waitForServer() {
+    local container="bigcapital-server"
+    local start=$SECONDS
+    local state status health reason
+
+    while true; do
+        state=$(docker inspect --format '{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$container" 2>/dev/null)
+        read -r status health <<< "$state"
+
+        # "unhealthy" and "restarting" are not final: the server can exceed the
+        # health check's start period (e.g. while migrating) and still recover.
+        if [ "$status" == "running" ] && [ "$health" == "healthy" ]; then
+            printf "\r\033[K"
+            return 0
+        elif [ -z "$status" ]; then
+            reason="the '$container' container does not exist"
+            break
+        elif [ "$status" == "exited" ] || [ "$status" == "dead" ]; then
+            reason="the '$container' container has stopped"
+            break
+        elif [ "$health" == "none" ]; then
+            reason="the '$container' image does not define a health check"
+            break
+        elif (( SECONDS - start >= SERVER_START_TIMEOUT )); then
+            reason="not healthy after ${SERVER_START_TIMEOUT}s (container: $status, health: $health)"
+            break
+        fi
+        printf "\r\033[K>> Waiting for Bigcapital Server to Start (%ss)" "$((SECONDS - start))"
+        sleep 1
+    done
+
+    printf "\r\033[K"
+    echo "Bigcapital Server failed to start ❌"
+    echo "Reason: $reason."
+    echo
+    echo "Please check the server logs by running the command: docker logs $container"
+    echo "Stop the services by running the command: ./setup.sh stop"
+    return 1
+}
+
 function startServices() {
     /bin/bash -c "$COMPOSE_CMD -f $DOCKER_FILE_PATH --env-file=$DOCKER_ENV_PATH build"
     /bin/bash -c "$COMPOSE_CMD -f $DOCKER_FILE_PATH --env-file=$DOCKER_ENV_PATH up -d"
@@ -188,32 +235,24 @@ function startServices() {
     fi
     printf "\r\033[K"
     echo ""
-    echo "   Database migration completed successfully ✅"
 
     # if migrator exit status is not 0, show error message and exit
     if [ -n "$migrator_container_id" ]; then
         local migrator_exit_code=$(docker inspect --format='{{.State.ExitCode}}' $migrator_container_id)
         if [ $migrator_exit_code -ne 0 ]; then
             echo "Bigcapital Server failed to start ❌"
-            stopServices
+            # Stop without removing the containers, "down" would delete the migration logs.
+            /bin/bash -c "$COMPOSE_CMD -f $DOCKER_FILE_PATH --env-file=$DOCKER_ENV_PATH stop"
             echo
-            echo "Please check the logs for the 'migrator' service and resolve the issue(s)."
-            echo "Stop the services by running the command: ./setup.sh stop"
+            echo "The database migration failed (exit code: $migrator_exit_code) and the services have been stopped."
+            echo "Please check the migration logs by running the command: docker logs bigcapital-database-migration"
+            echo "Once resolved, start the services again by running the command: ./setup.sh start"
             exit 1
         fi
+        echo "   Database migration completed successfully ✅"
     fi
 
-    local api_container_id=$(docker container ls -q -f "name=bigcapital-server")
-    local idx2=0
-    while ! docker logs $api_container_id 2>&1 | grep -m 1 -i "Server listening on port" | grep -q ".";
-    do
-        local message=">> Waiting for Bigcapital Server to Start"
-        local dots=$(printf '%*s' $idx2 | tr ' ' '.')    
-        echo -ne "\r$message$dots"
-        ((idx2++))
-        sleep 1
-    done
-    printf "\r\033[K"
+    waitForServer || exit 1
     echo "   API server started successfully ✅"
     ACCESS_URL=$(grep -E '^BASE_URL=' "$DOCKER_ENV_PATH" 2>/dev/null | cut -d= -f2-)
     [ -z "$ACCESS_URL" ] && ACCESS_URL="http://localhost"
