@@ -24,7 +24,9 @@ RUN pnpm install --frozen-lockfile
 COPY --chown=node:node ./packages/webapp ./packages/webapp
 
 # Build webapp package
-RUN pnpm run build:webapp
+# Node caps its heap at about 2 GB on machines with less than about 15 GB of
+# memory (often the case in Docker Desktop), and this build needs more.
+RUN NODE_OPTIONS=--max-old-space-size=4096 pnpm run build:webapp
 
 # Stage 2: Nginx
 FROM nginx:alpine
