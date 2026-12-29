@@ -42,11 +42,37 @@ Bigcapital must be running. Attachments are unavailable for a few seconds.
 It worked only if the last line starts with `Backup complete`. If it says
 `BACKUP FAILED`, do not use that backup.
 
-Backups are not automatic. Make one every day you enter something, and always
-before an update.
+Always make one before an update, even if daily backups are on.
 
-**Keep a copy somewhere else.** A backup on the same computer is lost with the
-computer. Copy the whole dated folder to an encrypted external drive. It contains
+### Daily backups on a Mac
+
+Turn them on once. This makes a backup right away to prove that it works, and
+shows a test alert:
+
+```bash
+./daily-backup.sh install
+```
+
+It then makes one backup a day, after 8 pm. If the Mac is asleep or Docker is
+closed at that time, it catches up later. You must be logged in to the Mac.
+
+After 48 hours without a good backup, an alert appears on your screen. Check from
+time to time that it still works:
+
+```bash
+./daily-backup.sh status
+```
+
+Turn it on again if you move the `bigcapital-own` folder or set up a new Mac. To
+turn it off, run `./daily-backup.sh uninstall`.
+
+Old backups are never deleted for you. To free space, move old dated folders to
+the Trash yourself, and keep at least the last few weeks.
+
+### Keep a copy somewhere else
+
+A backup on the same computer is lost with the computer, also a daily one. Copy
+the newest dated folder to an encrypted external drive regularly. It contains
 your passwords, so do not put it in email or an unencrypted cloud folder.
 
 ## Where things are stored
