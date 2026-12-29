@@ -71,7 +71,7 @@ if [ -n "$ORG" ]; then
 else
   gzip -dc "$SRC/databases.sql.gz" | sql
   if [ -f "$SRC/garage.tar.gz" ]; then
-    IMG=$(docker inspect -f '{{.Image}}' "$MYSQL")
+    IMG=$(docker inspect -f '{{.Config.Image}}' "$MYSQL")   # by name: a rebuild deletes the old ID
     compose up --no-start garage; compose stop garage
     gzip -dc "$SRC/garage.tar.gz" | docker run --rm -i --volumes-from "$GARAGE" --entrypoint sh "$IMG" \
       -c 'find /var/lib/garage -mindepth 1 -delete && tar -C /var/lib/garage -xf -'
