@@ -6,6 +6,7 @@ import {
   MenuItem,
   Classes,
 } from '@blueprintjs/core';
+import { CaretDownIcon } from '@blueprintjs/icons/next';
 import React from 'react';
 import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
@@ -13,7 +14,6 @@ import styled from 'styled-components';
 import { useAccountTransactionsContext } from './AccountTransactionsProvider';
 import { SignedAmount } from './components/SignedAmount';
 import type { BankingAccountsListResponse } from '@bigcapital/sdk-ts';
-import { Icon } from '@/components';
 import { useAppShellContext } from '@/components/AppShell/AppContentShell/AppContentShellProvider';
 import { NS } from '@/constants/classes';
 
@@ -67,7 +67,7 @@ export function AccountDetailsBar({
             <AccountSwitchButtonBase
               minimal
               disabled={!accounts.length}
-              rightIcon={<Icon icon="caret-down-16" iconSize={16} />}
+              rightIcon={<CaretDownIcon />}
             >
               <AccountSwitchText>
                 {accountName ?? intl.get('select_account')}

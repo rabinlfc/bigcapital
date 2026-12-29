@@ -65,7 +65,7 @@ export class AttachmentsOnPaymentsReceived {
    * Handles unlinking all the unpresented keys of the edited payment.
    * @param {IPaymentReceivedEditedPayload}
    */
-  @OnEvent(events.paymentReceive.onEdited)
+  @OnEvent(events.paymentReceive.onEdited, { suppressErrors: false })
   private async handleUnlinkUnpresentedKeysOnPaymentEdited({
     paymentReceiveDTO,
     oldPaymentReceive,
@@ -111,7 +111,7 @@ export class AttachmentsOnPaymentsReceived {
    * @param {ISaleInvoiceDeletedPayload}
    * @returns {Promise<void>}
    */
-  @OnEvent(events.paymentReceive.onDeleting)
+  @OnEvent(events.paymentReceive.onDeleting, { suppressErrors: false })
   async handleUnlinkAttachmentsOnPaymentDelete({
     oldPaymentReceive,
     trx,

@@ -66,6 +66,9 @@ COPY --from=builder --chown=nodejs:nodejs /app/packages/server/static ./packages
 # Copy database migration files (needed for running migrations)
 COPY --from=builder --chown=nodejs:nodejs /app/packages/server/src/database ./packages/server/src/database
 
+# Startup script that migrates the databases before serving
+COPY --chown=nodejs:nodejs packages/server/docker-start.sh ./packages/server/docker-start.sh
+
 # Copy all shared packages from builder so newly added shared packages are included automatically
 COPY --from=builder --chown=nodejs:nodejs /app/shared ./shared
 
@@ -86,8 +89,10 @@ USER nodejs
 EXPOSE 3000
 
 # Health check - uses /api/system_db ping endpoint
-HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
+# The start period covers the migrations; the first success ends it early.
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10m --retries=3 \
   CMD node -e "require('http').get('http://localhost:3000/api/system_db', (r) => {process.exit(r.statusCode >= 200 && r.statusCode < 300 ? 0 : 1)}).on('error', () => process.exit(1))"
 
-# Start the application
-CMD [ "node", "packages/server/dist/main.js" ]
+# Migrate the databases, then start the application. This is the command rather
+# than the entrypoint so that one-off commands (e.g. the CLI) run on their own.
+CMD [ "sh", "packages/server/docker-start.sh" ]

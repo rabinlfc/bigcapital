@@ -1,5 +1,5 @@
 import { Button, Tooltip } from '@blueprintjs/core';
-import { EyeOffIcon, EyeOpenIcon, RefreshIcon } from '@blueprintjs/icons';
+import { ArrowsCwIcon, EyeIcon, EyeSlashIcon } from '@blueprintjs/icons/next';
 import { useIsFetching } from '@tanstack/react-query';
 import intl from 'react-intl-universal';
 import styles from './HomepageContent.module.css';
@@ -29,7 +29,7 @@ export function DashboardToolbar() {
             size="small"
             aria-label={intl.get('homepage.show_sensitive_data')}
             aria-pressed={showSensitiveData}
-            icon={showSensitiveData ? <EyeOpenIcon /> : <EyeOffIcon />}
+            icon={showSensitiveData ? <EyeIcon /> : <EyeSlashIcon />}
             onClick={() => setShowSensitiveData(!showSensitiveData)}
           />
         </Tooltip>
@@ -39,7 +39,7 @@ export function DashboardToolbar() {
             variant="minimal"
             size="small"
             aria-label={intl.get('homepage.refresh')}
-            icon={<RefreshIcon />}
+            icon={<ArrowsCwIcon />}
             loading={isRefreshing}
             disabled={isRefreshing}
             onClick={() => refresh()}

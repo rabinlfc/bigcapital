@@ -35,7 +35,9 @@ interface AccountTransactionsDataTableProps
       | 'setTransactionsToCategorizeSelected'
     > {}
 
-/** Renders the uncategorized bank feed with independent exclusion and categorization selections. */
+/**
+ * Renders the uncategorized bank feed with independent exclusion and categorization selections.
+ */
 function AccountTransactionsDataTable({
   // #withBanking
   enableMultipleCategorization,
@@ -133,12 +135,16 @@ function AccountTransactionsDataTable({
     setUncategorizedTransactionsSelected,
   );
 
-  /** Handles the Categorize menu action for a single transaction. */
+  /**
+   * Handles the Categorize menu action for a single transaction.
+   */
   const handleCategorize = (transaction: UncategorizedTransactionRow) => {
     setTransactionsToCategorizeSelected([transaction.id]);
   };
 
-  /** Adds the clicked row to multi-select or opens its single transaction form. */
+  /**
+   * Adds the clicked row to multi-select or opens its single transaction form.
+   */
   const handleTransactionClick = (transaction: UncategorizedTransactionRow) => {
     if (enableMultipleCategorization) {
       addTransactionsToCategorizeSelected(transaction.id);
@@ -147,7 +153,9 @@ function AccountTransactionsDataTable({
     }
   };
 
-  /** Excludes a transaction and reports the result to the user. */
+  /**
+   * Excludes a transaction and reports the result to the user.
+   */
   const handleExcludeTransaction = async (
     transaction: UncategorizedTransactionRow,
   ) => {
@@ -170,7 +178,9 @@ function AccountTransactionsDataTable({
     onCategorize: handleCategorize,
   };
 
-  /** Provides the actions for the right-clicked transaction. */
+  /**
+   * Provides the actions for the right-clicked transaction.
+   */
   const renderMenu = (row: { original: UncategorizedTransactionRow }) => (
     <ActionsMenu row={row} payload={actions} />
   );
@@ -195,7 +205,9 @@ function AccountTransactionsDataTable({
 export const AccountTransactionsUncategorizedTable = FF.pipe(
   AccountTransactionsDataTable,
   withBanking(
-    /** Reads the two independent selection modes for this table. */
+    /**
+     * Reads the two independent selection modes for this table.
+     */
     ({
       uncategorizedTransationsIdsSelected,
       enableMultipleCategorization,

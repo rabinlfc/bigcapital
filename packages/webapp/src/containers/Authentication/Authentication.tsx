@@ -4,7 +4,7 @@ import { Route, Switch, useLocation } from 'react-router-dom';
 import { TransitionGroup, CSSTransition } from 'react-transition-group';
 import styled from 'styled-components';
 import { AuthMetaBootProvider } from './AuthMetaBoot';
-import { Box, Icon } from '@/components';
+import { Box, BigcapitalLogo } from '@/components';
 import { BigcapitalAlt } from '@/components/Icons/BigcapitalAlt';
 import { ContentLoading } from '@/components/Loading';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
@@ -27,7 +27,7 @@ export function Authentication() {
                 width={214}
               />
             ) : (
-              <Icon icon="bigcapital" height={37} width={214} />
+              <BigcapitalLogo height={37} width={214} />
             )}
           </AuthLogo>
 

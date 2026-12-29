@@ -1,0 +1,14 @@
+// Shares the backdrop and stacking of `.app-loading` in index.html, which it replaces.
+.app-boot-error {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.bp6-dark .app-boot-error {
+  background: #0c0c0d;
+}

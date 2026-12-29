@@ -7,6 +7,7 @@ import {
   Tag,
   Tooltip,
 } from '@blueprintjs/core';
+import { ArrowRightIcon, CopyIcon } from '@blueprintjs/icons/next';
 import React from 'react';
 import intl from 'react-intl-universal';
 import {
@@ -19,7 +20,7 @@ import type {
   UncategorizedTransactionResponse,
 } from '@bigcapital/sdk-ts';
 import type { BP_TableProps } from '@bigcapitalhq/blueprintjs-react-table';
-import { Box, Icon } from '@/components';
+import { Box } from '@/components';
 import {
   useAddTransactionsToCategorizeSelected,
   useIsTransactionToCategorizeSelected,
@@ -58,12 +59,7 @@ function DuplicateIndicator() {
       position={Position.TOP}
       content={label}
     >
-      <Icon
-        icon={'duplicate-24'}
-        iconSize={16}
-        color={'var(--color-orange-500, #c87619)'}
-        title={label}
-      />
+      <CopyIcon color={'var(--color-orange-500, #c87619)'} title={label} />
     </Tooltip>
   );
 }
@@ -78,7 +74,9 @@ function statusAccessor(transaction: UncategorizedTransactionRow) {
   );
 }
 
-/** Shows a recognized transaction's category and account in a tooltip. */
+/**
+ * Shows a recognized transaction's category and account in a tooltip.
+ */
 function recognizedAccessor(transaction: UncategorizedTransactionRow) {
   return transaction.isRecognized ? (
     <Tooltip
@@ -87,10 +85,9 @@ function recognizedAccessor(transaction: UncategorizedTransactionRow) {
       content={
         <Box>
           <span>{transaction.assignedCategoryFormatted}</span>
-          <Icon
-            icon={'arrowRight'}
+          <ArrowRightIcon
             color={'var(--color-label-secondary)'}
-            iconSize={12}
+            size={12}
             style={{ marginLeft: 8, marginRight: 8 }}
           />
           <span>{transaction.assignedAccountName}</span>
@@ -165,7 +162,9 @@ interface TransactionSelectCheckboxProps {
   transactionId: number;
 }
 
-/** Toggles one transaction in the multi-categorization panel. */
+/**
+ * Toggles one transaction in the multi-categorization panel.
+ */
 function TransactionSelectCheckbox({
   transactionId,
 }: TransactionSelectCheckboxProps) {
@@ -178,7 +177,9 @@ function TransactionSelectCheckbox({
   const isTransactionSelected =
     useIsTransactionToCategorizeSelected(transactionId);
 
-  /** Adds or removes this transaction without changing the bulk exclusion selection. */
+  /**
+   * Adds or removes this transaction without changing the bulk exclusion selection.
+   */
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     event.target.checked
       ? addTransactionsToCategorizeSelected(transactionId)
@@ -207,7 +208,9 @@ interface UncategorizedTransactionsColumnsOptions {
   ) => void;
 }
 
-/** Retrieves the account's uncategorized transaction columns. */
+/**
+ * Retrieves the account's uncategorized transaction columns.
+ */
 export function useAccountUncategorizedTransactionsColumns({
   perfectMatches,
   matchingTransactionId = null,
@@ -218,9 +221,10 @@ export function useAccountUncategorizedTransactionsColumns({
   // Keep the latest callback without re-creating the columns on each render.
   const onMatchRef = React.useRef(onMatch);
   onMatchRef.current = onMatch;
-
   return React.useMemo<BP_TableProps<UncategorizedTransactionRow>['columns']>(
-    /** Adds the reference, recognition status and optional categorization checkbox. */
+    /**
+     * Adds the reference, recognition status and optional categorization checkbox.
+     */
     () => [
       ...createBankFeedColumns<UncategorizedTransactionRow>([
         bankFeedReferenceColumn,
@@ -229,7 +233,9 @@ export function useAccountUncategorizedTransactionsColumns({
           id: 'status',
           header: intl.get('status'),
           size: 120,
-          /** Shows the category hint for a recognized transaction. */
+          /**
+           * Shows the category hint for a recognized transaction.
+           */
           cell: ({ row }) => statusAccessor(row.original),
         },
         ...(hasPerfectMatches
@@ -271,7 +277,9 @@ export function useAccountUncategorizedTransactionsColumns({
         size: 40,
         enableResizing: false,
         meta: { textAlign: 'center' },
-        /** Selects a transaction for the open categorization panel. */
+        /**
+         * Selects a transaction for the open categorization panel.
+         */
         cell: ({ row }) => (
           <TransactionSelectCheckbox transactionId={row.original.id} />
         ),

@@ -483,10 +483,6 @@ a,
 // Date picker: month and year read as plain text with a caret.
 // -----------------------------------------------------------------------------
 .rdp-caption_dropdowns .#{$ns}-html-select {
-  &::after {
-    margin-right: 6px;
-  }
-
   select {
     background: transparent;
     box-shadow: none;

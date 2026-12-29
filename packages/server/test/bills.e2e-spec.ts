@@ -69,12 +69,119 @@ describe('Bills (e2e)', () => {
       .expect(201);
   });
 
+  // undefined leaves the key out of the JSON body; null is sent as-is.
+  it.each([undefined, null, ''])(
+    '/bills (POST) creates two bills with bill number %p',
+    /**
+     * Checks that bills without a number are saved and never clash.
+     */
+    async (billNumber) => {
+      for (let i = 0; i < 2; i++) {
+        const created = await post('/bills', {
+          ...createBillRequest(),
+          billNumber,
+        }).expect(201);
+        const bill = await request(app.getHttpServer())
+          .get(`/bills/${created.body.id}`)
+          .set(authHeaders())
+          .expect(200);
+        expect(bill.body.bill_number).toBeNull();
+      }
+    },
+  );
+
+  /** Checks that a bill number already used by the same vendor is rejected. */
+  it('/bills (POST) rejects a duplicate bill number', async () => {
+    const billNumber = faker.string.alphanumeric(10);
+    await post('/bills', { ...createBillRequest(), billNumber }).expect(201);
+
+    const response = await post('/bills', {
+      ...createBillRequest(),
+      billNumber,
+    }).expect(400);
+    expect(response.body.errors[0].type).toBe('BILL_NUMBER_EXISTS');
+  });
+
+  /** Checks that vendors number their bills independently, also when a bill changes vendor. */
+  it('accepts the same bill number from two vendors', async () => {
+    const billNumber = faker.string.alphanumeric(10);
+    const otherVendorId = await createVendor(await getBaseCurrency());
+    await post('/bills', { ...createBillRequest(), billNumber }).expect(201);
+    const other = await post('/bills', {
+      ...createBillRequest(),
+      vendorId: otherVendorId,
+      billNumber,
+    }).expect(201);
+
+    const edit = (body: object) =>
+      request(app.getHttpServer())
+        .put(`/bills/${other.body.id}`)
+        .set(authHeaders())
+        .send(body);
+    const sameRequest = { ...createBillRequest(), billNumber };
+    await edit({ ...sameRequest, vendorId: otherVendorId }).expect(200);
+
+    // The kept number is taken there, whether or not it is sent again.
+    for (const body of [sameRequest, omit(sameRequest, ['billNumber'])]) {
+      const response = await edit(body).expect(400);
+      expect(response.body.errors[0].type).toBe('BILL_NUMBER_EXISTS');
+    }
+  });
+
+  /** Checks that a repeated bill is found for its own vendor, with what the bills share. */
+  it('/bills/duplicates (GET)', async () => {
+    const vendor = await createVendor(await getBaseCurrency());
+    const bill = {
+      ...createBillRequest(),
+      vendorId: vendor,
+      billNumber: `INV-${faker.string.numeric(10)}`,
+    };
+    const created = await post('/bills', bill).expect(201);
+    const find = (query: object) =>
+      request(app.getHttpServer())
+        .get('/bills/duplicates')
+        .set(authHeaders())
+        .query({ vendor_id: vendor, ...query });
+
+    const byNumber = await find({
+      bill_number: bill.billNumber.replace('-', ' ').toLowerCase(),
+    }).expect(200);
+    expect(byNumber.body).toEqual([
+      {
+        id: created.body.id,
+        bill_number: bill.billNumber,
+        reference_no: bill.referenceNo,
+        formatted_bill_date: expect.any(String),
+        total_formatted: '$2,000.00',
+        matched_fields: ['billNumber'],
+      },
+    ]);
+    const byDateAndAmount = await find({
+      bill_number: 'another',
+      bill_date: bill.billDate,
+      amount: 2000,
+    }).expect(200);
+    expect(byDateAndAmount.body[0].matched_fields).toEqual([
+      'billDate',
+      'amount',
+    ]);
+    const otherVendor = await find({
+      vendor_id: vendorId,
+      bill_number: bill.billNumber,
+    }).expect(200);
+    expect(otherVendor.body).toEqual([]);
+
+    await find({ vendor_id: '' }).expect(400);
+  });
+
   // JSON serialization omits undefined but sends an explicit null.
   const invalidDueDates = [undefined, null, '', '2023-02-30'];
 
   it.each(invalidDueDates)(
     'rejects creating an open bill with due date %p',
-    /** Checks that the API rejects an invalid due_date before posting. */
+    /**
+     * Checks that the API rejects an invalid due_date before posting.
+     */
     async (dueDate) => {
       const { dueDate: _originalDate, ...bill } = createBillRequest();
       const response = await post('/bills', {
@@ -91,7 +198,9 @@ describe('Bills (e2e)', () => {
 
   it.each(invalidDueDates)(
     'rejects editing a bill with due date %p',
-    /** A failed edit must preserve the original due date. */
+    /**
+     * A failed edit must preserve the original due date.
+     */
     async (dueDate) => {
       const { dueDate: originalDate, ...bill } = createBillRequest();
       const created = await post('/bills', {
@@ -143,7 +252,9 @@ describe('Bills (e2e)', () => {
     const db = await getTenantDb();
     await db('bills').where({ id: billId }).update({ dueDate: null });
 
-    /** Checks that only Current includes the unpaid amount. */
+    /**
+     * Checks that only Current includes the unpaid amount.
+     */
     const expectCurrentBalance = async (amount: number) => {
       const report = await request(app.getHttpServer())
         .get('/reports/payable-aging-summary')

@@ -1,17 +1,18 @@
 @import '../../_base.scss';
 
 // Dialog
-.#{$ns}-dialog{
-  &-header{
-    background: transparent;
+.#{$ns}-dialog {
+  .#{$ns}-dialog-header,
+  .#{$ns}-dialog-footer {
+    background-color: transparent;
   }
 
-  &-body{
-    &.is-loading{
-      .#{$ns}-spinner{
+  &-body {
+    &.is-loading {
+      .#{$ns}-spinner {
         padding-top: 10px;
         margin-bottom: -10px;
-      } 
+      }
     }
   }
 }

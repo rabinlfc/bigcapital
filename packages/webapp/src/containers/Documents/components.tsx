@@ -8,13 +8,19 @@ import {
   Popover,
   Tag,
 } from '@blueprintjs/core';
+import {
+  CaretDownIcon,
+  FileLinesIcon,
+  PlusIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import { createColumnHelper } from '@tanstack/react-table';
 import { countBy } from 'lodash';
 import React, { useMemo } from 'react';
 import intl from 'react-intl-universal';
 import type { UploadedDocument } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
-import { Can, FormatDate, Group, Icon } from '@/components';
+import { Can, FormatDate, Group } from '@/components';
 import {
   AbilitySubject,
   AttachmentAction,
@@ -138,7 +144,7 @@ function CreateFromDocumentButton({
           </Menu>
         }
       >
-        <Button small outlined endIcon={'caret-down'} disabled={disabled}>
+        <Button small outlined endIcon={<CaretDownIcon />} disabled={disabled}>
           {intl.get('documents.create')}
         </Button>
       </Popover>
@@ -163,13 +169,13 @@ export function DocumentsActionsMenu({
   return (
     <Menu>
       <MenuItem
-        icon={<Icon icon="reader-18" />}
+        icon={<FileLinesIcon />}
         text={intl.get('documents.view')}
         onClick={() => onViewDetails(original)}
       />
       {options.length > 0 && (
         <MenuItem
-          icon={'plus'}
+          icon={<PlusIcon />}
           text={intl.get('documents.create')}
           disabled={isAttached(original)}
         >
@@ -185,7 +191,7 @@ export function DocumentsActionsMenu({
       <Can I={AttachmentAction.Delete} a={AbilitySubject.Attachment}>
         <MenuDivider />
         <MenuItem
-          icon={<Icon icon="trash-16" iconSize={16} />}
+          icon={<TrashIcon />}
           text={intl.get('documents.delete')}
           intent={Intent.DANGER}
           onClick={() => onDelete(original)}

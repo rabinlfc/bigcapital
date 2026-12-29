@@ -311,7 +311,12 @@ export const valueParser =
     trx?: Knex.Transaction,
     date1904 = false,
   ) =>
-  async (value: any, key: string, group = '') => {
+  async (
+    value: any,
+    key: string,
+    group = '',
+    row: Record<string, any> = {},
+  ) => {
     let _value = value;
 
     const fieldKey = key.includes('.') ? key.split('.')[0] : key;
@@ -356,12 +361,19 @@ export const valueParser =
         `(${relationKeys.map(() => 'LOWER(??) = LOWER(?)').join(' OR ')})`,
         relationKeys.flatMap((relationKey: string) => [relationKey, value]),
       );
+      // Tells apart records that share the matched value, such as the bill
+      // numbers of two vendors.
+      const scope = field.relationImportScope;
+
+      if (scope && row[scope]) {
+        relationQuery.where(scope, row[scope]);
+      }
       const result = await relationQuery.first();
       _value = get(result, 'id');
     } else if (field.fieldType === 'collection') {
       const ObjectFieldKey = key.includes('.') ? key.split('.')[1] : key;
       const _valueParser = valueParser(fields, modelResolver, trx, date1904);
-      _value = await _valueParser(value, ObjectFieldKey, fieldKey);
+      _value = await _valueParser(value, ObjectFieldKey, fieldKey, row);
     }
     return _value;
   };

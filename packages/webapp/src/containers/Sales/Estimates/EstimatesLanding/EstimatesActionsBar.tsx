@@ -4,16 +4,24 @@ import {
   NavbarDivider,
   NavbarGroup,
   Intent,
-  Alignment,
-  Menu,
+  MenuDivider,
   MenuItem,
-  Popover,
-  PopoverInteractionKind,
-  Position,
+  Alignment,
 } from '@blueprintjs/core';
+import {
+  ArrowsCwIcon,
+  FileArrowInIcon,
+  FileArrowOutIcon,
+  GearIcon,
+  PencilIcon,
+  PlusIcon,
+  PrinterIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useEstimatesListContext } from './EstimatesListProvider';
 import { useBulkDeleteEstimatesDialog } from './hooks/use-bulk-delete-estimates-dialog';
@@ -26,7 +34,6 @@ import type { WithDrawerActionsProps } from '@/containers/Drawer/withDrawerActio
 import {
   FormattedMessage as T,
   AdvancedFilterPopover,
-  Icon,
   Can,
   DashboardActionViewsList,
   DashboardFilterButton,
@@ -34,8 +41,13 @@ import {
   DashboardActionsBar,
   SelectedRowsTotal,
   DashboardSearchButton,
+  DashboardPreferencesButton,
 } from '@/components';
-import { SaleEstimateAction, AbilitySubject } from '@/constants/abilityOption';
+import {
+  SaleEstimateAction,
+  AbilitySubject,
+  PreferencesAbility,
+} from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
@@ -43,6 +55,7 @@ import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 import { useSaveSettings } from '@/hooks/query';
 import { useRefreshEstimates } from '@/hooks/query/estimates';
 import { useDownloadExportPdf } from '@/hooks/query/FinancialReports/use-export-pdf';
+import { useAbilityContext } from '@/hooks/utils/useAbilityContext';
 
 interface EstimateActionsBarProps
   extends Pick<WithEstimatesProps, 'estimatesSelectedRows'>,
@@ -64,6 +77,10 @@ function EstimateActionsBar({
   const { mutateAsync: saveSettings } = useSaveSettings();
 
   const history = useHistory();
+  const canManagePreferences = useAbilityContext().can(
+    PreferencesAbility.Mutate,
+    AbilitySubject.Preferences,
+  );
   const {
     estimates,
     estimatesViews,
@@ -105,6 +122,13 @@ function EstimateActionsBar({
     openDrawer(DRAWERS.BRANDING_TEMPLATES, { resource: 'SaleEstimate' });
   };
 
+  /**
+   * Opens estimate preferences from the list toolbar.
+   */
+  const handlePreferencesClick = () => {
+    history.push('/preferences/estimates');
+  };
+
   const { openBulkDeleteDialog, isValidatingBulkDeleteEstimates } =
     useBulkDeleteEstimatesDialog();
 
@@ -118,7 +142,7 @@ function EstimateActionsBar({
         <NavbarGroup>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon="trash-16" iconSize={16} />}
+            icon={<TrashIcon />}
             text={<T id={'delete'} />}
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
@@ -148,7 +172,7 @@ function EstimateActionsBar({
         <Can I={SaleEstimateAction.Create} a={AbilitySubject.Estimate}>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon={'plus'} />}
+            icon={<PlusIcon />}
             text={<T id={'new_estimate'} />}
             onClick={onClickNewEstimate}
           />
@@ -170,24 +194,25 @@ function EstimateActionsBar({
         <NavbarDivider />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon={'print-16'} iconSize={16} />}
+          icon={<PrinterIcon />}
           text={<T id={'print'} />}
           onClick={handlePrintBtnClick}
         />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon={'file-import-16'} />}
+          icon={<FileArrowInIcon />}
           text={<T id={'import'} />}
           onClick={handleImportBtnClick}
         />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon={'file-export-16'} iconSize={16} />}
+          icon={<FileArrowOutIcon />}
           text={<T id={'export'} />}
           onClick={handleExportBtnClick}
         />
         <NavbarDivider />
         <DashboardRowsHeightButton
+          showMenuIcons
           initialValue={estimatesTableSize}
           onChange={handleTableRowSizeChange}
         />
@@ -202,28 +227,32 @@ function EstimateActionsBar({
           }
           isLoading={isEstimatesFetching}
         />
-        <Popover
-          minimal={true}
-          interactionKind={PopoverInteractionKind.CLICK}
-          position={Position.BOTTOM_RIGHT}
-          modifiers={{
-            offset: { options: { offset: [0, 4] } },
-          }}
-          content={
-            <Menu>
-              <MenuItem
-                onClick={handleCustomizeBtnClick}
-                text={'Customize Templates'}
-              />
-            </Menu>
-          }
+        <DashboardPreferencesButton
+          aria-label={intl.get(
+            canManagePreferences ? 'preferences' : 'customize_templates',
+          )}
         >
-          <Button icon={<Icon icon="cog-16" iconSize={16} />} minimal={true} />
-        </Popover>
+          <MenuItem
+            icon={<PencilIcon />}
+            text={<T id="customize_templates" />}
+            onClick={handleCustomizeBtnClick}
+          />
+          {canManagePreferences && (
+            <>
+              <MenuDivider />
+              <MenuItem
+                icon={<GearIcon />}
+                text={<T id="preferences" />}
+                onClick={handlePreferencesClick}
+              />
+            </>
+          )}
+        </DashboardPreferencesButton>
         <NavbarDivider />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon="refresh-16" iconSize={14} />}
+          icon={<ArrowsCwIcon size={14} />}
+          aria-label={intl.get('refresh')}
           onClick={handleRefreshBtnClick}
         />
       </NavbarGroup>

@@ -11,6 +11,11 @@ import {
   MenuDivider,
   Popover,
 } from '@blueprintjs/core';
+import {
+  CircleInfoIcon,
+  PencilIcon,
+  SquareArrowUpRightIcon,
+} from '@blueprintjs/icons/next';
 import * as FF from 'fp-ts/function';
 import { useEffect } from 'react';
 import intl from 'react-intl-universal';
@@ -23,7 +28,7 @@ import {
 import type { WithDashboardProps } from '@/containers/Dashboard/withDashboard';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import type { WithUniversalSearchActionsProps } from '@/containers/UniversalSearch/withUniversalSearchActions';
-import { Can, FormattedMessage as T, Icon, Hint, If } from '@/components';
+import { Can, FormattedMessage as T, Hint, If } from '@/components';
 import DashboardBackLink from '@/components/Dashboard/DashboardBackLink';
 import DashboardBreadcrumbs from '@/components/Dashboard/DashboardBreadcrumbs';
 import { OutlineIcon } from '@/components/OutlineIcon';
@@ -46,6 +51,7 @@ import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { QuickNewDropdown } from '@/containers/QuickNewDropdown/QuickNewDropdown';
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { useNotificationsUnreadCount } from '@/hooks/query/notifications';
+import { useDashboardMeta } from '@/hooks/query/users';
 import { useDrawerActions } from '@/hooks/state/dashboard';
 import { useToggleSidebar } from '@/hooks/state/sidebarDrawer';
 import { useIsCompactScreen } from '@/hooks/useScreenSize';
@@ -124,6 +130,14 @@ function DashboardTopbar({
   useEffect(() => {
     topbarRef.current?.removeAttribute('data-scrolled');
   }, [location.pathname, topbarRef]);
+  const { data: dashboard } = useDashboardMeta();
+
+  /**
+   * Open the feedback form from the Help menu.
+   */
+  function handleShareFeedback() {
+    openDialog(DialogsName.Feedback);
+  }
 
   const handlerClickEditView = () => {
     history.push(`/custom_views/${editViewId}/edit`);
@@ -152,7 +166,10 @@ function DashboardTopbar({
             position={Position.RIGHT}
             disabled={isCompact}
           >
-            <DashboardHamburgerButton onClick={toggleSidebar} />
+            <DashboardHamburgerButton
+              expanded={sidebarExpended}
+              onClick={toggleSidebar}
+            />
           </Tooltip>
         </div>
 
@@ -165,14 +182,15 @@ function DashboardTopbar({
 
           <If condition={!!pageHint}>
             <div className="dashboard__hint">
-              <Hint content={pageHint} />
+              <Hint content={pageHint} icon={<CircleInfoIcon />} />
             </div>
           </If>
 
           <If condition={!!editViewId}>
             <Button
               className={Classes.MINIMAL + ' button--view-edit'}
-              icon={<Icon icon="pen" iconSize={13} />}
+              icon={<PencilIcon />}
+              aria-label={intl.get('edit_custom_view')}
               onClick={handlerClickEditView}
             />
           </If>
@@ -223,19 +241,27 @@ function DashboardTopbar({
                   <MenuItem
                     text={'Documents'}
                     onClick={() => window.open(DOCS_BIGCAPITAL_LINK)}
-                    labelElement={<Icon icon={'share'} iconSize={16} />}
+                    labelElement={<SquareArrowUpRightIcon />}
                   />
                   <MenuItem
                     text={'Community support'}
                     onClick={() => window.open(COMMUNITY_BIGCAPITAL_LINK)}
-                    labelElement={<Icon icon={'share'} iconSize={16} />}
+                    labelElement={<SquareArrowUpRightIcon />}
                   />
                   <MenuItem
                     text={'Keyboard shortcuts'}
                     onClick={() => openDialog(DialogsName.KeyboardShortcutForm)}
                   />
-                  <MenuDivider />
-                  <MenuItem text={'Share feedback'} />
+                  {dashboard?.feedbackEnabled && (
+                    <>
+                      <MenuDivider />
+                      <MenuItem
+                        data-testId="share-feedback"
+                        text={intl.get('feedback.title')}
+                        onClick={handleShareFeedback}
+                      />
+                    </>
+                  )}
                 </Menu>
               }
             >

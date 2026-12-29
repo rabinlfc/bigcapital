@@ -11,6 +11,7 @@ import openExchange from './open-exchange';
 import posthog from './posthog';
 import stripePayment from './stripe-payment';
 import stripeBilling from './stripe-billing';
+import subscription from './subscription';
 import signupConfirmation from './signup-confirmation';
 import signupRestrictions from './signup-restrictions';
 import jwt from './jwt';
@@ -27,6 +28,7 @@ import bullBoard from './bull-board';
 import clickhouse from './clickhouse';
 import twoFactor from './two-factor';
 import ai from './ai';
+import wooCommerce from './woocommerce';
 
 export const config = [
   app,
@@ -43,6 +45,7 @@ export const config = [
   posthog,
   stripePayment,
   stripeBilling,
+  subscription,
   signupConfirmation,
   signupRestrictions,
   jwt,
@@ -58,4 +61,5 @@ export const config = [
   clickhouse,
   twoFactor,
   ai,
+  wooCommerce,
 ];

@@ -1,9 +1,10 @@
 import { Button, ControlGroup, Position } from '@blueprintjs/core';
+import { CalendarIcon } from '@blueprintjs/icons/next';
 import { css } from '@emotion/css';
 import { useTheme } from '@emotion/react';
 import { useFormikContext } from 'formik';
-import { isEmpty, toSafeInteger } from 'lodash';
-import React, { useMemo } from 'react';
+import { isEmpty } from 'lodash';
+import { useMemo, useRef } from 'react';
 import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import { PaymentMadeExchangeRateInputField } from './components';
@@ -23,7 +24,6 @@ import {
   InputPrependText,
   Money,
   Hint,
-  Icon,
   VendorDrawerLink,
 } from '@/components';
 import {
@@ -36,8 +36,7 @@ import {
 } from '@/components';
 import { ACCOUNT_TYPE } from '@/constants/accountTypes';
 import { useDateInputFormatter } from '@/hooks';
-import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
-import { safeSumBy } from '@/utils';
+import { safeSumBy, toSafeNumber } from '@/utils';
 
 type VendorContact = {
   id: string | number;
@@ -65,10 +64,8 @@ const getFieldsStyle = (theme: Theme) => css`
  * Payment made form header fields.
  */
 function PaymentMadeFormHeaderFieldsInner() {
-  const baseCurrency = useCurrentOrganizationBaseCurrency();
-
   const {
-    values: { entries, currencyCode },
+    values: { amount, entries, currencyCode },
     setFieldValue,
   } = useFormikContext<PaymentMadeFormValues>();
 
@@ -78,11 +75,13 @@ function PaymentMadeFormHeaderFieldsInner() {
 
   const { accounts } = usePaymentMadeFormContext();
 
+  const amountOnFocus = useRef(0);
   const payableFullAmount = useMemo(
     () => safeSumBy(entries, 'dueAmount'),
     [entries],
   );
 
+  /** Applies the full outstanding balance to each of the vendor's bills. */
   const handleReceiveFullAmountClick = () => {
     const newEntries = fullAmountPaymentEntries(entries);
     const fullAmount = safeSumBy(newEntries, 'paymentAmount');
@@ -91,9 +90,17 @@ function PaymentMadeFormHeaderFieldsInner() {
     setFieldValue('amount', fullAmount);
   };
 
-  const onFullAmountBlur = (value: string | number) => {
-    const newEntries = amountPaymentEntries(toSafeInteger(value), entries);
-    setFieldValue('entries', newEntries);
+  /** Records the amount so tabbing through the field leaves manual allocations intact. */
+  const onFullAmountFocus = () => {
+    amountOnFocus.current = toSafeNumber(amount);
+  };
+
+  /** Distributes a changed amount across the currently loaded bills. */
+  const onFullAmountBlur = (value?: string | number) => {
+    const nextAmount = toSafeNumber(value);
+    if (nextAmount === amountOnFocus.current) return;
+
+    setFieldValue('entries', amountPaymentEntries(nextAmount, entries));
   };
 
   return (
@@ -119,7 +126,7 @@ function PaymentMadeFormHeaderFieldsInner() {
           name={'paymentDate'}
           {...dateInputFormatter}
           popoverProps={{ position: Position.BOTTOM, minimal: true }}
-          inputProps={{ leftIcon: <Icon icon={'date-range'} /> }}
+          inputProps={{ leftIcon: <CalendarIcon /> }}
           fill
           fastField
         />
@@ -131,20 +138,20 @@ function PaymentMadeFormHeaderFieldsInner() {
         label={intl.get('full_amount')}
         inline={true}
         labelInfo={<Hint />}
-        fastField
       >
         <>
           <ControlGroup>
             <InputPrependText text={currencyCode}>{null}</InputPrependText>
             <FMoneyInputGroup
-              fastField
               name={'amount'}
+              onFocus={onFullAmountFocus}
               onBlurValue={onFullAmountBlur}
             />
           </ControlGroup>
 
           {!isEmpty(entries) && (
             <Button
+              type="button"
               onClick={handleReceiveFullAmountClick}
               className={'receive-full-amount'}
               small={true}
@@ -172,7 +179,7 @@ function PaymentMadeFormHeaderFieldsInner() {
         name={'paymentAccountId'}
         label={intl.get('payment_account')}
         labelInfo={<FieldRequiredHint />}
-        // @ts-expect-error shouldUpdate is forwarded to FastField at runtime; FormGroupProps type doesn't expose it
+        // Forward the account field update check to Formik’s FastField.
         shouldUpdate={accountsFieldShouldUpdate}
         inline={true}
         fastField={true}
@@ -215,6 +222,17 @@ function PaymentFormVendorSelect() {
 
   const { vendors, isNewMode, setPaymentVendorId } =
     usePaymentMadeFormContext();
+  const shouldUpdateDeps = useMemo(() => ({ items: vendors }), [vendors]);
+
+  /** Selects the vendor and clears the previous vendor's payment amount. */
+  const handleVendorChange = (contact: VendorContact) => {
+    if (contact.id !== values.vendorId) {
+      setFieldValue('amount', '');
+    }
+    setFieldValue('vendorId', contact.id);
+    setFieldValue('currencyCode', contact.currencyCode);
+    setPaymentVendorId(Number(contact.id));
+  };
 
   return (
     <FFormGroup
@@ -223,25 +241,21 @@ function PaymentFormVendorSelect() {
       labelInfo={<FieldRequiredHint />}
       inline={true}
       fastField={true}
-      // @ts-expect-error shouldUpdate/shouldUpdateDeps are forwarded to FastField at runtime; FormGroupProps type doesn't expose them
+      // Refresh the group when the drawer adds a vendor.
       shouldUpdate={vendorsFieldShouldUpdate}
-      shouldUpdateDeps={{ items: vendors }}
+      shouldUpdateDeps={shouldUpdateDeps}
     >
       <>
         <VendorsSelect
           name={'vendorId'}
           items={vendors}
           placeholder={<T id={'select_vender_account'} />}
-          onItemChange={(contact: VendorContact) => {
-            setFieldValue('vendorId', contact.id);
-            setFieldValue('currencyCode', contact?.currencyCode);
-            setPaymentVendorId(Number(contact.id));
-          }}
+          onItemChange={handleVendorChange}
           disabled={!isNewMode}
           allowCreate={true}
           fastField={true}
           shouldUpdate={vendorsFieldShouldUpdate}
-          shouldUpdateDeps={{ items: vendors }}
+          shouldUpdateDeps={shouldUpdateDeps}
         />
         {values.vendorId && (
           <VendorButtonLink vendorId={Number(values.vendorId)}>

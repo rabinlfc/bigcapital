@@ -2,6 +2,7 @@ import { Knex } from 'knex';
 import { Global, Module } from '@nestjs/common';
 import { TENANCY_DB_CONNECTION } from '../TenancyDB/TenancyDB.constants';
 import { Item } from '../../../modules/Items/models/Item';
+import { ItemImage } from '../../../modules/Items/models/ItemImage';
 import { Account } from '@/modules/Accounts/models/Account.model';
 import { ItemEntry } from '@/modules/TransactionItemEntry/models/ItemEntry';
 import { AccountTransaction } from '@/modules/Accounts/models/AccountTransaction.model';
@@ -15,6 +16,7 @@ import { ItemWarehouseQuantity } from '@/modules/Warehouses/models/ItemWarehouse
 import { Branch } from '@/modules/Branches/models/Branch.model';
 import { SaleEstimate } from '@/modules/SaleEstimates/models/SaleEstimate';
 import { Customer } from '@/modules/Customers/models/Customer';
+import { Setting } from '@/modules/Settings/models/Setting';
 import { Contact } from '@/modules/Contacts/models/Contact';
 import { Document } from '@/modules/ChromiumlyTenancy/models/Document';
 import { DocumentLink } from '@/modules/ChromiumlyTenancy/models/DocumentLink';
@@ -48,6 +50,7 @@ import { TenantUser } from './models/TenantUser.model';
 
 const models = [
   Item,
+  ItemImage,
   Account,
   ItemEntry,
   AccountTransaction,
@@ -61,6 +64,7 @@ const models = [
   Branch,
   SaleEstimate,
   Customer,
+  Setting,
   Contact,
   Document,
   DocumentLink,

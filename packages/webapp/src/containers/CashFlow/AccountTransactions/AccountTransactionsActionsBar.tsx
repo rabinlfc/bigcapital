@@ -14,6 +14,25 @@ import {
   Tooltip,
   MenuDivider,
 } from '@blueprintjs/core';
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  ArrowsCwIcon,
+  ClockIcon,
+  CopyIcon,
+  DotsThreeIcon,
+  FileArrowInIcon,
+  FileArrowOutIcon,
+  GearIcon,
+  GitBranchIcon,
+  LinkSlashIcon,
+  ListChecklistIcon,
+  PauseIcon,
+  PlayIcon,
+  PrinterIcon,
+  RssIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import * as FF from 'fp-ts/function';
 import React, { useMemo } from 'react';
 import intl from 'react-intl-universal';
@@ -29,7 +48,6 @@ import type { WithBankingActionsProps } from '../withBankingActions';
 import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import {
-  Icon,
   DashboardActionsBar,
   DashboardRowsHeightButton,
   FormattedMessage as T,
@@ -60,7 +78,9 @@ interface AccountTransactionsActionsBarInnerProps
     Pick<WithBankingActionsProps, 'enableMultipleCategorization'>,
     Pick<WithAlertActionsProps, 'openAlert'> {}
 
-/** Renders the account actions and a slot for the active feed's bulk action. */
+/**
+ * Renders the account actions and a slot for the active feed's bulk action.
+ */
 function AccountTransactionsActionsBarInner({
   // #withDialogActions
   openDialog,
@@ -225,7 +245,7 @@ function AccountTransactionsActionsBarInner({
           onItemSelect={handleMoneyInFormTransaction}
           text={<T id={'banking.label.add_money_in'} />}
           buttonProps={{
-            icon: <Icon icon={'arrow-downward'} iconSize={20} />,
+            icon: <ArrowDownIcon size={20} />,
           }}
         />
         <CashFlowMenuItems
@@ -233,7 +253,7 @@ function AccountTransactionsActionsBarInner({
           onItemSelect={handlMoneyOutFormTransaction}
           text={<T id={'banking.label.add_money_out'} />}
           buttonProps={{
-            icon: <Icon icon={'arrow-upward'} iconSize={20} />,
+            icon: <ArrowUpIcon size={20} />,
           }}
         />
         <NavbarDivider />
@@ -241,17 +261,17 @@ function AccountTransactionsActionsBarInner({
         <If condition={!shrinkActions}>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon="print-16" iconSize={16} />}
+            icon={<PrinterIcon />}
             text={<T id={'print'} />}
           />
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon="file-export-16" iconSize={16} />}
+            icon={<FileArrowOutIcon />}
             text={<T id={'export'} />}
           />
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon="file-import-16" iconSize={16} />}
+            icon={<FileArrowInIcon />}
             text={<T id={'import'} />}
             onClick={handleImportBtnClick}
           />
@@ -278,7 +298,7 @@ function AccountTransactionsActionsBarInner({
           >
             <Button
               className={Classes.MINIMAL}
-              icon={<Icon icon="feed" iconSize={16} />}
+              icon={<RssIcon />}
               intent={
                 isFeedsActive
                   ? isFeedsPaused
@@ -301,26 +321,20 @@ function AccountTransactionsActionsBarInner({
             }}
             content={
               <Menu>
+                <MenuItem icon={<PrinterIcon />} text={<T id={'print'} />} />
                 <MenuItem
-                  icon={<Icon icon="print-16" iconSize={16} />}
-                  text={<T id={'print'} />}
-                />
-                <MenuItem
-                  icon={<Icon icon="file-export-16" iconSize={16} />}
+                  icon={<FileArrowOutIcon />}
                   text={<T id={'export'} />}
                 />
                 <MenuItem
-                  icon={<Icon icon="file-import-16" iconSize={16} />}
+                  icon={<FileArrowInIcon />}
                   text={<T id={'import'} />}
                   onClick={handleImportBtnClick}
                 />
               </Menu>
             }
           >
-            <Button
-              icon={<Icon icon="more-h-16" iconSize={16} />}
-              minimal={true}
-            />
+            <Button icon={<DotsThreeIcon />} minimal={true} />
           </Popover>
         </If>
 
@@ -355,7 +369,7 @@ function AccountTransactionsActionsBarInner({
             <Menu>
               <If condition={isSyncingOwner && isFeedsActive && !isFeedsPaused}>
                 <MenuItem
-                  icon={<Icon icon="refresh-16" iconSize={16} />}
+                  icon={<ArrowsCwIcon />}
                   onClick={handleBankUpdateClick}
                   text={intl.get('banking.fetch_from_plaid')}
                 />
@@ -364,7 +378,7 @@ function AccountTransactionsActionsBarInner({
 
               <If condition={isSyncingOwner && isFeedsActive && !isFeedsPaused}>
                 <MenuItem
-                  icon={<Icon icon="pause-16" iconSize={16} />}
+                  icon={<PauseIcon />}
                   onClick={handlePauseFeedsSyncing}
                   text={'Pause bank feeds'}
                 />
@@ -373,7 +387,7 @@ function AccountTransactionsActionsBarInner({
 
               <If condition={isSyncingOwner && isFeedsActive && isFeedsPaused}>
                 <MenuItem
-                  icon={<Icon icon="play-16" iconSize={16} />}
+                  icon={<PlayIcon />}
                   onClick={handleResumeFeedsSyncing}
                   text={'Resume bank feeds'}
                 />
@@ -383,24 +397,24 @@ function AccountTransactionsActionsBarInner({
               {isReconcilableAccountType(currentAccount?.accountType) && (
                 <Can I={CashflowAction.Reconcile} a={AbilitySubject.Cashflow}>
                   <MenuItem
-                    icon={<Icon icon="form" iconSize={16} />}
+                    icon={<ListChecklistIcon />}
                     onClick={handleReconcileClick}
                     text={intl.get('banking.reconciliation.action')}
                   />
                   <MenuItem
-                    icon={<Icon icon="time-24" iconSize={16} />}
+                    icon={<ClockIcon />}
                     onClick={handleReconciliationsClick}
                     text={intl.get('banking.reconciliation.history')}
                   />
                 </Can>
               )}
               <MenuItem
-                icon={<Icon icon="flow-branch" iconSize={16} />}
+                icon={<GitBranchIcon />}
                 onClick={handleBankRulesClick}
                 text={'Bank rules'}
               />
               <MenuItem
-                icon={<Icon icon="duplicate-24" iconSize={16} />}
+                icon={<CopyIcon />}
                 onClick={handleExcludeDuplicatesClick}
                 disabled={isExcludingDuplicates}
                 text={intl.get('banking.exclude_duplicates')}
@@ -408,14 +422,14 @@ function AccountTransactionsActionsBarInner({
               <MenuDivider />
               <If condition={isSyncingOwner && isFeedsActive}>
                 <MenuItem
-                  icon={<Icon icon="unlink" iconSize={16} />}
+                  icon={<LinkSlashIcon />}
                   intent={Intent.DANGER}
                   onClick={handleDisconnectClick}
                   text={'Disconnect'}
                 />
               </If>
               <MenuItem
-                icon={<Icon icon="trash-16" iconSize={16} />}
+                icon={<TrashIcon />}
                 intent={Intent.DANGER}
                 onClick={handleDeleteAccountClick}
                 text={'Delete'}
@@ -423,12 +437,12 @@ function AccountTransactionsActionsBarInner({
             </Menu>
           }
         >
-          <Button icon={<Icon icon="cog-16" iconSize={16} />} minimal={true} />
+          <Button icon={<GearIcon />} minimal={true} />
         </Popover>
         <NavbarDivider />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon="refresh-16" iconSize={14} />}
+          icon={<ArrowsCwIcon size={14} />}
           onClick={handleRefreshBtnClick}
         />
       </NavbarGroup>
@@ -440,7 +454,9 @@ export const AccountTransactionsActionsBar = FF.pipe(
   AccountTransactionsActionsBarInner,
   withBankingActions,
   withBanking(
-    /** Tracks the separate multi-select categorization panel. */
+    /**
+     * Tracks the separate multi-select categorization panel.
+     */
     ({ openMatchingTransactionAside }) => ({ openMatchingTransactionAside }),
   ),
   withAlertActions,

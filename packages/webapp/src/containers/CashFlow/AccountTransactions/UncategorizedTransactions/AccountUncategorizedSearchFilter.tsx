@@ -8,13 +8,14 @@ import {
   Popover,
   Position,
 } from '@blueprintjs/core';
+import { FunnelIcon } from '@blueprintjs/icons/next';
 import * as FF from 'fp-ts/function';
 import { useEffect, useRef, useState } from 'react';
 import { withBanking } from '../../withBanking';
 import { withBankingActions } from '../../withBankingActions';
 import type { WithBankingProps } from '../../withBanking';
 import type { WithBankingActionsProps } from '../../withBankingActions';
-import { Box, Group, Icon, Stack } from '@/components';
+import { Box, Group, Stack } from '@/components';
 
 const DESCRIPTION_DEBOUNCE_MS = 400;
 
@@ -209,7 +210,7 @@ function AccountUncategorizedAmountFilterRoot({
         size="small"
         intent={appliedMin != null || appliedMax != null ? 'primary' : 'none'}
         variant="outlined"
-        icon={<Icon icon={'filter-16'} iconSize={16} />}
+        icon={<FunnelIcon />}
         onClick={() => (isOpen ? setIsOpen(false) : handleOpen())}
       >
         {formatAmountLabel(appliedMin, appliedMax)}

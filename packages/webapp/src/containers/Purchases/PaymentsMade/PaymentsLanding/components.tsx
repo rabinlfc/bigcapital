@@ -7,12 +7,18 @@ import {
   MenuDivider,
   Position,
 } from '@blueprintjs/core';
+import {
+  DotsThreeIcon,
+  FileLinesIcon,
+  PencilIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import { createColumnHelper } from '@tanstack/react-table';
 import React from 'react';
 import intl from 'react-intl-universal';
 import type { BillPaymentsListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
-import { Icon, Money, Can } from '@/components';
+import { Money, Can } from '@/components';
 import { ContactCell } from '@/components/Datatable/ContactCell';
 import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import { CLASSES } from '@/constants';
@@ -45,7 +51,7 @@ export function ActionsMenu({
   return (
     <Menu>
       <MenuItem
-        icon={<Icon icon="reader-18" />}
+        icon={<FileLinesIcon />}
         text={intl.get('view_details')}
         onClick={safeCallback(onViewDetails, original)}
       />
@@ -53,7 +59,7 @@ export function ActionsMenu({
       <Can I={PaymentMadeAction.Edit} a={AbilitySubject.PaymentMade}>
         <MenuDivider />
         <MenuItem
-          icon={<Icon icon="pen-18" />}
+          icon={<PencilIcon />}
           text={intl.get('edit_payment_made')}
           onClick={safeCallback(onEdit, original)}
         />
@@ -64,7 +70,7 @@ export function ActionsMenu({
           text={intl.get('delete_payment_made')}
           intent={Intent.DANGER}
           onClick={safeCallback(onDelete, original)}
-          icon={<Icon icon="trash-16" iconSize={16} />}
+          icon={<TrashIcon />}
         />
       </Can>
     </Menu>
@@ -83,7 +89,7 @@ export function ActionsCell(props: ActionsCellProps) {
       content={<ActionsMenu {...props} />}
       position={Position.RIGHT_BOTTOM}
     >
-      <Button icon={<Icon icon="more-h-16" iconSize={16} />} />
+      <Button icon={<DotsThreeIcon />} />
     </Popover>
   );
 }

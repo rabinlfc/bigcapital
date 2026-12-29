@@ -6,12 +6,23 @@ import {
   MenuDivider,
   Classes,
 } from '@blueprintjs/core';
+import {
+  ArrowRightIcon,
+  CreditCardIcon,
+  EnvelopeIcon,
+  FileLinesIcon,
+  PaperPlaneIcon,
+  PencilIcon,
+  PrinterIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import { createColumnHelper } from '@tanstack/react-table';
 import React from 'react';
 import intl from 'react-intl-universal';
+import { InvoiceCustomerName } from '../InvoiceCustomerName';
 import type { SaleInvoicesListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
-import { FormatDate, AppToaster, If, Icon, Can } from '@/components';
+import { FormatDate, AppToaster, If, Can } from '@/components';
 import { ContactCell } from '@/components/Datatable/ContactCell';
 import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import {
@@ -144,25 +155,25 @@ export function ActionsMenu({
   return (
     <Menu>
       <MenuItem
-        icon={<Icon icon="reader-18" />}
+        icon={<FileLinesIcon />}
         text={intl.get('view_details')}
         onClick={safeCallback(onViewDetails, original)}
       />
       <Can I={SaleInvoiceAction.Edit} a={AbilitySubject.Invoice}>
         <MenuDivider />
         <MenuItem
-          icon={<Icon icon="pen-18" />}
+          icon={<PencilIcon />}
           text={intl.get('edit_invoice')}
           onClick={safeCallback(onEdit, original)}
         />
         <MenuItem
-          icon={<Icon icon="convert_to" />}
+          icon={<ArrowRightIcon />}
           text={intl.get('invoice.convert_to_credit_note')}
           onClick={safeCallback(onConvert, original)}
         />
         <If condition={!original.isDelivered}>
           <MenuItem
-            icon={<Icon icon="send" iconSize={16} />}
+            icon={<PaperPlaneIcon />}
             text={intl.get('mark_as_delivered')}
             onClick={safeCallback(onDeliver, original)}
           />
@@ -171,7 +182,7 @@ export function ActionsMenu({
       <Can I={PaymentReceiveAction.Create} a={AbilitySubject.PaymentReceive}>
         <If condition={!!(original.isDelivered && !original.isFullyPaid)}>
           <MenuItem
-            icon={<Icon icon="quick-payment-16" iconSize={16} />}
+            icon={<CreditCardIcon />}
             text={intl.get('add_payment')}
             onClick={safeCallback(onQuick, original)}
           />
@@ -179,14 +190,14 @@ export function ActionsMenu({
       </Can>
       <Can I={SaleInvoiceAction.Edit} a={AbilitySubject.Invoice}>
         <MenuItem
-          icon={<Icon icon={'envelope'} iconSize={16} />}
+          icon={<EnvelopeIcon />}
           text={'Send Mail'}
           onClick={safeCallback(onSendMail, original)}
         />
       </Can>
       <Can I={SaleInvoiceAction.View} a={AbilitySubject.Invoice}>
         <MenuItem
-          icon={<Icon icon={'print-16'} iconSize={16} />}
+          icon={<PrinterIcon />}
           text={intl.get('print')}
           onClick={safeCallback(onPrint, original)}
         />
@@ -197,7 +208,7 @@ export function ActionsMenu({
           text={intl.get('delete_invoice')}
           intent={Intent.DANGER}
           onClick={safeCallback(onDelete, original)}
-          icon={<Icon icon="trash-16" iconSize={16} />}
+          icon={<TrashIcon />}
         />
       </Can>
     </Menu>
@@ -220,7 +231,14 @@ export function useInvoicesTableColumns() {
           id: 'customer',
           header: intl.get('customer_name'),
           size: 260,
-          cell: ({ row }) => <ContactCell contact={row.original.customer} />,
+          /**
+           * Preserve the text accessor for sorting and leave room for the channel logo.
+           */
+          cell: ({ row }) => (
+            <InvoiceCustomerName provider={row.original.salesChannelProvider}>
+              <ContactCell contact={row.original.customer} />
+            </InvoiceCustomerName>
+          ),
         }),
         column.accessor('invoiceNo', {
           id: 'invoice_no',

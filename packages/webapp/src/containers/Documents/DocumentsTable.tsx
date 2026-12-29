@@ -60,7 +60,7 @@ function DocumentsTableInner({ openAlert, openDialog }: DocumentsTableProps) {
   };
   const emptyMessage = isArchived
     ? 'documents.empty_archived'
-    : 'documents.empty';
+    : 'documents.empty_active';
 
   // Opens the new transaction form with the document attached to it.
   const handleCreate = useCallback(

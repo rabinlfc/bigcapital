@@ -704,6 +704,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/items/images/unlinked": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List unlinked item pictures. */
+        get: operations["ItemsController_getUnlinkedItemImages"];
+        put?: never;
+        /** Upload pictures to the item image library. */
+        post: operations["ItemsController_uploadUnlinkedItemImages"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/items/{id}/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload item images. */
+        post: operations["ItemsController_uploadItemImages"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/items/{id}/images/{imageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete the given item image. */
+        delete: operations["ItemsController_deleteItemImage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/items/validate-bulk-delete": {
         parameters: {
             query?: never;
@@ -1782,11 +1834,62 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** List uploaded documents, newest first */
+        get: operations["AttachmentsController_getAttachments"];
+        put?: never;
+        /** Upload attachment */
+        post: operations["AttachmentsController_uploadAttachment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/attachments/{id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List visible transactions linked to an attachment */
+        get: operations["AttachmentsController_getAttachmentLinks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/attachments/{id}/total": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the total printed on an attachment */
+        get: operations["AttachmentsController_getAttachmentTotal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/attachments/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
         /** Get the uploaded documents */
         get: operations["AttachmentsController_getDocuments"];
         put?: never;
-        /** Upload attachment to S3 */
-        post: operations["AttachmentsController_uploadAttachment"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3590,6 +3693,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/bills/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Find bills of the vendor that may already record a new bill. */
+        get: operations["BillsController_getDuplicateBills"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bills/{id}/payment-transactions": {
         parameters: {
             query?: never;
@@ -4683,6 +4803,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/banking/reconciliations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieve the bank account reconciliations. */
+        get: operations["BankingReconciliationController_getBankReconciliations"];
+        put?: never;
+        /** Start a new bank reconciliation. */
+        post: operations["BankingReconciliationController_createBankReconciliation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/banking/reconciliations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieve the given bank reconciliation. */
+        get: operations["BankingReconciliationController_getBankReconciliation"];
+        /** Update the given bank reconciliation draft. */
+        put: operations["BankingReconciliationController_updateBankReconciliation"];
+        post?: never;
+        /** Delete the given draft/voided reconciliation. */
+        delete: operations["BankingReconciliationController_deleteBankReconciliation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/banking/reconciliations/{id}/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish the given bank reconciliation. */
+        post: operations["BankingReconciliationController_finishBankReconciliation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/banking/reconciliations/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo the given bank reconciliation. */
+        post: operations["BankingReconciliationController_undoBankReconciliation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/banking/exclude/bulk": {
         parameters: {
             query?: never;
@@ -4819,77 +5010,6 @@ export interface paths {
         head?: never;
         /** Unmatch the given uncategorized transaction. */
         patch: operations["BankingMatchingController_unmatchMatchedTransaction"];
-        trace?: never;
-    };
-    "/api/banking/reconciliations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Retrieve the bank account reconciliations. */
-        get: operations["BankingReconciliationController_getBankReconciliations"];
-        put?: never;
-        /** Start a new bank reconciliation. */
-        post: operations["BankingReconciliationController_createBankReconciliation"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/banking/reconciliations/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Retrieve the given bank reconciliation. */
-        get: operations["BankingReconciliationController_getBankReconciliation"];
-        /** Update the given bank reconciliation draft. */
-        put: operations["BankingReconciliationController_updateBankReconciliation"];
-        post?: never;
-        /** Delete the given draft/voided reconciliation. */
-        delete: operations["BankingReconciliationController_deleteBankReconciliation"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/banking/reconciliations/{id}/finish": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Finish the given bank reconciliation. */
-        post: operations["BankingReconciliationController_finishBankReconciliation"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/banking/reconciliations/{id}/undo": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Undo the given bank reconciliation. */
-        post: operations["BankingReconciliationController_undoBankReconciliation"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/api/transactions-locking/lock": {
@@ -5539,6 +5659,23 @@ export interface paths {
         get: operations["DashboardController_getOverview"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit product feedback */
+        post: operations["FeedbackController_submitFeedback"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6277,6 +6414,214 @@ export interface paths {
         put?: never;
         /** Deletes a notification. */
         post: operations["NotificationsController_deleteNotification"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SalesChannelsController_connections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SalesChannelsController_syncOrders"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["SalesChannelsController_savePreferences"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/authorize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SalesChannelsController_authorize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/authorize/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SalesChannelsController_finishAuthorization"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SalesChannelsController_getChannel"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SalesChannelsController_getRecords"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/mapping-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SalesChannelsController_getMappingOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SalesChannelsController_changeStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/mappings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["SalesChannelsController_saveMappings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SalesChannelsController_preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/records/bulk-action": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SalesChannelsController_bulkAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales-channels/woocommerce/records/{id}/action": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["SalesChannelsController_act"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7320,6 +7665,59 @@ export interface components {
              */
             required: boolean;
         };
+        ItemActionResponseDto: {
+            /**
+             * @description The item id
+             * @example 1
+             */
+            id: number;
+            /**
+             * @description The response message
+             * @example The item has been successfully created.
+             */
+            message: string;
+        };
+        ItemImageResponseDto: {
+            /**
+             * @description The item image id
+             * @example 1
+             */
+            id: number;
+            /**
+             * @description The role of the image
+             * @example front
+             * @enum {string}
+             */
+            type: "front" | "rear" | "other";
+            /**
+             * @description The original file name
+             * @example front.jpg
+             */
+            originName?: string;
+            /**
+             * @description The image MIME type
+             * @example image/jpeg
+             */
+            mimeType?: string;
+            /**
+             * @description The image size in bytes
+             * @example 123456
+             */
+            size?: number;
+            /** @description The presigned URL of the original image */
+            imageUri?: string | null;
+            /** @description The presigned URL of the resized image */
+            thumbnailUri?: string | null;
+            /**
+             * Format: date-time
+             * @description The image creation date
+             */
+            createdAt?: string;
+        };
+        UploadItemImagesResponseDto: {
+            /** @description The item images */
+            images: components["schemas"]["ItemImageResponseDto"][];
+        };
         ItemErrorResponseDto: {
             /**
              * @description HTTP status code
@@ -7331,7 +7729,7 @@ export interface components {
              * @example ITEM_NAME_EXISTS
              * @enum {string}
              */
-            type: "ITEM_NAME_EXISTS" | "ITEM_CATEOGRY_NOT_FOUND" | "COST_ACCOUNT_NOT_COGS" | "COST_ACCOUNT_NOT_FOUMD" | "SELL_ACCOUNT_NOT_FOUND" | "SELL_ACCOUNT_NOT_INCOME" | "INVENTORY_ACCOUNT_NOT_FOUND" | "INVENTORY_ACCOUNT_NOT_INVENTORY" | "ITEMS_HAVE_ASSOCIATED_TRANSACTIONS" | "ITEM_HAS_ASSOCIATED_TRANSACTINS" | "ITEM_HAS_ASSOCIATED_INVENTORY_ADJUSTMENT" | "ITEM_CANNOT_CHANGE_INVENTORY_TYPE" | "TYPE_CANNOT_CHANGE_WITH_ITEM_HAS_TRANSACTIONS" | "INVENTORY_ACCOUNT_CANNOT_MODIFIED" | "PURCHASE_TAX_RATE_NOT_FOUND" | "SELL_TAX_RATE_NOT_FOUND" | "INCOME_ACCOUNT_REQUIRED_WITH_SELLABLE_ITEM" | "COST_ACCOUNT_REQUIRED_WITH_PURCHASABLE_ITEM" | "NOT_FOUND" | "ITEMS_NOT_FOUND";
+            type: "ITEM_NAME_EXISTS" | "ITEM_CATEOGRY_NOT_FOUND" | "COST_ACCOUNT_NOT_COGS" | "COST_ACCOUNT_NOT_FOUMD" | "SELL_ACCOUNT_NOT_FOUND" | "SELL_ACCOUNT_NOT_INCOME" | "INVENTORY_ACCOUNT_NOT_FOUND" | "INVENTORY_ACCOUNT_NOT_INVENTORY" | "ITEMS_HAVE_ASSOCIATED_TRANSACTIONS" | "ITEM_HAS_ASSOCIATED_TRANSACTINS" | "ITEM_HAS_ASSOCIATED_INVENTORY_ADJUSTMENT" | "ITEM_CANNOT_CHANGE_INVENTORY_TYPE" | "TYPE_CANNOT_CHANGE_WITH_ITEM_HAS_TRANSACTIONS" | "INVENTORY_ACCOUNT_CANNOT_MODIFIED" | "PURCHASE_TAX_RATE_NOT_FOUND" | "SELL_TAX_RATE_NOT_FOUND" | "INCOME_ACCOUNT_REQUIRED_WITH_SELLABLE_ITEM" | "COST_ACCOUNT_REQUIRED_WITH_PURCHASABLE_ITEM" | "NOT_FOUND" | "ITEMS_NOT_FOUND" | "ITEM_IMAGE_NOT_FOUND" | "ITEM_IMAGES_LIMIT_EXCEEDED" | "ITEM_IMAGE_INVALID_FORMAT" | "ITEM_IMAGE_INVALID_TYPE" | "ITEM_IMAGE_UPLOAD_FAILED";
             /**
              * @description Human-readable error message
              * @example The item name is already exist.
@@ -7818,6 +8216,10 @@ export interface components {
             purchaseTaxRate?: Record<string, never>;
             /** @description The warehouse quantities for the item */
             itemWarehouses?: unknown[];
+            /** @description The presigned URL of the resized primary item image */
+            pictureUri?: string | null;
+            /** @description The item images */
+            images?: components["schemas"]["ItemImageResponseDto"][];
             /**
              * Format: date-time
              * @description The date when the item was created
@@ -7830,6 +8232,15 @@ export interface components {
              * @example 2024-03-20T10:00:00Z
              */
             updatedAt: string;
+        };
+        ItemImageLinkDto: {
+            /** @description The unlinked item image ID */
+            id: number;
+            /**
+             * @description The image role
+             * @enum {string}
+             */
+            type: "front" | "rear" | "other";
         };
         EditItemDto: {
             /**
@@ -7944,6 +8355,12 @@ export interface components {
              *     ]
              */
             mediaIds?: number[];
+            /** @description Unlinked pictures to add when saving this item */
+            imageLinks?: components["schemas"]["ItemImageLinkDto"][];
+            /** @description Pictures to return from this item to the image library */
+            removedImageIds?: number[];
+            /** @description All image IDs after additions and removals, cover image first */
+            imageOrder?: number[];
         };
         BulkDeleteItemsDto: {
             /**
@@ -8074,6 +8491,12 @@ export interface components {
              *     ]
              */
             mediaIds?: number[];
+            /** @description Unlinked pictures to add when saving this item */
+            imageLinks?: components["schemas"]["ItemImageLinkDto"][];
+            /** @description Pictures to return from this item to the image library */
+            removedImageIds?: number[];
+            /** @description All image IDs after additions and removals, cover image first */
+            imageOrder?: number[];
         };
         ValidateEnterpriseLicenseDto: {
             /** @description Self-hosted Enterprise license key */
@@ -8622,6 +9045,11 @@ export interface components {
              * @example Invoice
              */
             transactionTypeFormatted: string;
+            /**
+             * @description The name of the customer or vendor of the transaction
+             * @example Acme Supplies
+             */
+            contactName: string | null;
             /**
              * @description The credit amount
              * @example 100
@@ -9432,6 +9860,11 @@ export interface components {
              */
             referenceNo?: string;
             /**
+             * @description The sales channel that posted this invoice, when linked to an imported order
+             * @example woocommerce
+             */
+            salesChannelProvider?: string;
+            /**
              * @description The ID of the customer
              * @example 1
              */
@@ -9906,6 +10339,47 @@ export interface components {
              */
             attachments: string[];
         };
+        ReceivableSaleInvoiceDto: {
+            /**
+             * @description The unique identifier of the sale invoice
+             * @example 1
+             */
+            id: number;
+            /**
+             * @description The invoice number
+             * @example INV-001
+             */
+            invoiceNo: string;
+            /**
+             * @description The ID of the customer
+             * @example 1
+             */
+            customerId: number;
+            /**
+             * @description The balance of the invoice
+             * @example 1000
+             */
+            balance: number;
+            /**
+             * @description The amount paid
+             * @example 500
+             */
+            paymentAmount: number;
+            /**
+             * @description The due amount remaining to be paid
+             * @example 500
+             */
+            dueAmount: number;
+            /**
+             * Format: date
+             * @example 2023-01-01
+             */
+            invoiceDate: string;
+            /** @example USD */
+            currencyCode: string;
+            /** @example 1 */
+            branchId: number | null;
+        };
         SaleInvoiceWriteoffDto: {
             /**
              * @description The id of the bad debt expense account
@@ -10020,8 +10494,21 @@ export interface components {
             /** @example month */
             planPeriod: string;
         };
+        FreeTransactionsDto: {
+            /**
+             * @description Distinct free transactions used.
+             * @example 12
+             */
+            used: number;
+            /**
+             * @description Maximum number of free transactions an organization can keep at a time.
+             * @example 15
+             */
+            limit: number;
+        };
         SubscriptionsListResponseDto: {
             subscriptions: components["schemas"]["SubscriptionResponseDto"][];
+            freeTransactions?: components["schemas"]["FreeTransactionsDto"];
         };
         SubscriptionPlanFeatureResponseDto: {
             /** @example Unlimited Sale Invoices */
@@ -10106,6 +10593,44 @@ export interface components {
         };
         CreatePdfTemplateDto: Record<string, never>;
         EditPdfTemplateDto: Record<string, never>;
+        AttachmentDocumentDto: {
+            id: number;
+            key: string;
+            originName: string;
+            mimeType: string;
+            size: number;
+            /** Format: date-time */
+            createdAt: string;
+            /** @description Distinct types of records linked to the document */
+            modelRefs: string[];
+        };
+        AttachmentsListDto: {
+            documents: components["schemas"]["AttachmentDocumentDto"][];
+            total: number;
+        };
+        AttachmentTransactionDto: {
+            /** @enum {string} */
+            modelRef: "Bill" | "BillPayment" | "CreditNote" | "Expense" | "ManualJournal" | "PaymentReceived" | "SaleEstimate" | "SaleInvoice" | "SaleReceipt" | "VendorCredit";
+            modelId: number;
+            /** @description Transaction number or record ID when unnumbered */
+            reference: string;
+        };
+        AttachmentTotalDto: {
+            /**
+             * @description Total printed on the document, or null when none was found
+             * @example 525.38
+             */
+            amount: number | null;
+            /**
+             * @description Words printed next to the total
+             * @example Invoice Total
+             */
+            label: string | null;
+        };
+        UploadAttachmentDto: {
+            /** Format: binary */
+            file: string;
+        };
         DocumentLinkResponseDto: {
             /**
              * @description The type of the transaction the document is attached to.
@@ -10144,10 +10669,6 @@ export interface components {
              * @example 15728640
              */
             maxFileSize: number | null;
-        };
-        UploadAttachmentDto: {
-            /** Format: binary */
-            file: string;
         };
         LinkAttachmentDto: Record<string, never>;
         UnlinkAttachmentDto: Record<string, never>;
@@ -14299,6 +14820,11 @@ export interface components {
              */
             totalFormatted?: string;
             /**
+             * @description The name of the account the item entry is posted to
+             * @example Office expenses
+             */
+            accountName?: string;
+            /**
              * @description Flag indicating whether the entry contributes to landed cost
              * @example true
              */
@@ -14313,7 +14839,7 @@ export interface components {
         };
         CreateBillDto: {
             /**
-             * @description Unique bill number
+             * @description Bill number, unique among the bills of the vendor
              * @example BILL-2024-001
              */
             billNumber?: string;
@@ -14397,7 +14923,7 @@ export interface components {
         };
         EditBillDto: {
             /**
-             * @description Unique bill number
+             * @description Bill number, unique among the bills of the vendor
              * @example BILL-2024-001
              */
             billNumber?: string;
@@ -14478,6 +15004,20 @@ export interface components {
              * @example 50
              */
             adjustment?: number;
+        };
+        DuplicateBillDto: {
+            /** @example 1 */
+            id: number;
+            /** @example BILL-2024-001 */
+            billNumber: string | null;
+            /** @example PO-2024-001 */
+            referenceNo: string | null;
+            /** @example 2024 Mar 15 */
+            formattedBillDate: string;
+            /** @example $525.38 */
+            totalFormatted: string;
+            /** @description Fields that are the same on both bills */
+            matchedFields: ("billNumber" | "referenceNo" | "billDate" | "amount")[];
         };
         TrackingCategorySummaryResponseDto: {
             /**
@@ -17344,177 +17884,6 @@ export interface components {
              */
             assignMemo: string;
         };
-        GetExcludedBankTransactionResponseDto: {
-            /** @description Transaction amount (positive for deposit, negative for withdrawal) */
-            amount: number;
-            /** @description Transaction date (ISO string or Date) */
-            date: Record<string, never>;
-            /** @description ID of the associated bank account */
-            accountId: number;
-            /** @description Reference number for the transaction */
-            referenceNo?: string;
-            /** @description Payee name */
-            payee?: string;
-            /** @description Transaction description */
-            description?: string;
-            /** @description Plaid transaction ID */
-            plaidTransactionId?: string;
-            /** @description Whether the transaction is pending */
-            pending?: boolean;
-            /** @description ID of the recognized transaction, if any */
-            recognizedTransactionId?: number;
-            /** @description Categorization reference type */
-            categorizeRefType?: string;
-            /** @description Categorization reference ID */
-            categorizeRefId?: number;
-            /** @description Formatted amount (localized string) */
-            formattedAmount?: string;
-            /** @description Formatted transaction date */
-            formattedDate?: string;
-            /** @description Formatted deposit amount */
-            formattedDepositAmount?: string;
-            /** @description Formatted withdrawal amount */
-            formattedWithdrawalAmount?: string;
-            /** @description Withdrawal amount */
-            withdrawal?: number;
-            /** @description Deposit amount */
-            deposit?: number;
-            /** @description True if deposit transaction */
-            isDepositTransaction?: boolean;
-            /** @description True if withdrawal transaction */
-            isWithdrawalTransaction?: boolean;
-            /** @description True if transaction is recognized */
-            isRecognized?: boolean;
-            /** @description True if transaction is excluded */
-            isExcluded?: boolean;
-            /** @description True if transaction is pending */
-            isPending?: boolean;
-            /** @description Assigned account ID from recognized transaction */
-            assignedAccountId?: number;
-            /** @description Assigned account name from recognized transaction */
-            assignedAccountName?: string;
-            /** @description Assigned account code from recognized transaction */
-            assignedAccountCode?: string;
-            /** @description Assigned payee from recognized transaction */
-            assignedPayee?: string;
-            /** @description Assigned memo from recognized transaction */
-            assignedMemo?: string;
-            /** @description Assigned category from recognized transaction */
-            assignedCategory?: string;
-            /** @description Assigned formatted category from recognized transaction */
-            assignedCategoryFormatted?: string;
-        };
-        ExcludeBankTransactionsBulkDto: {
-            /**
-             * @description IDs of uncategorized bank transactions to exclude or unexclude
-             * @example [
-             *       1,
-             *       2,
-             *       3
-             *     ]
-             */
-            ids: number[];
-        };
-        ExcludeDuplicateBankTransactionsDto: {
-            /**
-             * @description Bank account whose duplicate transactions are excluded
-             * @example 1
-             */
-            accountId: number;
-        };
-        ExcludeDuplicateBankTransactionsResponseDto: {
-            /**
-             * @description Number of transactions that were excluded
-             * @example 12
-             */
-            excludedCount: number;
-        };
-        MatchedTransactionItemDto: {
-            /**
-             * @description Transaction amount
-             * @example 100.5
-             */
-            amount: number;
-            /**
-             * @description Formatted amount
-             * @example $100.50
-             */
-            amountFormatted: string;
-            /**
-             * @description Transaction date
-             * @example 2024-01-15
-             */
-            date: string;
-            /**
-             * @description Formatted date
-             * @example Jan 15, 2024
-             */
-            dateFormatted: string;
-            /**
-             * @description Reference number
-             * @example REF-001
-             */
-            referenceNo: string;
-            /**
-             * @description Transaction number
-             * @example TXN-001
-             */
-            transactionNo: string;
-            /**
-             * @description Transaction ID
-             * @example 1
-             */
-            transactionId: number;
-            /**
-             * @description Transaction type
-             * @example SaleInvoice
-             */
-            transactionType: string;
-        };
-        PerfectMatchedTransactionDto: {
-            /**
-             * @description Uncategorized transaction ID
-             * @example 1
-             */
-            uncategorizedTransactionId: number;
-            /** @description The single invoice/bill that perfectly matches the transaction */
-            match: components["schemas"]["MatchedTransactionItemDto"];
-        };
-        GetMatchedTransactionsResponseDto: {
-            /** @description Perfect matches (amount and date match) */
-            perfectMatches: components["schemas"]["MatchedTransactionItemDto"][];
-            /** @description Possible matches (candidates) */
-            possibleMatches: components["schemas"]["MatchedTransactionItemDto"][];
-            /**
-             * @description Total pending amount
-             * @example 500
-             */
-            totalPending: number;
-        };
-        MatchBankTransactionDto: {
-            /**
-             * @description Uncategorized transaction IDs to match
-             * @example [
-             *       1,
-             *       2
-             *     ]
-             */
-            uncategorizedTransactions: number[];
-            /**
-             * @description The entries to match
-             * @example [
-             *       {
-             *         "referenceType": "SaleInvoice",
-             *         "referenceId": 1
-             *       },
-             *       {
-             *         "referenceType": "SaleInvoice",
-             *         "referenceId": 2
-             *       }
-             *     ]
-             */
-            matchedTransactions: string[];
-        };
         BankReconciliationResponseDto: {
             /**
              * @description Reconciliation id
@@ -17811,6 +18180,177 @@ export interface components {
              * @example true
              */
             cascade: boolean;
+        };
+        GetExcludedBankTransactionResponseDto: {
+            /** @description Transaction amount (positive for deposit, negative for withdrawal) */
+            amount: number;
+            /** @description Transaction date (ISO string or Date) */
+            date: Record<string, never>;
+            /** @description ID of the associated bank account */
+            accountId: number;
+            /** @description Reference number for the transaction */
+            referenceNo?: string;
+            /** @description Payee name */
+            payee?: string;
+            /** @description Transaction description */
+            description?: string;
+            /** @description Plaid transaction ID */
+            plaidTransactionId?: string;
+            /** @description Whether the transaction is pending */
+            pending?: boolean;
+            /** @description ID of the recognized transaction, if any */
+            recognizedTransactionId?: number;
+            /** @description Categorization reference type */
+            categorizeRefType?: string;
+            /** @description Categorization reference ID */
+            categorizeRefId?: number;
+            /** @description Formatted amount (localized string) */
+            formattedAmount?: string;
+            /** @description Formatted transaction date */
+            formattedDate?: string;
+            /** @description Formatted deposit amount */
+            formattedDepositAmount?: string;
+            /** @description Formatted withdrawal amount */
+            formattedWithdrawalAmount?: string;
+            /** @description Withdrawal amount */
+            withdrawal?: number;
+            /** @description Deposit amount */
+            deposit?: number;
+            /** @description True if deposit transaction */
+            isDepositTransaction?: boolean;
+            /** @description True if withdrawal transaction */
+            isWithdrawalTransaction?: boolean;
+            /** @description True if transaction is recognized */
+            isRecognized?: boolean;
+            /** @description True if transaction is excluded */
+            isExcluded?: boolean;
+            /** @description True if transaction is pending */
+            isPending?: boolean;
+            /** @description Assigned account ID from recognized transaction */
+            assignedAccountId?: number;
+            /** @description Assigned account name from recognized transaction */
+            assignedAccountName?: string;
+            /** @description Assigned account code from recognized transaction */
+            assignedAccountCode?: string;
+            /** @description Assigned payee from recognized transaction */
+            assignedPayee?: string;
+            /** @description Assigned memo from recognized transaction */
+            assignedMemo?: string;
+            /** @description Assigned category from recognized transaction */
+            assignedCategory?: string;
+            /** @description Assigned formatted category from recognized transaction */
+            assignedCategoryFormatted?: string;
+        };
+        ExcludeBankTransactionsBulkDto: {
+            /**
+             * @description IDs of uncategorized bank transactions to exclude or unexclude
+             * @example [
+             *       1,
+             *       2,
+             *       3
+             *     ]
+             */
+            ids: number[];
+        };
+        ExcludeDuplicateBankTransactionsDto: {
+            /**
+             * @description Bank account whose duplicate transactions are excluded
+             * @example 1
+             */
+            accountId: number;
+        };
+        ExcludeDuplicateBankTransactionsResponseDto: {
+            /**
+             * @description Number of transactions that were excluded
+             * @example 12
+             */
+            excludedCount: number;
+        };
+        MatchedTransactionItemDto: {
+            /**
+             * @description Transaction amount
+             * @example 100.5
+             */
+            amount: number;
+            /**
+             * @description Formatted amount
+             * @example $100.50
+             */
+            amountFormatted: string;
+            /**
+             * @description Transaction date
+             * @example 2024-01-15
+             */
+            date: string;
+            /**
+             * @description Formatted date
+             * @example Jan 15, 2024
+             */
+            dateFormatted: string;
+            /**
+             * @description Reference number
+             * @example REF-001
+             */
+            referenceNo: string;
+            /**
+             * @description Transaction number
+             * @example TXN-001
+             */
+            transactionNo: string;
+            /**
+             * @description Transaction ID
+             * @example 1
+             */
+            transactionId: number;
+            /**
+             * @description Transaction type
+             * @example SaleInvoice
+             */
+            transactionType: string;
+        };
+        GetMatchedTransactionsResponseDto: {
+            /** @description Perfect matches (amount and date match) */
+            perfectMatches: components["schemas"]["MatchedTransactionItemDto"][];
+            /** @description Possible matches (candidates) */
+            possibleMatches: components["schemas"]["MatchedTransactionItemDto"][];
+            /**
+             * @description Total pending amount
+             * @example 500
+             */
+            totalPending: number;
+        };
+        PerfectMatchedTransactionDto: {
+            /**
+             * @description Uncategorized transaction ID
+             * @example 1
+             */
+            uncategorizedTransactionId: number;
+            /** @description The single invoice/bill that perfectly matches the transaction */
+            match: components["schemas"]["MatchedTransactionItemDto"];
+        };
+        MatchBankTransactionDto: {
+            /**
+             * @description Uncategorized transaction IDs to match
+             * @example [
+             *       1,
+             *       2
+             *     ]
+             */
+            uncategorizedTransactions: number[];
+            /**
+             * @description The entries to match
+             * @example [
+             *       {
+             *         "referenceType": "SaleInvoice",
+             *         "referenceId": 1
+             *       },
+             *       {
+             *         "referenceType": "SaleInvoice",
+             *         "referenceId": 2
+             *       }
+             *     ]
+             */
+            matchedTransactions: string[];
         };
         TransactionLockingResponseDto: {
             /**
@@ -19018,6 +19558,12 @@ export interface components {
             /** @description Total credit */
             totalCredit?: components["schemas"]["FinancialReportTotalDto"];
         };
+        TransactionsByCustomerTotalDto: {
+            /** @description Total credit of all customers */
+            credit: components["schemas"]["FinancialReportTotalDto"];
+            /** @description Total debit of all customers */
+            debit: components["schemas"]["FinancialReportTotalDto"];
+        };
         TransactionsByCustomerMetaDto: {
             /** @description Organization name */
             organizationName: string;
@@ -19041,6 +19587,8 @@ export interface components {
             query: components["schemas"]["TransactionsByCustomerQueryResponseDto"];
             /** @description Customers with transactions */
             data: components["schemas"]["CustomerWithTransactionsDto"][];
+            /** @description Credit and debit totals of all customers */
+            total: components["schemas"]["TransactionsByCustomerTotalDto"];
             /** @description Report metadata */
             meta: components["schemas"]["TransactionsByCustomerMetaDto"];
         };
@@ -20123,6 +20671,11 @@ export interface components {
              */
             isBigcapitalCloud: boolean;
             /**
+             * @description Whether this installation accepts product feedback.
+             * @example true
+             */
+            feedbackEnabled: boolean;
+            /**
              * @description Whether this server has an active self-hosted Enterprise license
              * @example false
              */
@@ -20259,6 +20812,16 @@ export interface components {
         DashboardOverviewResponseDto: {
             /** @description Record counts of the resources the user can view */
             metrics: components["schemas"]["DashboardOverviewMetricDto"][];
+        };
+        SubmitFeedbackDto: {
+            /** @enum {string} */
+            topic: "bug_report" | "feature_request" | "improvement" | "praise" | "other";
+            message: string;
+            /**
+             * @description Optional face rating from terrible (1) to great (4).
+             * @enum {number}
+             */
+            rating?: 1 | 2 | 3 | 4;
         };
         RolePermissionResponseDto: {
             /**
@@ -21356,6 +21919,199 @@ export interface components {
         DeleteNotificationResponseDto: {
             /** @example true */
             deleted: boolean;
+        };
+        SalesChannelSummaryDto: {
+            id: number;
+            name: string;
+            storeUrl: string;
+            /** @enum {string} */
+            status: "disconnected" | "connected" | "paused";
+            version: number;
+            lastSyncAt?: string;
+        };
+        SalesChannelConnectionsDto: {
+            configured: boolean;
+            authorizationAvailable: boolean;
+            /** @description Editable store address for a local development connection. */
+            suggestedStoreUrl?: string;
+            connections: components["schemas"]["SalesChannelSummaryDto"][];
+        };
+        ChannelTargetDto: {
+            /** @description Required when more than one store exists. */
+            channelId?: number;
+        };
+        ChannelGatewayDto: {
+            method: string;
+            clearingAccountId: number;
+        };
+        ChannelTaxDto: {
+            rateId: string;
+            taxRateId: number;
+        };
+        ChannelMappingsDto: {
+            /** @description Required when more than one store exists. */
+            channelId?: number;
+            version: number;
+            customerId: number;
+            branchId?: number;
+            salesAccountId: number;
+            shippingAccountId: number;
+            feeAccountId: number;
+            gateways: components["schemas"]["ChannelGatewayDto"][];
+            taxes: components["schemas"]["ChannelTaxDto"][];
+            confirmNonInventory: boolean;
+        };
+        SalesChannelDto: {
+            configured: boolean;
+            authorizationAvailable: boolean;
+            /** @description Editable store address for a local development connection. */
+            suggestedStoreUrl?: string;
+            /** @description Permanent connection ID, absent before setup. */
+            id?: number;
+            webhooksEnabled?: boolean;
+            /** @description Publish Bigcapital quantities to this store. */
+            stockSyncEnabled: boolean;
+            /** @description Automatically post ready orders as invoices and payments. */
+            autoPostEnabled: boolean;
+            /** @description Save store products as Bigcapital items. */
+            productTrackingEnabled: boolean;
+            /** @description Save store customers in Bigcapital. */
+            customerTrackingEnabled: boolean;
+            /**
+             * Format: date
+             * @description First order date to import in the organization timezone.
+             */
+            transactionStartDate?: string;
+            ordersChanged?: boolean;
+            /** @enum {string} */
+            status: "disconnected" | "connected" | "paused";
+            storeUrl: string;
+            name: string;
+            currency: string;
+            canPost: boolean;
+            canRefund?: boolean;
+            version: number;
+            lastSyncAt?: string;
+            mappings?: components["schemas"]["ChannelMappingsDto"];
+        };
+        WooCommercePreferencesDto: {
+            /** @description Required when more than one store exists. */
+            channelId?: number;
+            version: number;
+            stockSyncEnabled: boolean;
+            autoPostEnabled?: boolean;
+            productTrackingEnabled?: boolean;
+            customerTrackingEnabled?: boolean;
+            /** Format: date */
+            transactionStartDate?: string;
+        };
+        AuthorizeWooCommerceDto: {
+            /** @description Required when more than one store exists. */
+            channelId?: number;
+            version: number;
+            storeUrl: string;
+            name: string;
+        };
+        WooCommerceAuthorizationDto: {
+            authorizationUrl: string;
+            flowId: string;
+            verifier: string;
+        };
+        FinishWooCommerceDto: {
+            flowId: string;
+            verifier: string;
+            approved: boolean;
+        };
+        ChannelRefundDto: {
+            id: string;
+            /** Format: date */
+            date: string;
+            amount: number;
+            /** @description The provider confirms a return of funds. */
+            paid: boolean;
+            creditNoteId?: number;
+            refundPaymentId?: number;
+        };
+        ChannelLineDto: {
+            kind: string;
+            description: string;
+            quantity: number;
+            amount: number;
+            tax: number;
+            rateId?: string;
+        };
+        ChannelRecordDto: {
+            id: number;
+            /** @description Customer matched for this order instead of the shared mapping. */
+            customerId?: number;
+            orderId: string;
+            number: string;
+            sourceStatus: string;
+            /** @enum {string} */
+            status: "ready" | "waiting" | "review" | "posted" | "excluded";
+            date: string;
+            currency: string;
+            total: number;
+            tax: number;
+            refundTotal: number;
+            refunds?: components["schemas"]["ChannelRefundDto"][];
+            method: string;
+            transactionId: string;
+            revision: string;
+            issues: string[];
+            lines: components["schemas"]["ChannelLineDto"][];
+            invoiceId?: number;
+            paymentId?: number;
+            /** @description The operator may undo this posting after confirmation. */
+            canUndo?: boolean;
+            /** @description A known reason this posting cannot be undone. */
+            undoBlockedReason?: string;
+        };
+        SalesChannelRecordsDto: {
+            /** @description Pagination metadata */
+            pagination: components["schemas"]["Pagination"];
+            data: components["schemas"]["ChannelRecordDto"][];
+        };
+        ChannelMappingOptionsDto: {
+            methods: string[];
+            rateIds: string[];
+        };
+        ChannelStatusDto: {
+            /** @description Required when more than one store exists. */
+            channelId?: number;
+            version: number;
+            /** @enum {string} */
+            status: "connected" | "paused" | "disconnected";
+        };
+        ChannelPreviewDto: {
+            /** @description Required when more than one store exists. */
+            channelId?: number;
+            /** Format: date */
+            fromDate: string;
+            /** Format: date */
+            toDate: string;
+        };
+        ChannelSelectionDto: {
+            revision: string;
+            id: number;
+        };
+        ChannelBulkActionDto: {
+            /** @description Required when more than one store exists. */
+            channelId?: number;
+            /** @enum {string} */
+            action: "exclude" | "restore";
+            records: components["schemas"]["ChannelSelectionDto"][];
+        };
+        ChannelActionDto: {
+            /** @description Required when more than one store exists. */
+            channelId?: number;
+            revision: string;
+            /** @enum {string} */
+            action: "post" | "undo" | "exclude" | "restore" | "syncRefunds" | "confirmRefund";
+            confirmed?: boolean;
+            refundId?: string;
+            /** Format: date */
+            refundDate?: string;
         };
         AuditLogFilterOptionDto: {
             /** @example SaleInvoice */
@@ -23454,11 +24210,13 @@ export interface operations {
         };
         responses: {
             /** @description The item has been successfully created. */
-            200: {
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["ItemActionResponseDto"];
+                };
             };
             /** @description Validation error. Possible error types: ITEM_NAME_EXISTS, ITEM_CATEOGRY_NOT_FOUND, COST_ACCOUNT_NOT_COGS, SELL_ACCOUNT_NOT_INCOME, INVENTORY_ACCOUNT_NOT_INVENTORY, INCOME_ACCOUNT_REQUIRED_WITH_SELLABLE_ITEM, COST_ACCOUNT_REQUIRED_WITH_PURCHASABLE_ITEM, etc. */
             400: {
@@ -23532,7 +24290,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["ItemActionResponseDto"];
+                };
             };
             /** @description Validation error. Possible error types: ITEM_NAME_EXISTS, INVENTORY_ACCOUNT_CANNOT_MODIFIED, TYPE_CANNOT_CHANGE_WITH_ITEM_HAS_TRANSACTIONS, etc. */
             400: {
@@ -23587,6 +24347,121 @@ export interface operations {
             };
             /** @description The item not found. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ItemsController_getUnlinkedItemImages: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadItemImagesResponseDto"];
+                };
+            };
+        };
+    };
+    ItemsController_uploadUnlinkedItemImages: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    files: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadItemImagesResponseDto"];
+                };
+            };
+        };
+    };
+    ItemsController_uploadItemImages: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    files: string[];
+                    /** @enum {string} */
+                    type: "front" | "rear" | "other";
+                };
+            };
+        };
+        responses: {
+            /** @description The item images have been uploaded successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadItemImagesResponseDto"];
+                };
+            };
+        };
+    };
+    ItemsController_deleteItemImage: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+                imageId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The item image has been successfully deleted. */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25051,6 +25926,8 @@ export interface operations {
                 searchKeyword?: string;
                 /** @description View slug */
                 viewSlug?: string;
+                /** @description Lists the overdue invoices first, then the due and the paid ones */
+                groupByStatus?: boolean;
             };
             header: {
                 /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
@@ -25307,7 +26184,9 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["ReceivableSaleInvoiceDto"][];
+                };
             };
             /** @description The customer not found. */
             404: {
@@ -26049,13 +26928,11 @@ export interface operations {
             };
         };
     };
-    AttachmentsController_getDocuments: {
+    AttachmentsController_getAttachments: {
         parameters: {
             query?: {
                 page?: number;
                 pageSize?: number;
-                /** @description A document is archived once it is attached to a transaction. Lists both when omitted. */
-                archived?: boolean;
             };
             header: {
                 /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
@@ -26068,13 +26945,12 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Returns the paginated uploaded documents, newest first */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DocumentsListResponseDto"];
+                    "application/json": components["schemas"]["AttachmentsListDto"];
                 };
             };
         };
@@ -26118,6 +26994,90 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AttachmentsController_getAttachmentLinks: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                /** @description Attachment storage key */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttachmentTransactionDto"][];
+                };
+            };
+        };
+    };
+    AttachmentsController_getAttachmentTotal: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                /** @description Attachment storage key */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttachmentTotalDto"];
+                };
+            };
+        };
+    };
+    AttachmentsController_getDocuments: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                /** @description A document is archived once it is attached to a transaction. Lists both when omitted. */
+                archived?: boolean;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Returns the paginated uploaded documents, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentsListResponseDto"];
+                };
             };
         };
     };
@@ -29985,6 +30945,8 @@ export interface operations {
                 searchKeyword?: string;
                 /** @description View slug */
                 viewSlug?: string;
+                /** @description Lists the overdue bills first, then the due and the paid ones */
+                groupByStatus?: boolean;
             };
             header: {
                 /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
@@ -30118,6 +31080,38 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    BillsController_getDuplicateBills: {
+        parameters: {
+            query: {
+                /** @description Vendor of the new bill */
+                vendorId: number;
+                billDate?: string;
+                /** @description Total of the new bill, including tax and adjustments */
+                amount?: number;
+                billNumber?: string;
+                referenceNo?: string;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DuplicateBillDto"][];
+                };
             };
         };
     };
@@ -31222,6 +32216,8 @@ export interface operations {
                 searchKeyword?: string;
                 /** @description View slug */
                 viewSlug?: string;
+                /** @description Lists the open vendor credits before the closed ones */
+                groupByStatus?: boolean;
             };
             header: {
                 /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
@@ -32395,9 +33391,9 @@ export interface operations {
                 minDate?: string;
                 /** @description Maximum date for filtering transactions */
                 maxDate?: string;
-                /** @description Minimum amount for filtering transactions */
+                /** @description Minimum absolute amount for filtering transactions (deposits and withdrawals alike) */
                 minAmount?: number;
-                /** @description Maximum amount for filtering transactions */
+                /** @description Maximum absolute amount for filtering transactions (deposits and withdrawals alike) */
                 maxAmount?: number;
                 /** @description Filters transactions whose description contains this text (case-insensitive) */
                 description?: string;
@@ -32725,297 +33721,6 @@ export interface operations {
             };
         };
     };
-    BankingTransactionsExcludeController_excludeBankTransactions: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ExcludeBankTransactionsBulkDto"];
-            };
-        };
-        responses: {
-            /** @description Bank transactions excluded successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    BankingTransactionsExcludeController_unexcludeBankTransactions: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ExcludeBankTransactionsBulkDto"];
-            };
-        };
-        responses: {
-            /** @description Bank transactions unexcluded successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    BankingTransactionsExcludeController_excludeDuplicateBankTransactions: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ExcludeDuplicateBankTransactionsDto"];
-            };
-        };
-        responses: {
-            /** @description Duplicate bank transactions excluded successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ExcludeDuplicateBankTransactionsResponseDto"];
-                };
-            };
-        };
-    };
-    BankingTransactionsExcludeController_getExcludedBankTransactions: {
-        parameters: {
-            query?: {
-                /** @description Page number */
-                page?: number;
-                /** @description Page size */
-                pageSize?: number;
-                /** @description Filter by bank account ID */
-                accountId?: number;
-                /** @description Minimum date (ISO) */
-                minDate?: string;
-                /** @description Maximum date (ISO) */
-                maxDate?: string;
-                /** @description Minimum amount */
-                minAmount?: number;
-                /** @description Maximum amount */
-                maxAmount?: number;
-                /** @description Filters transactions whose description contains this text (case-insensitive) */
-                description?: string;
-            };
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The excluded bank transactions has been retrieved successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaginatedResponseDto"] & {
-                        data?: components["schemas"]["GetExcludedBankTransactionResponseDto"][];
-                    };
-                };
-            };
-        };
-    };
-    BankingTransactionsExcludeController_excludeBankTransaction: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    BankingTransactionsExcludeController_unexcludeBankTransaction: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    BankingMatchingController_getMatchedTransactions: {
-        parameters: {
-            query: {
-                /** @description Uncategorized transaction IDs to match */
-                uncategorizedTransactionIds: unknown[];
-                /** @description Filter from date */
-                fromDate?: string;
-                /** @description Filter to date */
-                toDate?: string;
-                /** @description Minimum amount */
-                minAmount?: number;
-                /** @description Maximum amount */
-                maxAmount?: number;
-                /** @description Transaction type filter */
-                transactionType?: string;
-            };
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Matched transactions (perfect and possible matches). */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GetMatchedTransactionsResponseDto"];
-                };
-            };
-        };
-    };
-    BankingMatchingController_getPerfectMatchedTransactions: {
-        parameters: {
-            query: {
-                /** @description Uncategorized transaction IDs to look up perfect matches for */
-                uncategorizedTransactionIds: unknown[];
-            };
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Perfect matches, one entry per transaction that has one. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PerfectMatchedTransactionDto"][];
-                };
-            };
-        };
-    };
-    BankingMatchingController_matchTransaction: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MatchBankTransactionDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    BankingMatchingController_unmatchMatchedTransaction: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path: {
-                uncategorizedTransactionId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     BankingReconciliationController_getBankReconciliations: {
         parameters: {
             query: {
@@ -33223,6 +33928,297 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["BankReconciliationDetailResponseDto"];
                 };
+            };
+        };
+    };
+    BankingTransactionsExcludeController_excludeBankTransactions: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExcludeBankTransactionsBulkDto"];
+            };
+        };
+        responses: {
+            /** @description Bank transactions excluded successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BankingTransactionsExcludeController_unexcludeBankTransactions: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExcludeBankTransactionsBulkDto"];
+            };
+        };
+        responses: {
+            /** @description Bank transactions unexcluded successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BankingTransactionsExcludeController_excludeDuplicateBankTransactions: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExcludeDuplicateBankTransactionsDto"];
+            };
+        };
+        responses: {
+            /** @description Duplicate bank transactions excluded successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExcludeDuplicateBankTransactionsResponseDto"];
+                };
+            };
+        };
+    };
+    BankingTransactionsExcludeController_getExcludedBankTransactions: {
+        parameters: {
+            query?: {
+                /** @description Page number */
+                page?: number;
+                /** @description Page size */
+                pageSize?: number;
+                /** @description Filter by bank account ID */
+                accountId?: number;
+                /** @description Minimum date (ISO) */
+                minDate?: string;
+                /** @description Maximum date (ISO) */
+                maxDate?: string;
+                /** @description Minimum absolute amount */
+                minAmount?: number;
+                /** @description Maximum absolute amount */
+                maxAmount?: number;
+                /** @description Filters transactions whose description contains this text (case-insensitive) */
+                description?: string;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The excluded bank transactions has been retrieved successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedResponseDto"] & {
+                        data?: components["schemas"]["GetExcludedBankTransactionResponseDto"][];
+                    };
+                };
+            };
+        };
+    };
+    BankingTransactionsExcludeController_excludeBankTransaction: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BankingTransactionsExcludeController_unexcludeBankTransaction: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BankingMatchingController_getMatchedTransactions: {
+        parameters: {
+            query: {
+                /** @description Uncategorized transaction IDs to match */
+                uncategorizedTransactionIds: unknown[];
+                /** @description Filter from date */
+                fromDate?: string;
+                /** @description Filter to date */
+                toDate?: string;
+                /** @description Minimum amount */
+                minAmount?: number;
+                /** @description Maximum amount */
+                maxAmount?: number;
+                /** @description Transaction type filter */
+                transactionType?: string;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Matched transactions (perfect and possible matches). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GetMatchedTransactionsResponseDto"];
+                };
+            };
+        };
+    };
+    BankingMatchingController_getPerfectMatchedTransactions: {
+        parameters: {
+            query: {
+                /** @description Uncategorized transaction IDs to look up perfect matches for */
+                uncategorizedTransactionIds: unknown[];
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Perfect matches, one entry per transaction that has one. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfectMatchedTransactionDto"][];
+                };
+            };
+        };
+    };
+    BankingMatchingController_matchTransaction: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MatchBankTransactionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    BankingMatchingController_unmatchMatchedTransaction: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                uncategorizedTransactionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -39013,6 +40009,33 @@ export interface operations {
             };
         };
     };
+    FeedbackController_submitFeedback: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubmitFeedbackDto"];
+            };
+        };
+        responses: {
+            /** @description The feedback was accepted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     RolesController_getRoles: {
         parameters: {
             query?: never;
@@ -40417,6 +41440,373 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DeleteNotificationResponseDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_connections: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelConnectionsDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_syncOrders: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelTargetDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_savePreferences: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WooCommercePreferencesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_authorize: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuthorizeWooCommerceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WooCommerceAuthorizationDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_finishAuthorization: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FinishWooCommerceDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_getChannel: {
+        parameters: {
+            query?: {
+                /** @description Required when more than one store exists. */
+                channelId?: number;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_getRecords: {
+        parameters: {
+            query?: {
+                /** @description Required when more than one store exists. */
+                channelId?: number;
+                page?: number;
+                pageSize?: number;
+                status?: "all" | "ready" | "waiting" | "review" | "posted" | "excluded";
+                search?: string;
+                sortBy?: "number" | "date" | "method" | "total" | "refundTotal" | "status";
+                sortOrder?: "asc" | "desc";
+                /** @description Limit bulk selection to unposted orders. */
+                selectableOnly?: boolean;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelRecordsDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_getMappingOptions: {
+        parameters: {
+            query?: {
+                /** @description Required when more than one store exists. */
+                channelId?: number;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelMappingOptionsDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_changeStatus: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelStatusDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_saveMappings: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelMappingsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_preview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelPreviewDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_bulkAction: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelBulkActionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
+                };
+            };
+        };
+    };
+    SalesChannelsController_act: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChannelActionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesChannelDto"];
                 };
             };
         };

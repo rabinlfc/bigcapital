@@ -65,7 +65,7 @@ export class AttachmentsOnSaleEstimates {
    * Handles unlinking all the unpresented keys of the edited sale estimate.
    * @param {ISaleEstimateEditedPayload}
    */
-  @OnEvent(events.saleEstimate.onEdited)
+  @OnEvent(events.saleEstimate.onEdited, { suppressErrors: false })
   async handleUnlinkUnpresentedKeysOnSaleEstimateEdited({
     estimateDTO,
     oldSaleEstimate,
@@ -109,7 +109,7 @@ export class AttachmentsOnSaleEstimates {
    * @param {ISaleEstimateDeletingPayload}
    * @returns {Promise<void>}
    */
-  @OnEvent(events.saleEstimate.onDeleting)
+  @OnEvent(events.saleEstimate.onDeleting, { suppressErrors: false })
   async handleUnlinkAttachmentsOnSaleEstimateDelete({
     oldSaleEstimate,
     trx,

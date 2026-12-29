@@ -1,4 +1,5 @@
 import { Classes, Dialog, HTMLTable } from '@blueprintjs/core';
+import { FileIcon } from '@blueprintjs/icons/next';
 import React from 'react';
 import intl from 'react-intl-universal';
 import { ContentLoading } from '@/components/Loading';
@@ -24,7 +25,7 @@ export function RecurringJournalGeneratedJournalsDialog({
       isOpen={isOpen}
       onClose={onClose}
       title={intl.get('recurring_journal.generated_journals')}
-      icon={'document'}
+      icon={<FileIcon />}
       style={{ width: 760 }}
     >
       <div className={Classes.DIALOG_BODY}>

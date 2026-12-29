@@ -1401,8 +1401,15 @@
           }
         },
         "responses": {
-          "200": {
-            "description": "The item has been successfully created."
+          "201": {
+            "description": "The item has been successfully created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemActionResponseDto"
+                }
+              }
+            }
           },
           "400": {
             "description": "Validation error. Possible error types: ITEM_NAME_EXISTS, ITEM_CATEOGRY_NOT_FOUND, COST_ACCOUNT_NOT_COGS, SELL_ACCOUNT_NOT_INCOME, INVENTORY_ACCOUNT_NOT_INVENTORY, INCOME_ACCOUNT_REQUIRED_WITH_SELLABLE_ITEM, COST_ACCOUNT_REQUIRED_WITH_PURCHASABLE_ITEM, etc.",
@@ -1466,7 +1473,14 @@
         },
         "responses": {
           "200": {
-            "description": "The item has been successfully updated."
+            "description": "The item has been successfully updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemActionResponseDto"
+                }
+              }
+            }
           },
           "400": {
             "description": "Validation error. Possible error types: ITEM_NAME_EXISTS, INVENTORY_ACCOUNT_CANNOT_MODIFIED, TYPE_CANNOT_CHANGE_WITH_ITEM_HAS_TRANSACTIONS, etc.",
@@ -1587,6 +1601,244 @@
           },
           "404": {
             "description": "The item not found."
+          }
+        },
+        "tags": [
+          "Items"
+        ]
+      }
+    },
+    "/api/items/images/unlinked": {
+      "get": {
+        "operationId": "ItemsController_getUnlinkedItemImages",
+        "summary": "List unlinked item pictures.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadItemImagesResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Items"
+        ]
+      },
+      "post": {
+        "operationId": "ItemsController_uploadUnlinkedItemImages",
+        "summary": "Upload pictures to the item image library.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "minItems": 1,
+                    "maxItems": 15
+                  }
+                },
+                "required": [
+                  "files"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadItemImagesResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Items"
+        ]
+      }
+    },
+    "/api/items/{id}/images": {
+      "post": {
+        "operationId": "ItemsController_uploadItemImages",
+        "summary": "Upload item images.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "front",
+                      "rear",
+                      "other"
+                    ]
+                  }
+                },
+                "required": [
+                  "files",
+                  "type"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The item images have been uploaded successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadItemImagesResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Items"
+        ]
+      }
+    },
+    "/api/items/{id}/images/{imageId}": {
+      "delete": {
+        "operationId": "ItemsController_deleteItemImage",
+        "summary": "Delete the given item image.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "imageId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The item image has been successfully deleted."
           }
         },
         "tags": [
@@ -4230,6 +4482,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "groupByStatus",
+            "required": false,
+            "in": "query",
+            "description": "Lists the overdue invoices first, then the due and the paid ones",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -4558,7 +4819,17 @@
         ],
         "responses": {
           "200": {
-            "description": "The receivable sale invoices have been successfully retrieved."
+            "description": "The receivable sale invoices have been successfully retrieved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReceivableSaleInvoiceDto"
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "The customer not found."
@@ -5735,6 +6006,224 @@
     },
     "/api/attachments": {
       "get": {
+        "operationId": "AttachmentsController_getAttachments",
+        "summary": "List uploaded documents, newest first",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 150,
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentsListDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Attachments"
+        ]
+      },
+      "post": {
+        "operationId": "AttachmentsController_uploadAttachment",
+        "summary": "Upload attachment",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Upload attachment",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadAttachmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The document has been uploaded successfully"
+          },
+          "400": {
+            "description": "Bad request - no file was provided in the upload"
+          },
+          "413": {
+            "description": "The file is larger than the file storage accepts"
+          }
+        },
+        "tags": [
+          "Attachments"
+        ]
+      }
+    },
+    "/api/attachments/{id}/links": {
+      "get": {
+        "operationId": "AttachmentsController_getAttachmentLinks",
+        "summary": "List visible transactions linked to an attachment",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Attachment storage key",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AttachmentTransactionDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Attachments"
+        ]
+      }
+    },
+    "/api/attachments/{id}/total": {
+      "get": {
+        "operationId": "AttachmentsController_getAttachmentTotal",
+        "summary": "Read the total printed on an attachment",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Attachment storage key",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttachmentTotalDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Attachments"
+        ]
+      }
+    },
+    "/api/attachments/documents": {
+      "get": {
         "operationId": "AttachmentsController_getDocuments",
         "summary": "Get the uploaded documents",
         "parameters": [
@@ -5798,56 +6287,6 @@
                 }
               }
             }
-          }
-        },
-        "tags": [
-          "Attachments"
-        ]
-      },
-      "post": {
-        "operationId": "AttachmentsController_uploadAttachment",
-        "summary": "Upload attachment to S3",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "description": "Upload attachment",
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "$ref": "#/components/schemas/UploadAttachmentDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The document has been uploaded successfully"
-          },
-          "400": {
-            "description": "Bad request - no file was provided in the upload"
-          },
-          "413": {
-            "description": "The file is larger than the file storage accepts"
           }
         },
         "tags": [
@@ -6122,6 +6561,15 @@
             "description": "Attachment ID",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "inline",
+            "required": false,
+            "in": "query",
+            "description": "Renders PDFs and images in the browser instead of downloading them.",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -12894,6 +13342,15 @@
             }
           },
           {
+            "name": "groupByStatus",
+            "required": false,
+            "in": "query",
+            "description": "Lists the overdue bills first, then the due and the paid ones",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "id",
             "required": true,
             "in": "path",
@@ -13069,6 +13526,98 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/BillResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Bills"
+        ]
+      }
+    },
+    "/api/bills/duplicates": {
+      "get": {
+        "operationId": "BillsController_getDuplicateBills",
+        "summary": "Find bills of the vendor that may already record a new bill.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vendorId",
+            "required": true,
+            "in": "query",
+            "description": "Vendor of the new bill",
+            "schema": {
+              "example": 1001,
+              "type": "number"
+            }
+          },
+          {
+            "name": "billDate",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2024-03-15",
+              "type": "string"
+            }
+          },
+          {
+            "name": "amount",
+            "required": false,
+            "in": "query",
+            "description": "Total of the new bill, including tax and adjustments",
+            "schema": {
+              "example": 525.38,
+              "type": "number"
+            }
+          },
+          {
+            "name": "billNumber",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "BILL-2024-001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "referenceNo",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "PO-2024-001",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DuplicateBillDto"
+                  }
                 }
               }
             }
@@ -15085,6 +15634,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "groupByStatus",
+            "required": false,
+            "in": "query",
+            "description": "Lists the open vendor credits before the closed ones",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -17091,7 +17649,7 @@
             "name": "minAmount",
             "required": false,
             "in": "query",
-            "description": "Minimum amount for filtering transactions",
+            "description": "Minimum absolute amount for filtering transactions (deposits and withdrawals alike)",
             "schema": {
               "example": 100,
               "type": "number"
@@ -17101,10 +17659,20 @@
             "name": "maxAmount",
             "required": false,
             "in": "query",
-            "description": "Maximum amount for filtering transactions",
+            "description": "Maximum absolute amount for filtering transactions (deposits and withdrawals alike)",
             "schema": {
               "example": 1000,
               "type": "number"
+            }
+          },
+          {
+            "name": "description",
+            "required": false,
+            "in": "query",
+            "description": "Filters transactions whose description contains this text (case-insensitive)",
+            "schema": {
+              "example": "Amazon",
+              "type": "string"
             }
           }
         ],
@@ -17653,546 +18221,6 @@
         ]
       }
     },
-    "/api/banking/exclude/bulk": {
-      "put": {
-        "operationId": "BankingTransactionsExcludeController_excludeBankTransactions",
-        "summary": "Exclude the given bank transactions.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExcludeBankTransactionsBulkDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Bank transactions excluded successfully."
-          }
-        },
-        "tags": [
-          "Banking Transactions"
-        ]
-      },
-      "delete": {
-        "operationId": "BankingTransactionsExcludeController_unexcludeBankTransactions",
-        "summary": "Unexclude the given bank transactions.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExcludeBankTransactionsBulkDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Bank transactions unexcluded successfully."
-          }
-        },
-        "tags": [
-          "Banking Transactions"
-        ]
-      }
-    },
-    "/api/banking/exclude/duplicates": {
-      "put": {
-        "operationId": "BankingTransactionsExcludeController_excludeDuplicateBankTransactions",
-        "summary": "Exclude the duplicate transactions of the given bank account.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ExcludeDuplicateBankTransactionsDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Duplicate bank transactions excluded successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ExcludeDuplicateBankTransactionsResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Banking Transactions"
-        ]
-      }
-    },
-    "/api/banking/exclude": {
-      "get": {
-        "operationId": "BankingTransactionsExcludeController_getExcludedBankTransactions",
-        "summary": "Retrieves the excluded bank transactions.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page",
-            "required": false,
-            "in": "query",
-            "description": "Page number",
-            "schema": {
-              "example": 1,
-              "type": "number"
-            }
-          },
-          {
-            "name": "pageSize",
-            "required": false,
-            "in": "query",
-            "description": "Page size",
-            "schema": {
-              "example": 25,
-              "type": "number"
-            }
-          },
-          {
-            "name": "accountId",
-            "required": false,
-            "in": "query",
-            "description": "Filter by bank account ID",
-            "schema": {
-              "example": 1,
-              "type": "number"
-            }
-          },
-          {
-            "name": "minDate",
-            "required": false,
-            "in": "query",
-            "description": "Minimum date (ISO)",
-            "schema": {
-              "example": "2024-01-01",
-              "type": "string"
-            }
-          },
-          {
-            "name": "maxDate",
-            "required": false,
-            "in": "query",
-            "description": "Maximum date (ISO)",
-            "schema": {
-              "example": "2024-12-31",
-              "type": "string"
-            }
-          },
-          {
-            "name": "minAmount",
-            "required": false,
-            "in": "query",
-            "description": "Minimum amount",
-            "schema": {
-              "example": 0,
-              "type": "number"
-            }
-          },
-          {
-            "name": "maxAmount",
-            "required": false,
-            "in": "query",
-            "description": "Maximum amount",
-            "schema": {
-              "example": 10000,
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The excluded bank transactions has been retrieved successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/PaginatedResponseDto"
-                    },
-                    {
-                      "properties": {
-                        "data": {
-                          "type": "array",
-                          "items": {
-                            "$ref": "#/components/schemas/GetExcludedBankTransactionResponseDto"
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Banking Transactions"
-        ]
-      }
-    },
-    "/api/banking/exclude/{id}": {
-      "put": {
-        "operationId": "BankingTransactionsExcludeController_excludeBankTransaction",
-        "summary": "Exclude the given bank transaction.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Banking Transactions"
-        ]
-      },
-      "delete": {
-        "operationId": "BankingTransactionsExcludeController_unexcludeBankTransaction",
-        "summary": "Unexclude the given bank transaction.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Banking Transactions"
-        ]
-      }
-    },
-    "/api/banking/matching/matched": {
-      "get": {
-        "operationId": "BankingMatchingController_getMatchedTransactions",
-        "summary": "Retrieves the matched transactions.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "uncategorizedTransactionIds",
-            "required": true,
-            "in": "query",
-            "description": "Uncategorized transaction IDs to match",
-            "schema": {
-              "type": "array",
-              "items": {}
-            }
-          },
-          {
-            "name": "fromDate",
-            "required": false,
-            "in": "query",
-            "description": "Filter from date",
-            "schema": {
-              "example": "2024-01-01",
-              "type": "string"
-            }
-          },
-          {
-            "name": "toDate",
-            "required": false,
-            "in": "query",
-            "description": "Filter to date",
-            "schema": {
-              "example": "2024-12-31",
-              "type": "string"
-            }
-          },
-          {
-            "name": "minAmount",
-            "required": false,
-            "in": "query",
-            "description": "Minimum amount",
-            "schema": {
-              "example": 0,
-              "type": "number"
-            }
-          },
-          {
-            "name": "maxAmount",
-            "required": false,
-            "in": "query",
-            "description": "Maximum amount",
-            "schema": {
-              "example": 10000,
-              "type": "number"
-            }
-          },
-          {
-            "name": "transactionType",
-            "required": false,
-            "in": "query",
-            "description": "Transaction type filter",
-            "schema": {
-              "example": "SaleInvoice",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Matched transactions (perfect and possible matches).",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GetMatchedTransactionsResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Banking Transactions Matching"
-        ]
-      }
-    },
-    "/api/banking/matching/match": {
-      "post": {
-        "operationId": "BankingMatchingController_matchTransaction",
-        "summary": "Match the given uncategorized transaction.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MatchBankTransactionDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Banking Transactions Matching"
-        ]
-      }
-    },
-    "/api/banking/matching/unmatch/{uncategorizedTransactionId}": {
-      "patch": {
-        "operationId": "BankingMatchingController_unmatchMatchedTransaction",
-        "summary": "Unmatch the given uncategorized transaction.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "uncategorizedTransactionId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Banking Transactions Matching"
-        ]
-      }
-    },
     "/api/banking/reconciliations": {
       "get": {
         "operationId": "BankingReconciliationController_getBankReconciliations",
@@ -18611,6 +18639,611 @@
         },
         "tags": [
           "Banking Reconciliation"
+        ]
+      }
+    },
+    "/api/banking/exclude/bulk": {
+      "put": {
+        "operationId": "BankingTransactionsExcludeController_excludeBankTransactions",
+        "summary": "Exclude the given bank transactions.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExcludeBankTransactionsBulkDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Bank transactions excluded successfully."
+          }
+        },
+        "tags": [
+          "Banking Transactions"
+        ]
+      },
+      "delete": {
+        "operationId": "BankingTransactionsExcludeController_unexcludeBankTransactions",
+        "summary": "Unexclude the given bank transactions.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExcludeBankTransactionsBulkDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Bank transactions unexcluded successfully."
+          }
+        },
+        "tags": [
+          "Banking Transactions"
+        ]
+      }
+    },
+    "/api/banking/exclude/duplicates": {
+      "put": {
+        "operationId": "BankingTransactionsExcludeController_excludeDuplicateBankTransactions",
+        "summary": "Exclude the duplicate transactions of the given bank account.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExcludeDuplicateBankTransactionsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Duplicate bank transactions excluded successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExcludeDuplicateBankTransactionsResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Banking Transactions"
+        ]
+      }
+    },
+    "/api/banking/exclude": {
+      "get": {
+        "operationId": "BankingTransactionsExcludeController_getExcludedBankTransactions",
+        "summary": "Retrieves the excluded bank transactions.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "description": "Page size",
+            "schema": {
+              "example": 25,
+              "type": "number"
+            }
+          },
+          {
+            "name": "accountId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by bank account ID",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "minDate",
+            "required": false,
+            "in": "query",
+            "description": "Minimum date (ISO)",
+            "schema": {
+              "example": "2024-01-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxDate",
+            "required": false,
+            "in": "query",
+            "description": "Maximum date (ISO)",
+            "schema": {
+              "example": "2024-12-31",
+              "type": "string"
+            }
+          },
+          {
+            "name": "minAmount",
+            "required": false,
+            "in": "query",
+            "description": "Minimum absolute amount",
+            "schema": {
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxAmount",
+            "required": false,
+            "in": "query",
+            "description": "Maximum absolute amount",
+            "schema": {
+              "example": 10000,
+              "type": "number"
+            }
+          },
+          {
+            "name": "description",
+            "required": false,
+            "in": "query",
+            "description": "Filters transactions whose description contains this text (case-insensitive)",
+            "schema": {
+              "example": "Amazon",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The excluded bank transactions has been retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/PaginatedResponseDto"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/GetExcludedBankTransactionResponseDto"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Banking Transactions"
+        ]
+      }
+    },
+    "/api/banking/exclude/{id}": {
+      "put": {
+        "operationId": "BankingTransactionsExcludeController_excludeBankTransaction",
+        "summary": "Exclude the given bank transaction.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Banking Transactions"
+        ]
+      },
+      "delete": {
+        "operationId": "BankingTransactionsExcludeController_unexcludeBankTransaction",
+        "summary": "Unexclude the given bank transaction.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Banking Transactions"
+        ]
+      }
+    },
+    "/api/banking/matching/matched": {
+      "get": {
+        "operationId": "BankingMatchingController_getMatchedTransactions",
+        "summary": "Retrieves the matched transactions.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uncategorizedTransactionIds",
+            "required": true,
+            "in": "query",
+            "description": "Uncategorized transaction IDs to match",
+            "schema": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          {
+            "name": "fromDate",
+            "required": false,
+            "in": "query",
+            "description": "Filter from date",
+            "schema": {
+              "example": "2024-01-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "toDate",
+            "required": false,
+            "in": "query",
+            "description": "Filter to date",
+            "schema": {
+              "example": "2024-12-31",
+              "type": "string"
+            }
+          },
+          {
+            "name": "minAmount",
+            "required": false,
+            "in": "query",
+            "description": "Minimum amount",
+            "schema": {
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxAmount",
+            "required": false,
+            "in": "query",
+            "description": "Maximum amount",
+            "schema": {
+              "example": 10000,
+              "type": "number"
+            }
+          },
+          {
+            "name": "transactionType",
+            "required": false,
+            "in": "query",
+            "description": "Transaction type filter",
+            "schema": {
+              "example": "SaleInvoice",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matched transactions (perfect and possible matches).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMatchedTransactionsResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Banking Transactions Matching"
+        ]
+      }
+    },
+    "/api/banking/matching/perfect": {
+      "get": {
+        "operationId": "BankingMatchingController_getPerfectMatchedTransactions",
+        "summary": "Retrieves the single perfect invoice/bill match of each given uncategorized transaction.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uncategorizedTransactionIds",
+            "required": true,
+            "in": "query",
+            "description": "Uncategorized transaction IDs to look up perfect matches for",
+            "schema": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Perfect matches, one entry per transaction that has one.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PerfectMatchedTransactionDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Banking Transactions Matching"
+        ]
+      }
+    },
+    "/api/banking/matching/match": {
+      "post": {
+        "operationId": "BankingMatchingController_matchTransaction",
+        "summary": "Match the given uncategorized transaction.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchBankTransactionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Banking Transactions Matching"
+        ]
+      }
+    },
+    "/api/banking/matching/unmatch/{uncategorizedTransactionId}": {
+      "patch": {
+        "operationId": "BankingMatchingController_unmatchMatchedTransaction",
+        "summary": "Unmatch the given uncategorized transaction.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "uncategorizedTransactionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Banking Transactions Matching"
         ]
       }
     },
@@ -26608,6 +27241,51 @@
         ]
       }
     },
+    "/api/feedback": {
+      "post": {
+        "operationId": "FeedbackController_submitFeedback",
+        "summary": "Submit product feedback",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitFeedbackDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "The feedback was accepted."
+          }
+        },
+        "tags": [
+          "Feedback"
+        ]
+      }
+    },
     "/api/roles": {
       "post": {
         "operationId": "RolesController_createRole",
@@ -29010,6 +29688,746 @@
         },
         "tags": [
           "Notifications"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/connections": {
+      "get": {
+        "operationId": "SalesChannelsController_connections",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelConnectionsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/sync": {
+      "post": {
+        "operationId": "SalesChannelsController_syncOrders",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelTargetDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/preferences": {
+      "put": {
+        "operationId": "SalesChannelsController_savePreferences",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WooCommercePreferencesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/authorize": {
+      "post": {
+        "operationId": "SalesChannelsController_authorize",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorizeWooCommerceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WooCommerceAuthorizationDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/authorize/finish": {
+      "post": {
+        "operationId": "SalesChannelsController_finishAuthorization",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinishWooCommerceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce": {
+      "get": {
+        "operationId": "SalesChannelsController_getChannel",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelId",
+            "required": false,
+            "in": "query",
+            "description": "Required when more than one store exists.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/records": {
+      "get": {
+        "operationId": "SalesChannelsController_getRecords",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelId",
+            "required": false,
+            "in": "query",
+            "description": "Required when more than one store exists.",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "pageSize",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25,
+              "type": "number"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "all",
+                "ready",
+                "waiting",
+                "review",
+                "posted",
+                "excluded"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "number",
+                "date",
+                "method",
+                "total",
+                "refundTotal",
+                "status"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "selectableOnly",
+            "required": false,
+            "in": "query",
+            "description": "Limit bulk selection to unposted orders.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelRecordsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/mapping-options": {
+      "get": {
+        "operationId": "SalesChannelsController_getMappingOptions",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelId",
+            "required": false,
+            "in": "query",
+            "description": "Required when more than one store exists.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelMappingOptionsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/status": {
+      "post": {
+        "operationId": "SalesChannelsController_changeStatus",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/mappings": {
+      "put": {
+        "operationId": "SalesChannelsController_saveMappings",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelMappingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/preview": {
+      "post": {
+        "operationId": "SalesChannelsController_preview",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelPreviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/records/bulk-action": {
+      "post": {
+        "operationId": "SalesChannelsController_bulkAction",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelBulkActionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
+        ]
+      }
+    },
+    "/api/sales-channels/woocommerce/records/{id}/action": {
+      "post": {
+        "operationId": "SalesChannelsController_act",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChannelActionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Sales channels"
         ]
       }
     },
@@ -33086,6 +34504,94 @@
           "required"
         ]
       },
+      "ItemActionResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "The item id",
+            "example": 1
+          },
+          "message": {
+            "type": "string",
+            "description": "The response message",
+            "example": "The item has been successfully created."
+          }
+        },
+        "required": [
+          "id",
+          "message"
+        ]
+      },
+      "ItemImageResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "The item image id",
+            "example": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "The role of the image",
+            "enum": [
+              "front",
+              "rear",
+              "other"
+            ],
+            "example": "front"
+          },
+          "originName": {
+            "type": "string",
+            "description": "The original file name",
+            "example": "front.jpg"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "The image MIME type",
+            "example": "image/jpeg"
+          },
+          "size": {
+            "type": "number",
+            "description": "The image size in bytes",
+            "example": 123456
+          },
+          "imageUri": {
+            "type": "string",
+            "description": "The presigned URL of the original image",
+            "nullable": true
+          },
+          "thumbnailUri": {
+            "type": "string",
+            "description": "The presigned URL of the resized image",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The image creation date"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "UploadItemImagesResponseDto": {
+        "type": "object",
+        "properties": {
+          "images": {
+            "description": "The item images",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemImageResponseDto"
+            }
+          }
+        },
+        "required": [
+          "images"
+        ]
+      },
       "ItemErrorResponseDto": {
         "type": "object",
         "properties": {
@@ -33117,7 +34623,12 @@
               "INCOME_ACCOUNT_REQUIRED_WITH_SELLABLE_ITEM",
               "COST_ACCOUNT_REQUIRED_WITH_PURCHASABLE_ITEM",
               "NOT_FOUND",
-              "ITEMS_NOT_FOUND"
+              "ITEMS_NOT_FOUND",
+              "ITEM_IMAGE_NOT_FOUND",
+              "ITEM_IMAGES_LIMIT_EXCEEDED",
+              "ITEM_IMAGE_INVALID_FORMAT",
+              "ITEM_IMAGE_INVALID_TYPE",
+              "ITEM_IMAGE_UPLOAD_FAILED"
             ],
             "example": "ITEM_NAME_EXISTS"
           },
@@ -33780,6 +35291,18 @@
             "type": "array",
             "description": "The warehouse quantities for the item"
           },
+          "pictureUri": {
+            "type": "string",
+            "description": "The presigned URL of the resized primary item image",
+            "nullable": true
+          },
+          "images": {
+            "description": "The item images",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemImageResponseDto"
+            }
+          },
           "createdAt": {
             "format": "date-time",
             "type": "string",
@@ -33806,6 +35329,29 @@
           "active",
           "createdAt",
           "updatedAt"
+        ]
+      },
+      "ItemImageLinkDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "The unlinked item image ID",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "The image role",
+            "enum": [
+              "front",
+              "rear",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type"
         ]
       },
       "EditItemDto": {
@@ -33958,6 +35504,32 @@
             "items": {
               "type": "number"
             }
+          },
+          "imageLinks": {
+            "description": "Unlinked pictures to add when saving this item",
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemImageLinkDto"
+            }
+          },
+          "removedImageIds": {
+            "description": "Pictures to return from this item to the image library",
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "imageOrder": {
+            "type": "array",
+            "description": "All image IDs after additions and removals, cover image first",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxItems": 15,
+            "uniqueItems": true
           }
         },
         "required": [
@@ -34140,6 +35712,32 @@
             "items": {
               "type": "number"
             }
+          },
+          "imageLinks": {
+            "description": "Unlinked pictures to add when saving this item",
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ItemImageLinkDto"
+            }
+          },
+          "removedImageIds": {
+            "description": "Pictures to return from this item to the image library",
+            "maxItems": 15,
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "imageOrder": {
+            "type": "array",
+            "description": "All image IDs after additions and removals, cover image first",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "maxItems": 15,
+            "uniqueItems": true
           }
         },
         "required": [
@@ -35019,6 +36617,12 @@
             "description": "The formatted transaction type (translated string)",
             "example": "Invoice"
           },
+          "contactName": {
+            "type": "string",
+            "description": "The name of the customer or vendor of the transaction",
+            "example": "Acme Supplies",
+            "nullable": true
+          },
           "credit": {
             "type": "number",
             "description": "The credit amount",
@@ -35066,6 +36670,7 @@
           "transactionType",
           "transactionId",
           "transactionTypeFormatted",
+          "contactName",
           "credit",
           "debit",
           "formattedCredit",
@@ -36175,6 +37780,11 @@
             "description": "The reference number",
             "example": "REF-001"
           },
+          "salesChannelProvider": {
+            "type": "string",
+            "description": "The sales channel that posted this invoice, when linked to an imported order",
+            "example": "woocommerce"
+          },
           "customerId": {
             "type": "number",
             "description": "The ID of the customer",
@@ -36785,6 +38395,66 @@
           "attachments"
         ]
       },
+      "ReceivableSaleInvoiceDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "The unique identifier of the sale invoice",
+            "example": 1
+          },
+          "invoiceNo": {
+            "type": "string",
+            "description": "The invoice number",
+            "example": "INV-001"
+          },
+          "customerId": {
+            "type": "number",
+            "description": "The ID of the customer",
+            "example": 1
+          },
+          "balance": {
+            "type": "number",
+            "description": "The balance of the invoice",
+            "example": 1000
+          },
+          "paymentAmount": {
+            "type": "number",
+            "description": "The amount paid",
+            "example": 500
+          },
+          "dueAmount": {
+            "type": "number",
+            "description": "The due amount remaining to be paid",
+            "example": 500
+          },
+          "invoiceDate": {
+            "type": "string",
+            "format": "date",
+            "example": "2023-01-01"
+          },
+          "currencyCode": {
+            "type": "string",
+            "example": "USD"
+          },
+          "branchId": {
+            "type": "number",
+            "nullable": true,
+            "example": 1
+          }
+        },
+        "required": [
+          "id",
+          "invoiceNo",
+          "customerId",
+          "balance",
+          "paymentAmount",
+          "dueAmount",
+          "invoiceDate",
+          "currencyCode",
+          "branchId"
+        ]
+      },
       "SaleInvoiceWriteoffDto": {
         "type": "object",
         "properties": {
@@ -36989,6 +38659,25 @@
           "planPeriod"
         ]
       },
+      "FreeTransactionsDto": {
+        "type": "object",
+        "properties": {
+          "used": {
+            "type": "number",
+            "example": 12,
+            "description": "Distinct free transactions used."
+          },
+          "limit": {
+            "type": "number",
+            "example": 15,
+            "description": "Maximum number of free transactions an organization can keep at a time."
+          }
+        },
+        "required": [
+          "used",
+          "limit"
+        ]
+      },
       "SubscriptionsListResponseDto": {
         "type": "object",
         "properties": {
@@ -36997,6 +38686,9 @@
             "items": {
               "$ref": "#/components/schemas/SubscriptionResponseDto"
             }
+          },
+          "freeTransactions": {
+            "$ref": "#/components/schemas/FreeTransactionsDto"
           }
         },
         "required": [
@@ -37206,6 +38898,129 @@
         "type": "object",
         "properties": {}
       },
+      "AttachmentDocumentDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "key": {
+            "type": "string"
+          },
+          "originName": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "modelRefs": {
+            "description": "Distinct types of records linked to the document",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "key",
+          "originName",
+          "mimeType",
+          "size",
+          "createdAt",
+          "modelRefs"
+        ]
+      },
+      "AttachmentsListDto": {
+        "type": "object",
+        "properties": {
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttachmentDocumentDto"
+            }
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "documents",
+          "total"
+        ]
+      },
+      "AttachmentTransactionDto": {
+        "type": "object",
+        "properties": {
+          "modelRef": {
+            "type": "string",
+            "enum": [
+              "Bill",
+              "BillPayment",
+              "CreditNote",
+              "Expense",
+              "ManualJournal",
+              "PaymentReceived",
+              "SaleEstimate",
+              "SaleInvoice",
+              "SaleReceipt",
+              "VendorCredit"
+            ]
+          },
+          "modelId": {
+            "type": "number"
+          },
+          "reference": {
+            "type": "string",
+            "description": "Transaction number or record ID when unnumbered"
+          }
+        },
+        "required": [
+          "modelRef",
+          "modelId",
+          "reference"
+        ]
+      },
+      "AttachmentTotalDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "nullable": true,
+            "description": "Total printed on the document, or null when none was found",
+            "example": 525.38
+          },
+          "label": {
+            "type": "string",
+            "nullable": true,
+            "description": "Words printed next to the total",
+            "example": "Invoice Total"
+          }
+        },
+        "required": [
+          "amount",
+          "label"
+        ]
+      },
+      "UploadAttachmentDto": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        },
+        "required": [
+          "file"
+        ]
+      },
       "DocumentLinkResponseDto": {
         "type": "object",
         "properties": {
@@ -37304,18 +39119,6 @@
         },
         "required": [
           "maxFileSize"
-        ]
-      },
-      "UploadAttachmentDto": {
-        "type": "object",
-        "properties": {
-          "file": {
-            "type": "string",
-            "format": "binary"
-          }
-        },
-        "required": [
-          "file"
         ]
       },
       "LinkAttachmentDto": {
@@ -43741,6 +45544,11 @@
             "description": "Formatted total of the item entry",
             "example": "$118.00"
           },
+          "accountName": {
+            "type": "string",
+            "description": "The name of the account the item entry is posted to",
+            "example": "Office expenses"
+          },
           "landedCost": {
             "type": "boolean",
             "description": "Flag indicating whether the entry contributes to landed cost",
@@ -43780,7 +45588,7 @@
         "properties": {
           "billNumber": {
             "type": "string",
-            "description": "Unique bill number",
+            "description": "Bill number, unique among the bills of the vendor",
             "example": "BILL-2024-001"
           },
           "referenceNo": {
@@ -43886,7 +45694,7 @@
         "properties": {
           "billNumber": {
             "type": "string",
-            "description": "Unique bill number",
+            "description": "Bill number, unique among the bills of the vendor",
             "example": "BILL-2024-001"
           },
           "referenceNo": {
@@ -43985,6 +45793,54 @@
           "dueDate",
           "vendorId",
           "entries"
+        ]
+      },
+      "DuplicateBillDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "billNumber": {
+            "type": "string",
+            "nullable": true,
+            "example": "BILL-2024-001"
+          },
+          "referenceNo": {
+            "type": "string",
+            "nullable": true,
+            "example": "PO-2024-001"
+          },
+          "formattedBillDate": {
+            "type": "string",
+            "example": "2024 Mar 15"
+          },
+          "totalFormatted": {
+            "type": "string",
+            "example": "$525.38"
+          },
+          "matchedFields": {
+            "type": "array",
+            "description": "Fields that are the same on both bills",
+            "items": {
+              "type": "string",
+              "enum": [
+                "billNumber",
+                "referenceNo",
+                "billDate",
+                "amount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "billNumber",
+          "referenceNo",
+          "formattedBillDate",
+          "totalFormatted",
+          "matchedFields"
         ]
       },
       "TrackingCategorySummaryResponseDto": {
@@ -48218,299 +50074,6 @@
           "assignMemo"
         ]
       },
-      "GetExcludedBankTransactionResponseDto": {
-        "type": "object",
-        "properties": {
-          "amount": {
-            "type": "number",
-            "description": "Transaction amount (positive for deposit, negative for withdrawal)"
-          },
-          "date": {
-            "type": "object",
-            "description": "Transaction date (ISO string or Date)"
-          },
-          "accountId": {
-            "type": "number",
-            "description": "ID of the associated bank account"
-          },
-          "referenceNo": {
-            "type": "string",
-            "description": "Reference number for the transaction"
-          },
-          "payee": {
-            "type": "string",
-            "description": "Payee name"
-          },
-          "description": {
-            "type": "string",
-            "description": "Transaction description"
-          },
-          "plaidTransactionId": {
-            "type": "string",
-            "description": "Plaid transaction ID"
-          },
-          "pending": {
-            "type": "boolean",
-            "description": "Whether the transaction is pending"
-          },
-          "recognizedTransactionId": {
-            "type": "number",
-            "description": "ID of the recognized transaction, if any"
-          },
-          "categorizeRefType": {
-            "type": "string",
-            "description": "Categorization reference type"
-          },
-          "categorizeRefId": {
-            "type": "number",
-            "description": "Categorization reference ID"
-          },
-          "formattedAmount": {
-            "type": "string",
-            "description": "Formatted amount (localized string)"
-          },
-          "formattedDate": {
-            "type": "string",
-            "description": "Formatted transaction date"
-          },
-          "formattedDepositAmount": {
-            "type": "string",
-            "description": "Formatted deposit amount"
-          },
-          "formattedWithdrawalAmount": {
-            "type": "string",
-            "description": "Formatted withdrawal amount"
-          },
-          "withdrawal": {
-            "type": "number",
-            "description": "Withdrawal amount"
-          },
-          "deposit": {
-            "type": "number",
-            "description": "Deposit amount"
-          },
-          "isDepositTransaction": {
-            "type": "boolean",
-            "description": "True if deposit transaction"
-          },
-          "isWithdrawalTransaction": {
-            "type": "boolean",
-            "description": "True if withdrawal transaction"
-          },
-          "isRecognized": {
-            "type": "boolean",
-            "description": "True if transaction is recognized"
-          },
-          "isExcluded": {
-            "type": "boolean",
-            "description": "True if transaction is excluded"
-          },
-          "isPending": {
-            "type": "boolean",
-            "description": "True if transaction is pending"
-          },
-          "assignedAccountId": {
-            "type": "number",
-            "description": "Assigned account ID from recognized transaction"
-          },
-          "assignedAccountName": {
-            "type": "string",
-            "description": "Assigned account name from recognized transaction"
-          },
-          "assignedAccountCode": {
-            "type": "string",
-            "description": "Assigned account code from recognized transaction"
-          },
-          "assignedPayee": {
-            "type": "string",
-            "description": "Assigned payee from recognized transaction"
-          },
-          "assignedMemo": {
-            "type": "string",
-            "description": "Assigned memo from recognized transaction"
-          },
-          "assignedCategory": {
-            "type": "string",
-            "description": "Assigned category from recognized transaction"
-          },
-          "assignedCategoryFormatted": {
-            "type": "string",
-            "description": "Assigned formatted category from recognized transaction"
-          }
-        },
-        "required": [
-          "amount",
-          "date",
-          "accountId"
-        ]
-      },
-      "ExcludeBankTransactionsBulkDto": {
-        "type": "object",
-        "properties": {
-          "ids": {
-            "description": "IDs of uncategorized bank transactions to exclude or unexclude",
-            "example": [
-              1,
-              2,
-              3
-            ],
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          }
-        },
-        "required": [
-          "ids"
-        ]
-      },
-      "ExcludeDuplicateBankTransactionsDto": {
-        "type": "object",
-        "properties": {
-          "accountId": {
-            "type": "number",
-            "description": "Bank account whose duplicate transactions are excluded",
-            "example": 1
-          }
-        },
-        "required": [
-          "accountId"
-        ]
-      },
-      "ExcludeDuplicateBankTransactionsResponseDto": {
-        "type": "object",
-        "properties": {
-          "excludedCount": {
-            "type": "number",
-            "description": "Number of transactions that were excluded",
-            "example": 12
-          }
-        },
-        "required": [
-          "excludedCount"
-        ]
-      },
-      "MatchedTransactionItemDto": {
-        "type": "object",
-        "properties": {
-          "amount": {
-            "type": "number",
-            "description": "Transaction amount",
-            "example": 100.5
-          },
-          "amountFormatted": {
-            "type": "string",
-            "description": "Formatted amount",
-            "example": "$100.50"
-          },
-          "date": {
-            "type": "string",
-            "description": "Transaction date",
-            "example": "2024-01-15"
-          },
-          "dateFormatted": {
-            "type": "string",
-            "description": "Formatted date",
-            "example": "Jan 15, 2024"
-          },
-          "referenceNo": {
-            "type": "string",
-            "description": "Reference number",
-            "example": "REF-001"
-          },
-          "transactionNo": {
-            "type": "string",
-            "description": "Transaction number",
-            "example": "TXN-001"
-          },
-          "transactionId": {
-            "type": "number",
-            "description": "Transaction ID",
-            "example": 1
-          },
-          "transactionType": {
-            "type": "string",
-            "description": "Transaction type",
-            "example": "SaleInvoice"
-          }
-        },
-        "required": [
-          "amount",
-          "amountFormatted",
-          "date",
-          "dateFormatted",
-          "referenceNo",
-          "transactionNo",
-          "transactionId",
-          "transactionType"
-        ]
-      },
-      "GetMatchedTransactionsResponseDto": {
-        "type": "object",
-        "properties": {
-          "perfectMatches": {
-            "description": "Perfect matches (amount and date match)",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MatchedTransactionItemDto"
-            }
-          },
-          "possibleMatches": {
-            "description": "Possible matches (candidates)",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MatchedTransactionItemDto"
-            }
-          },
-          "totalPending": {
-            "type": "number",
-            "description": "Total pending amount",
-            "example": 500
-          }
-        },
-        "required": [
-          "perfectMatches",
-          "possibleMatches",
-          "totalPending"
-        ]
-      },
-      "MatchBankTransactionDto": {
-        "type": "object",
-        "properties": {
-          "uncategorizedTransactions": {
-            "description": "Uncategorized transaction IDs to match",
-            "example": [
-              1,
-              2
-            ],
-            "type": "array",
-            "items": {
-              "type": "number"
-            }
-          },
-          "matchedTransactions": {
-            "description": "The entries to match",
-            "example": [
-              {
-                "referenceType": "SaleInvoice",
-                "referenceId": 1
-              },
-              {
-                "referenceType": "SaleInvoice",
-                "referenceId": 2
-              }
-            ],
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        },
-        "required": [
-          "uncategorizedTransactions",
-          "matchedTransactions"
-        ]
-      },
       "BankReconciliationResponseDto": {
         "type": "object",
         "properties": {
@@ -49170,6 +50733,321 @@
             "default": false
           }
         }
+      },
+      "GetExcludedBankTransactionResponseDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Transaction amount (positive for deposit, negative for withdrawal)"
+          },
+          "date": {
+            "type": "object",
+            "description": "Transaction date (ISO string or Date)"
+          },
+          "accountId": {
+            "type": "number",
+            "description": "ID of the associated bank account"
+          },
+          "referenceNo": {
+            "type": "string",
+            "description": "Reference number for the transaction"
+          },
+          "payee": {
+            "type": "string",
+            "description": "Payee name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Transaction description"
+          },
+          "plaidTransactionId": {
+            "type": "string",
+            "description": "Plaid transaction ID"
+          },
+          "pending": {
+            "type": "boolean",
+            "description": "Whether the transaction is pending"
+          },
+          "recognizedTransactionId": {
+            "type": "number",
+            "description": "ID of the recognized transaction, if any"
+          },
+          "categorizeRefType": {
+            "type": "string",
+            "description": "Categorization reference type"
+          },
+          "categorizeRefId": {
+            "type": "number",
+            "description": "Categorization reference ID"
+          },
+          "formattedAmount": {
+            "type": "string",
+            "description": "Formatted amount (localized string)"
+          },
+          "formattedDate": {
+            "type": "string",
+            "description": "Formatted transaction date"
+          },
+          "formattedDepositAmount": {
+            "type": "string",
+            "description": "Formatted deposit amount"
+          },
+          "formattedWithdrawalAmount": {
+            "type": "string",
+            "description": "Formatted withdrawal amount"
+          },
+          "withdrawal": {
+            "type": "number",
+            "description": "Withdrawal amount"
+          },
+          "deposit": {
+            "type": "number",
+            "description": "Deposit amount"
+          },
+          "isDepositTransaction": {
+            "type": "boolean",
+            "description": "True if deposit transaction"
+          },
+          "isWithdrawalTransaction": {
+            "type": "boolean",
+            "description": "True if withdrawal transaction"
+          },
+          "isRecognized": {
+            "type": "boolean",
+            "description": "True if transaction is recognized"
+          },
+          "isExcluded": {
+            "type": "boolean",
+            "description": "True if transaction is excluded"
+          },
+          "isPending": {
+            "type": "boolean",
+            "description": "True if transaction is pending"
+          },
+          "assignedAccountId": {
+            "type": "number",
+            "description": "Assigned account ID from recognized transaction"
+          },
+          "assignedAccountName": {
+            "type": "string",
+            "description": "Assigned account name from recognized transaction"
+          },
+          "assignedAccountCode": {
+            "type": "string",
+            "description": "Assigned account code from recognized transaction"
+          },
+          "assignedPayee": {
+            "type": "string",
+            "description": "Assigned payee from recognized transaction"
+          },
+          "assignedMemo": {
+            "type": "string",
+            "description": "Assigned memo from recognized transaction"
+          },
+          "assignedCategory": {
+            "type": "string",
+            "description": "Assigned category from recognized transaction"
+          },
+          "assignedCategoryFormatted": {
+            "type": "string",
+            "description": "Assigned formatted category from recognized transaction"
+          }
+        },
+        "required": [
+          "amount",
+          "date",
+          "accountId"
+        ]
+      },
+      "ExcludeBankTransactionsBulkDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "description": "IDs of uncategorized bank transactions to exclude or unexclude",
+            "example": [
+              1,
+              2,
+              3
+            ],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "ids"
+        ]
+      },
+      "ExcludeDuplicateBankTransactionsDto": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "number",
+            "description": "Bank account whose duplicate transactions are excluded",
+            "example": 1
+          }
+        },
+        "required": [
+          "accountId"
+        ]
+      },
+      "ExcludeDuplicateBankTransactionsResponseDto": {
+        "type": "object",
+        "properties": {
+          "excludedCount": {
+            "type": "number",
+            "description": "Number of transactions that were excluded",
+            "example": 12
+          }
+        },
+        "required": [
+          "excludedCount"
+        ]
+      },
+      "MatchedTransactionItemDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "description": "Transaction amount",
+            "example": 100.5
+          },
+          "amountFormatted": {
+            "type": "string",
+            "description": "Formatted amount",
+            "example": "$100.50"
+          },
+          "date": {
+            "type": "string",
+            "description": "Transaction date",
+            "example": "2024-01-15"
+          },
+          "dateFormatted": {
+            "type": "string",
+            "description": "Formatted date",
+            "example": "Jan 15, 2024"
+          },
+          "referenceNo": {
+            "type": "string",
+            "description": "Reference number",
+            "example": "REF-001"
+          },
+          "transactionNo": {
+            "type": "string",
+            "description": "Transaction number",
+            "example": "TXN-001"
+          },
+          "transactionId": {
+            "type": "number",
+            "description": "Transaction ID",
+            "example": 1
+          },
+          "transactionType": {
+            "type": "string",
+            "description": "Transaction type",
+            "example": "SaleInvoice"
+          }
+        },
+        "required": [
+          "amount",
+          "amountFormatted",
+          "date",
+          "dateFormatted",
+          "referenceNo",
+          "transactionNo",
+          "transactionId",
+          "transactionType"
+        ]
+      },
+      "GetMatchedTransactionsResponseDto": {
+        "type": "object",
+        "properties": {
+          "perfectMatches": {
+            "description": "Perfect matches (amount and date match)",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchedTransactionItemDto"
+            }
+          },
+          "possibleMatches": {
+            "description": "Possible matches (candidates)",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchedTransactionItemDto"
+            }
+          },
+          "totalPending": {
+            "type": "number",
+            "description": "Total pending amount",
+            "example": 500
+          }
+        },
+        "required": [
+          "perfectMatches",
+          "possibleMatches",
+          "totalPending"
+        ]
+      },
+      "PerfectMatchedTransactionDto": {
+        "type": "object",
+        "properties": {
+          "uncategorizedTransactionId": {
+            "type": "number",
+            "description": "Uncategorized transaction ID",
+            "example": 1
+          },
+          "match": {
+            "description": "The single invoice/bill that perfectly matches the transaction",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MatchedTransactionItemDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "uncategorizedTransactionId",
+          "match"
+        ]
+      },
+      "MatchBankTransactionDto": {
+        "type": "object",
+        "properties": {
+          "uncategorizedTransactions": {
+            "description": "Uncategorized transaction IDs to match",
+            "example": [
+              1,
+              2
+            ],
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "matchedTransactions": {
+            "description": "The entries to match",
+            "example": [
+              {
+                "referenceType": "SaleInvoice",
+                "referenceId": 1
+              },
+              {
+                "referenceType": "SaleInvoice",
+                "referenceId": 2
+              }
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "uncategorizedTransactions",
+          "matchedTransactions"
+        ]
       },
       "TransactionLockingResponseDto": {
         "type": "object",
@@ -52695,6 +54573,31 @@
           "closingBalance"
         ]
       },
+      "TransactionsByCustomerTotalDto": {
+        "type": "object",
+        "properties": {
+          "credit": {
+            "description": "Total credit of all customers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialReportTotalDto"
+              }
+            ]
+          },
+          "debit": {
+            "description": "Total debit of all customers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialReportTotalDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "credit",
+          "debit"
+        ]
+      },
       "TransactionsByCustomerMetaDto": {
         "type": "object",
         "properties": {
@@ -52760,6 +54663,14 @@
               "$ref": "#/components/schemas/CustomerWithTransactionsDto"
             }
           },
+          "total": {
+            "description": "Credit and debit totals of all customers",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionsByCustomerTotalDto"
+              }
+            ]
+          },
           "meta": {
             "description": "Report metadata",
             "allOf": [
@@ -52772,6 +54683,7 @@
         "required": [
           "query",
           "data",
+          "total",
           "meta"
         ]
       },
@@ -55995,6 +57907,11 @@
             "description": "Whether the app is running on Bigcapital Cloud",
             "example": true
           },
+          "feedbackEnabled": {
+            "type": "boolean",
+            "description": "Whether this installation accepts product feedback.",
+            "example": true
+          },
           "enterpriseLicenseActive": {
             "type": "boolean",
             "description": "Whether this server has an active self-hosted Enterprise license",
@@ -56005,6 +57922,7 @@
           "abilities",
           "features",
           "isBigcapitalCloud",
+          "feedbackEnabled",
           "enterpriseLicenseActive"
         ]
       },
@@ -56340,6 +58258,40 @@
         },
         "required": [
           "metrics"
+        ]
+      },
+      "SubmitFeedbackDto": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "bug_report",
+              "feature_request",
+              "improvement",
+              "praise",
+              "other"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "rating": {
+            "type": "number",
+            "enum": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "description": "Optional face rating from terrible (1) to great (4)."
+          }
+        },
+        "required": [
+          "topic",
+          "message"
         ]
       },
       "RolePermissionResponseDto": {
@@ -58209,6 +60161,678 @@
         },
         "required": [
           "deleted"
+        ]
+      },
+      "SalesChannelSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "storeUrl": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "disconnected",
+              "connected",
+              "paused"
+            ]
+          },
+          "version": {
+            "type": "number"
+          },
+          "lastSyncAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "storeUrl",
+          "status",
+          "version"
+        ]
+      },
+      "SalesChannelConnectionsDto": {
+        "type": "object",
+        "properties": {
+          "configured": {
+            "type": "boolean"
+          },
+          "authorizationAvailable": {
+            "type": "boolean"
+          },
+          "suggestedStoreUrl": {
+            "type": "string",
+            "description": "Editable store address for a local development connection."
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SalesChannelSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "configured",
+          "authorizationAvailable",
+          "connections"
+        ]
+      },
+      "ChannelTargetDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "number",
+            "description": "Required when more than one store exists."
+          }
+        }
+      },
+      "ChannelGatewayDto": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "clearingAccountId": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "method",
+          "clearingAccountId"
+        ]
+      },
+      "ChannelTaxDto": {
+        "type": "object",
+        "properties": {
+          "rateId": {
+            "type": "string"
+          },
+          "taxRateId": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "rateId",
+          "taxRateId"
+        ]
+      },
+      "ChannelMappingsDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "number",
+            "description": "Required when more than one store exists."
+          },
+          "version": {
+            "type": "number"
+          },
+          "customerId": {
+            "type": "number"
+          },
+          "branchId": {
+            "type": "number"
+          },
+          "salesAccountId": {
+            "type": "number"
+          },
+          "shippingAccountId": {
+            "type": "number"
+          },
+          "feeAccountId": {
+            "type": "number"
+          },
+          "gateways": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelGatewayDto"
+            }
+          },
+          "taxes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelTaxDto"
+            }
+          },
+          "confirmNonInventory": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "version",
+          "customerId",
+          "salesAccountId",
+          "shippingAccountId",
+          "feeAccountId",
+          "gateways",
+          "taxes",
+          "confirmNonInventory"
+        ]
+      },
+      "SalesChannelDto": {
+        "type": "object",
+        "properties": {
+          "configured": {
+            "type": "boolean"
+          },
+          "authorizationAvailable": {
+            "type": "boolean"
+          },
+          "suggestedStoreUrl": {
+            "type": "string",
+            "description": "Editable store address for a local development connection."
+          },
+          "id": {
+            "type": "number",
+            "description": "Permanent connection ID, absent before setup."
+          },
+          "webhooksEnabled": {
+            "type": "boolean"
+          },
+          "stockSyncEnabled": {
+            "type": "boolean",
+            "description": "Publish Bigcapital quantities to this store."
+          },
+          "autoPostEnabled": {
+            "type": "boolean",
+            "description": "Automatically post ready orders as invoices and payments."
+          },
+          "productTrackingEnabled": {
+            "type": "boolean",
+            "description": "Save store products as Bigcapital items."
+          },
+          "customerTrackingEnabled": {
+            "type": "boolean",
+            "description": "Save store customers in Bigcapital."
+          },
+          "transactionStartDate": {
+            "type": "string",
+            "format": "date",
+            "description": "First order date to import in the organization timezone."
+          },
+          "ordersChanged": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "disconnected",
+              "connected",
+              "paused"
+            ]
+          },
+          "storeUrl": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "canPost": {
+            "type": "boolean"
+          },
+          "canRefund": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "number"
+          },
+          "lastSyncAt": {
+            "type": "string"
+          },
+          "mappings": {
+            "$ref": "#/components/schemas/ChannelMappingsDto"
+          }
+        },
+        "required": [
+          "configured",
+          "authorizationAvailable",
+          "stockSyncEnabled",
+          "autoPostEnabled",
+          "productTrackingEnabled",
+          "customerTrackingEnabled",
+          "status",
+          "storeUrl",
+          "name",
+          "currency",
+          "canPost",
+          "version"
+        ]
+      },
+      "WooCommercePreferencesDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "number",
+            "description": "Required when more than one store exists."
+          },
+          "version": {
+            "type": "number"
+          },
+          "stockSyncEnabled": {
+            "type": "boolean"
+          },
+          "autoPostEnabled": {
+            "type": "boolean"
+          },
+          "productTrackingEnabled": {
+            "type": "boolean"
+          },
+          "customerTrackingEnabled": {
+            "type": "boolean"
+          },
+          "transactionStartDate": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "version",
+          "stockSyncEnabled"
+        ]
+      },
+      "AuthorizeWooCommerceDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "number",
+            "description": "Required when more than one store exists."
+          },
+          "version": {
+            "type": "number"
+          },
+          "storeUrl": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "storeUrl",
+          "name"
+        ]
+      },
+      "WooCommerceAuthorizationDto": {
+        "type": "object",
+        "properties": {
+          "authorizationUrl": {
+            "type": "string"
+          },
+          "flowId": {
+            "type": "string"
+          },
+          "verifier": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "authorizationUrl",
+          "flowId",
+          "verifier"
+        ]
+      },
+      "FinishWooCommerceDto": {
+        "type": "object",
+        "properties": {
+          "flowId": {
+            "type": "string"
+          },
+          "verifier": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "approved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "flowId",
+          "verifier",
+          "approved"
+        ]
+      },
+      "ChannelRefundDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "paid": {
+            "type": "boolean",
+            "description": "The provider confirms a return of funds."
+          },
+          "creditNoteId": {
+            "type": "number"
+          },
+          "refundPaymentId": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "amount",
+          "paid"
+        ]
+      },
+      "ChannelLineDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "tax": {
+            "type": "number"
+          },
+          "rateId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "description",
+          "quantity",
+          "amount",
+          "tax"
+        ]
+      },
+      "ChannelRecordDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "customerId": {
+            "type": "number",
+            "description": "Customer matched for this order instead of the shared mapping."
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "number": {
+            "type": "string"
+          },
+          "sourceStatus": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "waiting",
+              "review",
+              "posted",
+              "excluded"
+            ]
+          },
+          "date": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "total": {
+            "type": "number"
+          },
+          "tax": {
+            "type": "number"
+          },
+          "refundTotal": {
+            "type": "number"
+          },
+          "refunds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelRefundDto"
+            }
+          },
+          "method": {
+            "type": "string"
+          },
+          "transactionId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelLineDto"
+            }
+          },
+          "invoiceId": {
+            "type": "number"
+          },
+          "paymentId": {
+            "type": "number"
+          },
+          "canUndo": {
+            "type": "boolean",
+            "description": "The operator may undo this posting after confirmation."
+          },
+          "undoBlockedReason": {
+            "type": "string",
+            "description": "A known reason this posting cannot be undone."
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "number",
+          "sourceStatus",
+          "status",
+          "date",
+          "currency",
+          "total",
+          "tax",
+          "refundTotal",
+          "method",
+          "transactionId",
+          "revision",
+          "issues",
+          "lines"
+        ]
+      },
+      "SalesChannelRecordsDto": {
+        "type": "object",
+        "properties": {
+          "pagination": {
+            "description": "Pagination metadata",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Pagination"
+              }
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelRecordDto"
+            }
+          }
+        },
+        "required": [
+          "pagination",
+          "data"
+        ]
+      },
+      "ChannelMappingOptionsDto": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rateIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "methods",
+          "rateIds"
+        ]
+      },
+      "ChannelStatusDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "number",
+            "description": "Required when more than one store exists."
+          },
+          "version": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "paused",
+              "disconnected"
+            ]
+          }
+        },
+        "required": [
+          "version",
+          "status"
+        ]
+      },
+      "ChannelPreviewDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "number",
+            "description": "Required when more than one store exists."
+          },
+          "fromDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "toDate": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "fromDate",
+          "toDate"
+        ]
+      },
+      "ChannelSelectionDto": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "string"
+          },
+          "id": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "revision",
+          "id"
+        ]
+      },
+      "ChannelBulkActionDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "number",
+            "description": "Required when more than one store exists."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "exclude",
+              "restore"
+            ]
+          },
+          "records": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChannelSelectionDto"
+            }
+          }
+        },
+        "required": [
+          "action",
+          "records"
+        ]
+      },
+      "ChannelActionDto": {
+        "type": "object",
+        "properties": {
+          "channelId": {
+            "type": "number",
+            "description": "Required when more than one store exists."
+          },
+          "revision": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "post",
+              "undo",
+              "exclude",
+              "restore",
+              "syncRefunds",
+              "confirmRefund"
+            ]
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "refundId": {
+            "type": "string"
+          },
+          "refundDate": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "revision",
+          "action"
         ]
       },
       "AuditLogFilterOptionDto": {

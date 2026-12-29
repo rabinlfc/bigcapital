@@ -24,7 +24,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     },
   },
   {
-    text: 'Billing',
+    text: <T id="billing" />,
     href: '/preferences/billing',
     cloudOnly: true,
   },
@@ -44,6 +44,14 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
   {
     text: <T id={'security.title'} />,
     href: '/preferences/security',
+  },
+  {
+    text: <T id="sales_channels.title" />,
+    href: '/sales-channels/connectors',
+    permission: {
+      subject: AbilitySubject.Preferences,
+      ability: PreferencesAbility.Mutate,
+    },
   },
   {
     text: 'Payment Methods',

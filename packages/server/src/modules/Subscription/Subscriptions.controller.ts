@@ -56,6 +56,9 @@ import {
 export class SubscriptionsController {
   constructor(private readonly subscriptionApp: SubscriptionApplication) {}
 
+  /**
+   * Lists subscriptions and any free transaction allowance for this organization.
+   */
   @Get()
   @ApiOperation({ summary: 'Get all subscriptions for the current tenant' })
   @ApiResponse({
@@ -65,9 +68,7 @@ export class SubscriptionsController {
   })
   @HttpCode(200)
   async getSubscriptions() {
-    const subscriptions = await this.subscriptionApp.getSubscriptions();
-
-    return { subscriptions };
+    return this.subscriptionApp.getSubscriptions();
   }
 
   @Get('plans')

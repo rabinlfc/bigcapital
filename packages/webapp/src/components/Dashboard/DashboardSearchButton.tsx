@@ -1,4 +1,5 @@
 import { Button, InputGroup, Spinner } from '@blueprintjs/core';
+import { XIcon } from '@blueprintjs/icons/next';
 import React from 'react';
 import intl from 'react-intl-universal';
 import { Box } from '../Layout/Box/Box';
@@ -10,7 +11,9 @@ interface DashboardSearchButtonProps {
   isLoading?: boolean;
 }
 
-/** Search box of the actions bar. */
+/**
+ * Searches the list and lets the user clear the current value.
+ */
 export function DashboardSearchButton({
   value,
   onChange,
@@ -37,7 +40,7 @@ export function DashboardSearchButton({
             {isLoading && <Spinner size={16} />}
             <Button
               minimal
-              icon="cross"
+              icon={<XIcon />}
               aria-label={intl.get('clear')}
               onClick={handleClear}
             />

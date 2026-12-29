@@ -8,6 +8,14 @@ import {
   MenuItem,
   Popover,
 } from '@blueprintjs/core';
+import {
+  ArrowArcLeftIcon,
+  ArrowsCwIcon,
+  CheckIcon,
+  FloppyDiskIcon,
+  PlusIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import intl from 'react-intl-universal';
@@ -26,7 +34,7 @@ import type {
   BankReconciliationDetailResponse,
   BankReconciliationTransactionResponse,
 } from '@bigcapital/sdk-ts';
-import { AppToaster, Icon } from '@/components';
+import { AppToaster } from '@/components';
 import { ContentLoading } from '@/components/Loading';
 import {
   useFinishBankReconciliation,
@@ -219,7 +227,7 @@ export function ReconciliationWorkspace({
 
   const saveButton = (
     <Button
-      icon="floppy-disk"
+      icon={<FloppyDiskIcon />}
       text={intl.get('banking.reconciliation.save_for_later')}
       minimal
       onClick={handleSave}
@@ -230,7 +238,7 @@ export function ReconciliationWorkspace({
 
   const reconcileButton = (
     <Button
-      icon="tick"
+      icon={<CheckIcon />}
       text={intl.get('banking.reconciliation.finish')}
       minimal={actionsInBar}
       intent={Intent.PRIMARY}
@@ -244,7 +252,7 @@ export function ReconciliationWorkspace({
   const primaryActions = (
     <ButtonGroup>
       <Button
-        icon={<Icon icon="refresh-16" iconSize={16} />}
+        icon={<ArrowsCwIcon />}
         minimal
         onClick={onRefresh}
         title={intl.get('banking.reconciliation.refresh_transactions')}
@@ -291,7 +299,7 @@ export function ReconciliationWorkspace({
       placement="bottom-end"
     >
       <Button
-        icon="plus"
+        icon={<PlusIcon />}
         text={intl.get('banking.reconciliation.add_transaction')}
         minimal
       />
@@ -300,7 +308,7 @@ export function ReconciliationWorkspace({
 
   const deleteButton = showDelete && (
     <Button
-      icon="trash"
+      icon={<TrashIcon />}
       text={intl.get('delete')}
       minimal={actionsInBar}
       intent={Intent.DANGER}
@@ -310,7 +318,7 @@ export function ReconciliationWorkspace({
 
   const undoButton = reconciliation.isReconciled && (
     <Button
-      icon="undo"
+      icon={<ArrowArcLeftIcon />}
       text={intl.get('banking.reconciliation.undo')}
       intent={Intent.WARNING}
       onClick={onUndo}

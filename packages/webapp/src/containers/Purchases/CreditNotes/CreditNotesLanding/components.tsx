@@ -1,11 +1,19 @@
 import { Intent, Tag, Menu, MenuItem, MenuDivider } from '@blueprintjs/core';
+import {
+  CheckIcon,
+  CreditCardIcon,
+  FileLinesIcon,
+  PencilIcon,
+  ScrollIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import { createColumnHelper } from '@tanstack/react-table';
 import clsx from 'classnames';
 import React from 'react';
 import intl from 'react-intl-universal';
 import type { VendorCreditsListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
-import { If, Icon, Can } from '@/components';
+import { If, Can } from '@/components';
 import { ContactCell } from '@/components/Datatable/ContactCell';
 import { VendorCreditAction, AbilitySubject } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
@@ -54,20 +62,20 @@ export function ActionsMenu({
   return (
     <Menu>
       <MenuItem
-        icon={<Icon icon="reader-18" />}
+        icon={<FileLinesIcon />}
         text={intl.get('view_details')}
         onClick={safeCallback(onViewDetails, original)}
       />
       <Can I={VendorCreditAction.Edit} a={AbilitySubject.VendorCredit}>
         <MenuDivider />
         <MenuItem
-          icon={<Icon icon="pen-18" />}
+          icon={<PencilIcon />}
           text={intl.get('vendor_credits.action.edit_vendor_credit')}
           onClick={safeCallback(onEdit, original)}
         />
         <If condition={!!original.isDraft}>
           <MenuItem
-            icon={<Icon icon={'check'} iconSize={18} />}
+            icon={<CheckIcon size={18} />}
             text={intl.get('vendor_credits.action.mark_as_open')}
             onClick={safeCallback(onOpen, original)}
           />
@@ -76,7 +84,7 @@ export function ActionsMenu({
       <Can I={VendorCreditAction.Refund} a={AbilitySubject.VendorCredit}>
         <If condition={!!(!original.isClosed && original.isPublished)}>
           <MenuItem
-            icon={<Icon icon="quick-payment-16" />}
+            icon={<CreditCardIcon />}
             text={intl.get('vendor_credits.action.refund_vendor_credit')}
             onClick={safeCallback(onRefund, original)}
           />
@@ -90,7 +98,7 @@ export function ActionsMenu({
         >
           <MenuItem
             text={intl.get('vendor_credits.action.reconcile_with_bills')}
-            icon={<Icon icon="receipt-24" iconSize={16} />}
+            icon={<ScrollIcon />}
             onClick={safeCallback(onReconcile, original)}
           />
         </If>
@@ -101,7 +109,7 @@ export function ActionsMenu({
           text={intl.get('vendor_credits.action.delete_vendor_credit')}
           intent={Intent.DANGER}
           onClick={safeCallback(onDelete, original)}
-          icon={<Icon icon="trash-16" iconSize={16} />}
+          icon={<TrashIcon />}
         />
       </Can>
     </Menu>

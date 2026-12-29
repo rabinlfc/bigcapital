@@ -5,6 +5,8 @@ import { DeleteBill } from './commands/DeleteBill.service';
 
 import { GetBillsQueryDto } from './dtos/GetBillsQuery.dto';
 import { GetDueBills } from './queries/GetDueBills.service';
+import { GetDuplicateBills } from './queries/GetDuplicateBills.service';
+import { GetDuplicateBillsQueryDto } from './dtos/DuplicateBills.dto';
 import { OpenBillService } from './commands/OpenBill.service';
 import { Injectable } from '@nestjs/common';
 import { GetBillsService } from './queries/GetBills.service';
@@ -23,12 +25,20 @@ export class BillsApplication {
     private getBillService: GetBill,
     private deleteBillService: DeleteBill,
     private getDueBillsService: GetDueBills,
+    private getDuplicateBillsService: GetDuplicateBills,
     private openBillService: OpenBillService,
     private getBillsService: GetBillsService,
     private getBillPaymentTransactionsService: GetBillPaymentTransactionsService,
     private bulkDeleteBillsService: BulkDeleteBillsService,
     private validateBulkDeleteBillsService: ValidateBulkDeleteBillsService,
   ) {}
+
+  /**
+   * Finds existing bills that may already record a new bill.
+   */
+  public getDuplicateBills(query: GetDuplicateBillsQueryDto) {
+    return this.getDuplicateBillsService.getDuplicateBills(query);
+  }
 
   /**
    * Creates a new bill with associated GL entries.

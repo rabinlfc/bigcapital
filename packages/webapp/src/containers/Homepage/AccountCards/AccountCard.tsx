@@ -1,4 +1,5 @@
 import { Button, Menu, Popover } from '@blueprintjs/core';
+import { DotsThreeIcon } from '@blueprintjs/icons/next';
 import classNames from 'classnames';
 import { useId, useState } from 'react';
 import intl from 'react-intl-universal';
@@ -13,7 +14,6 @@ import {
   getBalanceDifference,
 } from './accountCardUtils';
 import type { AccountCardStatus, BankingAccount } from './accountCardUtils';
-import { Icon } from '@/components';
 import { FetchFromPlaidMenuItem } from '@/containers/CashFlow/CashFlowAccounts/FetchFromPlaidMenuItem';
 
 interface AccountCardProps {
@@ -151,7 +151,7 @@ export function AccountCard({
               minimal
               small
               className={styles.actionsButton}
-              icon={<Icon icon="more-vert" iconSize={16} />}
+              icon={<DotsThreeIcon style={{ transform: 'rotate(90deg)' }} />}
               aria-label={intl.get('cash_flow.accounts.actions', {
                 name: account.name.trim(),
               })}

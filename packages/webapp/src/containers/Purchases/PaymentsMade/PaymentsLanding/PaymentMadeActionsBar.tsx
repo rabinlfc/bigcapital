@@ -6,6 +6,14 @@ import {
   Intent,
   Alignment,
 } from '@blueprintjs/core';
+import {
+  ArrowsCwIcon,
+  FileArrowInIcon,
+  FileArrowOutIcon,
+  PlusIcon,
+  PrinterIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
 import { useHistory } from 'react-router-dom';
@@ -17,7 +25,6 @@ import type { WithPaymentMadeProps } from './withPaymentMade';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import {
   Can,
-  Icon,
   FormattedMessage as T,
   DashboardActionViewsList,
   DashboardFilterButton,
@@ -108,7 +115,7 @@ function PaymentMadeActionsBarInner({
         <NavbarGroup>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon="trash-16" iconSize={16} />}
+            icon={<TrashIcon />}
             text={<T id={'delete'} />}
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
@@ -136,7 +143,7 @@ function PaymentMadeActionsBarInner({
         <Can I={PaymentMadeAction.Create} a={AbilitySubject.PaymentMade}>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon={'plus'} />}
+            icon={<PlusIcon />}
             text={<T id={'new_payment_made'} />}
             onClick={handleClickNewPaymentMade}
           />
@@ -158,19 +165,19 @@ function PaymentMadeActionsBarInner({
 
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon={'print-16'} iconSize={16} />}
+          icon={<PrinterIcon />}
           text={<T id={'print'} />}
           onClick={handlePrintBtnClick}
         />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon={'file-import-16'} />}
+          icon={<FileArrowInIcon />}
           text={<T id={'import'} />}
           onClick={handleImportBtnClick}
         />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon={'file-export-16'} iconSize={16} />}
+          icon={<FileArrowOutIcon />}
           text={<T id={'export'} />}
           onClick={handleExportBtnClick}
         />
@@ -193,7 +200,7 @@ function PaymentMadeActionsBarInner({
         <NavbarDivider />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon="refresh-16" iconSize={14} />}
+          icon={<ArrowsCwIcon size={14} />}
           onClick={handleRefreshBtnClick}
         />
       </NavbarGroup>

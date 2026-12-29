@@ -1,6 +1,13 @@
 import { Model } from 'objection';
 import { TenantBaseModel } from '@/modules/System/models/TenantBaseModel';
-import type { DocumentLinkModel } from './DocumentLink.model';
+import { DocumentLinkModel } from './DocumentLink.model';
+
+/** The total read from the file, with the version of the reader that found it. */
+export interface DocumentTotalReading {
+  version: number;
+  amount: number | null;
+  label: string | null;
+}
 
 export class DocumentModel extends TenantBaseModel {
   originName!: string;
@@ -8,8 +15,8 @@ export class DocumentModel extends TenantBaseModel {
   mimeType!: string;
   key!: string;
   createdAt!: Date;
-
-  links?: DocumentLinkModel[];
+  totalReading?: DocumentTotalReading | null;
+  links!: DocumentLinkModel[];
 
   /**
    * Table name
@@ -23,6 +30,13 @@ export class DocumentModel extends TenantBaseModel {
    */
   get timestamps() {
     return ['createdAt', 'updatedAt'];
+  }
+
+  /**
+   * Columns stored as JSON.
+   */
+  static get jsonAttributes() {
+    return ['totalReading'];
   }
 
   /**
@@ -47,15 +61,10 @@ export class DocumentModel extends TenantBaseModel {
   }
 
   /**
-   * Relationship mapping.
+   * Connects a document to its linked accounting records.
    */
   static get relationMappings() {
-    const { DocumentLinkModel } = require('./DocumentLink.model');
-
     return {
-      /**
-       * Links of the document to the transactions it is attached to.
-       */
       links: {
         relation: Model.HasManyRelation,
         modelClass: DocumentLinkModel,

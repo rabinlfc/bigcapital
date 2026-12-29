@@ -3,6 +3,7 @@ import {
   DateRangePicker,
   type DateRangePickerProps,
 } from '@blueprintjs/datetime';
+import { CaretDownIcon } from '@blueprintjs/icons/next';
 import { ar, enUS, es, sv } from 'date-fns/locale';
 import { useState } from 'react';
 import intl from 'react-intl-universal';
@@ -82,7 +83,7 @@ export function DashboardDateRangeButton({
         active={isOpen}
         variant="minimal"
         size="small"
-        endIcon="caret-down"
+        endIcon={<CaretDownIcon />}
         ellipsizeText
         className={className}
         title={dates}

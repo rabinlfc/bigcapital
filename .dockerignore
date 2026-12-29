@@ -94,3 +94,6 @@ tsconfig*.json
 
 # Package manager locks (we copy them explicitly)
 # pnpm-lock.yaml
+
+# Output of backup.sh: holds the books and the .env secrets
+backups/

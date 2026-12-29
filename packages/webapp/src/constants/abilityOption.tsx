@@ -34,6 +34,11 @@ export const AttachmentAction = {
   Delete: 'Delete',
 } as const;
 
+export const DOCUMENTS_VIEW_PERMISSION = {
+  ability: AttachmentAction.View,
+  subject: AbilitySubject.Attachment,
+};
+
 export const ItemAction = {
   View: 'View',
   Create: 'Create',

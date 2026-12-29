@@ -4,13 +4,20 @@ import {
   NavbarDivider,
   NavbarGroup,
   Intent,
-  Alignment,
-  Menu,
+  MenuDivider,
   MenuItem,
-  Popover,
-  PopoverInteractionKind,
-  Position,
+  Alignment,
 } from '@blueprintjs/core';
+import {
+  ArrowsCwIcon,
+  FileArrowInIcon,
+  FileArrowOutIcon,
+  GearIcon,
+  PencilIcon,
+  PlusIcon,
+  PrinterIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import clsx from 'classnames';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
@@ -28,7 +35,6 @@ import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActio
 import type { WithDrawerActionsProps } from '@/containers/Drawer/withDrawerActions';
 import {
   Can,
-  Icon,
   FormattedMessage as T,
   AdvancedFilterPopover,
   DashboardFilterButton,
@@ -36,8 +42,13 @@ import {
   DashboardActionsBar,
   SelectedRowsTotal,
   DashboardSearchButton,
+  DashboardPreferencesButton,
 } from '@/components';
-import { SaleInvoiceAction, AbilitySubject } from '@/constants/abilityOption';
+import {
+  SaleInvoiceAction,
+  AbilitySubject,
+  PreferencesAbility,
+} from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import {
@@ -51,6 +62,7 @@ import { StatusFilterPills } from '@/containers/UnpaidSummary/StatusFilterPills'
 import { useSaveSettings } from '@/hooks/query';
 import { useDownloadExportPdf } from '@/hooks/query/FinancialReports/use-export-pdf';
 import { useRefreshInvoices } from '@/hooks/query/invoices';
+import { useAbilityContext } from '@/hooks/utils/useAbilityContext';
 
 interface InvoiceActionsBarProps
   extends Pick<WithInvoicesProps, 'invoicesSelectedRows'>,
@@ -72,6 +84,10 @@ function InvoiceActionsBar({
   const { mutateAsync: saveSettings } = useSaveSettings();
 
   const history = useHistory();
+  const canManagePreferences = useAbilityContext().can(
+    PreferencesAbility.Mutate,
+    AbilitySubject.Preferences,
+  );
   const { openBulkDeleteDialog, isValidatingBulkDeleteInvoices } =
     useBulkDeleteInvoicesDialog();
 
@@ -112,6 +128,13 @@ function InvoiceActionsBar({
     openDrawer(DRAWERS.BRANDING_TEMPLATES, { resource: 'SaleInvoice' });
   };
 
+  /**
+   * Opens invoice preferences from the list toolbar.
+   */
+  const handlePreferencesClick = () => {
+    history.push('/preferences/invoices');
+  };
+
   const handleBulkDelete = () => {
     openBulkDeleteDialog(invoicesSelectedRows);
   };
@@ -122,7 +145,7 @@ function InvoiceActionsBar({
         <NavbarGroup>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon="trash-16" iconSize={16} />}
+            icon={<TrashIcon />}
             text={<T id={'delete'} />}
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
@@ -144,7 +167,7 @@ function InvoiceActionsBar({
         <Can I={SaleInvoiceAction.Create} a={AbilitySubject.Invoice}>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon={'plus'} />}
+            icon={<PlusIcon />}
             text={<T id={'new_invoice'} />}
             onClick={handleClickNewInvoice}
           />
@@ -172,7 +195,7 @@ function InvoiceActionsBar({
         <NavbarDivider />
         <Button
           className={clsx(Classes.MINIMAL, 'button--collapsible')}
-          icon={<Icon icon={'print-16'} iconSize={16} />}
+          icon={<PrinterIcon />}
           text={<T id={'print'} />}
           aria-label={intl.get('print')}
           title={intl.get('print')}
@@ -180,7 +203,7 @@ function InvoiceActionsBar({
         />
         <Button
           className={clsx(Classes.MINIMAL, 'button--collapsible')}
-          icon={<Icon icon={'file-import-16'} />}
+          icon={<FileArrowInIcon />}
           text={<T id={'import'} />}
           aria-label={intl.get('import')}
           title={intl.get('import')}
@@ -188,7 +211,7 @@ function InvoiceActionsBar({
         />
         <Button
           className={clsx(Classes.MINIMAL, 'button--collapsible')}
-          icon={<Icon icon={'file-export-16'} iconSize={16} />}
+          icon={<FileArrowOutIcon />}
           text={<T id={'export'} />}
           aria-label={intl.get('export')}
           title={intl.get('export')}
@@ -196,6 +219,7 @@ function InvoiceActionsBar({
         />
         <NavbarDivider />
         <DashboardRowsHeightButton
+          showMenuIcons
           initialValue={invoicesTableSize}
           onChange={handleTableRowSizeChange}
         />
@@ -217,28 +241,32 @@ function InvoiceActionsBar({
           filterRoles={invoicesFilterRoles}
           onChange={setInvoicesTableState}
         />
-        <Popover
-          minimal={true}
-          interactionKind={PopoverInteractionKind.CLICK}
-          position={Position.BOTTOM_RIGHT}
-          modifiers={{
-            offset: { options: { offset: [0, 4] } },
-          }}
-          content={
-            <Menu>
-              <MenuItem
-                onClick={handleCustomizeBtnClick}
-                text={'Customize Templates'}
-              />
-            </Menu>
-          }
+        <DashboardPreferencesButton
+          aria-label={intl.get(
+            canManagePreferences ? 'preferences' : 'customize_templates',
+          )}
         >
-          <Button icon={<Icon icon="cog-16" iconSize={16} />} minimal={true} />
-        </Popover>
+          <MenuItem
+            icon={<PencilIcon />}
+            text={<T id="customize_templates" />}
+            onClick={handleCustomizeBtnClick}
+          />
+          {canManagePreferences && (
+            <>
+              <MenuDivider />
+              <MenuItem
+                icon={<GearIcon />}
+                text={<T id="preferences" />}
+                onClick={handlePreferencesClick}
+              />
+            </>
+          )}
+        </DashboardPreferencesButton>
         <NavbarDivider />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon="refresh-16" iconSize={14} />}
+          icon={<ArrowsCwIcon size={14} />}
+          aria-label={intl.get('refresh')}
           onClick={handleRefreshBtnClick}
         />
       </NavbarGroup>

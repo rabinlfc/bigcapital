@@ -2,8 +2,8 @@ import { Intent } from '@blueprintjs/core';
 import React, { useEffect } from 'react';
 import intl from 'react-intl-universal';
 import { DashboardAbilityProvider, AppToaster } from '../../components';
-import { AppLoading } from '../Loading';
-import { useDashboardMetaBoot } from './DashboardBoot';
+import { AppBootError, SplashScreen } from './SplashScreen';
+import { useDashboardMeta } from '@/hooks/query';
 
 interface DashboardProviderProps {
   children?: React.ReactNode;
@@ -15,7 +15,8 @@ interface DashboardProviderProps {
 export default function DashboardProvider({
   children,
 }: DashboardProviderProps) {
-  const { isLoading } = useDashboardMetaBoot();
+  // Fetch dashboard metadata before mounting the dashboard and its permissions.
+  const { isPending, isLoadingError } = useDashboardMeta();
 
   // Show toast when user has switched workspaces
   useEffect(() => {
@@ -33,9 +34,12 @@ export default function DashboardProvider({
     }
   }, []);
 
-  // Avoid display any dashboard component before complete booting.
-  if (isLoading) {
-    return <AppLoading />;
+  // Display the splash while the initial dashboard metadata request is pending.
+  if (isPending) {
+    return <SplashScreen />;
+  }
+  if (isLoadingError) {
+    return <AppBootError />;
   }
   return <DashboardAbilityProvider>{children}</DashboardAbilityProvider>;
 }

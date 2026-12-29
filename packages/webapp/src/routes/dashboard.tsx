@@ -3,12 +3,13 @@ import { lazy } from 'react';
 import intl from 'react-intl-universal';
 import {
   AbilitySubject,
-  AttachmentAction,
   AuditLogAction,
   BudgetAction,
   BUDGET_VIEW_PERMISSION,
   BUDGET_VS_ACTUAL_PERMISSION,
+  DOCUMENTS_VIEW_PERMISSION,
   ManualJournalAction,
+  PreferencesAbility,
   SaleInvoiceAction,
 } from '@/constants/abilityOption';
 import { FeatureFlags } from '@/constants/featureFlags';
@@ -34,9 +35,7 @@ const buildDashboardRoutes = () => [
     ),
     breadcrumb: intl.get('sidebar.documents'),
     pageTitle: intl.get('sidebar.documents'),
-    permissions: [
-      { ability: AttachmentAction.View, subject: AbilitySubject.Attachment },
-    ],
+    permissions: [DOCUMENTS_VIEW_PERMISSION],
   },
   // Dental day sheet.
   {
@@ -922,6 +921,44 @@ const buildDashboardRoutes = () => [
     pageTitle: intl.get('new_vendor'),
     backLink: true,
     defaultSearchResource: RESOURCES_TYPES.VENDOR,
+  },
+
+  {
+    path: '/sales-channels/connectors',
+    component: lazy(
+      /**
+       * Loads the store integration only when the connection list is opened.
+       */
+      () => import('@/containers/Sales/SalesChannels/ConnectorsPage'),
+    ),
+    name: 'sales-channel-connectors',
+    breadcrumb: intl.get('sales_channels.connectors'),
+    pageTitle: intl.get('sales_channels.connectors'),
+    permissions: [
+      {
+        ability: PreferencesAbility.Mutate,
+        subject: AbilitySubject.Preferences,
+      },
+    ],
+  },
+
+  {
+    path: '/sales-channels',
+    component: lazy(
+      /**
+       * Loads the store integration only when its register is opened.
+       */
+      () => import('@/containers/Sales/SalesChannels/SalesChannelsPage'),
+    ),
+    name: 'sales-channels',
+    breadcrumb: intl.get('sales_channels.transactions'),
+    pageTitle: intl.get('sales_channels.transactions'),
+    permissions: [
+      {
+        ability: PreferencesAbility.Mutate,
+        subject: AbilitySubject.Preferences,
+      },
+    ],
   },
 
   // Estimates

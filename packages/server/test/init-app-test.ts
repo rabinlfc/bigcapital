@@ -1,11 +1,13 @@
 import request = require('supertest');
 import { WorkerHost } from '@nestjs/bullmq';
-import { INestApplication, Scope } from '@nestjs/common';
+import { Scope } from '@nestjs/common';
 import { DiscoveryService } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { useWooCommerceWebhookBody } from '@/modules/EE/SalesChannels/WooCommerce/utils/WooCommerceWebhookBody';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppModule } from '../src/modules/App/App.module';
 
-let app: INestApplication;
+let app: NestExpressApplication;
 
 const email = 'kk@kk.com';
 const password = '1231231230';
@@ -15,12 +17,16 @@ let authenticationToken = '';
 let AuthorizationHeader = '';
 let authenticatedUserId: number | undefined;
 
+/** Starts the test application and signs in to the seeded organization. */
 beforeAll(async () => {
   const moduleFixture: TestingModule = await Test.createTestingModule({
     imports: [AppModule],
   }).compile();
 
-  app = moduleFixture.createNestApplication();
+  app = moduleFixture.createNestApplication<NestExpressApplication>({
+    rawBody: true,
+  });
+  useWooCommerceWebhookBody(app, '');
   await app.init();
 
   const signinResponse = await request(app.getHttpServer())
@@ -33,11 +39,11 @@ beforeAll(async () => {
   authenticatedUserId = signinResponse.body.user_id;
 });
 
-/** Stop request-scoped queue workers before the next suite starts consuming jobs. */
+/** Stops the suite's queue workers before closing its Nest application. */
 afterAll(async () => {
   try {
-    // Nest skips shutdown hooks for request-scoped providers, but BullMQ
-    // attaches a long-lived worker to each processor when the app starts.
+    // Nest skips shutdown hooks on request-scoped providers, but their BullMQ
+    // workers keep consuming jobs from subsequent suites until explicitly closed.
     const pending: Promise<void>[] = [];
     for (const provider of app.get(DiscoveryService).getProviders()) {
       if (

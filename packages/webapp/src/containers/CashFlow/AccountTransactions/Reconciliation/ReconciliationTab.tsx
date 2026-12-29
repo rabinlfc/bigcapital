@@ -1,4 +1,5 @@
 import { Button, Callout, Intent } from '@blueprintjs/core';
+import { ArrowsCwIcon, PlayIcon, PlusIcon } from '@blueprintjs/icons/next';
 import React from 'react';
 import intl from 'react-intl-universal';
 import styled from 'styled-components';
@@ -137,7 +138,7 @@ export function ReconciliationTab() {
         </div>
         <HeaderActions>
           <Button
-            icon="refresh"
+            icon={<ArrowsCwIcon />}
             minimal
             loading={isRefreshing}
             onClick={() => {
@@ -149,7 +150,7 @@ export function ReconciliationTab() {
           />
           {!meta.hasInProgress && (
             <Button
-              icon="plus"
+              icon={<PlusIcon />}
               text={intl.get('banking.reconciliation.new')}
               intent={Intent.PRIMARY}
               onClick={() => {
@@ -161,7 +162,7 @@ export function ReconciliationTab() {
           )}
           {meta.hasInProgress && meta.inProgressId && (
             <Button
-              icon="play"
+              icon={<PlayIcon />}
               text={intl.get('banking.reconciliation.resume')}
               intent={Intent.PRIMARY}
               onClick={() => handleSelect(meta.inProgressId as number)}

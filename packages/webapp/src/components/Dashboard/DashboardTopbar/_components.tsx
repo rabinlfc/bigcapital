@@ -17,13 +17,21 @@ export function DashboardTopbarSubscriptionMessage() {
   );
 }
 
-export function DashboardHamburgerButton(
-  props: React.ComponentProps<typeof Button>,
-) {
+/**
+ * Renders the sidebar toggle with a localized accessible name.
+ */
+export function DashboardHamburgerButton({
+  expanded,
+  ...props
+}: React.ComponentProps<typeof Button> & { expanded: boolean }) {
   return (
-    <Button minimal={true} aria-label={intl.get('menu')} {...props}>
-      <OutlineIcon icon="panel-left" size={18} />
-    </Button>
+    <Button
+      minimal
+      icon={<OutlineIcon icon="panel-left" size={18} />}
+      {...props}
+      aria-label={intl.get('menu')}
+      aria-expanded={expanded}
+    />
   );
 }
 

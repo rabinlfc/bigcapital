@@ -1,4 +1,5 @@
 import { Button, Menu, MenuItem, Popover, PopupKind } from '@blueprintjs/core';
+import { DotsThreeIcon } from '@blueprintjs/icons/next';
 import classNames from 'classnames';
 import { useHistory } from 'react-router-dom';
 import {
@@ -17,7 +18,6 @@ import type { DashboardAmountFormatter } from '../dashboardFormat';
 import type { DashboardDateRange } from '../dashboardTypes';
 import type { DashboardNetProfitResponse } from '@bigcapital/sdk-ts';
 import type { ReactNode } from 'react';
-import { Icon } from '@/components/Icon';
 import '@/style/components/Skeleton.scss';
 
 const seriesKeys = ['amount'] as const;
@@ -96,7 +96,7 @@ export function NetProfitWidgetCardView({
             small
             className={cardStyles.actionButton}
             aria-label={actionsLabel}
-            icon={<Icon icon="more-h-16" iconSize={16} aria-hidden />}
+            icon={<DotsThreeIcon aria-hidden />}
           />
         </Popover>
       }

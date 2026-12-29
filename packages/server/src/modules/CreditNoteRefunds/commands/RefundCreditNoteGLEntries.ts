@@ -148,6 +148,17 @@ export class RefundCreditNoteGLEntries {
     const refundCreditNoteCashGL = new RefundCreditNoteCashGL(refundCreditNote)
       .setDiscountAccountId(discountAccount.id)
       .setAdjustmentAccountId(adjustmentAccount.id);
+    if (
+      refundCreditNote.creditNote.entries.some(
+        /**
+         * Only taxable credits need a tax payable account.
+         */
+        (entry) => entry.taxRate > 0,
+      )
+    ) {
+      const tax = await this.accountRepository.findOrCreateTaxPayable({}, trx);
+      refundCreditNoteCashGL.setTaxPayableAccountId(tax.id);
+    }
 
     // Cash basis ledger entries.
     const cashLedger = refundCreditNoteCashGL.getLedger();

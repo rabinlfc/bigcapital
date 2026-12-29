@@ -1,3 +1,4 @@
+import { countSettledDocuments } from '@/utils/count-settled-documents';
 import { Inject, Injectable } from '@nestjs/common';
 import { difference, sumBy } from 'lodash';
 import { Knex } from 'knex';
@@ -15,7 +16,9 @@ import { EditPaymentReceivedDto } from '../dtos/PaymentReceived.dto';
 
 @Injectable()
 export class PaymentReceivedValidators {
-  /** Provides tenant models and ledger checks for customer payments. */
+  /**
+   * Provides tenant models and ledger checks for customer payments.
+   */
   constructor(
     private readonly ledgerStorage: LedgerStorageService,
 
@@ -36,7 +39,9 @@ export class PaymentReceivedValidators {
     private readonly accountModel: TenantModelProxy<typeof Account>,
   ) {}
 
-  /** Rejects changes that would replace a reconciled customer payment. */
+  /**
+   * Rejects changes that would replace a reconciled customer payment.
+   */
   public validatePaymentNotReconciled(
     paymentReceiveId: number,
     trx: Knex.Transaction,
@@ -134,6 +139,7 @@ export class PaymentReceivedValidators {
    * @param {IPaymentReceivedEntryDTO[]} paymentReceiveEntries
    * @param {IPaymentReceivedEntry[]} oldPaymentEntries
    * @param {Knex.Transaction} trx - Locks the invoice rows when given (FOR UPDATE).
+   * @returns The number of outstanding documents this payment settles.
    */
   public async validateInvoicesPaymentsAmount(
     paymentReceiveEntries: IPaymentReceivedEntryDTO[],
@@ -178,6 +184,12 @@ export class PaymentReceivedValidators {
     if (hasWrongPaymentAmount.length > 0) {
       throw new ServiceError(ERRORS.INVALID_PAYMENT_AMOUNT);
     }
+    return countSettledDocuments(
+      storedInvoices,
+      paymentReceiveEntries,
+      oldPaymentEntries,
+      'invoiceId',
+    );
   }
 
   /**

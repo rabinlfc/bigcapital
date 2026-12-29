@@ -1,4 +1,5 @@
 import { Alert, Intent } from '@blueprintjs/core';
+import { TrashIcon } from '@blueprintjs/icons/next';
 import * as FF from 'fp-ts/function';
 import React, { useState } from 'react';
 import intl from 'react-intl-universal';
@@ -189,7 +190,7 @@ function RecurringInvoicesDataTableInner({
       <Alert
         isOpen={!!deleteTarget}
         intent={Intent.DANGER}
-        icon="trash"
+        icon={<TrashIcon />}
         cancelButtonText={intl.get('cancel')}
         confirmButtonText={intl.get('delete')}
         onCancel={handleCancelDelete}

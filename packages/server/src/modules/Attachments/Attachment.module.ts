@@ -5,8 +5,11 @@ import { FileStorage } from '../FileStorage/FileStorage';
 import { FileStorageModule } from '../FileStorage/FileStorage.module';
 import { DeleteAttachment } from './DeleteAttachment';
 import { GetAttachment } from './GetAttachment';
+import { GetAttachmentLinks } from './GetAttachmentLinks';
 import { GetAttachmentPresignedUrl } from './GetAttachmentPresignedUrl';
 import { GetDocuments } from './GetDocuments';
+import { AttachmentTextReader } from './totals/AttachmentTextReader';
+import { GetAttachmentTotal } from './totals/GetAttachmentTotal';
 import { LinkAttachment } from './LinkAttachment';
 import { UnlinkAttachment } from './UnlinkAttachment';
 import { ValidateAttachments } from './ValidateAttachments';
@@ -41,6 +44,9 @@ const models = [
   providers: [
     DeleteAttachment,
     GetAttachment,
+    GetAttachmentLinks,
+    AttachmentTextReader,
+    GetAttachmentTotal,
     GetAttachmentPresignedUrl,
     GetDocuments,
     LinkAttachment,

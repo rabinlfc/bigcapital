@@ -32,14 +32,6 @@ $organizations-drawer-border: var(--color-separator);
     color: var(--color-label);
   }
 
-  .sort-icon--desc {
-    border-bottom-color: var(--color-label-secondary) !important;
-  }
-
-  .sort-icon--asc {
-    border-top-color: var(--color-label-secondary) !important;
-  }
-
   .th.align-right,
   .td.align-right {
     justify-content: flex-end;

@@ -260,7 +260,9 @@ export function useSendSaleReceiptMail(
   });
 }
 
-/** Loads sender options and defaults for each new sales receipt email draft. */
+/**
+ * Loads sender options and defaults for each new sales receipt email draft.
+ */
 export function useSaleReceiptMailState(
   receiptId: number,
   props?: UseQueryOptions<SaleReceiptMailResponse, Error>,

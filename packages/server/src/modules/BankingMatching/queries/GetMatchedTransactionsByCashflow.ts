@@ -74,7 +74,9 @@ export class GetMatchedTransactionsByCashflow extends GetMatchedTransactionsByTy
     );
   }
 
-  /** Lists cashflows eligible for a bank feed match in the requested period. */
+  /**
+   * Lists cashflows eligible for a bank feed match in the requested period.
+   */
   async getMatchedTransactions(
     filter: Omit<GetMatchedTransactionsFilter, 'transactionType'>,
   ) {

@@ -38,11 +38,13 @@ import { estimatesKeys } from '../estimates/query-keys';
 import { financialReportsKeys } from '../FinancialReports/query-keys';
 import { itemsKeys } from '../items/query-keys';
 import { organizationKeys } from '../organization/query-keys';
+import { salesChannelRegistersKey } from '../sales-channels/query-keys';
 import { settingsKeys } from '../settings/query-keys';
 import { invoicesKeys } from './query-keys';
 import type {
   components,
   SaleInvoicesListResponse,
+  ReceivableSaleInvoicesResponse,
   SaleInvoice,
   CreateSaleInvoiceBody,
   EditSaleInvoiceBody,
@@ -130,7 +132,11 @@ export function useDeleteInvoice(
   return useMutation({
     ...props,
     mutationFn: (id: number) => deleteSaleInvoice(fetcher, id),
+    /**
+     * Refresh the order register and other records linked to the deleted invoice.
+     */
     onSuccess: (_data, id) => {
+      queryClient.invalidateQueries({ queryKey: salesChannelRegistersKey });
       queryClient.invalidateQueries({ queryKey: invoicesKeys.detail(id) });
       queryClient.invalidateQueries({ queryKey: estimatesKeys.all() });
       commonInvalidateQueries(queryClient);
@@ -157,7 +163,13 @@ export function useBulkDeleteInvoices(
       ids: number[];
       skipUndeletable?: boolean;
     }) => bulkDeleteSaleInvoices(fetcher, { ids, skipUndeletable }),
-    onSuccess: () => commonInvalidateQueries(queryClient),
+    /**
+     * Refresh order links and accounting data after the batch completes.
+     */
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: salesChannelRegistersKey });
+      commonInvalidateQueries(queryClient);
+    },
   });
 }
 
@@ -241,18 +253,19 @@ export function useInvoiceHtml(
   });
 }
 
+/** Loads the selected customer's invoices that can receive a payment. */
 export function useDueInvoices(
-  customerId: number | string | null | undefined,
-  props?: UseQueryOptions<unknown, Error>,
+  customerId: number,
+  props?: Omit<
+    UseQueryOptions<ReceivableSaleInvoicesResponse, Error>,
+    'queryKey' | 'queryFn'
+  >,
 ) {
   const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
   return useQuery({
     ...props,
     queryKey: invoicesKeys.due(customerId),
-    queryFn: () =>
-      fetchReceivableSaleInvoices(fetcher, customerId ?? undefined),
-    enabled:
-      customerId != null && customerId !== '' && (props?.enabled ?? true),
+    queryFn: () => fetchReceivableSaleInvoices(fetcher, customerId),
   });
 }
 
@@ -434,7 +447,9 @@ export interface GetSaleInvoiceDefaultOptionsResponse {
   primaryColor: string;
 }
 
-/** Loads sender options and defaults for each new invoice email draft. */
+/**
+ * Loads sender options and defaults for each new invoice email draft.
+ */
 export function useSaleInvoiceMailState(
   invoiceId: number,
   options?: UseQueryOptions<GetSaleInvoiceDefaultOptionsResponse, Error>,

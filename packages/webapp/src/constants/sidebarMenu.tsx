@@ -17,7 +17,6 @@ import {
   CustomerAction,
   VendorAction,
   AccountAction,
-  AttachmentAction,
   ManualJournalAction,
   RecurringJournalAction,
   ExpenseAction,
@@ -26,6 +25,7 @@ import {
   TaxRateAction,
   BUDGET_VIEW_PERMISSION,
   BUDGET_VS_ACTUAL_PERMISSION,
+  DOCUMENTS_VIEW_PERMISSION,
 } from '@/constants/abilityOption';
 import { FeatureFlags } from '@/constants/featureFlags';
 import { Features } from '@/constants/features';
@@ -86,10 +86,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
     type: ISidebarMenuItemType.Link,
     disabled: false,
     href: '/documents',
-    permission: {
-      subject: AbilitySubject.Attachment,
-      ability: AttachmentAction.View,
-    },
+    permission: DOCUMENTS_VIEW_PERMISSION,
   },
   // ---------------
   // # Dental day sheet
@@ -263,6 +260,30 @@ export const SidebarMenu: SidebarMenuItem[] = [
             permission: {
               subject: AbilitySubject.PaymentReceive,
               ability: PaymentReceiveAction.View,
+            },
+          },
+        ],
+      },
+      {
+        text: <T id="sales_channels.title" />,
+        type: ISidebarMenuItemType.Group,
+        children: [
+          {
+            text: <T id="sales_channels.transactions" />,
+            href: '/sales-channels',
+            type: ISidebarMenuItemType.Link,
+            permission: {
+              subject: AbilitySubject.Preferences,
+              ability: PreferencesAbility.Mutate,
+            },
+          },
+          {
+            text: <T id="sales_channels.connectors" />,
+            href: '/sales-channels/connectors',
+            type: ISidebarMenuItemType.Link,
+            permission: {
+              subject: AbilitySubject.Preferences,
+              ability: PreferencesAbility.Mutate,
             },
           },
         ],

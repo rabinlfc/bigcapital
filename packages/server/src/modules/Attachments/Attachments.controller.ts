@@ -1,3 +1,4 @@
+import type { Ability } from '@casl/ability';
 import { extname } from 'node:path';
 import * as mime from 'mime-types';
 import { Response } from 'express';
@@ -20,13 +21,18 @@ import {
   Param,
   Post,
   Query,
+  Req,
   Res,
   UploadedFile,
   UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import {
+  AttachmentsListDto,
+  AttachmentTotalDto,
+  AttachmentTransactionDto,
   AttachmentUploadLimitsDto,
+  GetAttachmentsQueryDto,
   LinkAttachmentDto,
   UnlinkAttachmentDto,
   UploadAttachmentDto,
@@ -42,7 +48,7 @@ import { RequirePermission } from '@/modules/Roles/RequirePermission.decorator';
 import { PermissionGuard } from '@/modules/Roles/Permission.guard';
 import { AuthorizationGuard } from '@/modules/Roles/Authorization.guard';
 import { AbilitySubject } from '@/modules/Roles/Roles.types';
-import { AttachmentAction } from './Attachments.types';
+import { AttachmentAction, type UploadedAttachment } from './Attachments.types';
 
 @ApiTags('Attachments')
 @Controller('/attachments')
@@ -55,6 +61,50 @@ export class AttachmentsController {
   constructor(
     private readonly attachmentsApplication: AttachmentsApplication,
   ) {}
+
+  /**
+   * Lists uploaded documents and their linked record types for the active tenant.
+   */
+  @Get()
+  @RequirePermission(AttachmentAction.View, AbilitySubject.Attachment)
+  @ApiOperation({ summary: 'List uploaded documents, newest first' })
+  @ApiResponse({ status: 200, type: AttachmentsListDto })
+  getAttachments(
+    @Query() query: GetAttachmentsQueryDto,
+  ): Promise<AttachmentsListDto> {
+    return this.attachmentsApplication.list(query);
+  }
+
+  /**
+   * List the transactions the caller may open from the document preview.
+   */
+  @Get('/:id/links')
+  @RequirePermission(AttachmentAction.View, AbilitySubject.Attachment)
+  @ApiOperation({
+    summary: 'List visible transactions linked to an attachment',
+  })
+  @ApiParam({ name: 'id', description: 'Attachment storage key' })
+  @ApiResponse({ status: 200, type: [AttachmentTransactionDto] })
+  getAttachmentLinks(
+    @Param('id') documentKey: string,
+    @Req() { ability }: { ability: Ability },
+  ): Promise<AttachmentTransactionDto[]> {
+    return this.attachmentsApplication.links(documentKey, ability);
+  }
+
+  /**
+   * Read the total printed on a document, to compare it with its transaction.
+   */
+  @Get('/:id/total')
+  @RequirePermission(AttachmentAction.View, AbilitySubject.Attachment)
+  @ApiOperation({ summary: 'Read the total printed on an attachment' })
+  @ApiParam({ name: 'id', description: 'Attachment storage key' })
+  @ApiResponse({ status: 200, type: AttachmentTotalDto })
+  getAttachmentTotal(
+    @Param('id') documentKey: string,
+  ): Promise<AttachmentTotalDto> {
+    return this.attachmentsApplication.total(documentKey);
+  }
 
   /**
    * Uploads the attachment to the file storage and stores its metadata to DB.
@@ -78,7 +128,7 @@ export class AttachmentsController {
     status: 413,
     description: 'The file is larger than the file storage accepts',
   })
-  async uploadAttachment(@UploadedFile() file: Express.Multer.File) {
+  async uploadAttachment(@UploadedFile() file: UploadedAttachment) {
     if (!file) {
       throw new BadRequestException({
         errorType: 'FILE_UPLOAD_FAILED',
@@ -95,9 +145,10 @@ export class AttachmentsController {
   }
 
   /**
-   * Retrieves the uploaded documents.
+   * Retrieves the uploaded documents with their links, optionally filtered by
+   * whether they're archived. Declared before `/:id` to take precedence.
    */
-  @Get()
+  @Get('/documents')
   @ApiOperation({ summary: 'Get the uploaded documents' })
   @ApiResponse({
     status: 200,
@@ -147,7 +198,8 @@ export class AttachmentsController {
       ? documentId
       : `${documentId}.${extension}`;
 
-    res.set('Content-Disposition', `filename="${filename}"`);
+    res.attachment(filename);
+    res.set('X-Content-Type-Options', 'nosniff');
     res.set('Content-Type', contentType);
     res.send(data.body);
   }
@@ -201,7 +253,7 @@ export class AttachmentsController {
   }
 
   /**
-   * Links the given document key.
+   * Unlinks the given document key.
    */
   @Post('/:id/unlink')
   @ApiOperation({ summary: 'Unlink attachment from a model' })
@@ -216,7 +268,7 @@ export class AttachmentsController {
     @Body() unlinkDto: UnlinkAttachmentDto,
     @Param('id') documentId: string,
   ) {
-    await this.attachmentsApplication.link(
+    await this.attachmentsApplication.unlink(
       documentId,
       unlinkDto.modelRef,
       unlinkDto.modelId,
@@ -224,7 +276,7 @@ export class AttachmentsController {
 
     return {
       status: 200,
-      message: 'The document has been linked successfully.',
+      message: 'The document has been unlinked successfully.',
     };
   }
 

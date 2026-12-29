@@ -207,9 +207,15 @@ for (const list of apiLists) {
       await page.getByRole("button", { name: "Next page" }).click();
       await expect(alpha).toBeHidden();
     }
-    const input = page
-      .locator(".dashboard__actions-bar")
-      .getByRole("searchbox", { name: "Search...", exact: true });
+    const toolbar = page.locator(".dashboard__actions-bar");
+    if (list.path === "/recurring-invoices") {
+      const refresh = toolbar.getByRole("button", { name: "Refresh" });
+      await expect(refresh.locator('svg[data-icon="arrows-cw"]')).toBeVisible();
+    }
+    const input = toolbar.getByRole("searchbox", {
+      name: "Search...",
+      exact: true,
+    });
     await input.click();
     const clear = page.getByRole("button", { name: "Clear", exact: true });
     const spinner = page.locator(".bp6-input-action .bp6-spinner");

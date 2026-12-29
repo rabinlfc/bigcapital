@@ -6,6 +6,14 @@ import {
   Intent,
   Alignment,
 } from '@blueprintjs/core';
+import {
+  ArrowsCwIcon,
+  FileArrowInIcon,
+  FileArrowOutIcon,
+  PlusIcon,
+  PrinterIcon,
+  TrashIcon,
+} from '@blueprintjs/icons/next';
 import clsx from 'classnames';
 import * as FF from 'fp-ts/function';
 import { isEmpty } from 'lodash';
@@ -22,7 +30,6 @@ import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActio
 import {
   If,
   Can,
-  Icon,
   FormattedMessage as T,
   DashboardFilterButton,
   AdvancedFilterPopover,
@@ -107,7 +114,7 @@ function BillActionsBar({
         <NavbarGroup>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon="trash-16" iconSize={16} />}
+            icon={<TrashIcon />}
             text={<T id={'delete'} />}
             intent={Intent.DANGER}
             onClick={handleBulkDelete}
@@ -129,7 +136,7 @@ function BillActionsBar({
         <Can I={BillAction.Create} a={AbilitySubject.Bill}>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon={'plus'} />}
+            icon={<PlusIcon />}
             text={<T id={'new_bill'} />}
             onClick={handleClickNewBill}
           />
@@ -157,7 +164,7 @@ function BillActionsBar({
         <If condition={false}>
           <Button
             className={Classes.MINIMAL}
-            icon={<Icon icon={'trash-16'} iconSize={16} />}
+            icon={<TrashIcon />}
             text={<T id={'delete'} />}
             intent={Intent.DANGER}
           />
@@ -165,7 +172,7 @@ function BillActionsBar({
         <NavbarDivider />
         <Button
           className={clsx(Classes.MINIMAL, 'button--collapsible')}
-          icon={<Icon icon={'print-16'} iconSize={16} />}
+          icon={<PrinterIcon />}
           text={<T id={'print'} />}
           aria-label={intl.get('print')}
           title={intl.get('print')}
@@ -173,7 +180,7 @@ function BillActionsBar({
         />
         <Button
           className={clsx(Classes.MINIMAL, 'button--collapsible')}
-          icon={<Icon icon={'file-import-16'} />}
+          icon={<FileArrowInIcon />}
           text={<T id={'import'} />}
           aria-label={intl.get('import')}
           title={intl.get('import')}
@@ -181,7 +188,7 @@ function BillActionsBar({
         />
         <Button
           className={clsx(Classes.MINIMAL, 'button--collapsible')}
-          icon={<Icon icon={'file-export-16'} iconSize={16} />}
+          icon={<FileArrowOutIcon />}
           text={<T id={'export'} />}
           aria-label={intl.get('export')}
           title={intl.get('export')}
@@ -213,7 +220,7 @@ function BillActionsBar({
         <NavbarDivider />
         <Button
           className={Classes.MINIMAL}
-          icon={<Icon icon="refresh-16" iconSize={14} />}
+          icon={<ArrowsCwIcon size={14} />}
           onClick={handleRefreshBtnClick}
         />
       </NavbarGroup>

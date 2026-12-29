@@ -1,3 +1,4 @@
+import { countSettledDocuments } from '@/utils/count-settled-documents';
 import { Inject, Injectable } from '@nestjs/common';
 import { sumBy, difference } from 'lodash';
 import { Knex } from 'knex';
@@ -17,7 +18,9 @@ import {
 
 @Injectable()
 export class BillPaymentValidators {
-  /** Provides tenant models and ledger checks for bill payments. */
+  /**
+   * Provides tenant models and ledger checks for bill payments.
+   */
   constructor(
     private readonly ledgerStorage: LedgerStorageService,
 
@@ -36,7 +39,9 @@ export class BillPaymentValidators {
     private readonly accountModel: TenantModelProxy<typeof Account>,
   ) {}
 
-  /** Rejects changes that would replace a reconciled bill payment. */
+  /**
+   * Rejects changes that would replace a reconciled bill payment.
+   */
   public validatePaymentNotReconciled(
     billPaymentId: number,
     trx: Knex.Transaction,
@@ -163,7 +168,7 @@ export class BillPaymentValidators {
    * @param {Request} req
    * @param {Response} res
    * @param {NextFunction} next
-   * @return {void}
+   * @returns The number of outstanding documents this payment settles.
    */
   public async validateBillsDueAmount(
     billPaymentEntries: BillPaymentEntryDto[],
@@ -212,6 +217,12 @@ export class BillPaymentValidators {
     if (hasWrongPaymentAmount.length > 0) {
       throw new ServiceError(ERRORS.INVALID_BILL_PAYMENT_AMOUNT);
     }
+    return countSettledDocuments(
+      storedBills,
+      billPaymentEntries,
+      oldPaymentEntries,
+      'billId',
+    );
   }
 
   /**

@@ -1,4 +1,5 @@
 import { Button, MenuItem } from '@blueprintjs/core';
+import { CaretDownIcon } from '@blueprintjs/icons/next';
 import { Select } from '@blueprintjs/select';
 import intl from 'react-intl-universal';
 import {
@@ -61,7 +62,12 @@ export function DashboardComparisonSelect({
         onKeyDown: handleComparisonKeyDown,
       }}
     >
-      <Button type="button" variant="minimal" size="small" endIcon="caret-down">
+      <Button
+        type="button"
+        variant="minimal"
+        size="small"
+        endIcon={<CaretDownIcon />}
+      >
         {intl.get(dashboardComparisonLabels[comparison])}
       </Button>
     </Select>

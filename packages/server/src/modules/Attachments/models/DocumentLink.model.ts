@@ -1,6 +1,6 @@
 import { TenantBaseModel } from '@/modules/System/models/TenantBaseModel';
 import { Model } from 'objection';
-import { DocumentModel } from './Document.model';
+import type { DocumentModel } from './Document.model';
 
 export class DocumentLinkModel extends TenantBaseModel {
   modelRef!: string;

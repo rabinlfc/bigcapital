@@ -17,7 +17,9 @@ export class MailTenancy {
   private readonly platformAddress: string;
   private readonly resend?: Transporter;
 
-  /** Keeps custom-domain delivery separate from the platform mail. */
+  /**
+   * Keeps custom-domain delivery separate from the platform mail.
+   */
   constructor(
     private readonly tenancyContext: TenancyContext,
     config: ConfigService,
@@ -32,7 +34,9 @@ export class MailTenancy {
     }
   }
 
-  /** Lists verified organization senders and the platform fallback for the composer. */
+  /**
+   * Lists verified organization senders and the platform fallback for the composer.
+   */
   public async senders(): Promise<AddressItem[]> {
     if (!this.platformAddress) return [];
 
@@ -47,14 +51,18 @@ export class MailTenancy {
         mail: this.platformAddress,
         label: tenantMetadata.name,
         primary: !senders.some(
-          /** Prefer the verified primary address when one is configured. */
+          /**
+           * Prefer the verified primary address when one is configured.
+           */
           (sender) => sender.primary,
         ),
       },
     ];
   }
 
-  /** Rechecks a queued selection in the active organization before using its identity. */
+  /**
+   * Rechecks a queued selection in the active organization before using its identity.
+   */
   public async send(
     { subject, message, to, cc, bcc, from }: CommonMailOptions,
     attachments: IMailAttachment[] = [],

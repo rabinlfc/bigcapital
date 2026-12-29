@@ -6,7 +6,7 @@ export class AttachmentTransformer extends Transformer {
    * @returns {string[]}
    */
   public excludeAttributes = (): string[] => {
-    return ['id', 'createdAt'];
+    return ['id', 'createdAt', 'totalReading'];
   };
 
   /**

@@ -1,6 +1,7 @@
 import { keepPreviousData } from '@tanstack/react-query';
 import * as FF from 'fp-ts/function';
 import { useEffect } from 'react';
+import intl from 'react-intl-universal';
 import { Redirect } from 'react-router-dom';
 import { withAlertActions } from '../Alert/withAlertActions';
 import { withDashboardActions } from '../Dashboard/withDashboardActions';
@@ -15,6 +16,9 @@ interface BillingPageRootProps
   extends WithDashboardActionsProps,
     WithAlertActionsProps {}
 
+/**
+ * Show the Cloud billing preferences with the localized page title.
+ */
 function BillingPageRoot({
   // #withAlertActions
   openAlert: _openAlert,
@@ -26,9 +30,16 @@ function BillingPageRoot({
     placeholderData: keepPreviousData,
   });
 
-  useEffect(() => {
-    changePreferencesPageTitle('Billing');
-  }, [changePreferencesPageTitle]);
+  const title = intl.get('billing');
+  useEffect(
+    /**
+     * Keep the preferences heading in sync with the active language.
+     */
+    () => {
+      changePreferencesPageTitle(title);
+    },
+    [changePreferencesPageTitle, title],
+  );
 
   if (isLoading) {
     return <ContentLoading size="page" />;

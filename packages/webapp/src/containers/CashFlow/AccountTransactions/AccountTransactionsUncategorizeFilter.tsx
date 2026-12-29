@@ -15,7 +15,9 @@ interface AccountTransactionsUncategorizeFilterProps {
   onChange: (filter: TransactionFilter) => void;
 }
 
-/** Renders the status, date, amount and description filters for uncategorized transactions. */
+/**
+ * Renders the status, date, amount and description filters for uncategorized transactions.
+ */
 export function AccountTransactionsUncategorizeFilter({
   activeFilter,
   onChange,
@@ -29,7 +31,9 @@ export function AccountTransactionsUncategorizeFilter({
 
   const totalPending = bankAccountMetaSummary?.totalPendingTransactions ?? 0;
 
-  /** Keeps each button's pressed state and selection in sync with the URL. */
+  /**
+   * Keeps each button's pressed state and selection in sync with the URL.
+   */
   function getFilterButtonProps(filter: TransactionFilter): ButtonProps {
     const active = activeFilter === filter;
     return {
@@ -37,7 +41,9 @@ export function AccountTransactionsUncategorizeFilter({
       intent: active ? 'primary' : 'none',
       variant: 'outlined',
       'aria-pressed': active,
-      /** Switches the transaction table to this filter. */
+      /**
+       * Switches the transaction table to this filter.
+       */
       onClick() {
         onChange(filter);
       },

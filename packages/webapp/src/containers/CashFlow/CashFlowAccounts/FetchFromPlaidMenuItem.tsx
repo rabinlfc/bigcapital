@@ -1,7 +1,8 @@
 import { Intent, MenuItem } from '@blueprintjs/core';
+import { ArrowsCwIcon } from '@blueprintjs/icons/next';
 import intl from 'react-intl-universal';
 import type { BankingAccountsListResponse } from '@bigcapital/sdk-ts';
-import { AppToaster, Icon } from '@/components';
+import { AppToaster } from '@/components';
 import { useUpdateBankAccount } from '@/hooks/query/banking';
 
 type Account = BankingAccountsListResponse[number];
@@ -42,7 +43,7 @@ export function FetchFromPlaidMenuItem({ account }: { account: Account }) {
 
   return (
     <MenuItem
-      icon={<Icon icon="refresh-16" />}
+      icon={<ArrowsCwIcon />}
       text={intl.get('banking.fetch_from_plaid')}
       disabled={!canFetch}
       label={

@@ -1,3 +1,5 @@
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { events } from '@/common/events/events';
 import {
   ApiExtraModels,
   ApiOperation,
@@ -23,6 +25,10 @@ import {
 import { BillsApplication } from './Bills.application';
 import { CreateBillDto, EditBillDto } from './dtos/Bill.dto';
 import { GetBillsQueryDto } from './dtos/GetBillsQuery.dto';
+import {
+  DuplicateBillDto,
+  GetDuplicateBillsQueryDto,
+} from './dtos/DuplicateBills.dto';
 import { BillResponseDto } from './dtos/BillResponse.dto';
 import { PaginatedResponseDto } from '@/common/dtos/PaginatedResults.dto';
 import { ApiCommonHeaders } from '@/common/decorators/ApiCommonHeaders';
@@ -49,7 +55,10 @@ import { SubscriptionFeature } from '@/modules/Subscription/SubscriptionFeatures
 @ApiExtraModels(BillPaymentTransactionDto)
 @UseGuards(AuthorizationGuard, PermissionGuard)
 export class BillsController {
-  constructor(private billsApplication: BillsApplication) {}
+  constructor(
+    private readonly eventPublisher: EventEmitter2,
+    private billsApplication: BillsApplication,
+  ) {}
 
   @Post('validate-bulk-delete')
   @RequirePermission(BillAction.Delete, AbilitySubject.Bill)
@@ -148,6 +157,22 @@ export class BillsController {
     return this.billsApplication.getBills(filterDTO);
   }
 
+  /**
+   * Find possible duplicates for whoever can create the bill. Declared before `:id`,
+   * which would otherwise take the path as a bill id.
+   */
+  @Get('duplicates')
+  @RequirePermission(BillAction.Create, AbilitySubject.Bill)
+  @ApiOperation({
+    summary: 'Find bills of the vendor that may already record a new bill.',
+  })
+  @ApiResponse({ status: 200, type: [DuplicateBillDto] })
+  getDuplicateBills(
+    @Query() query: GetDuplicateBillsQueryDto,
+  ): Promise<DuplicateBillDto[]> {
+    return this.billsApplication.getDuplicateBills(query);
+  }
+
   @Get(':id/payment-transactions')
   @RequirePermission(BillAction.View, AbilitySubject.Bill)
   @ApiOperation({
@@ -187,8 +212,10 @@ export class BillsController {
     type: Number,
     description: 'The bill id',
   })
-  getBill(@Param('id') billId: number) {
-    return this.billsApplication.getBill(billId);
+  async getBill(@Param('id') billId: number) {
+    const result = await this.billsApplication.getBill(billId);
+    await this.eventPublisher.emitAsync(events.bill.onViewed, {});
+    return result;
   }
 
   @Patch(':id/open')

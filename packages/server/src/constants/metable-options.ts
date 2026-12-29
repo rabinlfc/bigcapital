@@ -198,6 +198,9 @@ export const SettingsOptions = {
     prevent_stock_from_going_below_zero: {
       type: 'boolean',
     },
+    item_images_enabled: {
+      type: 'boolean',
+    },
     table_size: {
       type: 'string',
     },
@@ -400,6 +403,9 @@ export const SettingsOptions = {
       type: 'boolean',
     },
     workspaces: {
+      type: 'boolean',
+    },
+    woocommerce: {
       type: 'boolean',
     },
   },

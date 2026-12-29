@@ -8,6 +8,7 @@ import {
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import { useHistory } from 'react-router-dom';
+import { UpgradeToGoMenuItem } from './UpgradeToGoMenuItem';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import { FormattedMessage as T } from '@/components';
 import { OutlineIcon } from '@/components/OutlineIcon';
@@ -73,6 +74,7 @@ function DashboardTopbarUser({
             onClick={() => history.push('/preferences')}
           />
           <MenuItem text={<T id={'logout'} />} onClick={onClickLogout} />
+          <UpgradeToGoMenuItem />
         </Menu>
       }
       position={variant === 'card' ? Position.TOP_LEFT : Position.BOTTOM}

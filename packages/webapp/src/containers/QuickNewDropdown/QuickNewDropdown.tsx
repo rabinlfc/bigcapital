@@ -1,5 +1,4 @@
-import { Button, MenuItem } from '@blueprintjs/core';
-import { Position } from '@blueprintjs/core';
+import { Button, MenuItem, Position } from '@blueprintjs/core';
 import { Select } from '@blueprintjs/select';
 import React from 'react';
 import { useHistory } from 'react-router-dom';

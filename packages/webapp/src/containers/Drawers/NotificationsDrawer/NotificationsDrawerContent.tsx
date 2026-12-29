@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { Button, NonIdealState, Intent, Tab, Tabs } from '@blueprintjs/core';
+import { BellIcon, CircleExclamationIcon } from '@blueprintjs/icons/next';
 import React, { useState } from 'react';
 import { NotificationItem } from './NotificationItem';
 import styles from './NotificationsDrawer.module.scss';
@@ -52,7 +53,7 @@ export default function NotificationsDrawerContent() {
   if (error) {
     return (
       <NonIdealState
-        icon="error"
+        icon={<CircleExclamationIcon />}
         title="Error loading notifications"
         description={error.message || 'Something went wrong'}
       />
@@ -85,7 +86,7 @@ export default function NotificationsDrawerContent() {
       <div className={styles.notificationsList}>
         {notifications.length === 0 ? (
           <NonIdealState
-            icon="notifications"
+            icon={<BellIcon />}
             title="No notifications"
             description={
               unreadOnly

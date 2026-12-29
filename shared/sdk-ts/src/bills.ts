@@ -8,6 +8,7 @@ export const BILLS_ROUTES = {
   PAYMENT_TRANSACTIONS: '/api/bills/{id}/payment-transactions',
   OPEN: '/api/bills/{id}/open',
   DUE: '/api/bills/due',
+  DUPLICATES: '/api/bills/duplicates',
   VALIDATE_BULK_DELETE: '/api/bills/validate-bulk-delete',
   BULK_DELETE: '/api/bills/bulk-delete',
 } as const satisfies Record<string, keyof paths>;
@@ -22,6 +23,9 @@ export type ValidateBulkDeleteBillsResponse = OpResponseBody<
   OpForPath<typeof BILLS_ROUTES.VALIDATE_BULK_DELETE, 'post'>
 >;
 export type GetDueBillsQuery = OpQueryParams<OpForPath<typeof BILLS_ROUTES.DUE, 'get'>>;
+type DuplicatesOp = OpForPath<typeof BILLS_ROUTES.DUPLICATES, 'get'>;
+export type DuplicateBillsQuery = OpQueryParams<DuplicatesOp>;
+export type DuplicateBill = OpResponseBody<DuplicatesOp>[number];
 export type BillPaymentTransactionsResponse = OpResponseBody<OpForPath<typeof BILLS_ROUTES.PAYMENT_TRANSACTIONS, 'get'>>;
 
 export async function fetchBills(
@@ -38,6 +42,19 @@ export async function fetchBills(
 export async function fetchBill(fetcher: ApiFetcher, id: number): Promise<Bill> {
   const get = fetcher.path(BILLS_ROUTES.BY_ID).method('get').create();
   const { data } = await get({ id });
+  return data;
+}
+
+/**
+ * Finds bills of the vendor that may already record a new bill.
+ */
+export async function fetchDuplicateBills(
+  fetcher: ApiFetcher,
+  query: DuplicateBillsQuery,
+  signal?: AbortSignal
+): Promise<DuplicateBill[]> {
+  const get = fetcher.path(BILLS_ROUTES.DUPLICATES).method('get').create();
+  const { data } = await get(query, { signal });
   return data;
 }
 

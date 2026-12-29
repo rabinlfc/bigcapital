@@ -105,14 +105,18 @@ export function BankFeedTable<T extends BankFeedRowData>({
         column.id === rowLabelColumn ? `${feed}-transaction-row` : undefined,
       onClick: onTransactionClick
         ? onCellDetailClick(
-            /** Opens the clicked transaction or adds it to the current categorization. */
+            /**
+             * Opens the clicked transaction or adds it to the current categorization.
+             */
             () => onTransactionClick(row.original),
           )
         : undefined,
     };
   };
 
-  /** Targets the transaction under the pointer, independent of checked rows. */
+  /**
+   * Targets the transaction under the pointer, independent of checked rows.
+   */
   const bodyContextMenuRenderer: BP_TableProps<T>['bodyContextMenuRenderer'] = (
     context,
   ) => {
