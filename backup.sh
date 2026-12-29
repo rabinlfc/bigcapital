@@ -7,6 +7,7 @@
 set -euo pipefail
 umask 077
 
+SHA=(sha256sum); [ "$(uname)" = Darwin ] && SHA=(shasum -a 256)   # macOS lacks a compatible sha256sum
 ROOT=${1:-./backups}
 MYSQL=bigcapital-mysql GARAGE=bigcapital-garage SERVER=bigcapital-server
 [ -f .env ] && [ -f docker-compose.prod.yml ] || { echo "Run this next to .env and docker-compose.prod.yml" >&2; exit 1; }
@@ -53,7 +54,8 @@ gzip -dc "$TMP/databases.sql.gz" | tail -1 | grep -q '^-- Dump completed' || { e
 # 2. Attachments. After the databases, so no saved record points at a missing file.
 #    Garage stops for a few seconds: its metadata file is only safe to copy at rest.
 if docker inspect "$GARAGE" >/dev/null 2>&1; then
-  IMG=$(docker inspect -f '{{.Image}}' "$MYSQL")   # already on this server, and has tar
+  # Already on this server, and has tar. By name: a rebuild deletes the old image ID.
+  IMG=$(docker inspect -f '{{.Config.Image}}' "$MYSQL")
   GARAGE_STOPPED=1
   docker stop "$GARAGE" >/dev/null
   docker run --rm --volumes-from "$GARAGE:ro" --entrypoint tar "$IMG" -C /var/lib/garage -cf - . | gzip > "$TMP/garage.tar.gz"
@@ -64,10 +66,12 @@ fi
 # 3. Secrets and config, plus the exact server version this data belongs to.
 # shellcheck disable=SC2086
 tar -czf "$TMP/config.tar.gz" .env docker $FILES
-docker image inspect -f '{{join .RepoDigests "\n"}}' "$(docker inspect -f '{{.Image}}' "$SERVER")" > "$TMP/server-image.txt"
+# A rebuild since the server started deletes the image it runs, so fall back to the name.
+docker image inspect -f '{{join .RepoDigests "\n"}}' "$(docker inspect -f '{{.Image}}' "$SERVER")" > "$TMP/server-image.txt" 2>/dev/null \
+  || docker inspect -f '{{.Config.Image}}' "$SERVER" > "$TMP/server-image.txt"
 # Your own build is not in any registry: note the commit to rebuild it from.
 git describe --always --dirty --abbrev=40 --exclude '*' > "$TMP/source-commit.txt" 2>/dev/null || rm -f "$TMP/source-commit.txt"
 
-(cd "$TMP" && sha256sum -- * > SHA256SUMS)
+(cd "$TMP" && "${SHA[@]}" -- * > SHA256SUMS)
 mv "$TMP" "$OUT"
 echo "Backup complete: $OUT ($(wc -l < "$OUT/databases.txt") databases, $(du -sh "$OUT" | cut -f1))"
