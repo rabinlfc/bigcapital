@@ -1,3 +1,5 @@
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import request = require('supertest');
 import * as XLSX from 'xlsx';
@@ -40,9 +42,14 @@ async function importRows(resource: string, rows: Record<string, unknown>[]) {
 
 describe('Import (e2e)', () => {
   // Only the server's entry point sets the folder of the uploaded sheets.
+  const staticDir = mkdtempSync(join(tmpdir(), 'import-e2e-'));
+
   beforeAll(() => {
-    global.__static_dirname = join(__dirname, '../static');
+    mkdirSync(join(staticDir, 'imports'));
+    global.__static_dirname = staticDir;
   });
+
+  afterAll(() => rmSync(staticDir, { recursive: true }));
 
   it('/import/sample (GET)', () => {
     return request(app.getHttpServer())
