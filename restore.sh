@@ -6,6 +6,7 @@
 set -euo pipefail
 umask 077
 
+SHA=(sha256sum); [ "$(uname)" = Darwin ] && SHA=(shasum -a 256)   # macOS lacks a compatible sha256sum
 SRC=$(cd "${1:?usage: restore.sh <backup-folder> [organization-id]}" && pwd); ORG=${2:-}
 MYSQL=bigcapital-mysql GARAGE=bigcapital-garage
 [ -f .env ] || { echo "No .env here. On a new server first run: tar -xzf $SRC/config.tar.gz" >&2; exit 1; }
@@ -27,7 +28,7 @@ if [ -d "$FROM" ] && ! [ "$FROM" -ef . ]; then
   exit 1
 fi
 
-(cd "$SRC" && sha256sum --quiet -c SHA256SUMS) || { echo "Backup is damaged. Nothing was changed." >&2; exit 1; }
+(cd "$SRC" && "${SHA[@]}" -c SHA256SUMS >/dev/null) || { echo "Backup is damaged. Nothing was changed." >&2; exit 1; }
 if [ -n "$ORG" ]; then
   grep -qx "$PREFIX$ORG" "$SRC/databases.txt" || { echo "No $PREFIX$ORG in this backup. Nothing was changed." >&2; exit 1; }
 fi
@@ -37,7 +38,7 @@ echo "Checking that the configured server version can run this backup..."
 known=$("${COMPOSE[@]}" run --rm --no-deps -T server sh -c \
   'ls /app/packages/server/dist/database/tenant/migrations /app/packages/server/src/database/system/migrations' </dev/null)
 missing=$(gzip -dc "$SRC/databases.sql.gz" | grep -F 'INSERT INTO `knex_migrations`' \
-  | grep -oE "'[0-9]{14}_[^']+\.js'" | tr -d "'" | sort -u | grep -vxF "$known" || true)
+  | grep -oE "'[0-9]{14}_[^']+\.js'" | tr -d "'" | sort -u | comm -23 - <(sort -u <<<"$known") || true)
 if [ -n "$missing" ]; then
   echo "The server configured here ($FILES) lacks migrations this backup already has:" >&2
   printf '  %s\n' $missing >&2

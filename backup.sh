@@ -7,6 +7,7 @@
 set -euo pipefail
 umask 077
 
+SHA=(sha256sum); [ "$(uname)" = Darwin ] && SHA=(shasum -a 256)   # macOS lacks a compatible sha256sum
 ROOT=${1:-./backups}
 MYSQL=bigcapital-mysql GARAGE=bigcapital-garage SERVER=bigcapital-server
 [ -f .env ] && [ -f docker-compose.prod.yml ] || { echo "Run this next to .env and docker-compose.prod.yml" >&2; exit 1; }
@@ -68,6 +69,6 @@ docker image inspect -f '{{join .RepoDigests "\n"}}' "$(docker inspect -f '{{.Im
 # Your own build is not in any registry: note the commit to rebuild it from.
 git describe --always --dirty --abbrev=40 --exclude '*' > "$TMP/source-commit.txt" 2>/dev/null || rm -f "$TMP/source-commit.txt"
 
-(cd "$TMP" && sha256sum -- * > SHA256SUMS)
+(cd "$TMP" && "${SHA[@]}" -- * > SHA256SUMS)
 mv "$TMP" "$OUT"
 echo "Backup complete: $OUT ($(wc -l < "$OUT/databases.txt") databases, $(du -sh "$OUT" | cut -f1))"
