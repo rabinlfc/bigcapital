@@ -15,13 +15,15 @@ export function AccountTransactionsFilterTabs() {
     setFilterTab(value);
   };
 
-  // Detarmines whether show the uncategorized transactions tab.
+  // Detarmines whether show the uncategorized transactions tab. The open tab is
+  // always shown, the bank accounts list opens it even if there is nothing left.
   const hasUncategorizedTransx = useMemo(
     () =>
+      filterTab === 'uncategorized' ||
       (bankAccountMetaSummary?.totalUncategorizedTransactions ?? 0) > 0 ||
       (bankAccountMetaSummary?.totalExcludedTransactions ?? 0) > 0 ||
       (bankAccountMetaSummary?.totalPendingTransactions ?? 0) > 0,
-    [bankAccountMetaSummary],
+    [bankAccountMetaSummary, filterTab],
   );
 
   return (

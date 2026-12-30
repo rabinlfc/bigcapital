@@ -10,6 +10,7 @@ import { useMemo, useState } from 'react';
 import intl from 'react-intl-universal';
 import { Link } from 'react-router-dom';
 import { CashFlowAccountActionsMenu } from './CashFlowAccountActionsMenu';
+import { getUncategorizedTransactionsPath } from './utils';
 import type { BankingAccountsListResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { Money } from '@/components';
@@ -92,7 +93,7 @@ function AccountCell({ account }: { account: CashflowAccountRow }) {
   return (
     <Link
       className="cashflow-account-link"
-      to={`/bank-accounts/${account.id}/transactions`}
+      to={getUncategorizedTransactionsPath(account.id)}
       onClick={(event) => event.stopPropagation()}
       title={details}
     >

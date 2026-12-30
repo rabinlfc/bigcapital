@@ -3915,5 +3915,7 @@
   "applied_filters.view": "View:",
   "applied_filters.sorted_by": "Sorted by",
   "applied_filters.ascending": "ascending",
-  "applied_filters.descending": "descending"
+  "applied_filters.descending": "descending",
+  "banking.last_fetched_at": "Last bank fetch",
+  "banking.never_fetched": "Never"
 }

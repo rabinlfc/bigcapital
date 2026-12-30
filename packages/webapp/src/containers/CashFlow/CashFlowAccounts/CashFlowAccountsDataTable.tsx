@@ -4,6 +4,7 @@ import { useHistory } from 'react-router-dom';
 import { CashFlowAccountActionsMenu } from './CashFlowAccountActionsMenu';
 import { useCashFlowAccountsContext } from './CashFlowAccountsProvider';
 import { useCashFlowAccountsTableColumns } from './components';
+import { getUncategorizedTransactionsPath } from './utils';
 import type { CashflowAccountRow } from './components';
 import { DashboardContentTable, EmptyStatus } from '@/components';
 import {
@@ -61,7 +62,7 @@ export function CashFlowAccountsDataTable() {
               ? undefined
               : onCellDetailClick(() =>
                   history.push(
-                    `/bank-accounts/${row.original.id}/transactions`,
+                    getUncategorizedTransactionsPath(row.original.id),
                   ),
                 ),
         })}

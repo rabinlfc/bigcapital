@@ -7,6 +7,7 @@ import {
   Classes,
 } from '@blueprintjs/core';
 import { CaretDownIcon } from '@blueprintjs/icons/next';
+import moment from 'moment';
 import React from 'react';
 import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
@@ -23,6 +24,8 @@ interface AccountDetailsBarProps {
   accountName?: string;
   formattedAmount?: string;
   bankBalanceFormatted?: string;
+  /** Null if never fetched, leave it out for the accounts without a bank feed. */
+  lastFetchedAt?: string | null;
   isLoading: boolean;
   showBalances?: boolean;
   onAccountSelect: (accountId: number) => void;
@@ -34,6 +37,7 @@ export function AccountDetailsBar({
   accountName,
   formattedAmount,
   bankBalanceFormatted,
+  lastFetchedAt,
   isLoading,
   showBalances = true,
   onAccountSelect,
@@ -88,11 +92,33 @@ export function AccountDetailsBar({
                   <SignedAmount value={bankBalanceFormatted} />
                 </AccountBalanceAmount>
               </AccountBalanceItemWrap>
+              {lastFetchedAt !== undefined && (
+                <LastFetchedAt value={lastFetchedAt} />
+              )}
             </>
           )}
         </>
       )}
     </AccountTransactionDetailsWrap>
+  );
+}
+
+/** Date and time of the last completed fetch of the bank feed. */
+function LastFetchedAt({ value }: { value: string | null }) {
+  const dateFormat = intl.get('date_formats.YYYY MMM DD');
+
+  return (
+    <AccountBalanceItemWrap
+      data-testId="last-bank-fetch"
+      title={value ? moment(value).fromNow() : undefined}
+    >
+      {intl.get('banking.last_fetched_at')}
+      <AccountBalanceAmount>
+        {value
+          ? moment(value).format(`${dateFormat}, LT`)
+          : intl.get('banking.never_fetched')}
+      </AccountBalanceAmount>
+    </AccountBalanceItemWrap>
   );
 }
 
@@ -126,6 +152,12 @@ export function AccountTransactionsDetailsBar() {
       accountName={currentAccount?.name}
       formattedAmount={currentAccount?.formattedAmount}
       bankBalanceFormatted={currentAccount?.bankBalanceFormatted}
+      lastFetchedAt={
+        // Kept after disconnecting the bank, as it tells how old the feed is.
+        currentAccount?.plaidAccountId || currentAccount?.lastFeedsUpdatedAt
+          ? currentAccount.lastFeedsUpdatedAt
+          : undefined
+      }
       isLoading={isCurrentAccountLoading}
       showBalances={hideAside}
       onAccountSelect={(id) => push(`/bank-accounts/${id}/transactions`)}

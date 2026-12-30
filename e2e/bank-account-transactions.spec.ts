@@ -300,3 +300,38 @@ test("the register loads the next page under its sticky finance header", async (
     table.getByText("Transaction #", { exact: true }),
   ).toBeInViewport();
 });
+
+/** The details bar tells how fresh the bank feed is, and when it never ran. */
+test("shows when the bank transactions were last fetched", async ({ page }) => {
+  await openRegister(page, 1);
+  const lastFetch = page.getByTestId("last-bank-fetch");
+  // The account is not connected to a bank feed.
+  await expect(lastFetch).toHaveCount(0);
+
+  let lastFetchedAt: string | null = "2026-05-20T15:30:00.000Z";
+  await page.route(
+    "**/api/accounts/101",
+    /**
+     * Supplies the account with a bank connection.
+     */
+    (route) =>
+      route.fulfill({
+        json: {
+          id: 101,
+          name: "Operating",
+          account_type: "bank",
+          currency_code: "USD",
+          plaid_account_id: "plaid-101",
+          last_feeds_updated_at: lastFetchedAt,
+        },
+      }),
+  );
+  await page.reload();
+  await expect(lastFetch).toContainText("Last bank fetch");
+  await expect(lastFetch).toContainText(/2026/);
+  await expect(lastFetch).toContainText(/\d:30/);
+
+  lastFetchedAt = null;
+  await page.reload();
+  await expect(lastFetch).toContainText("Never");
+});

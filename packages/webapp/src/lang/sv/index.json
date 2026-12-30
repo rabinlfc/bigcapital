@@ -3648,5 +3648,7 @@
   "applied_filters.view": "Vy:",
   "applied_filters.sorted_by": "Sorterat efter",
   "applied_filters.ascending": "stigande",
-  "applied_filters.descending": "fallande"
+  "applied_filters.descending": "fallande",
+  "banking.last_fetched_at": "Senaste bankhämtning",
+  "banking.never_fetched": "Aldrig"
 }

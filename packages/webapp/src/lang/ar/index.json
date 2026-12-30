@@ -3405,5 +3405,7 @@
   "applied_filters.view": "العرض:",
   "applied_filters.sorted_by": "مرتب حسب",
   "applied_filters.ascending": "تصاعدي",
-  "applied_filters.descending": "تنازلي"
+  "applied_filters.descending": "تنازلي",
+  "banking.last_fetched_at": "آخر جلب من البنك",
+  "banking.never_fetched": "أبدًا"
 }

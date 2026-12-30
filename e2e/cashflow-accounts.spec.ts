@@ -212,7 +212,8 @@ test("bank accounts show feed status, logos, balances, and account-specific acti
   ).toBeHidden();
   await page.keyboard.press("Escape");
   const transactions = operating.getByRole("link");
-  const transactionsPath = "/bank-accounts/101/transactions";
+  const transactionsPath =
+    "/bank-accounts/101/transactions?filter=uncategorized";
   await expect(transactions).toHaveAttribute("href", transactionsPath);
   await transactions.click();
   await expect(page).toHaveURL(transactionsPath);

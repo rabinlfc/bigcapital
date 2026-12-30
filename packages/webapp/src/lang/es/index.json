@@ -3037,5 +3037,7 @@
   "applied_filters.view": "Vista:",
   "applied_filters.sorted_by": "Ordenado por",
   "applied_filters.ascending": "ascendente",
-  "applied_filters.descending": "descendente"
+  "applied_filters.descending": "descendente",
+  "banking.last_fetched_at": "Última descarga del banco",
+  "banking.never_fetched": "Nunca"
 }
