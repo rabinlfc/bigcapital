@@ -11,7 +11,6 @@ import { DashboardPageContent } from '@/components';
 import { transformTableStateToQuery } from '@/utils';
 
 interface WithBillsActionsProps {
-  resetBillsTableState: () => void;
   resetBillsSelectedRows: () => void;
 }
 
@@ -22,16 +21,11 @@ interface BillsListProps
 function BillsListInner({
   billsTableState,
   billsTableStateChanged,
-  resetBillsTableState,
   resetBillsSelectedRows,
 }: BillsListProps) {
-  useEffect(
-    () => () => {
-      resetBillsTableState();
-      resetBillsSelectedRows();
-    },
-    [resetBillsSelectedRows, resetBillsTableState],
-  );
+  // The filters and the sorting are kept, so going back to the list shows it
+  // the way it was left.
+  useEffect(() => () => resetBillsSelectedRows(), [resetBillsSelectedRows]);
 
   return (
     <BillsListProvider

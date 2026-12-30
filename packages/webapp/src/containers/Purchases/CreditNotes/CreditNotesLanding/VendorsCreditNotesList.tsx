@@ -11,7 +11,6 @@ import { DashboardPageContent } from '@/components';
 import { transformTableStateToQuery } from '@/utils';
 
 interface WithVendorsCreditNotesActionsProps {
-  resetVendorsCreditNoteTableState: () => void;
   resetVendorsCreditNoteSelectedRows: () => void;
 }
 
@@ -25,15 +24,13 @@ interface VendorsCreditNotesListProps
 function VendorsCreditNotesListInner({
   vendorsCreditNoteTableState,
   vendorsCreditNoteTableStateChanged,
-  resetVendorsCreditNoteTableState,
   resetVendorsCreditNoteSelectedRows,
 }: VendorsCreditNotesListProps) {
+  // The filters and the sorting are kept, so going back to the list shows it
+  // the way it was left.
   React.useEffect(
-    () => () => {
-      resetVendorsCreditNoteTableState();
-      resetVendorsCreditNoteSelectedRows();
-    },
-    [resetVendorsCreditNoteSelectedRows, resetVendorsCreditNoteTableState],
+    () => () => resetVendorsCreditNoteSelectedRows(),
+    [resetVendorsCreditNoteSelectedRows],
   );
 
   return (

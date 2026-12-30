@@ -23,15 +23,13 @@ interface InvoicesListProps
 function InvoicesListInner({
   invoicesTableState,
   invoicesTableStateChanged,
-  resetInvoicesTableState,
   resetInvoicesSelectedRows,
 }: InvoicesListProps) {
+  // The filters and the sorting are kept, so going back to the list shows it
+  // the way it was left.
   React.useEffect(
-    () => () => {
-      resetInvoicesTableState();
-      resetInvoicesSelectedRows();
-    },
-    [resetInvoicesSelectedRows, resetInvoicesTableState],
+    () => () => resetInvoicesSelectedRows(),
+    [resetInvoicesSelectedRows],
   );
 
   return (

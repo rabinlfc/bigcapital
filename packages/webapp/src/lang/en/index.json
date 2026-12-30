@@ -3907,5 +3907,13 @@
   "gmail_invoices.error.gmail": "Gmail couldn't be reached. Try again later.",
   "gmail_invoices.error.local_ai": "The local AI couldn't be reached. Check that it's running, then fetch again to continue.",
   "gmail_invoices.error.storage_full": "The browser storage is full, the list couldn't be saved.",
-  "gmail_invoices.error.unknown": "Something went wrong. Try again."
+  "gmail_invoices.error.unknown": "Something went wrong. Try again.",
+  "applied_filters.label": "Applied filters",
+  "applied_filters.remove": "Remove filter: {filter}",
+  "applied_filters.clear_all": "Clear all",
+  "applied_filters.search": "Search:",
+  "applied_filters.view": "View:",
+  "applied_filters.sorted_by": "Sorted by",
+  "applied_filters.ascending": "ascending",
+  "applied_filters.descending": "descending"
 }

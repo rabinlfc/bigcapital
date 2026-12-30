@@ -3397,5 +3397,13 @@
   "gmail_invoices.error.gmail": "تعذر الوصول إلى Gmail. حاول لاحقًا.",
   "gmail_invoices.error.local_ai": "تعذر الوصول إلى الذكاء الاصطناعي المحلي. تأكد من تشغيله ثم اجلب مرة أخرى للمتابعة.",
   "gmail_invoices.error.storage_full": "مساحة تخزين المتصفح ممتلئة، تعذر حفظ القائمة.",
-  "gmail_invoices.error.unknown": "حدث خطأ ما. حاول مرة أخرى."
+  "gmail_invoices.error.unknown": "حدث خطأ ما. حاول مرة أخرى.",
+  "applied_filters.label": "عوامل التصفية المطبقة",
+  "applied_filters.remove": "إزالة عامل التصفية: {filter}",
+  "applied_filters.clear_all": "مسح الكل",
+  "applied_filters.search": "بحث:",
+  "applied_filters.view": "العرض:",
+  "applied_filters.sorted_by": "مرتب حسب",
+  "applied_filters.ascending": "تصاعدي",
+  "applied_filters.descending": "تنازلي"
 }

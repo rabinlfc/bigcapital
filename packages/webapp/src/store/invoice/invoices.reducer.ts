@@ -2,6 +2,7 @@ import { createReducer } from '@reduxjs/toolkit';
 import { persistReducer, purgeStoredState } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import type { TableQuery } from '@/store/store.types';
+import { createTableStateTransform } from '@/store/table-state.persist';
 import { createTableStateReducers } from '@/store/table-state.reducer';
 import {
   RESET,
@@ -32,7 +33,8 @@ const STORAGE_KEY = 'bigcapital:invoices';
 
 const CONFIG = {
   key: STORAGE_KEY,
-  whitelist: [],
+  whitelist: ['tableState'],
+  transforms: [createTableStateTransform(defaultTableQuery)],
   storage,
 };
 

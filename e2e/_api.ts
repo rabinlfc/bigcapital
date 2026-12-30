@@ -442,6 +442,28 @@ export async function createOpenedBillViaApi(
   });
 }
 
+/** Creates an open credit of the vendor for the given item. */
+export async function createVendorCreditViaApi(
+  apiBase: string,
+  auth: ApiAuth,
+  input: Pick<BillSeedInput, 'vendorId' | 'itemId' | 'rate' | 'date'> & {
+    vendorCreditNumber?: string;
+  },
+): Promise<any> {
+  return send(apiBase, auth, `${API_PREFIX}/vendor-credits`, {
+    method: 'POST',
+    body: JSON.stringify({
+      vendorId: input.vendorId,
+      vendorCreditDate: input.date ?? today(),
+      vendorCreditNumber: input.vendorCreditNumber ?? `E2E-VC-${Date.now()}`,
+      open: true,
+      entries: [
+        { index: 1, itemId: input.itemId, rate: input.rate, quantity: 1 },
+      ],
+    }),
+  });
+}
+
 /**
  * Creates a published inventory adjustment (increment). This records an IN
  * cost lot for the item, which feeds the inventory valuation and inventory

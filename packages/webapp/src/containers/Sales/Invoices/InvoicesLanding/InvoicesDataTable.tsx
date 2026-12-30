@@ -20,6 +20,7 @@ import { createDashboardListTable } from '@/components/Datatable/DashboardListTa
 import { DRAWERS } from '@/constants/drawers';
 import { isSmallTableSize, TABLES } from '@/constants/tables';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
+import { AppliedFilters } from '@/containers/AppliedFilters/AppliedFilters';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 
@@ -60,6 +61,7 @@ function InvoicesDataTableInner({
 
   const {
     invoices,
+    invoicesFields,
     pagination,
     isEmptyStatus,
     isInvoicesLoading,
@@ -115,19 +117,26 @@ function InvoicesDataTableInner({
   };
 
   return (
-    <Table
-      columns={columns}
-      data={invoices}
-      total={pagination?.total}
-      loading={isInvoicesLoading}
-      fetching={isInvoicesFetching}
-      compact={isSmallTableSize(invoiceSettings?.tableSize)}
-      query={invoicesTableState}
-      setQuery={setInvoicesTableState}
-      selectedIds={invoicesSelectedRows}
-      setSelectedIds={setInvoicesSelectedRows}
-      actions={actions}
-    />
+    <>
+      <AppliedFilters
+        query={invoicesTableState}
+        setQuery={setInvoicesTableState}
+        fields={invoicesFields}
+      />
+      <Table
+        columns={columns}
+        data={invoices}
+        total={pagination?.total}
+        loading={isInvoicesLoading}
+        fetching={isInvoicesFetching}
+        compact={isSmallTableSize(invoiceSettings?.tableSize)}
+        query={invoicesTableState}
+        setQuery={setInvoicesTableState}
+        selectedIds={invoicesSelectedRows}
+        setSelectedIds={setInvoicesSelectedRows}
+        actions={actions}
+      />
+    </>
   );
 }
 

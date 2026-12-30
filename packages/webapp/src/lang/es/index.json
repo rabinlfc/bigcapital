@@ -3029,5 +3029,13 @@
   "gmail_invoices.error.gmail": "No se pudo conectar con Gmail. Inténtelo más tarde.",
   "gmail_invoices.error.local_ai": "No se pudo conectar con la IA local. Compruebe que esté en ejecución y busque de nuevo para continuar.",
   "gmail_invoices.error.storage_full": "El almacenamiento del navegador está lleno, no se pudo guardar la lista.",
-  "gmail_invoices.error.unknown": "Algo salió mal. Inténtelo de nuevo."
+  "gmail_invoices.error.unknown": "Algo salió mal. Inténtelo de nuevo.",
+  "applied_filters.label": "Filtros aplicados",
+  "applied_filters.remove": "Quitar filtro: {filter}",
+  "applied_filters.clear_all": "Borrar todo",
+  "applied_filters.search": "Búsqueda:",
+  "applied_filters.view": "Vista:",
+  "applied_filters.sorted_by": "Ordenado por",
+  "applied_filters.ascending": "ascendente",
+  "applied_filters.descending": "descendente"
 }

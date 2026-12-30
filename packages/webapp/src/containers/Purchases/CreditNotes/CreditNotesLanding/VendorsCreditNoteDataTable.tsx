@@ -19,6 +19,7 @@ import { createDashboardListTable } from '@/components/Datatable/DashboardListTa
 import { DRAWERS } from '@/constants/drawers';
 import { isSmallTableSize, TABLES } from '@/constants/tables';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
+import { AppliedFilters } from '@/containers/AppliedFilters/AppliedFilters';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
@@ -60,6 +61,8 @@ function VendorsCreditNoteDataTableInner({
 
   const {
     vendorCredits,
+    VendorCreditsViews,
+    fields,
     pagination,
     isEmptyStatus,
     isVendorCreditsFetching,
@@ -98,26 +101,34 @@ function VendorsCreditNoteDataTableInner({
   };
 
   return (
-    <Table
-      columns={columns}
-      data={vendorCredits}
-      total={pagination?.total}
-      loading={isVendorCreditsLoading}
-      fetching={isVendorCreditsFetching}
-      compact={isSmallTableSize(vendorCreditSettings?.tableSize)}
-      query={vendorsCreditNoteTableState}
-      setQuery={setVendorsCreditNoteTableState}
-      selectedIds={vendorsCreditNoteSelectedRows}
-      setSelectedIds={setVendorsCreditNoteSelectedRows}
-      actions={{
-        onViewDetails: handleViewDetailVendorCredit,
-        onDelete: handleDeleteVendorCreditNote,
-        onEdit: hanldeEditVendorCreditNote,
-        onRefund: handleRefundCreditVendor,
-        onOpen: handleOpenCreditNote,
-        onReconcile: handleReconcileVendorCredit,
-      }}
-    />
+    <>
+      <AppliedFilters
+        query={vendorsCreditNoteTableState}
+        setQuery={setVendorsCreditNoteTableState}
+        fields={fields}
+        views={VendorCreditsViews}
+      />
+      <Table
+        columns={columns}
+        data={vendorCredits}
+        total={pagination?.total}
+        loading={isVendorCreditsLoading}
+        fetching={isVendorCreditsFetching}
+        compact={isSmallTableSize(vendorCreditSettings?.tableSize)}
+        query={vendorsCreditNoteTableState}
+        setQuery={setVendorsCreditNoteTableState}
+        selectedIds={vendorsCreditNoteSelectedRows}
+        setSelectedIds={setVendorsCreditNoteSelectedRows}
+        actions={{
+          onViewDetails: handleViewDetailVendorCredit,
+          onDelete: handleDeleteVendorCreditNote,
+          onEdit: hanldeEditVendorCreditNote,
+          onRefund: handleRefundCreditVendor,
+          onOpen: handleOpenCreditNote,
+          onReconcile: handleReconcileVendorCredit,
+        }}
+      />
+    </>
   );
 }
 

@@ -3640,5 +3640,13 @@
   "gmail_invoices.error.gmail": "Gmail kunde inte nås. Försök igen senare.",
   "gmail_invoices.error.local_ai": "Den lokala AI:n kunde inte nås. Kontrollera att den körs och hämta igen för att fortsätta.",
   "gmail_invoices.error.storage_full": "Webbläsarens lagring är full, listan kunde inte sparas.",
-  "gmail_invoices.error.unknown": "Något gick fel. Försök igen."
+  "gmail_invoices.error.unknown": "Något gick fel. Försök igen.",
+  "applied_filters.label": "Aktiva filter",
+  "applied_filters.remove": "Ta bort filter: {filter}",
+  "applied_filters.clear_all": "Rensa alla",
+  "applied_filters.search": "Sökning:",
+  "applied_filters.view": "Vy:",
+  "applied_filters.sorted_by": "Sorterat efter",
+  "applied_filters.ascending": "stigande",
+  "applied_filters.descending": "fallande"
 }

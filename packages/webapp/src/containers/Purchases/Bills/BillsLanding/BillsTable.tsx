@@ -22,6 +22,7 @@ import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import { isSmallTableSize, TABLES } from '@/constants/tables';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
+import { AppliedFilters } from '@/containers/AppliedFilters/AppliedFilters';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 
@@ -57,6 +58,7 @@ function BillsDataTable({
 }: BillsDataTableProps) {
   const {
     bills,
+    fields,
     pagination,
     isBillsLoading,
     isBillsFetching,
@@ -118,28 +120,35 @@ function BillsDataTable({
   }
 
   return (
-    <Table
-      columns={columns}
-      data={bills}
-      total={pagination?.total}
-      loading={isBillsLoading}
-      fetching={isBillsFetching}
-      compact={isSmallTableSize(billSettings?.tableSize)}
-      query={billsTableState}
-      setQuery={setBillsTableState}
-      selectedIds={billsSelectedRows}
-      setSelectedIds={setBillsSelectedRows}
-      actions={{
-        onDelete: handleDeleteBill,
-        onEdit: handleEditBill,
-        onOpen: handleOpenBill,
-        onQuick: handleQuickPaymentMade,
-        onAllocateLandedCost: handleAllocateLandedCost,
-        onViewDetails: handleViewDetailBill,
-        onConvert: handleConvertToVendorCredit,
-        onDuplicate: handleDuplicateBill,
-      }}
-    />
+    <>
+      <AppliedFilters
+        query={billsTableState}
+        setQuery={setBillsTableState}
+        fields={fields}
+      />
+      <Table
+        columns={columns}
+        data={bills}
+        total={pagination?.total}
+        loading={isBillsLoading}
+        fetching={isBillsFetching}
+        compact={isSmallTableSize(billSettings?.tableSize)}
+        query={billsTableState}
+        setQuery={setBillsTableState}
+        selectedIds={billsSelectedRows}
+        setSelectedIds={setBillsSelectedRows}
+        actions={{
+          onDelete: handleDeleteBill,
+          onEdit: handleEditBill,
+          onOpen: handleOpenBill,
+          onQuick: handleQuickPaymentMade,
+          onAllocateLandedCost: handleAllocateLandedCost,
+          onViewDetails: handleViewDetailBill,
+          onConvert: handleConvertToVendorCredit,
+          onDuplicate: handleDuplicateBill,
+        }}
+      />
+    </>
   );
 }
 
