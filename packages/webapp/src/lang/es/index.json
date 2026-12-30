@@ -3053,5 +3053,14 @@
   "documents.attach_load_failed": "No se pudieron cargar las transacciones.",
   "documents.attach_success": "El documento se ha adjuntado a {number}.",
   "documents.attach_failed": "No se pudo adjuntar el documento.",
-  "documents.attach_already_linked": "El documento ya está adjunto a esta transacción."
+  "documents.attach_already_linked": "El documento ya está adjunto a esta transacción.",
+  "report.account_transactions.title": "Transacciones de la cuenta",
+  "report.account_transactions.heading": "Transacciones de {account}",
+  "report.account_transactions.date_range": "Del {fromDate} al {toDate}",
+  "report.account_transactions.contact": "Cliente / Proveedor",
+  "report.account_transactions.view": "Ver las transacciones en una pestaña nueva",
+  "report.account_transactions.empty": "No hay transacciones en estas fechas.",
+  "report.account_transactions.load_error": "No se pudieron cargar las transacciones de la cuenta.",
+  "report.account_transactions.no_access": "No tiene permiso para ver las transacciones de la cuenta.",
+  "report.account_transactions.no_account": "Abra esta página desde un importe del informe de pérdidas y ganancias."
 }

@@ -3664,5 +3664,14 @@
   "documents.attach_load_failed": "Transaktionerna kunde inte läsas in.",
   "documents.attach_success": "Dokumentet har bifogats till {number}.",
   "documents.attach_failed": "Dokumentet kunde inte bifogas.",
-  "documents.attach_already_linked": "Dokumentet är redan bifogat till den här transaktionen."
+  "documents.attach_already_linked": "Dokumentet är redan bifogat till den här transaktionen.",
+  "report.account_transactions.title": "Kontotransaktioner",
+  "report.account_transactions.heading": "Transaktioner för {account}",
+  "report.account_transactions.date_range": "Från {fromDate} till {toDate}",
+  "report.account_transactions.contact": "Kund / Leverantör",
+  "report.account_transactions.view": "Visa transaktionerna i en ny flik",
+  "report.account_transactions.empty": "Inga transaktioner under dessa datum.",
+  "report.account_transactions.load_error": "Det gick inte att läsa in kontotransaktionerna.",
+  "report.account_transactions.no_access": "Du saknar behörighet att visa kontotransaktionerna.",
+  "report.account_transactions.no_account": "Öppna den här sidan från ett belopp i resultatrapporten."
 }

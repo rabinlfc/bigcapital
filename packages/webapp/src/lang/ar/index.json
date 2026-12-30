@@ -3421,5 +3421,14 @@
   "documents.attach_load_failed": "تعذّر تحميل المعاملات.",
   "documents.attach_success": "تم إرفاق المستند بـ {number}.",
   "documents.attach_failed": "تعذّر إرفاق المستند.",
-  "documents.attach_already_linked": "المستند مرفق بهذه المعاملة بالفعل."
+  "documents.attach_already_linked": "المستند مرفق بهذه المعاملة بالفعل.",
+  "report.account_transactions.title": "معاملات الحساب",
+  "report.account_transactions.heading": "معاملات {account}",
+  "report.account_transactions.date_range": "من {fromDate} إلى {toDate}",
+  "report.account_transactions.contact": "العميل / المورد",
+  "report.account_transactions.view": "عرض المعاملات في علامة تبويب جديدة",
+  "report.account_transactions.empty": "لا توجد معاملات في هذه التواريخ.",
+  "report.account_transactions.load_error": "تعذّر تحميل معاملات الحساب.",
+  "report.account_transactions.no_access": "ليس لديك صلاحية لعرض معاملات الحساب.",
+  "report.account_transactions.no_account": "افتح هذه الصفحة من أحد المبالغ في تقرير الأرباح والخسائر."
 }

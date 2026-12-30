@@ -3,6 +3,7 @@ export const BALANCE_SHEET = 'BALANCE-SHEET';
 export const TRIAL_BALANCE_SHEET = 'TRIAL-BALANCE-SHEET';
 export const PROFIT_LOSS_SHEET = 'PROFIT-LOSS-SHEET';
 export const GENERAL_LEDGER = 'GENERAL-LEDGER';
+export const ACCOUNT_TRANSACTIONS_REPORT = 'ACCOUNT-TRANSACTIONS-REPORT';
 export const RECONCILIATION_STATUS = 'RECONCILIATION-STATUS';
 export const JOURNAL = 'JOURNAL';
 export const AR_AGING_SUMMARY = 'AR-AGING-SUMMARY';
@@ -34,6 +35,8 @@ export const financialReportsKeys = {
     [FINANCIAL_REPORT, PROFIT_LOSS_SHEET, query] as const,
   generalLedger: (query?: Record<string, unknown>) =>
     [FINANCIAL_REPORT, GENERAL_LEDGER, query] as const,
+  accountTransactions: (query?: Record<string, unknown>) =>
+    [FINANCIAL_REPORT, ACCOUNT_TRANSACTIONS_REPORT, query] as const,
   reconciliationStatus: (query?: Record<string, unknown>) =>
     query
       ? ([FINANCIAL_REPORT, RECONCILIATION_STATUS, query] as const)

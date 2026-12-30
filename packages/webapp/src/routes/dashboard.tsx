@@ -520,6 +520,17 @@ const buildDashboardRoutes = () => [
     sidebarExpand: false,
   },
   {
+    path: '/financial-reports/account-transactions',
+    component: lazy(() =>
+      import(
+        '@/containers/FinancialStatements/AccountTransactionsReport/AccountTransactionsReport'
+      ).then((m) => ({ default: m.AccountTransactionsReport })),
+    ),
+    breadcrumb: intl.get('report.account_transactions.title'),
+    pageTitle: intl.get('report.account_transactions.title'),
+    sidebarExpand: false,
+  },
+  {
     path: '/financial-reports/expense-details',
     component: lazy(() =>
       import(

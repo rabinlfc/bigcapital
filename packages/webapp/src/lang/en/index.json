@@ -3931,5 +3931,14 @@
   "documents.attach_load_failed": "The transactions couldn't be loaded.",
   "documents.attach_success": "The document has been attached to {number}.",
   "documents.attach_failed": "The document couldn't be attached.",
-  "documents.attach_already_linked": "The document is already attached to this transaction."
+  "documents.attach_already_linked": "The document is already attached to this transaction.",
+  "report.account_transactions.title": "Account Transactions",
+  "report.account_transactions.heading": "Transactions of {account}",
+  "report.account_transactions.date_range": "From {fromDate} to {toDate}",
+  "report.account_transactions.contact": "Customer / Vendor",
+  "report.account_transactions.view": "View the transactions in a new tab",
+  "report.account_transactions.empty": "No transactions in these dates.",
+  "report.account_transactions.load_error": "Could not load the account transactions.",
+  "report.account_transactions.no_access": "You do not have permission to view the account transactions.",
+  "report.account_transactions.no_account": "Open this page from an amount in the Profit & Loss report."
 }

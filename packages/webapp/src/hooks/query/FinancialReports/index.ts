@@ -4,6 +4,7 @@ export * from './use-trial-balance-sheet';
 export * from './use-cashflow-sheet';
 export * from './use-profit-loss-sheet';
 export * from './use-general-ledger';
+export * from './use-account-transactions-report';
 export * from './use-journal-sheet';
 export * from './use-ap-aging-summary';
 export * from './use-ar-aging-summary';

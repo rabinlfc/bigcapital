@@ -1,17 +1,26 @@
 import * as A from 'fp-ts/Array';
 import { pipe } from 'fp-ts/function';
 import { useMemo } from 'react';
+import { AccountAmountCell } from './ProfitLossSheet/AccountAmountCell';
 import type {
   BalanceSheetColumnKey,
   ProfitLossColumnKey,
 } from '@bigcapital/sdk-ts';
+import type { ComponentType } from 'react';
 import { Align } from '@/constants';
 import { getColumnWidth } from '@/utils';
+
+/** The first and last day of the ledger entries a column sums up. */
+interface ColumnDateRange {
+  fromDate: string;
+  toDate: string;
+}
 
 export interface ReportColumn {
   key: string;
   label: string;
   cellIndex?: number;
+  dateRange?: ColumnDateRange;
   children?: ReportColumn[];
 }
 
@@ -27,6 +36,8 @@ export interface StatementColumn {
   textOverview?: boolean;
   disableSortBy?: boolean;
   money?: boolean;
+  dateRange?: ColumnDateRange;
+  Cell?: ComponentType<any>;
   columns?: StatementColumn[];
 }
 
@@ -96,6 +107,8 @@ interface FinancialColumnOptions {
   spacing: number;
   percentageKeys: (BalanceSheetColumnKey | ProfitLossColumnKey)[];
   fallback: ColumnMapper;
+  /** Renders the amounts that can be traced to their transactions. */
+  AmountCell?: StatementColumn['Cell'];
 }
 
 /**
@@ -105,6 +118,7 @@ function financialColumns({
   spacing,
   percentageKeys,
   fallback,
+  AmountCell,
 }: FinancialColumnOptions) {
   const moneyKeys = new Set<string>([...comparisonKeys, ...percentageKeys]);
 
@@ -126,6 +140,11 @@ function financialColumns({
         align: Align.Right,
         textOverview: true,
         money: true,
+        ...(AmountCell &&
+          column.dateRange && {
+            dateRange: column.dateRange,
+            Cell: AmountCell,
+          }),
       };
     };
 
@@ -210,4 +229,5 @@ export const profitLossColumns = financialColumns({
     'percentage_expenses',
   ],
   fallback: (column) => column,
+  AmountCell: AccountAmountCell,
 });
