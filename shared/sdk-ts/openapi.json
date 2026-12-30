@@ -6469,6 +6469,9 @@
         "responses": {
           "200": {
             "description": "The document has been linked successfully"
+          },
+          "403": {
+            "description": "The user is not allowed to edit the transaction"
           }
         },
         "tags": [
@@ -23134,6 +23137,103 @@
         ]
       }
     },
+    "/api/reports/account-transactions": {
+      "get": {
+        "operationId": "AccountTransactionsReportController_getAccountTransactions",
+        "summary": "Get the transactions that make up the amount of an account",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "accountId",
+            "required": true,
+            "in": "query",
+            "description": "Id of the account, its sub-accounts are included",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "fromDate",
+            "required": false,
+            "in": "query",
+            "description": "First transaction date, inclusive",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "name": "toDate",
+            "required": false,
+            "in": "query",
+            "description": "Last transaction date, inclusive",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "name": "basis",
+            "required": false,
+            "in": "query",
+            "description": "Accounting basis, the one of the organization by default",
+            "schema": {
+              "enum": [
+                "cash",
+                "accrual"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchesIds",
+            "required": false,
+            "in": "query",
+            "description": "Ids of the branches, all of them by default",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The transactions of the account and its sub-accounts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountTransactionsReportResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
     "/api/reports/reconciliation-status": {
       "get": {
         "operationId": "ReconciliationStatusController_getReconciliationStatus",
@@ -36805,9 +36905,11 @@
             "example": "$5,000.00"
           },
           "lastFeedsUpdatedAt": {
-            "type": "object",
+            "type": "string",
             "description": "The last feeds update timestamp",
-            "example": "2024-03-20T10:30:00Z"
+            "example": "2024-03-20T10:30:00Z",
+            "format": "date-time",
+            "nullable": true
           },
           "lastFeedsUpdatedAtFormatted": {
             "type": "string",
@@ -39123,7 +39225,34 @@
       },
       "LinkAttachmentDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "modelRef": {
+            "type": "string",
+            "description": "Type of the transaction to attach the document to",
+            "enum": [
+              "Bill",
+              "BillPayment",
+              "CreditNote",
+              "Expense",
+              "ManualJournal",
+              "PaymentReceived",
+              "SaleEstimate",
+              "SaleInvoice",
+              "SaleReceipt",
+              "VendorCredit"
+            ],
+            "example": "Bill"
+          },
+          "modelId": {
+            "type": "number",
+            "description": "Id of the transaction",
+            "example": 1
+          }
+        },
+        "required": [
+          "modelRef",
+          "modelId"
+        ]
       },
       "UnlinkAttachmentDto": {
         "type": "object",
@@ -48739,9 +48868,11 @@
             "example": "$5,000.00"
           },
           "lastFeedsUpdatedAt": {
-            "type": "object",
+            "type": "string",
             "description": "The last feeds update timestamp",
-            "example": "2024-03-20T10:30:00Z"
+            "example": "2024-03-20T10:30:00Z",
+            "format": "date-time",
+            "nullable": true
           },
           "lastFeedsUpdatedAtFormatted": {
             "type": "string",
@@ -51646,6 +51777,25 @@
           "meta"
         ]
       },
+      "FinancialColumnDateRangeDto": {
+        "type": "object",
+        "properties": {
+          "fromDate": {
+            "type": "string",
+            "description": "First day, inclusive",
+            "format": "date"
+          },
+          "toDate": {
+            "type": "string",
+            "description": "Last day, inclusive",
+            "format": "date"
+          }
+        },
+        "required": [
+          "fromDate",
+          "toDate"
+        ]
+      },
       "FinancialTableColumnDto": {
         "type": "object",
         "properties": {
@@ -51660,6 +51810,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -51700,6 +51858,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -52015,6 +52181,14 @@
             "type": "number",
             "description": "Cell position index"
           },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
+          },
           "children": {
             "description": "Nested column definitions",
             "type": "array",
@@ -52261,6 +52435,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -52551,6 +52733,14 @@
             "type": "number",
             "description": "Cell position index"
           },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
+          },
           "children": {
             "description": "Nested column definitions",
             "type": "array",
@@ -52804,6 +52994,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -53082,6 +53280,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -53469,6 +53675,14 @@
             "type": "number",
             "description": "Cell position index"
           },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
+          },
           "children": {
             "description": "Nested column definitions",
             "type": "array",
@@ -53536,6 +53750,178 @@
         "required": [
           "table",
           "query",
+          "meta"
+        ]
+      },
+      "AccountTransactionsReportAccountDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "code"
+        ]
+      },
+      "AccountTransactionsReportEntryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "Ledger entry ID"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "formattedDate": {
+            "type": "string"
+          },
+          "referenceType": {
+            "type": "string",
+            "example": "Bill"
+          },
+          "referenceId": {
+            "type": "number",
+            "description": "Id of the bill, invoice or other transaction"
+          },
+          "transactionType": {
+            "type": "string",
+            "description": "Translated type of the transaction"
+          },
+          "transactionNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "referenceNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactName": {
+            "type": "string",
+            "description": "Customer or vendor of the transaction",
+            "nullable": true
+          },
+          "accountName": {
+            "type": "string",
+            "description": "The account, or its sub-account"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in the base currency, negative when it reduces the account"
+          },
+          "formattedAmount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "formattedDate",
+          "referenceType",
+          "referenceId",
+          "transactionType",
+          "transactionNumber",
+          "referenceNumber",
+          "contactName",
+          "accountName",
+          "description",
+          "amount",
+          "formattedAmount"
+        ]
+      },
+      "AccountTransactionsReportMetaDto": {
+        "type": "object",
+        "properties": {
+          "organizationName": {
+            "type": "string",
+            "description": "Organization name"
+          },
+          "baseCurrency": {
+            "type": "string",
+            "description": "Base currency code"
+          },
+          "dateFormat": {
+            "type": "string",
+            "description": "Date format string"
+          },
+          "isCostComputeRunning": {
+            "type": "boolean",
+            "description": "Whether cost computation is running"
+          },
+          "sheetName": {
+            "type": "string",
+            "description": "Sheet name"
+          },
+          "formattedFromDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "formattedToDate": {
+            "type": "string",
+            "nullable": true
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "accrual"
+            ]
+          }
+        },
+        "required": [
+          "organizationName",
+          "baseCurrency",
+          "dateFormat",
+          "isCostComputeRunning",
+          "sheetName",
+          "formattedFromDate",
+          "formattedToDate",
+          "basis"
+        ]
+      },
+      "AccountTransactionsReportResponseDto": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "$ref": "#/components/schemas/AccountTransactionsReportAccountDto"
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountTransactionsReportEntryDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Sum of the transactions amounts"
+          },
+          "formattedTotal": {
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/AccountTransactionsReportMetaDto"
+          }
+        },
+        "required": [
+          "account",
+          "transactions",
+          "total",
+          "formattedTotal",
           "meta"
         ]
       },
@@ -54057,6 +54443,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -55134,6 +55528,14 @@
             "type": "number",
             "description": "Cell position index"
           },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
+          },
           "children": {
             "description": "Nested column definitions",
             "type": "array",
@@ -55400,6 +55802,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -55764,6 +56174,14 @@
             "type": "number",
             "description": "Cell position index"
           },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
+          },
           "children": {
             "description": "Nested column definitions",
             "type": "array",
@@ -56014,6 +56432,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -56374,6 +56800,14 @@
             "type": "number",
             "description": "Cell position index"
           },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
+          },
           "children": {
             "description": "Nested column definitions",
             "type": "array",
@@ -56620,6 +57054,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",
@@ -56965,6 +57407,14 @@
             "type": "number",
             "description": "Cell position index"
           },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
+          },
           "children": {
             "description": "Nested column definitions",
             "type": "array",
@@ -57090,6 +57540,13 @@
           },
           "accountsIds": {
             "description": "Account IDs to include",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "branchesIds": {
+            "description": "Branch IDs to include, all of them if not given",
             "type": "array",
             "items": {
               "type": "number"
@@ -57436,6 +57893,14 @@
             "type": "number",
             "description": "Cell position index"
           },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
+          },
           "children": {
             "description": "Nested column definitions",
             "type": "array",
@@ -57740,6 +58205,14 @@
           "cellIndex": {
             "type": "number",
             "description": "Cell position index"
+          },
+          "dateRange": {
+            "description": "Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FinancialColumnDateRangeDto"
+              }
+            ]
           },
           "children": {
             "description": "Nested column definitions",

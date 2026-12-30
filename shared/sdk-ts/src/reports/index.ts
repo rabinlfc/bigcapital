@@ -5,6 +5,7 @@ export * from "./trial-balance";
 export * from "./profit-loss";
 export * from "./cashflow";
 export * from "./general-ledger";
+export * from "./account-transactions";
 export * from "./journal";
 export * from "./receivable-aging";
 export * from "./payable-aging";

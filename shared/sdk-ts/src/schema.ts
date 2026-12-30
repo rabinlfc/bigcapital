@@ -5305,6 +5305,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/reports/account-transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get the transactions that make up the amount of an account */
+        get: operations["AccountTransactionsReportController_getAccountTransactions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/reports/reconciliation-status": {
         parameters: {
             query?: never;
@@ -9200,10 +9217,11 @@ export interface components {
              */
             bankBalanceFormatted: string;
             /**
+             * Format: date-time
              * @description The last feeds update timestamp
              * @example 2024-03-20T10:30:00Z
              */
-            lastFeedsUpdatedAt: Record<string, never>;
+            lastFeedsUpdatedAt: string | null;
             /**
              * @description The formatted last feeds update timestamp
              * @example Mar 20, 2024 10:30 AM
@@ -10670,7 +10688,19 @@ export interface components {
              */
             maxFileSize: number | null;
         };
-        LinkAttachmentDto: Record<string, never>;
+        LinkAttachmentDto: {
+            /**
+             * @description Type of the transaction to attach the document to
+             * @example Bill
+             * @enum {string}
+             */
+            modelRef: "Bill" | "BillPayment" | "CreditNote" | "Expense" | "ManualJournal" | "PaymentReceived" | "SaleEstimate" | "SaleInvoice" | "SaleReceipt" | "VendorCredit";
+            /**
+             * @description Id of the transaction
+             * @example 1
+             */
+            modelId: number;
+        };
         UnlinkAttachmentDto: Record<string, never>;
         TaxRateResponseDto: {
             /**
@@ -16957,10 +16987,11 @@ export interface components {
              */
             bankBalanceFormatted: string;
             /**
+             * Format: date-time
              * @description The last feeds update timestamp
              * @example 2024-03-20T10:30:00Z
              */
-            lastFeedsUpdatedAt: Record<string, never>;
+            lastFeedsUpdatedAt: string | null;
             /**
              * @description The formatted last feeds update timestamp
              * @example Mar 20, 2024 10:30 AM
@@ -18634,6 +18665,18 @@ export interface components {
             /** @description Report metadata */
             meta: components["schemas"]["BalanceSheetMetaDto"];
         };
+        FinancialColumnDateRangeDto: {
+            /**
+             * Format: date
+             * @description First day, inclusive
+             */
+            fromDate: string;
+            /**
+             * Format: date
+             * @description Last day, inclusive
+             */
+            toDate: string;
+        };
         FinancialTableColumnDto: {
             /** @description Column key */
             key: string;
@@ -18641,6 +18684,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -18654,6 +18699,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -18753,6 +18800,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -18835,6 +18884,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -18920,6 +18971,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -18997,6 +19050,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -19084,6 +19139,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -19214,6 +19271,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -19230,6 +19289,58 @@ export interface components {
             query: components["schemas"]["GeneralLedgerQueryResponseDto"];
             /** @description Report metadata */
             meta: components["schemas"]["GeneralLedgerMetaDto"];
+        };
+        AccountTransactionsReportAccountDto: {
+            id: number;
+            name: string;
+            code: string | null;
+        };
+        AccountTransactionsReportEntryDto: {
+            /** @description Ledger entry ID */
+            id: number;
+            /** Format: date */
+            date: string;
+            formattedDate: string;
+            /** @example Bill */
+            referenceType: string;
+            /** @description Id of the bill, invoice or other transaction */
+            referenceId: number;
+            /** @description Translated type of the transaction */
+            transactionType: string;
+            transactionNumber: string | null;
+            referenceNumber: string | null;
+            /** @description Customer or vendor of the transaction */
+            contactName: string | null;
+            /** @description The account, or its sub-account */
+            accountName: string;
+            description: string | null;
+            /** @description Amount in the base currency, negative when it reduces the account */
+            amount: number;
+            formattedAmount: string;
+        };
+        AccountTransactionsReportMetaDto: {
+            /** @description Organization name */
+            organizationName: string;
+            /** @description Base currency code */
+            baseCurrency: string;
+            /** @description Date format string */
+            dateFormat: string;
+            /** @description Whether cost computation is running */
+            isCostComputeRunning: boolean;
+            /** @description Sheet name */
+            sheetName: string;
+            formattedFromDate: string | null;
+            formattedToDate: string | null;
+            /** @enum {string} */
+            basis: "cash" | "accrual";
+        };
+        AccountTransactionsReportResponseDto: {
+            account: components["schemas"]["AccountTransactionsReportAccountDto"];
+            transactions: components["schemas"]["AccountTransactionsReportEntryDto"][];
+            /** @description Sum of the transactions amounts */
+            total: number;
+            formattedTotal: string;
+            meta: components["schemas"]["AccountTransactionsReportMetaDto"];
         };
         ReconciliationStatusBankAccountDto: {
             id: number;
@@ -19405,6 +19516,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -19736,6 +19849,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -19815,6 +19930,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -19930,6 +20047,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -20011,6 +20130,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -20128,6 +20249,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -20203,6 +20326,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -20321,6 +20446,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -20366,6 +20493,8 @@ export interface components {
             basis: "cash" | "accrual";
             /** @description Account IDs to include */
             accountsIds: number[];
+            /** @description Branch IDs to include, all of them if not given */
+            branchesIds?: number[];
             /** @description Show percentage of column */
             percentageColumn: boolean;
             /** @description Show percentage of row */
@@ -20476,6 +20605,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -20581,6 +20712,8 @@ export interface components {
             label: string;
             /** @description Cell position index */
             cellIndex?: number;
+            /** @description Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions */
+            dateRange?: components["schemas"]["FinancialColumnDateRangeDto"];
             /** @description Nested column definitions */
             children?: components["schemas"]["FinancialTableColumnDto"][];
         };
@@ -27181,6 +27314,13 @@ export interface operations {
         responses: {
             /** @description The document has been linked successfully */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The user is not allowed to edit the transaction */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -37283,6 +37423,42 @@ export interface operations {
                      */
                     "application/json": components["schemas"]["GeneralLedgerResponseDto"];
                     "application/json+table": components["schemas"]["GeneralLedgerTableResponseDto"];
+                };
+            };
+        };
+    };
+    AccountTransactionsReportController_getAccountTransactions: {
+        parameters: {
+            query: {
+                /** @description Id of the account, its sub-accounts are included */
+                accountId: number;
+                /** @description First transaction date, inclusive */
+                fromDate?: string;
+                /** @description Last transaction date, inclusive */
+                toDate?: string;
+                /** @description Accounting basis, the one of the organization by default */
+                basis?: "cash" | "accrual";
+                /** @description Ids of the branches, all of them by default */
+                branchesIds?: number[];
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The transactions of the account and its sub-accounts */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountTransactionsReportResponseDto"];
                 };
             };
         };

@@ -77,6 +77,9 @@ export class BankAccountResponseDto {
   @ApiProperty({
     description: 'The last feeds update timestamp',
     example: '2024-03-20T10:30:00Z',
+    type: String,
+    format: 'date-time',
+    nullable: true,
   })
   lastFeedsUpdatedAt: string | Date | null;
 

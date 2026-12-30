@@ -76,6 +76,14 @@ export class FinancialTableRowDto {
   children?: FinancialTableRowDto[];
 }
 
+export class FinancialColumnDateRangeDto {
+  @ApiProperty({ description: 'First day, inclusive', format: 'date' })
+  fromDate: string;
+
+  @ApiProperty({ description: 'Last day, inclusive', format: 'date' })
+  toDate: string;
+}
+
 export class FinancialTableColumnDto {
   @ApiProperty({ description: 'Column key' })
   key: string;
@@ -85,6 +93,13 @@ export class FinancialTableColumnDto {
 
   @ApiPropertyOptional({ description: 'Cell position index', type: Number })
   cellIndex?: number;
+
+  @ApiPropertyOptional({
+    description:
+      'Dates of the ledger entries the column sums up, on the columns whose amounts can be traced to their transactions',
+    type: () => FinancialColumnDateRangeDto,
+  })
+  dateRange?: FinancialColumnDateRangeDto;
 
   @ApiPropertyOptional({
     description: 'Nested column definitions',

@@ -30,7 +30,10 @@ export const ProfitLossTablePreviousYear = <
         // Previous year columns.
         (columns: ITableColumn[]) => [
           ...columns,
-          this.getPreviousYearTotalColumn(dateRange),
+          {
+            ...this.getPreviousYearTotalColumn(dateRange),
+            dateRange: this.query.getPreviousYearColumnDateRange(dateRange),
+          },
         ],
         when(
           this.query.isPreviousYearChangeActive,

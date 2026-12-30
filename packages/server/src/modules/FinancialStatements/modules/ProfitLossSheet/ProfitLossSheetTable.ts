@@ -162,6 +162,7 @@ export class ProfitLossSheetTable extends flow(
         {
           key: PROFIT_LOSS_COLUMN_KEYS.TOTAL,
           label: this.i18n.t('profit_loss_sheet.total'),
+          dateRange: this.query.getTotalColumnDateRange(),
         },
         ...columns,
       ]),
@@ -177,6 +178,7 @@ export class ProfitLossSheetTable extends flow(
       {
         key: PROFIT_LOSS_COLUMN_KEYS.TOTAL,
         label: this.i18n.t('profit_loss_sheet.total'),
+        dateRange: this.query.getTotalColumnDateRange(),
         children: this.tableColumnChildren(),
       },
     ];

@@ -165,6 +165,12 @@ export class ProfitLossSheetQueryResponseDto {
   @ApiProperty({ description: 'Account IDs to include', type: [Number] })
   accountsIds: number[];
 
+  @ApiPropertyOptional({
+    description: 'Branch IDs to include, all of them if not given',
+    type: [Number],
+  })
+  branchesIds?: number[];
+
   @ApiProperty({ description: 'Show percentage of column' })
   percentageColumn: boolean;
 

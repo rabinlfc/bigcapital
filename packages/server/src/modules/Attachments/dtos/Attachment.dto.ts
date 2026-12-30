@@ -122,9 +122,17 @@ export class UnlinkAttachmentDto {
 }
 
 export class LinkAttachmentDto {
+  @ApiProperty({
+    description: 'Type of the transaction to attach the document to',
+    enum: ATTACHMENT_TARGETS.map(([modelRef]) => modelRef),
+    example: 'Bill',
+  })
   @IsNotEmpty()
   modelRef: string;
 
+  @ApiProperty({ description: 'Id of the transaction', example: 1 })
+  @ToNumber()
+  @IsInt()
   @IsNotEmpty()
   modelId: number;
 }

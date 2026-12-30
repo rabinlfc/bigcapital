@@ -8,6 +8,7 @@ import { GetAttachmentLinks } from './GetAttachmentLinks';
 import { GetAttachmentTotal } from './totals/GetAttachmentTotal';
 import { LinkAttachment } from './LinkAttachment';
 import { UnlinkAttachment } from './UnlinkAttachment';
+import { validateCanEditLinkTarget } from './_utils';
 import { GetAttachmentPresignedUrl } from './GetAttachmentPresignedUrl';
 import { GetDocuments } from './GetDocuments';
 import { GetDocumentsQueryDto } from './dtos/GetDocuments.dto';
@@ -101,9 +102,17 @@ export class AttachmentsApplication {
    * @param {string} filekey
    * @param {string} modelRef
    * @param {number} modelId
+   * @param {Ability} ability - Ability of the caller.
    * @returns
    */
-  public link(filekey: string, modelRef: string, modelId: number) {
+  public async link(
+    filekey: string,
+    modelRef: string,
+    modelId: number,
+    ability: Ability,
+  ) {
+    validateCanEditLinkTarget(ability, modelRef);
+
     return this.linkDocumentService.link(filekey, modelRef, modelId);
   }
 

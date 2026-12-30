@@ -17,10 +17,17 @@ export type ITableRow = {
   children?: ITableRow[];
 };
 
+/** The first and last day (YYYY-MM-DD) of the entries a column sums up. */
+export interface IColumnDateRange {
+  fromDate: string;
+  toDate: string;
+}
+
 export interface ITableColumn {
   key: string;
   label: string;
   cellIndex?: number;
+  dateRange?: IColumnDateRange;
   children?: ITableColumn[];
 }
 

@@ -20,6 +20,7 @@ import { CashflowStatementModule } from './modules/CashFlowStatement/CashflowSta
 import { VendorBalanceSummaryModule } from './modules/VendorBalanceSummary/VendorBalanceSummary.module';
 import { BalanceSheetModule } from './modules/BalanceSheet/BalanceSheet.module';
 import { ReconciliationStatusModule } from './modules/ReconciliationStatus/ReconciliationStatus.module';
+import { AccountTransactionsReportModule } from './modules/AccountTransactions/AccountTransactionsReport.module';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { ReconciliationStatusModule } from './modules/ReconciliationStatus/Recon
     VendorBalanceSummaryModule,
     SalesByItemsModule,
     GeneralLedgerModule,
+    AccountTransactionsReportModule,
     ReconciliationStatusModule,
     TrialBalanceSheetModule,
     TransactionsByVendorModule,

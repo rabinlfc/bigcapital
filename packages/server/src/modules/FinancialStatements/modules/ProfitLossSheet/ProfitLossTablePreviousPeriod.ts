@@ -34,7 +34,10 @@ export const ProfitLossTablePreviousPeriod = <
         // Previous period columns.
         (columns: ITableColumn[]) => [
           ...columns,
-          this.getPreviousPeriodTotalColumn(dateRange),
+          {
+            ...this.getPreviousPeriodTotalColumn(dateRange),
+            dateRange: this.query.getPreviousPeriodColumnDateRange(dateRange),
+          },
         ],
         when(
           this.query.isPreviousPeriodChangeActive,

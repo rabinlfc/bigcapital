@@ -149,6 +149,7 @@ export const ProfitLossSheetTableDatePeriods = <
           {
             key: PROFIT_LOSS_COLUMN_KEYS.TOTAL,
             label: this.i18n.t('profit_loss_sheet.total'),
+            dateRange: this.query.getTotalColumnDateRange(dateRange),
           },
           ...columns,
         ]),
@@ -168,6 +169,7 @@ export const ProfitLossSheetTableDatePeriods = <
       return {
         key: `date-range-${index}`,
         label: this.formatColumnLabel(dateRange),
+        dateRange: this.query.getTotalColumnDateRange(dateRange),
         children: this.datePeriodChildrenColumns(index, dateRange),
       };
     };

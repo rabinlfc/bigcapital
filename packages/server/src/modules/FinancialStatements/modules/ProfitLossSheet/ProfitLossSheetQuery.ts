@@ -3,17 +3,19 @@ import * as moment from 'moment';
 import { merge } from 'lodash';
 import { IProfitLossSheetQuery } from './ProfitLossSheet.types';
 import {
+  IDateRange,
   IFinancialDatePeriodsUnit,
   INumberFormatQuery,
 } from '../../types/Report.types';
+import { IColumnDateRange } from '../../types/Table.types';
 import { DISPLAY_COLUMNS_BY } from './constants';
 import { GConstructor } from '@/common/types/Constructor';
 import { FinancialSheet } from '../../common/FinancialSheet';
-import { FinancialDateRanges } from '../../common/FinancialDateRanges';
+import { FinancialDatePeriods } from '../../common/FinancialDatePeriods';
 import { AccountingBasis } from '@/common/types/AccountingBasis';
 import { normalizeComparisonQuery } from '../../common/normalizeComparisonQuery';
 
-export class ProfitLossSheetQuery extends flow(FinancialDateRanges)(
+export class ProfitLossSheetQuery extends flow(FinancialDatePeriods)(
   class {} as GConstructor<FinancialSheet>,
 ) {
   /**
@@ -131,6 +133,80 @@ export class ProfitLossSheetQuery extends flow(FinancialDateRanges)(
   public isTotalColumnType = (): boolean => {
     return this.isDisplayColumnsType(DISPLAY_COLUMNS_BY.TOTAL);
   };
+
+  // --------------------------------------
+  // # Columns date ranges.
+  // --------------------------------------
+  /**
+   * Retrieves the days whose entries add up to the amounts of a column. The
+   * entries never go beyond the ones that were queried, and those of the date
+   * periods are grouped, e.g. by month, so that a period has whole groups only.
+   * @param {IDateRange} queried - Date range of the queried entries.
+   * @param {IDateRange} period - Date range of the period, all if not given.
+   * @returns {IColumnDateRange}
+   */
+  private getColumnDateRange = (
+    queried: IDateRange,
+    period: IDateRange = queried,
+  ): IColumnDateRange => {
+    const groupBy = this.isDatePeriodsColumnsType()
+      ? this.getGroupByFromDisplayColumnsBy(
+          this.query.displayColumnsBy as IFinancialDatePeriodsUnit,
+        )
+      : 'day';
+    const fromDate = moment.max(
+      moment(period.fromDate),
+      moment(queried.fromDate),
+    );
+    const toDate = moment.min(
+      moment(period.toDate).endOf(groupBy as moment.unitOfTime.StartOf),
+      moment(queried.toDate),
+    );
+    return {
+      fromDate: fromDate.format('YYYY-MM-DD'),
+      toDate: toDate.format('YYYY-MM-DD'),
+    };
+  };
+
+  /**
+   * Retrieves the entries days of the total column, or of one date period.
+   * @param {IDateRange} period
+   * @returns {IColumnDateRange}
+   */
+  public getTotalColumnDateRange = (period?: IDateRange): IColumnDateRange =>
+    this.getColumnDateRange(
+      {
+        fromDate: this.query.fromDate as Date,
+        toDate: this.query.toDate as Date,
+      },
+      period,
+    );
+
+  /**
+   * Retrieves the entries days of the previous period (PP) column.
+   * @param {IDateRange} period
+   * @returns {IColumnDateRange}
+   */
+  public getPreviousPeriodColumnDateRange = (
+    period?: IDateRange,
+  ): IColumnDateRange =>
+    this.getColumnDateRange(
+      { fromDate: this.PPFromDate, toDate: this.PPToDate },
+      period,
+    );
+
+  /**
+   * Retrieves the entries days of the previous year (PY) column.
+   * @param {IDateRange} period
+   * @returns {IColumnDateRange}
+   */
+  public getPreviousYearColumnDateRange = (
+    period?: IDateRange,
+  ): IColumnDateRange =>
+    this.getColumnDateRange(
+      { fromDate: this.PYFromDate, toDate: this.PYToDate },
+      period,
+    );
 
   // --------------------------------------
   // # Previous Year (PY)

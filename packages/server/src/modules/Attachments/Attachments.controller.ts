@@ -236,14 +236,20 @@ export class AttachmentsController {
     status: 200,
     description: 'The document has been linked successfully',
   })
+  @ApiResponse({
+    status: 403,
+    description: 'The user is not allowed to edit the transaction',
+  })
   async linkDocument(
     @Body() linkDocumentDto: LinkAttachmentDto,
     @Param('id') documentId: string,
+    @Req() { ability }: { ability: Ability },
   ) {
     await this.attachmentsApplication.link(
       documentId,
       linkDocumentDto.modelRef,
       linkDocumentDto.modelId,
+      ability,
     );
 
     return {

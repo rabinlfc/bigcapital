@@ -1,12 +1,13 @@
 import { withFormData, type ApiFetcher } from './fetch-utils';
 import type { paths } from './schema';
-import type { OpForPath, OpQueryParams, OpResponseBody } from './utils';
+import type { OpForPath, OpQueryParams, OpRequestBody, OpResponseBody } from './utils';
 
 export const ATTACHMENTS_ROUTES = {
   LIST: '/api/attachments',
   BY_ID: '/api/attachments/{id}',
   DOCUMENTS: '/api/attachments/documents',
   UPLOAD_LIMITS: '/api/attachments/upload-limits',
+  LINK: '/api/attachments/{id}/link',
   LINKS: '/api/attachments/{id}/links',
   TOTAL: '/api/attachments/{id}/total',
   PRESIGNED_URL: '/api/attachments/{id}/presigned-url',
@@ -126,6 +127,21 @@ export async function uploadAttachment(
     throw new Error('Upload attachment: no data in response');
   }
   return data;
+}
+
+export type LinkAttachmentBody = OpRequestBody<OpForPath<typeof ATTACHMENTS_ROUTES.LINK, 'post'>>;
+
+/** Attaches an uploaded document to an existing transaction. */
+export async function linkAttachment(
+  fetcher: ApiFetcher,
+  id: string,
+  body: LinkAttachmentBody
+): Promise<void> {
+  const post = fetcher.path(ATTACHMENTS_ROUTES.LINK).method('post').create();
+  await (post as unknown as (params: { id: string } & LinkAttachmentBody) => Promise<unknown>)({
+    id,
+    ...body,
+  });
 }
 
 export async function deleteAttachment(fetcher: ApiFetcher, id: string): Promise<void> {
