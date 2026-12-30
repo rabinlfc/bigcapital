@@ -190,7 +190,10 @@ export function useValidateBulkDeleteInvoices(
 
 export function useInvoices(
   query?: GetSaleInvoicesQuery,
-  props?: UseQueryOptions<SaleInvoicesListResponse, Error>,
+  props?: Omit<
+    UseQueryOptions<SaleInvoicesListResponse, Error>,
+    'queryKey' | 'queryFn'
+  >,
 ) {
   const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
 

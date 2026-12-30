@@ -11,6 +11,7 @@ import {
 import {
   CaretDownIcon,
   FileLinesIcon,
+  PaperclipIcon,
   PlusIcon,
   TrashIcon,
 } from '@blueprintjs/icons/next';
@@ -18,6 +19,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { countBy } from 'lodash';
 import React, { useMemo } from 'react';
 import intl from 'react-intl-universal';
+import type { AttachTarget } from './AttachDocumentDialog';
 import type { UploadedDocument } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
 import { Can, FormatDate, Group } from '@/components';
@@ -29,12 +31,14 @@ import {
   SaleInvoiceAction,
   VendorCreditAction,
 } from '@/constants/abilityOption';
+import { useAbilityContext } from '@/hooks';
 import { useAbilitiesFilter } from '@/hooks/utils/useAbilityContext';
 import { formatBytes } from '@/utils/format-bytes';
 
 export interface DocumentsTableActions {
   onViewDetails: (document: UploadedDocument) => void;
   onCreate: (document: UploadedDocument, path: string) => void;
+  onAttach: (document: UploadedDocument, target: AttachTarget) => void;
   onDelete: (document: UploadedDocument) => void;
 }
 
@@ -67,6 +71,27 @@ const CREATE_OPTIONS = [
     permission: {
       subject: AbilitySubject.CreditNote,
       ability: CreditNoteAction.Create,
+    },
+  },
+];
+
+/** Existing transactions that a document can be attached to. */
+const ATTACH_OPTIONS: {
+  type: AttachTarget;
+  label: string;
+  permission: { subject: string; ability: string };
+}[] = [
+  {
+    type: 'Bill',
+    label: 'documents.existing_bill',
+    permission: { subject: AbilitySubject.Bill, ability: BillAction.Edit },
+  },
+  {
+    type: 'SaleInvoice',
+    label: 'documents.existing_invoice',
+    permission: {
+      subject: AbilitySubject.Invoice,
+      ability: SaleInvoiceAction.Edit,
     },
   },
 ];
@@ -105,47 +130,75 @@ function useCreateOptions() {
   return abilitiesFilter(CREATE_OPTIONS);
 }
 
-interface CreateFromDocumentProps {
+/**
+ * Retrieves the types of transactions the user can attach documents to.
+ */
+function useAttachOptions() {
+  const ability = useAbilityContext();
+  const options = useAbilitiesFilter()(ATTACH_OPTIONS);
+
+  return ability.can(AttachmentAction.Create, AbilitySubject.Attachment)
+    ? options
+    : [];
+}
+
+interface DocumentTransactionButtonProps
+  extends Pick<DocumentsTableActions, 'onCreate' | 'onAttach'> {
   document: UploadedDocument;
-  onCreate: DocumentsTableActions['onCreate'];
 }
 
 /**
- * Button with a menu of the transactions to create from the given document.
+ * Button with a menu of the transactions to create from the given document, or
+ * to attach it to.
  */
-function CreateFromDocumentButton({
+function DocumentTransactionButton({
   document,
   onCreate,
-}: CreateFromDocumentProps) {
-  const options = useCreateOptions();
+  onAttach,
+}: DocumentTransactionButtonProps) {
+  const createOptions = useCreateOptions();
+  const attachOptions = useAttachOptions();
 
-  if (options.length === 0) return null;
+  if (createOptions.length === 0 && attachOptions.length === 0) return null;
 
-  const disabled = isAttached(document);
+  const attached = isAttached(document);
 
   return (
     // Prevents the cell click from opening the document preview.
-    <span
-      title={disabled ? intl.get('documents.already_attached') : undefined}
-      onClick={(event) => event.stopPropagation()}
-    >
+    <span onClick={(event) => event.stopPropagation()}>
       <Popover
-        disabled={disabled}
         placement={'bottom-end'}
         content={
           <Menu>
-            {options.map(({ type, path }) => (
+            {createOptions.length > 0 && (
+              <MenuDivider title={intl.get('documents.create_new')} />
+            )}
+            {createOptions.map(({ type, path }) => (
               <MenuItem
                 key={type}
                 text={getTypeLabel(type)}
+                disabled={attached}
+                title={
+                  attached ? intl.get('documents.already_attached') : undefined
+                }
                 onClick={() => onCreate(document, path)}
+              />
+            ))}
+            {attachOptions.length > 0 && (
+              <MenuDivider title={intl.get('documents.attach_to')} />
+            )}
+            {attachOptions.map(({ type, label }) => (
+              <MenuItem
+                key={type}
+                text={intl.get(label)}
+                onClick={() => onAttach(document, type)}
               />
             ))}
           </Menu>
         }
       >
-        <Button small outlined endIcon={<CaretDownIcon />} disabled={disabled}>
-          {intl.get('documents.create')}
+        <Button small outlined endIcon={<CaretDownIcon />}>
+          {intl.get('documents.create_or_attach')}
         </Button>
       </Popover>
     </span>
@@ -162,9 +215,10 @@ interface DocumentsActionsMenuProps {
  */
 export function DocumentsActionsMenu({
   row: { original },
-  payload: { onViewDetails, onCreate, onDelete },
+  payload: { onViewDetails, onCreate, onAttach, onDelete },
 }: DocumentsActionsMenuProps) {
   const options = useCreateOptions();
+  const attachOptions = useAttachOptions();
 
   return (
     <Menu>
@@ -184,6 +238,20 @@ export function DocumentsActionsMenu({
               key={type}
               text={getTypeLabel(type)}
               onClick={() => onCreate(original, path)}
+            />
+          ))}
+        </MenuItem>
+      )}
+      {attachOptions.length > 0 && (
+        <MenuItem
+          icon={<PaperclipIcon />}
+          text={intl.get('documents.attach_to')}
+        >
+          {attachOptions.map(({ type, label }) => (
+            <MenuItem
+              key={type}
+              text={intl.get(label)}
+              onClick={() => onAttach(original, type)}
             />
           ))}
         </MenuItem>
@@ -223,7 +291,8 @@ const column = createColumnHelper<BP_TableFeatures, UploadedDocument>();
 
 export function useDocumentsColumns({
   onCreate,
-}: Pick<DocumentsTableActions, 'onCreate'>) {
+  onAttach,
+}: Pick<DocumentsTableActions, 'onCreate' | 'onAttach'>) {
   return useMemo(
     () =>
       column.columns([
@@ -257,16 +326,17 @@ export function useDocumentsColumns({
         column.accessor('id', {
           id: 'create',
           header: '',
-          size: 130,
+          size: 175,
           enableSorting: false,
           cell: ({ row }) => (
-            <CreateFromDocumentButton
+            <DocumentTransactionButton
               document={row.original}
               onCreate={onCreate}
+              onAttach={onAttach}
             />
           ),
         }),
       ]),
-    [onCreate],
+    [onCreate, onAttach],
   );
 }

@@ -3039,5 +3039,19 @@
   "applied_filters.ascending": "ascendente",
   "applied_filters.descending": "descendente",
   "banking.last_fetched_at": "Última descarga del banco",
-  "banking.never_fetched": "Nunca"
+  "banking.never_fetched": "Nunca",
+  "documents.create_or_attach": "Crear o adjuntar",
+  "documents.create_new": "Crear",
+  "documents.attach_to": "Adjuntar a",
+  "documents.existing_bill": "Factura de compra existente",
+  "documents.existing_invoice": "Factura de venta existente",
+  "documents.attach_to_bill": "Adjuntar a una factura de compra existente",
+  "documents.attach_to_invoice": "Adjuntar a una factura de venta existente",
+  "documents.attach_search": "Buscar por número, nombre o importe",
+  "documents.attach": "Adjuntar",
+  "documents.attach_no_results": "Nada coincide con la búsqueda.",
+  "documents.attach_load_failed": "No se pudieron cargar las transacciones.",
+  "documents.attach_success": "El documento se ha adjuntado a {number}.",
+  "documents.attach_failed": "No se pudo adjuntar el documento.",
+  "documents.attach_already_linked": "El documento ya está adjunto a esta transacción."
 }

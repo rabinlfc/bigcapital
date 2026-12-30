@@ -3407,5 +3407,19 @@
   "applied_filters.ascending": "تصاعدي",
   "applied_filters.descending": "تنازلي",
   "banking.last_fetched_at": "آخر جلب من البنك",
-  "banking.never_fetched": "أبدًا"
+  "banking.never_fetched": "أبدًا",
+  "documents.create_or_attach": "إنشاء أو إرفاق",
+  "documents.create_new": "إنشاء جديد",
+  "documents.attach_to": "إرفاق بـ",
+  "documents.existing_bill": "فاتورة شراء موجودة",
+  "documents.existing_invoice": "فاتورة بيع موجودة",
+  "documents.attach_to_bill": "إرفاق بفاتورة شراء موجودة",
+  "documents.attach_to_invoice": "إرفاق بفاتورة بيع موجودة",
+  "documents.attach_search": "ابحث بالرقم أو الاسم أو المبلغ",
+  "documents.attach": "إرفاق",
+  "documents.attach_no_results": "لا توجد نتائج مطابقة لبحثك.",
+  "documents.attach_load_failed": "تعذّر تحميل المعاملات.",
+  "documents.attach_success": "تم إرفاق المستند بـ {number}.",
+  "documents.attach_failed": "تعذّر إرفاق المستند.",
+  "documents.attach_already_linked": "المستند مرفق بهذه المعاملة بالفعل."
 }

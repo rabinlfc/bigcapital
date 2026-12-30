@@ -3650,5 +3650,19 @@
   "applied_filters.ascending": "stigande",
   "applied_filters.descending": "fallande",
   "banking.last_fetched_at": "Senaste bankhämtning",
-  "banking.never_fetched": "Aldrig"
+  "banking.never_fetched": "Aldrig",
+  "documents.create_or_attach": "Skapa eller bifoga",
+  "documents.create_new": "Skapa ny",
+  "documents.attach_to": "Bifoga till",
+  "documents.existing_bill": "Befintlig leverantörsfaktura",
+  "documents.existing_invoice": "Befintlig faktura",
+  "documents.attach_to_bill": "Bifoga till en befintlig leverantörsfaktura",
+  "documents.attach_to_invoice": "Bifoga till en befintlig faktura",
+  "documents.attach_search": "Sök på nummer, namn eller belopp",
+  "documents.attach": "Bifoga",
+  "documents.attach_no_results": "Inget matchar sökningen.",
+  "documents.attach_load_failed": "Transaktionerna kunde inte läsas in.",
+  "documents.attach_success": "Dokumentet har bifogats till {number}.",
+  "documents.attach_failed": "Dokumentet kunde inte bifogas.",
+  "documents.attach_already_linked": "Dokumentet är redan bifogat till den här transaktionen."
 }

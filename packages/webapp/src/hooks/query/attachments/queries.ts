@@ -7,6 +7,7 @@ import {
   fetchAttachmentTotal,
   fetchAttachmentUploadLimits,
   fetchDocuments,
+  linkAttachment,
   uploadAttachment,
 } from '@bigcapital/sdk-ts';
 import {
@@ -20,8 +21,10 @@ import { chunk } from 'lodash';
 import { useAuthOrganizationId } from '../../state/authentication';
 import { downloadFile } from '../../useDownloadFile';
 import { useApiFetcher } from '../../useRequest';
+import { BillsQueryKeys } from '../bills/query-keys';
+import { InvoicesQueryKeys } from '../invoices/query-keys';
 import { attachmentsKeys } from './query-keys';
-import type { GetDocumentsQuery } from '@bigcapital/sdk-ts';
+import type { GetDocumentsQuery, LinkAttachmentBody } from '@bigcapital/sdk-ts';
 
 type UploadAttachmentResponse = Awaited<ReturnType<typeof uploadAttachment>>;
 
@@ -151,6 +154,40 @@ export function useAttachmentUploadLimits() {
     queryFn: () => fetchAttachmentUploadLimits(fetcher),
     // The limits only change with the server configuration.
     staleTime: Infinity,
+  });
+}
+
+/** Queries that show the attachments of the bills and invoices. */
+const ATTACHMENT_OWNERS_KEYS = [
+  BillsQueryKeys.BILLS,
+  BillsQueryKeys.BILL,
+  InvoicesQueryKeys.SALE_INVOICES,
+  InvoicesQueryKeys.SALE_INVOICE,
+];
+
+/**
+ * Attaches an uploaded document to an existing bill or invoice.
+ */
+export function useLinkAttachment(
+  props?: UseMutationOptions<
+    void,
+    Error,
+    LinkAttachmentBody & { documentKey: string }
+  >,
+) {
+  const fetcher = useApiFetcher();
+  const queryClient = useQueryClient();
+  return useMutation({
+    ...props,
+    mutationFn: ({ documentKey, ...target }) =>
+      linkAttachment(fetcher, documentKey, target),
+    onSuccess: (...args) => {
+      queryClient.invalidateQueries({ queryKey: attachmentsKeys.documents() });
+      ATTACHMENT_OWNERS_KEYS.forEach((key) => {
+        queryClient.invalidateQueries({ queryKey: [key] });
+      });
+      return props?.onSuccess?.(...args);
+    },
   });
 }
 

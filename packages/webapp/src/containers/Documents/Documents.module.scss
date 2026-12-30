@@ -191,3 +191,29 @@
     overflow-wrap: anywhere;
   }
 }
+
+.attachDocumentName {
+  overflow-wrap: anywhere;
+  color: var(--color-gray2);
+}
+
+.attachResults {
+  min-height: 320px;
+  margin-top: 12px;
+
+  table {
+    width: 100%;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+
+  :global(.bp6-control) {
+    margin-bottom: 0;
+  }
+}
+
+.attachAmount {
+  text-align: end !important;
+}

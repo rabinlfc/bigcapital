@@ -3917,5 +3917,19 @@
   "applied_filters.ascending": "ascending",
   "applied_filters.descending": "descending",
   "banking.last_fetched_at": "Last bank fetch",
-  "banking.never_fetched": "Never"
+  "banking.never_fetched": "Never",
+  "documents.create_or_attach": "Create or attach",
+  "documents.create_new": "Create new",
+  "documents.attach_to": "Attach to",
+  "documents.existing_bill": "Existing bill",
+  "documents.existing_invoice": "Existing invoice",
+  "documents.attach_to_bill": "Attach to an existing bill",
+  "documents.attach_to_invoice": "Attach to an existing invoice",
+  "documents.attach_search": "Search by number, name or amount",
+  "documents.attach": "Attach",
+  "documents.attach_no_results": "Nothing matches your search.",
+  "documents.attach_load_failed": "The transactions couldn't be loaded.",
+  "documents.attach_success": "The document has been attached to {number}.",
+  "documents.attach_failed": "The document couldn't be attached.",
+  "documents.attach_already_linked": "The document is already attached to this transaction."
 }

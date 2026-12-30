@@ -3,8 +3,10 @@ import * as FF from 'fp-ts/function';
 import { useCallback, useState } from 'react';
 import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
+import { AttachDocumentDialog } from './AttachDocumentDialog';
 import { DocumentsActionsMenu, useDocumentsColumns } from './components';
 import styles from './DocumentsTable.module.scss';
+import type { AttachTarget } from './AttachDocumentDialog';
 import type { DocumentsTableActions } from './components';
 import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions';
 import type { PrefilledAttachmentsState } from '@/containers/Attachments/usePrefilledAttachments';
@@ -73,6 +75,17 @@ function DocumentsTableInner({ openAlert, openDialog }: DocumentsTableProps) {
     },
     [history],
   );
+  // The document being attached to an existing transaction.
+  const [attaching, setAttaching] = useState<{
+    document: UploadedDocument;
+    target: AttachTarget;
+  } | null>(null);
+
+  const handleAttach = useCallback(
+    (document: UploadedDocument, target: AttachTarget) =>
+      setAttaching({ document, target }),
+    [],
+  );
   const handleViewDetails = (document: UploadedDocument) => {
     openDialog(DialogsName.AttachmentsViewer, {
       title: document.originName,
@@ -82,7 +95,10 @@ function DocumentsTableInner({ openAlert, openDialog }: DocumentsTableProps) {
   const handleDelete = (document: UploadedDocument) => {
     openAlert('document-delete', { documentKey: document.key });
   };
-  const columns = useDocumentsColumns({ onCreate: handleCreate });
+  const columns = useDocumentsColumns({
+    onCreate: handleCreate,
+    onAttach: handleAttach,
+  });
 
   return (
     <>
@@ -115,9 +131,16 @@ function DocumentsTableInner({ openAlert, openDialog }: DocumentsTableProps) {
         actions={{
           onViewDetails: handleViewDetails,
           onCreate: handleCreate,
+          onAttach: handleAttach,
           onDelete: handleDelete,
         }}
       />
+      {attaching && (
+        <AttachDocumentDialog
+          {...attaching}
+          onClose={() => setAttaching(null)}
+        />
+      )}
     </>
   );
 }
